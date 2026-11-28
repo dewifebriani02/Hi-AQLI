@@ -3,6 +3,7 @@ import { getCallSign } from "@/lib/utils";
 
 import { SurahList } from "@/components/tilawah/surah-list";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   BookOpen,
   Layers,
@@ -23,12 +24,13 @@ import {
   GraduationCap,
   RotateCcw,
   Target,
+  Calendar,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { JuzList } from "@/components/tilawah/juz-list";
 import { useDoc, useCollection } from "@/db";
 import {db, useUser } from "@/db";
-import { useMemo, useState, useEffect, Suspense } from "react";
+import { useMemo, useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { 
@@ -52,6 +54,7 @@ import { Input } from "@/components/ui/input";
 import { getMufradatStatus } from "@/lib/mufradat-access";
 import { checkIsStudent } from "@/lib/access-control";
 import { MufradatOnboarding } from "@/components/mufradat/onboarding-modal";
+import { MufradatSchedule } from "@/components/mufradat/mufradat-schedule";
 
 
 function MufradatPageContent() {
@@ -64,6 +67,31 @@ function MufradatPageContent() {
   const [showSeasonRecap, setShowSeasonRecap] = useState(false);
   const [previousLeague, setPreviousLeague] = useState<string | null>(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [scheduleSummary, setScheduleSummary] = useState<any>(null);
+  const [isScheduleLoading, setIsScheduleLoading] = useState(false);
+  const [hasAutoRoutedToSchedule, setHasAutoRoutedToSchedule] = useState(false);
+
+  const fetchScheduleSummary = useCallback(async () => {
+    if (!user?.id) return;
+    setIsScheduleLoading(true);
+    try {
+      const res = await fetch('/api/mufradat/schedule', { cache: 'no-store' });
+      const json = await res.json();
+      if (res.ok && json?.data) {
+        setScheduleSummary(json.data);
+      }
+    } catch (err) {
+      console.error('Failed to fetch mufradat schedule summary:', err);
+    } finally {
+      setIsScheduleLoading(false);
+    }
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (user?.id) {
+      fetchScheduleSummary();
+    }
+  }, [user?.id, fetchScheduleSummary]);
 
   // Fetch all passed attempts for the current user
   const progressOptions = useMemo(() => ({
@@ -358,12 +386,32 @@ function MufradatPageContent() {
   const fullSalutation = userData?.salutation || "Ukhti";
   void getCallSign(fullSalutation);
 
+  const activeTarget = scheduleSummary?.target || null;
+  const hasExistingSchedule = Boolean(activeTarget?.id);
+  const weeklyTargetPages = Number(activeTarget?.pagesPerWeek) || Number(userData?.metadata?.mufradat_target?.pages_per_week) || 1;
+
   useEffect(() => {
     const tab = searchParams.get('tab');
-    if (tab === 'juz' || tab === 'surah' || tab === 'ranking') {
+    if (tab === 'juz' || tab === 'surah' || tab === 'ranking' || tab === 'schedule') {
       setActiveTab(tab);
     }
   }, [searchParams]);
+
+  // Auto-route to Target & Jadwal tab when user has no active target yet (same flow as Hi Tikrar)
+  useEffect(() => {
+    const urlTab = searchParams.get('tab');
+    if (
+      user?.id &&
+      scheduleSummary &&
+      !isScheduleLoading &&
+      !scheduleSummary.target &&
+      !hasAutoRoutedToSchedule &&
+      !urlTab
+    ) {
+      setActiveTab('schedule');
+      setHasAutoRoutedToSchedule(true);
+    }
+  }, [user?.id, scheduleSummary, isScheduleLoading, hasAutoRoutedToSchedule, searchParams]);
 
   const handleTabChange = (val: string) => {
     setActiveTab(val);
@@ -474,25 +522,40 @@ function MufradatPageContent() {
           {user && (
             <div className="grid grid-cols-2 gap-1.5 sm:gap-2 w-full lg:flex lg:flex-row lg:gap-2 lg:w-auto lg:items-end">
 
-              {/* TARGET PEKANAN */}
-              <div className={cn(
-                "min-h-[3.5rem] h-auto sm:h-12 py-2 sm:py-0 px-1.5 sm:px-5 rounded-2xl border-2 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-3 shadow-sm flex-1 min-w-0 transition-all",
-                userWeeklyStats.weeklyPageProgress >= 1 ? "bg-emerald-50 border-emerald-500/20 text-emerald-700" : "bg-amber-50 border-amber-500/20 text-amber-700"
-              )}>
+              {/* TARGET PEKANAN — Clickable to open Target & Jadwal tab */}
+              <button
+                type="button"
+                onClick={() => handleTabChange('schedule')}
+                title="Klik untuk mengatur Target & Jadwal Hi Mufradat"
+                className={cn(
+                  "min-h-[3.5rem] h-auto sm:h-12 py-2 sm:py-0 px-1.5 sm:px-5 rounded-2xl border-2 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-3 shadow-sm flex-1 min-w-0 transition-all hover:scale-[1.02] active:scale-[0.98] text-left",
+                  userWeeklyStats.weeklyPageProgress >= weeklyTargetPages
+                    ? "bg-emerald-50 border-emerald-500/20 text-emerald-700"
+                    : "bg-amber-50 border-amber-500/20 text-amber-700"
+                )}
+              >
                 <div className={cn(
                   "w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0",
-                  userWeeklyStats.weeklyPageProgress >= 1 ? "bg-emerald-100 text-emerald-600" : "bg-amber-100 text-amber-600"
+                  userWeeklyStats.weeklyPageProgress >= weeklyTargetPages
+                    ? "bg-emerald-100 text-emerald-600"
+                    : "bg-amber-100 text-amber-600"
                 )}>
                   <Target className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
                 <div className="flex flex-col items-center sm:items-start leading-none gap-0.5 sm:gap-1 min-w-0 max-w-full">
-                  <span className="text-[7px] sm:text-[9px] font-black uppercase tracking-tight opacity-70 truncate max-w-full">Target Pekanan</span>
+                  <span className="text-[7px] sm:text-[9px] font-black uppercase tracking-tight opacity-70 truncate max-w-full">
+                    {hasExistingSchedule ? `Target Pekanan (Juz ${activeTarget.juz})` : 'Atur Target Pekanan'}
+                  </span>
                   <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-x-1">
-                    <span className="text-[9px] sm:text-xs font-black uppercase whitespace-nowrap">{userWeeklyStats.weeklyPageProgress} / 1 HLM</span>
-                    <span className="hidden sm:inline text-[9px] font-bold text-muted-foreground uppercase opacity-60">Total: {userWeeklyStats.totalPagesEver}</span>
+                    <span className="text-[9px] sm:text-xs font-black uppercase whitespace-nowrap">
+                      {userWeeklyStats.weeklyPageProgress} / {weeklyTargetPages} HLM
+                    </span>
+                    <span className="hidden sm:inline text-[9px] font-bold text-muted-foreground uppercase opacity-60">
+                      Total: {userWeeklyStats.totalPagesEver}
+                    </span>
                   </div>
                 </div>
-              </div>
+              </button>
 
               <div className="min-h-[3.5rem] h-auto sm:h-12 py-2 sm:py-0 px-1.5 sm:px-5 rounded-2xl border-2 border-orange-500/10 bg-orange-50/30 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-3 shadow-sm flex-1 min-w-0 animate-in zoom-in duration-500">
                 <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 shrink-0">
@@ -584,41 +647,102 @@ function MufradatPageContent() {
       )}
       
       {/* GLOBAL SEARCH FOR ALL TABS */}
-      <div className="relative group px-1">
-        <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-          <Search className="h-5 w-5 text-muted-foreground group-focus-within:text-[#800000] transition-colors" />
+      {activeTab !== 'schedule' && (
+        <div className="relative group px-1">
+          <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+            <Search className="h-5 w-5 text-muted-foreground group-focus-within:text-[#800000] transition-colors" />
+          </div>
+          <Input
+            type="text"
+            placeholder="Cari surat, juz, atau tema hafalan..."
+            className="h-14 pl-12 pr-4 bg-white border-none shadow-xl rounded-2xl text-base font-medium ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-[#800000]/20 transition-all"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          {searchQuery && (
+            <button 
+              onClick={() => setSearchQuery("")}
+              className="absolute inset-y-0 right-4 flex items-center text-muted-foreground hover:text-[#800000]"
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+          )}
         </div>
-        <Input
-          type="text"
-          placeholder="Cari surat, juz, atau tema hafalan..."
-          className="h-14 pl-12 pr-4 bg-white border-none shadow-xl rounded-2xl text-base font-medium ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-[#800000]/20 transition-all"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-        {searchQuery && (
-          <button 
-            onClick={() => setSearchQuery("")}
-            className="absolute inset-y-0 right-4 flex items-center text-muted-foreground hover:text-[#800000]"
-          >
-            <RotateCcw className="h-4 w-4" />
-          </button>
-        )}
-      </div>
+      )}
 
       <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 mb-6 h-12 bg-muted/50 p-1 rounded-xl">
-          <TabsTrigger value="surah" className="font-bold gap-1 sm:gap-2 text-[10px] sm:text-xs data-[state=active]:bg-[#800000] data-[state=active]:text-white rounded-lg transition-all">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 mb-6 h-auto sm:h-12 bg-muted/50 p-1 rounded-xl gap-1">
+          <TabsTrigger value="surah" className="font-bold gap-1 sm:gap-2 text-[10px] sm:text-xs py-2.5 sm:py-0 data-[state=active]:bg-[#800000] data-[state=active]:text-white rounded-lg transition-all">
             <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Surat
           </TabsTrigger>
-          <TabsTrigger value="juz" className="font-bold gap-1 sm:gap-2 text-[10px] sm:text-xs data-[state=active]:bg-[#800000] data-[state=active]:text-white rounded-lg transition-all">
+          <TabsTrigger value="juz" className="font-bold gap-1 sm:gap-2 text-[10px] sm:text-xs py-2.5 sm:py-0 data-[state=active]:bg-[#800000] data-[state=active]:text-white rounded-lg transition-all">
             <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Juz
           </TabsTrigger>
-          <TabsTrigger value="ranking" className="font-bold gap-1 sm:gap-2 text-[10px] sm:text-xs data-[state=active]:bg-[#800000] data-[state=active]:text-white rounded-lg transition-all">
+          <TabsTrigger value="schedule" className="font-bold gap-1 sm:gap-2 text-[10px] sm:text-xs py-2.5 sm:py-0 data-[state=active]:bg-[#800000] data-[state=active]:text-white rounded-lg transition-all">
+            <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Target & Jadwal
+            {user && !hasExistingSchedule && (
+              <Badge className="ml-1 bg-amber-500 text-white text-[9px] font-black uppercase px-1.5 py-0 animate-pulse">
+                Atur
+              </Badge>
+            )}
+          </TabsTrigger>
+          <TabsTrigger value="ranking" className="font-bold gap-1 sm:gap-2 text-[10px] sm:text-xs py-2.5 sm:py-0 data-[state=active]:bg-[#800000] data-[state=active]:text-white rounded-lg transition-all">
             <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Ranking
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="schedule" className="space-y-4 focus-visible:outline-none">
+          {user && !hasExistingSchedule && (
+            <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                <Calendar className="w-5 h-5" />
+              </div>
+              <div className="space-y-0.5">
+                <p className="text-xs font-black uppercase tracking-widest text-amber-900">
+                  Langkah Awal: Atur Target & Jadwal Hi Mufradat
+                </p>
+                <p className="text-xs text-amber-800 font-medium leading-relaxed">
+                  Tentukan Juz, halaman awal & akhir, serta target halaman per pekan di bawah ini agar progres hafalan kosakata {fullSalutation} terjadwal rapi seperti Hi Tikrar.
+                </p>
+              </div>
+            </div>
+          )}
+
+          <MufradatSchedule
+            userData={userData}
+            summaryData={scheduleSummary}
+            onRefresh={fetchScheduleSummary}
+            onStartStudy={(_juz, page) => {
+              router.push(`/mufradat/page/${page}`);
+            }}
+          />
+        </TabsContent>
         
         <TabsContent value="surah" className="space-y-6 focus-visible:outline-none">
+          {user && !hasExistingSchedule && (
+            <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                  <Target className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-black text-amber-900">
+                    {fullSalutation} Belum Mengatur Target & Jadwal Hi Mufradat
+                  </p>
+                  <p className="text-[11px] text-amber-800 font-medium">
+                    Atur target Juz & halaman pekanan terlebih dahulu agar jadwal belajar terpantau rapi.
+                  </p>
+                </div>
+              </div>
+              <Button
+                size="sm"
+                onClick={() => handleTabChange('schedule')}
+                className="rounded-xl bg-[#800000] hover:bg-[#800000]/90 text-white font-black text-xs shrink-0"
+              >
+                <Calendar className="w-3.5 h-3.5 mr-1.5" /> Atur Target Sekarang
+              </Button>
+            </div>
+          )}
           <div className="space-y-4">
             <SurahList 
               baseUrl="/mufradat" 
@@ -630,7 +754,31 @@ function MufradatPageContent() {
           </div>
         </TabsContent>
         
-        <TabsContent value="juz" className="focus-visible:outline-none">
+        <TabsContent value="juz" className="space-y-4 focus-visible:outline-none">
+          {user && !hasExistingSchedule && (
+            <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                  <Target className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-black text-amber-900">
+                    {fullSalutation} Belum Mengatur Target & Jadwal Hi Mufradat
+                  </p>
+                  <p className="text-[11px] text-amber-800 font-medium">
+                    Atur target Juz & halaman pekanan terlebih dahulu agar jadwal belajar terpantau rapi.
+                  </p>
+                </div>
+              </div>
+              <Button
+                size="sm"
+                onClick={() => handleTabChange('schedule')}
+                className="rounded-xl bg-[#800000] hover:bg-[#800000]/90 text-white font-black text-xs shrink-0"
+              >
+                <Calendar className="w-3.5 h-3.5 mr-1.5" /> Atur Target Sekarang
+              </Button>
+            </div>
+          )}
           <JuzList 
             userProgress={progress || []} 
             mode="exam"
@@ -822,9 +970,9 @@ function MufradatPageContent() {
                      "w-full font-black h-14 rounded-2xl text-lg shadow-lg",
                      access.status === 'inactive' ? "bg-emerald-600 hover:bg-emerald-700" : "bg-[#800000] hover:bg-[#800000]/90"
                    )}>
-                      <Link href={access.redirectTo || "/study-circles/registration?program=hi_mufradat"}>
+                      <Link href={access.redirectTo || "/mufradat?tab=schedule"}>
                          <BookOpen className="mr-2 w-6 h-6" />
-                         {access.buttonText || 'DAFTAR GRATIS SEKARANG'}
+                         {access.buttonText || 'ATUR TARGET SEKARANG'}
                       </Link>
                    </Button>
                    <Button asChild variant="ghost" className="text-muted-foreground font-bold">
