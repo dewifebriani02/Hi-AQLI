@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
-import { RECITERS, getAyahAudioUrl } from "@/lib/quran-reciters";
+import { RECITERS, getDirectAyahAudioUrl } from "@/lib/quran-reciters";
 import {
   Tooltip,
   TooltipContent,
@@ -189,22 +189,27 @@ export default function SurahDetailPage() {
     setShowReciterDialog(false);
   };
 
-  const toggleAudio = async (verseKey: string) => {
+  const toggleAudio = (verseKey: string) => {
     if (playingKey === verseKey) {
       audioRef.current?.pause();
       setPlayingKey(null);
+      setLoadingAudioKey(null);
       return;
     }
 
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+
+    const primaryUrl = getDirectAyahAudioUrl(selectedReciterId, verseKey);
+    const fallbackUrl = getDirectAyahAudioUrl(7, verseKey);
+
     setLoadingAudioKey(verseKey);
 
-    try {
-      const fullUrl = await getAyahAudioUrl(selectedReciterId, verseKey);
-      if (!fullUrl) throw new Error("Audio URL not found");
-
-      if (audioRef.current) audioRef.current.pause();
-
-      const audio = new Audio(fullUrl);
+    const startPlayback = (url: string, isFallback = false) => {
+      const audio = new Audio(url);
+      audio.preload = "auto";
       audioRef.current = audio;
 
       audio.onplay = () => {
@@ -214,17 +219,38 @@ export default function SurahDetailPage() {
 
       audio.onended = () => {
         setPlayingKey(null);
+        setLoadingAudioKey(null);
         const currentIndex = verses.findIndex((v) => v.verse_key === verseKey);
         if (currentIndex !== -1 && currentIndex < verses.length - 1) {
           setTimeout(() => toggleAudio(verses[currentIndex + 1].verse_key), 250);
         }
       };
 
-      await audio.play();
-    } catch {
-      setLoadingAudioKey(null);
-      toast({ variant: "destructive", title: "Audio Error" });
-    }
+      audio.onerror = () => {
+        if (!isFallback && fallbackUrl && fallbackUrl !== url) {
+          startPlayback(fallbackUrl, true);
+          return;
+        }
+        setLoadingAudioKey(null);
+        setPlayingKey(null);
+        toast({
+          variant: "destructive",
+          title: "Gagal Memutar Audio",
+          description: "Periksa koneksi internet atau pilih Qari lain.",
+        });
+      };
+
+      audio.play().catch(() => {
+        if (!isFallback && fallbackUrl && fallbackUrl !== url) {
+          startPlayback(fallbackUrl, true);
+        } else {
+          setLoadingAudioKey(null);
+          setPlayingKey(null);
+        }
+      });
+    };
+
+    startPlayback(primaryUrl);
   };
 
   const filteredReciters = useMemo(
@@ -236,7 +262,7 @@ export default function SurahDetailPage() {
   );
 
   const activeReciter = useMemo(
-    () => RECITERS.find((r) => r.id === selectedReciterId),
+    () => RECITERS.find((r) => r.id === selectedReciterId) || RECITERS[0],
     [selectedReciterId]
   );
 
@@ -573,9 +599,19 @@ export default function SurahDetailPage() {
                             </Tooltip>
                           );
                         })}
-                        <span className="inline-flex items-center justify-center px-2 rounded-full border border-primary/20 text-[10px] font-bold mx-1 bg-white self-center">
+                        <button
+                          type="button"
+                          onClick={() => toggleAudio(v.verse_key)}
+                          title={`Putar Ayat ${ayahNo}`}
+                          className={cn(
+                            "inline-flex items-center justify-center px-2 rounded-full border text-[10px] font-bold mx-1 self-center transition-colors",
+                            isCur
+                              ? "bg-primary text-white border-primary"
+                              : "bg-white border-primary/20 hover:bg-primary/10"
+                          )}
+                        >
                           ({ayahNo})
-                        </span>
+                        </button>
                       </div>
 
                       {showTranslation && transText && (

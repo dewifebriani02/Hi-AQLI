@@ -4,7 +4,6 @@ import { SurahList } from "@/components/tilawah/surah-list";
 import { MushafPage } from "@/components/tilawah/mushaf-page";
 import { JuzList } from "@/components/tilawah/juz-list";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { BookOpen, Layers, ListFilter, Mic2, Check, Search, ChevronDown } from "lucide-react";
 import { Suspense, useMemo, useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -16,7 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -31,7 +29,7 @@ function TilawahPageContent() {
   const isStudent = true;
 
   const [activeTab, setActiveTab] = useState<string>('mushaf');
-  const [selectedReciterId, setSelectedReciterId] = useState<number | null>(null);
+  const [selectedReciterId, setSelectedReciterId] = useState<number>(7);
   const [searchReciter, setSearchReciter] = useState("");
   const [showReciterDialog, setShowReciterDialog] = useState(false);
 
@@ -50,9 +48,10 @@ function TilawahPageContent() {
   };
 
   useEffect(() => {
-    const savedReciter = localStorage.getItem('aqli_reciter_id');
-    if (savedReciter) setSelectedReciterId(parseInt(savedReciter));
-    else {
+    const savedReciter = Number(localStorage.getItem('aqli_reciter_id'));
+    if (savedReciter && RECITERS.some((r) => r.id === savedReciter)) {
+      setSelectedReciterId(savedReciter);
+    } else {
       setSelectedReciterId(7);
       localStorage.setItem('aqli_reciter_id', '7');
     }
@@ -69,104 +68,91 @@ function TilawahPageContent() {
   }, [searchReciter]);
 
   const activeReciter = useMemo(() => {
-    return RECITERS.find(r => r.id === selectedReciterId);
+    return RECITERS.find(r => r.id === selectedReciterId) || RECITERS[0];
   }, [selectedReciterId]);
 
   return (
     <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-32">
-      {/* Header — Selaras dengan Halaman Hi Tikrar */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-4 px-1">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-primary mb-1">
-            <BookOpen className="w-5 h-5" />
-            <span className="text-xs font-bold uppercase tracking-widest text-primary">
-              Hi Tilawah • Tadabbur &amp; Mushaf Al-Qur&apos;an
-            </span>
-          </div>
-          <h1 className="text-3xl font-bold font-headline tracking-tight">Al-Qur&apos;anul Karim</h1>
-          <p className="text-muted-foreground text-sm">
-            Baca, simak murottal qari, dan tadabburi ayat-ayat suci Al-Qur&apos;an {fullSalutation} dengan tajwid warna serta terjemah per kata.
-          </p>
+      {/* Header — Bersih & identik dengan Halaman Hi Tikrar (tanpa tombol duplikat) */}
+      <div className="flex flex-col gap-2 mt-4 px-1">
+        <div className="flex items-center gap-2 text-primary mb-1">
+          <BookOpen className="w-5 h-5" />
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            Hi Tilawah • Tadabbur &amp; Mushaf Al-Qur&apos;an
+          </span>
         </div>
-
-        <Dialog open={showReciterDialog} onOpenChange={setShowReciterDialog}>
-          <DialogTrigger asChild>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-10 px-3.5 text-xs font-bold border-primary/20 text-primary rounded-xl whitespace-nowrap shrink-0 self-start sm:self-end"
-              title={`Pilih Qari Murattal (${activeReciter?.name || 'Mishary Rashid'})`}
-            >
-              <Mic2 className="w-3.5 h-3.5 mr-1.5 shrink-0 text-primary" />
-              <span className="truncate max-w-[160px]">{activeReciter?.name || 'Pilih Qari'}</span>
-              <ChevronDown className="w-3.5 h-3.5 ml-1.5 shrink-0 opacity-70" />
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-md max-h-[80vh] overflow-hidden flex flex-col rounded-2xl border shadow-xl">
-            <DialogHeader>
-              <DialogTitle className="font-bold text-lg text-primary">Pilih Qari Murottal</DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground">
-                Pilih Qari favorit {fullSalutation} untuk mendengarkan audio tilawah Al-Qur&apos;an.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="py-2 flex flex-col gap-3 overflow-hidden">
-              <div className="relative group">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                <input
-                  type="text"
-                  placeholder={`Cari Qari favorit ${fullSalutation}...`}
-                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-muted/50 border border-border/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  value={searchReciter}
-                  onChange={(e) => setSearchReciter(e.target.value)}
-                />
-              </div>
-              <div className="flex-1 overflow-y-auto pr-1 space-y-1.5 custom-scrollbar max-h-[50vh]">
-                {filteredReciters.map((r) => {
-                  const isSelected = selectedReciterId === r.id;
-                  return (
-                    <Button
-                      key={r.id}
-                      variant={isSelected ? "default" : "outline"}
-                      onClick={() => selectReciter(r.id)}
-                      className={cn(
-                        "w-full justify-between font-bold h-auto py-3 px-3.5 rounded-xl transition-all text-left",
-                        isSelected
-                          ? "bg-primary hover:bg-primary/90 text-white shadow-sm"
-                          : "border-primary/15 hover:bg-primary/5 text-stone-800"
-                      )}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div
-                          className={cn(
-                            "w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold",
-                            isSelected ? "bg-white text-primary" : "bg-primary/10 text-primary"
-                          )}
-                        >
-                          {isSelected ? <Check className="w-4 h-4" /> : <Mic2 className="w-3.5 h-3.5" />}
-                        </div>
-                        <div className="flex flex-col items-start leading-tight min-w-0">
-                          <span className="text-sm truncate">{r.name}</span>
-                          {r.style && (
-                            <span
-                              className={cn(
-                                "text-[10px] font-normal mt-0.5",
-                                isSelected ? "text-white/80" : "text-muted-foreground"
-                              )}
-                            >
-                              {r.style}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      {isSelected && <Check className="h-4 w-4 shrink-0" />}
-                    </Button>
-                  );
-                })}
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
+        <h1 className="text-3xl font-bold font-headline tracking-tight">Al-Qur&apos;anul Karim</h1>
+        <p className="text-muted-foreground text-sm">
+          Baca, simak murottal qari, dan tadabburi ayat-ayat suci Al-Qur&apos;an {fullSalutation} dengan tajwid warna serta terjemah per kata.
+        </p>
       </div>
+
+      {/* Dialog Pilih Qari Terpusat */}
+      <Dialog open={showReciterDialog} onOpenChange={setShowReciterDialog}>
+        <DialogContent className="max-w-md max-h-[80vh] overflow-hidden flex flex-col rounded-2xl border shadow-xl">
+          <DialogHeader>
+            <DialogTitle className="font-bold text-lg text-primary">Pilih Qari Murottal</DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Pilih Qari favorit {fullSalutation} untuk mendengarkan audio tilawah Al-Qur&apos;an.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-2 flex flex-col gap-3 overflow-hidden">
+            <div className="relative group">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+              <input
+                type="text"
+                placeholder={`Cari Qari favorit ${fullSalutation}...`}
+                className="w-full h-11 pl-10 pr-4 rounded-xl bg-muted/50 border border-border/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
+                value={searchReciter}
+                onChange={(e) => setSearchReciter(e.target.value)}
+              />
+            </div>
+            <div className="flex-1 overflow-y-auto pr-1 space-y-1.5 custom-scrollbar max-h-[50vh]">
+              {filteredReciters.map((r) => {
+                const isSelected = selectedReciterId === r.id;
+                return (
+                  <Button
+                    key={r.id}
+                    variant={isSelected ? "default" : "outline"}
+                    onClick={() => selectReciter(r.id)}
+                    className={cn(
+                      "w-full justify-between font-bold h-auto py-3 px-3.5 rounded-xl transition-all text-left",
+                      isSelected
+                        ? "bg-primary hover:bg-primary/90 text-white shadow-sm"
+                        : "border-primary/15 hover:bg-primary/5 text-stone-800"
+                    )}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={cn(
+                          "w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold",
+                          isSelected ? "bg-white text-primary" : "bg-primary/10 text-primary"
+                        )}
+                      >
+                        {isSelected ? <Check className="w-4 h-4" /> : <Mic2 className="w-3.5 h-3.5" />}
+                      </div>
+                      <div className="flex flex-col items-start leading-tight min-w-0">
+                        <span className="text-sm truncate">{r.name}</span>
+                        {r.style && (
+                          <span
+                            className={cn(
+                              "text-[10px] font-normal mt-0.5",
+                              isSelected ? "text-white/80" : "text-muted-foreground"
+                            )}
+                          >
+                            {r.style}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    {isSelected && <Check className="h-4 w-4 shrink-0" />}
+                  </Button>
+                );
+              })}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Tabs — Selaras dengan TabsList Hi Tikrar */}
       <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
@@ -204,23 +190,39 @@ function TilawahPageContent() {
         </TabsContent>
 
         <TabsContent value="surah" className="space-y-4 focus-visible:outline-none">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-base font-bold font-headline text-slate-900">Daftar Surat Al-Qur&apos;an</h2>
-            <Badge variant="outline" className="text-[10px] font-bold text-primary border-primary/20 bg-primary/5 h-6 px-2.5">
-              114 Surat
-            </Badge>
+          <div className="flex items-center justify-between gap-2 px-1">
+            <h2 className="text-base font-bold font-headline text-slate-900">Daftar 114 Surat</h2>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setShowReciterDialog(true)}
+              className="h-8 px-2.5 text-xs font-bold border-primary/20 text-primary rounded-xl"
+            >
+              <Mic2 className="w-3.5 h-3.5 mr-1 text-primary" />
+              <span className="truncate max-w-[140px]">{activeReciter.name}</span>
+              <ChevronDown className="w-3 h-3 ml-1 opacity-70" />
+            </Button>
           </div>
-          <SurahList baseUrl="/tilawah" isStudent={isStudent} selectedReciterId={selectedReciterId || 7} />
+          <SurahList baseUrl="/tilawah" isStudent={isStudent} selectedReciterId={selectedReciterId} />
         </TabsContent>
 
         <TabsContent value="juz" className="space-y-4 focus-visible:outline-none">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-base font-bold font-headline text-slate-900">Daftar Juz Al-Qur&apos;an</h2>
-            <Badge variant="outline" className="text-[10px] font-bold text-primary border-primary/20 bg-primary/5 h-6 px-2.5">
-              30 Juz
-            </Badge>
+          <div className="flex items-center justify-between gap-2 px-1">
+            <h2 className="text-base font-bold font-headline text-slate-900">Daftar 30 Juz</h2>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setShowReciterDialog(true)}
+              className="h-8 px-2.5 text-xs font-bold border-primary/20 text-primary rounded-xl"
+            >
+              <Mic2 className="w-3.5 h-3.5 mr-1 text-primary" />
+              <span className="truncate max-w-[140px]">{activeReciter.name}</span>
+              <ChevronDown className="w-3 h-3 ml-1 opacity-70" />
+            </Button>
           </div>
-          <JuzList baseUrl="/tilawah" variant="tilawah" isStudent={isStudent} selectedReciterId={selectedReciterId || 7} />
+          <JuzList baseUrl="/tilawah" variant="tilawah" isStudent={isStudent} selectedReciterId={selectedReciterId} />
         </TabsContent>
       </Tabs>
     </div>
