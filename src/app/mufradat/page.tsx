@@ -369,7 +369,7 @@ function MufradatPageContent() {
     setActiveTab(val);
     const params = new URLSearchParams(searchParams.toString());
     params.set('tab', val);
-    router.replace(`/mufradat?${params.toString()}`);
+    router.replace(`/mufradat?${params.toString()}`, { scroll: false });
   };
 
   // WEEKLY LEAGUE RESET LOGIC (Every Monday 00:00)
