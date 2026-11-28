@@ -84,8 +84,15 @@ export default function MufradatMabarOverviewPage() {
     );
   }
 
+  const nowMs = Date.now();
   const activeSessions = sessions?.filter(s => s.status === 'active') || [];
-  const pendingSessions = sessions?.filter(s => s.status === 'pending') || [];
+  const pendingSessions =
+    sessions?.filter((s) => {
+      if (s.status !== 'pending' || !s.scheduled_at) return false;
+      const scheduledMs = new Date(s.scheduled_at).getTime();
+      const durationMs = (Number(s.duration_minutes) || 60) * 60 * 1000;
+      return !Number.isNaN(scheduledMs) && scheduledMs + durationMs >= nowMs;
+    }) || [];
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-20 p-4 sm:p-0">

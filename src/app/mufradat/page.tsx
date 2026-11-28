@@ -110,6 +110,31 @@ function MufradatPageContent() {
     badgesOptions
   );
 
+  // FETCH ACTIVE / UPCOMING MABAR SESSIONS (Only display Mabar card when there is a live or upcoming schedule)
+  const mabarSessionsOptions = useMemo(() => ({
+    orderBy: { column: 'scheduled_at', ascending: true },
+    filters: [{ column: 'status', operator: '!=', value: 'finished' }]
+  }), []);
+
+  const { data: mabarSessions } = useCollection(
+    "mufradat_mabar_sessions",
+    mabarSessionsOptions
+  );
+
+  const hasUpcomingOrActiveMabar = useMemo(() => {
+    const now = Date.now();
+    return (mabarSessions || []).some((s: any) => {
+      if (s.status === 'active') return true;
+      if (s.status === 'pending') {
+        if (!s.scheduled_at) return false;
+        const scheduledMs = new Date(s.scheduled_at).getTime();
+        const durationMs = (Number(s.duration_minutes) || 60) * 60 * 1000;
+        return !Number.isNaN(scheduledMs) && scheduledMs + durationMs >= now;
+      }
+      return false;
+    });
+  }, [mabarSessions]);
+
   const isRankTab = activeTab === 'ranking';
   const group_id = userData?.mufradat_group_id;
 
@@ -534,27 +559,29 @@ function MufradatPageContent() {
         </div>
       )}
 
-      {/* MABAR PROMO CARD */}
-      <Link href="/mufradat/mabar">
-        <div className="group relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-[#800000] via-[#A52A2A] to-[#8B4513] p-5 sm:p-8 text-white shadow-xl hover:shadow-2xl transition-all active:scale-[0.98] mb-6 sm:mb-8 border-b-4 border-black/20">
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="flex items-center gap-5">
-              <div className="w-14 h-14 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-white shadow-xl group-hover:rotate-12 transition-transform">
-                <Trophy className="w-8 h-8" />
+      {/* MABAR PROMO CARD — Only shown if there is an active or upcoming scheduled Mabar session */}
+      {hasUpcomingOrActiveMabar && (
+        <Link href="/mufradat/mabar">
+          <div className="group relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-[#800000] via-[#A52A2A] to-[#8B4513] p-5 sm:p-8 text-white shadow-xl hover:shadow-2xl transition-all active:scale-[0.98] mb-6 sm:mb-8 border-b-4 border-black/20">
+            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="flex items-center gap-5">
+                <div className="w-14 h-14 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-white shadow-xl group-hover:rotate-12 transition-transform">
+                  <Trophy className="w-8 h-8" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-xl font-black uppercase tracking-tighter leading-none">Mabar Al-Qur'an</h3>
+                  <p className="text-white/60 text-xs font-bold uppercase tracking-widest leading-relaxed">Kompetisi Hafalan Serentak Per Juz • Live Leaderboard</p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <h3 className="text-xl font-black uppercase tracking-tighter leading-none">Mabar Al-Qur'an</h3>
-                <p className="text-white/60 text-xs font-bold uppercase tracking-widest leading-relaxed">Kompetisi Hafalan Serentak Per Juz • Live Leaderboard</p>
+              <div className="flex items-center gap-3 bg-white/20 px-5 py-2.5 rounded-2xl backdrop-blur-md border border-white/10 self-start sm:self-auto">
+                <span className="text-xs font-black uppercase tracking-widest">KUBER GABUNG!</span>
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
-            <div className="flex items-center gap-3 bg-white/20 px-5 py-2.5 rounded-2xl backdrop-blur-md border border-white/10 self-start sm:self-auto">
-              <span className="text-xs font-black uppercase tracking-widest">KUBER GABUNG!</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </div>
+            <Trophy className="absolute -bottom-6 -right-6 w-48 h-48 text-white/5 rotate-12 group-hover:scale-110 transition-transform duration-700" />
           </div>
-          <Trophy className="absolute -bottom-6 -right-6 w-48 h-48 text-white/5 rotate-12 group-hover:scale-110 transition-transform duration-700" />
-        </div>
-      </Link>
+        </Link>
+      )}
       
       {/* GLOBAL SEARCH FOR ALL TABS */}
       <div className="relative group px-1">
