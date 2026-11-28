@@ -218,7 +218,7 @@ export default function IrabDetailPage() {
               {currentData.surah} <span className="text-[#800000]/40 mx-1">:</span> ({currentData.ayat}/{totalVersesInSurah})
             </h1>
             {isCurrentVerseCompleted && (
-              <Badge className="bg-emerald-100 text-emerald-700 border-emerald-200 text-[9px] font-black px-1.5 py-0 h-4 gap-1 shrink-0">
+              <Badge className="bg-emerald-100 hover:bg-emerald-100 text-emerald-700 border-emerald-200 text-[9px] font-black px-1.5 py-0 h-4 gap-1 shrink-0">
                 <CheckCircle2 className="w-2.5 h-2.5" /> LULUS
               </Badge>
             )}
@@ -430,10 +430,13 @@ export default function IrabDetailPage() {
                         <span className="text-2xl font-arabic text-[#800000]" dir="rtl">
                           {item.word}
                         </span>
-                        <Badge className={cn("text-[9px] font-black uppercase px-2 py-0.5 border whitespace-normal text-left leading-tight", item.color)}>
+                        <Badge
+                          variant="outline"
+                          className={cn("text-[9px] font-black uppercase px-2 py-0.5 border whitespace-normal text-left leading-tight", item.color)}
+                        >
                           <span>{item.function}</span>
                           {fnMeaning && (
-                            <span className="font-semibold normal-case opacity-85 ml-1">
+                            <span className="font-semibold normal-case ml-1">
                               ({fnMeaning})
                             </span>
                           )}
@@ -513,10 +516,14 @@ export default function IrabDetailPage() {
                       {activeWord.trans} • &ldquo;{activeWord.meaning}&rdquo;
                     </p>
                   </div>
-                  <Badge className={cn("px-3 py-1 text-[10px] font-black uppercase rounded-lg border whitespace-normal text-left leading-tight", activeWord.color)} dir="ltr">
+                  <Badge
+                    variant="outline"
+                    className={cn("px-3 py-1 text-[10px] font-black uppercase rounded-lg border whitespace-normal text-left leading-tight", activeWord.color)}
+                    dir="ltr"
+                  >
                     <span>{activeWord.function}</span>
                     {activeWordFunctionMeaning && (
-                      <span className="font-semibold normal-case opacity-85 ml-1">
+                      <span className="font-semibold normal-case ml-1">
                         ({activeWordFunctionMeaning})
                       </span>
                     )}
