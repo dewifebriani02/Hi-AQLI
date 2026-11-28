@@ -27,6 +27,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { useQuizScrollTop } from "@/hooks/use-quiz-scroll-top";
 
 import { useUser, db, useCollection, useDoc } from '@/db';
 import {
@@ -49,6 +50,7 @@ export default function MatanChapterReader() {
 
   const isUuidChapter = UUID_RE.test(chapterId || '');
 
+
   const { data: chapterDoc } = useDoc(
     isUuidChapter ? "matan_chapters" : null,
     isUuidChapter ? chapterId : null
@@ -63,6 +65,8 @@ export default function MatanChapterReader() {
     isUuidChapter ? "matan_items" : null,
     itemsOptions
   );
+
+  useQuizScrollTop(isUuidChapter && isItemsLoading, chapterId);
 
   const progressOptions = useMemo(() => ({
     filters: [{ column: 'user_id', operator: '==', value: user?.id }],

@@ -26,6 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import {db } from "@/db";
 import { cn } from "@/lib/utils";
+import { useQuizScrollTop } from "@/hooks/use-quiz-scroll-top";
 import { useUser } from "@/db";
 import { useCollection, useDoc } from "@/db";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -74,6 +75,7 @@ function PageQuizContent() {
 
   const { data: userData, isLoading: isUserDataLoading, refresh: userDataRefresh } = useDoc(user?.id ? "users" : null, user?.id);
 
+
   // Auth Guard
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -90,6 +92,8 @@ function PageQuizContent() {
     ],
     orderBy: { column: 'score', ascending: false }
   });
+
+  useQuizScrollTop(loading || isUserLoading || isUserDataLoading || isLeaderboardLoading, hasStarted, isFinished, pageNum);
 
   const userIds = useMemo(() => [...new Set(allAttempts?.map(a => a.user_id) || [])], [allAttempts]);
   

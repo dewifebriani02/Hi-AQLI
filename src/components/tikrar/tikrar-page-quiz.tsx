@@ -19,6 +19,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
+import { useQuizScrollTop } from '@/hooks/use-quiz-scroll-top';
 import { useUser } from '@/db';
 import { authFetch } from '@/db/client';
 import { useToast } from '@/hooks/use-toast';
@@ -572,6 +573,8 @@ export function TikrarPageQuiz({ page }: { page: number }) {
   } | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useQuizScrollTop(loading, phase, page);
 
   useEffect(() => {
     let cancelled = false;

@@ -18,6 +18,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
+import { useQuizScrollTop } from '@/hooks/use-quiz-scroll-top';
 import { useUser, useDoc, db } from '@/db';
 import { useToast } from '@/hooks/use-toast';
 
@@ -139,6 +140,8 @@ export default function TikrarTajweedQuizPage() {
     { question: TajweedQuestion; chosen: string; isCorrect: boolean }[]
   >([]);
   const hasSavedRef = useRef(false);
+
+  useQuizScrollTop(false, stage);
 
   useEffect(() => {
     if (stage !== 'playing') return;

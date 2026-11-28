@@ -27,6 +27,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { useQuizScrollTop } from "@/hooks/use-quiz-scroll-top";
 import { useToast } from "@/hooks/use-toast";
 import {db, useUser } from "@/db";
 import { useCollection, useDoc } from "@/db";
@@ -84,6 +85,7 @@ export default function MurajaahQuizPage() {
 
   const { data: userData, isLoading: isUserDataLoading } = useDoc(user?.id ? "users" : null, user?.id);
 
+
   // Murajaah quiz uses separate quizId format - Filtered by Group (RLS)
   const { data: allAttempts, isLoading: isLeaderboardLoading } = useCollection("quiz_attempts", {
     filters: [
@@ -91,6 +93,8 @@ export default function MurajaahQuizPage() {
     ],
     orderBy: { column: 'score', ascending: false }
   });
+
+  useQuizScrollTop(isUserLoading || loading || isUserDataLoading || isLeaderboardLoading, isFinished, id);
 
   // Combine server data with optimistic update
   const combinedAttempts = useMemo(() => {

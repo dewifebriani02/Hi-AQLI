@@ -1,4 +1,10 @@
-import { IRAB_AYAT_DATA, IRAB_ORDERED_KEYS, IrabWordItem } from '@/lib/irab-data';
+import {
+  IRAB_AYAT_DATA,
+  IRAB_ORDERED_KEYS,
+  IrabWordItem,
+  getIrabFunctionMeaning,
+  formatIrabFunctionWithMeaning,
+} from '@/lib/irab-data';
 import type { QuizMode } from '@/components/mufradat/quiz-mode-selector';
 
 export type IrabQuestionType = 'mcq' | 'tricky' | 'reverse' | 'shorof';
@@ -10,6 +16,7 @@ export interface IrabRichQuestion {
   trans: string;
   meaning: string;
   functionName: string;
+  functionMeaning: string;
   shorof: string;
   irabIndo: string;
   type: IrabQuestionType;
@@ -132,6 +139,8 @@ export function generateIrabQuestions(
 
   return orderedWords.map(({ wordItem: w, id }, qIdx) => {
     const wordArab = w.wordArab || w.word;
+    const functionMeaning = getIrabFunctionMeaning(w.function);
+    const functionWithMeaning = formatIrabFunctionWithMeaning(w.function);
 
     if (mode === 'variasi') {
       // Rotasi + variasi tipe soal: kedudukan (tricky), reverse (tebak Arab), dan shorof
@@ -155,11 +164,12 @@ export function generateIrabQuestions(
           trans: w.trans,
           meaning: w.meaning,
           functionName: w.function,
+          functionMeaning,
           shorof: w.shorof,
           irabIndo: w.irabIndo,
           type: 'reverse',
           promptLabel: 'Pilih Kata Arab yang Sesuai:',
-          question: `${w.function} — "${w.meaning}"`,
+          question: `${functionWithMeaning} — "${w.meaning}"`,
           correct: wordArab,
           options: options.includes(wordArab) ? options : [wordArab, ...arabicDecoys],
         };
@@ -175,6 +185,7 @@ export function generateIrabQuestions(
           trans: w.trans,
           meaning: w.meaning,
           functionName: w.function,
+          functionMeaning,
           shorof: w.shorof,
           irabIndo: w.irabIndo,
           type: 'shorof',
@@ -187,8 +198,10 @@ export function generateIrabQuestions(
     }
 
     // Standard MCQ ('runut', 'acak', atau 'tricky' pada 'variasi')
-    const fnDecoys = pickDistinctStrings(w.function, allFunctions, 3);
-    const options = shuffleArray([w.function, ...fnDecoys]);
+    const fnDecoys = pickDistinctStrings(w.function, allFunctions, 3).map((fn) =>
+      formatIrabFunctionWithMeaning(fn)
+    );
+    const options = shuffleArray([functionWithMeaning, ...fnDecoys]);
 
     return {
       id,
@@ -197,13 +210,16 @@ export function generateIrabQuestions(
       trans: w.trans,
       meaning: w.meaning,
       functionName: w.function,
+      functionMeaning,
       shorof: w.shorof,
       irabIndo: w.irabIndo,
       type: mode === 'variasi' ? 'tricky' : 'mcq',
       promptLabel: "Apa kedudukan I'rab dari kata berikut?",
       question: `Apa kedudukan I'rab dari kata « ${w.word} » (${w.trans} — "${w.meaning}")?`,
-      correct: w.function,
-      options: options.includes(w.function) ? options : [w.function, ...fnDecoys],
+      correct: functionWithMeaning,
+      options: options.includes(functionWithMeaning)
+        ? options
+        : [functionWithMeaning, ...fnDecoys],
     };
   });
 }

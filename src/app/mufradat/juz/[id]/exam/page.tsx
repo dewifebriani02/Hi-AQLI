@@ -24,6 +24,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useQuizScrollTop } from "@/hooks/use-quiz-scroll-top";
 import { useUser } from "@/db";
 import { useCollection, authFetch } from "@/db";
 import { useToast } from "@/hooks/use-toast";
@@ -66,6 +67,8 @@ export default function MufradatJuzExamPage() {
   const [allJuzWords, setAllJuzWords] = useState<any[]>([]);
 
   const quizId = `mufradat_juz_exam_${juzNum}`;
+
+  useQuizScrollTop(loading || isUserLoading, hasStarted, isFinished, juzNum);
 
   // Auth Guard
   useEffect(() => {

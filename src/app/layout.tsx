@@ -4,7 +4,7 @@ import './globals.css';
 import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/common/app-sidebar';
 import { Toaster } from '@/components/ui/toaster';
-import { cn } from '@/lib/utils';
+import { cn, scrollToTopInstant } from '@/lib/utils';
 import { BottomNav } from '@/components/common/bottom-nav';
 import { PWAInstallPrompt } from '@/components/common/pwa-install-prompt';
 import { GlobalReportWidget, ReportTriggerButton } from '@/components/common/report-issue-widget';
@@ -33,10 +33,27 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
   const isAdminRoute = pathname?.startsWith('/admin');
   const isStandalonePreviewRoute = pathname?.startsWith('/jht');
   const [mounted, setMounted] = useState(false);
+  const prevPathnameRef = useRef<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Ensure route transitions always start from top (prevents Next.js skipping scroll
+  // when loading spinner fits in viewport + sticky header, and prevents scroll anchoring to footer)
+  useEffect(() => {
+    if (!mounted) return;
+    const prev = prevPathnameRef.current;
+    prevPathnameRef.current = pathname;
+
+    if (prev !== null && prev !== pathname && !window.location.hash) {
+      scrollToTopInstant();
+      const rafId = requestAnimationFrame(() => {
+        scrollToTopInstant();
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+  }, [pathname, mounted]);
 
   const { isSuperUser, isMusyrifah } = useUserPermissions(user?.id);
   const { data: userData, isLoading: isUserDocLoading } = useDoc("users", user?.id);
@@ -264,10 +281,10 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
                 )}
               </div>
             </header>
-            <main className="p-3 sm:p-6 lg:p-8 flex-1 min-w-0">
+            <main className="p-3 sm:p-6 lg:p-8 flex-1 min-w-0 [overflow-anchor:none]">
               {children}
               {!isAdminRoute && !isAuthPage && (
-                <div className="max-w-5xl mx-auto mt-4 pt-3 border-t border-slate-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left px-2">
+                <div className="max-w-5xl mx-auto mt-4 pt-3 border-t border-slate-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left px-2 [overflow-anchor:none]">
                   <p className="text-[11px] text-slate-500 font-medium">
                     Menemukan kekeliruan harakat, terjemah, soal kuis, rujukan jawaban, atau kendala teknis di halaman ini?
                   </p>

@@ -34,6 +34,7 @@ import { cn } from "@/lib/utils";
 import { useParams, useRouter } from "next/navigation";
 import {
   getIrabNavigation,
+  getIrabFunctionMeaning,
 } from "@/lib/irab-data";
 import { getAyahAudioUrl } from "@/lib/quran-reciters";
 import { useUser, useCollection } from "@/db";
@@ -199,6 +200,7 @@ export default function IrabDetailPage() {
   }
 
   const activeWord = selectedWord !== null ? (currentData.words[selectedWord] || null) : null;
+  const activeWordFunctionMeaning = activeWord ? getIrabFunctionMeaning(activeWord.function) : "";
 
   return (
     <div className="flex flex-col gap-6 sm:gap-8 max-w-4xl mx-auto pb-32">
@@ -403,49 +405,57 @@ export default function IrabDetailPage() {
         </CardHeader>
         <CardContent className="p-0">
           <div className="divide-y" dir="ltr">
-            {currentData.words.map((item, idx) => (
-              <div
-                key={idx}
-                onClick={() => handleSelectWord(idx)}
-                className={cn(
-                  "p-4 flex items-center justify-between gap-4 hover:bg-muted/50 transition-all cursor-pointer select-none",
-                  selectedWord === idx && "bg-[#800000]/[0.05]"
-                )}
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <span className={cn(
-                    "text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0 border",
-                    selectedWord === idx
-                      ? "bg-[#800000] text-white border-[#800000]"
-                      : "bg-muted text-muted-foreground border-border/50"
-                  )}>
-                    {idx + 1}
-                  </span>
-                  <div className="flex flex-col items-start gap-0.5 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-2xl font-arabic text-[#800000]" dir="rtl">
-                        {item.word}
-                      </span>
-                      <Badge className={cn("text-[9px] font-black uppercase px-2 py-0.5 border", item.color)}>
-                        {item.function}
-                      </Badge>
-                      {wordCounts[idx] > 0 && (
-                        <Badge className="bg-[#D4AF37] hover:bg-[#D4AF37] text-black text-[9px] font-bold h-4 px-1.5 animate-in zoom-in-50 duration-200">
-                          x{wordCounts[idx]}
-                        </Badge>
-                      )}
-                    </div>
-                    <span className="text-xs text-muted-foreground font-medium truncate max-w-full">
-                      {item.trans} — &ldquo;{item.meaning}&rdquo;
+            {currentData.words.map((item, idx) => {
+              const fnMeaning = getIrabFunctionMeaning(item.function);
+              return (
+                <div
+                  key={idx}
+                  onClick={() => handleSelectWord(idx)}
+                  className={cn(
+                    "p-4 flex items-center justify-between gap-4 hover:bg-muted/50 transition-all cursor-pointer select-none",
+                    selectedWord === idx && "bg-[#800000]/[0.05]"
+                  )}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className={cn(
+                      "text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0 border",
+                      selectedWord === idx
+                        ? "bg-[#800000] text-white border-[#800000]"
+                        : "bg-muted text-muted-foreground border-border/50"
+                    )}>
+                      {idx + 1}
                     </span>
+                    <div className="flex flex-col items-start gap-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-2xl font-arabic text-[#800000]" dir="rtl">
+                          {item.word}
+                        </span>
+                        <Badge className={cn("text-[9px] font-black uppercase px-2 py-0.5 border whitespace-normal text-left leading-tight", item.color)}>
+                          <span>{item.function}</span>
+                          {fnMeaning && (
+                            <span className="font-semibold normal-case opacity-85 ml-1">
+                              ({fnMeaning})
+                            </span>
+                          )}
+                        </Badge>
+                        {wordCounts[idx] > 0 && (
+                          <Badge className="bg-[#D4AF37] hover:bg-[#D4AF37] text-black text-[9px] font-bold h-4 px-1.5 animate-in zoom-in-50 duration-200">
+                            x{wordCounts[idx]}
+                          </Badge>
+                        )}
+                      </div>
+                      <span className="text-xs text-muted-foreground font-medium truncate max-w-full">
+                        {item.trans} — &ldquo;{item.meaning}&rdquo;
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-right max-w-[45%] hidden sm:block">
+                    <p className="text-xs font-bold text-slate-700 line-clamp-1">{item.irabIndo}</p>
+                    <p className="text-[10px] text-muted-foreground font-arabic line-clamp-1" dir="rtl">{item.irabArab}</p>
                   </div>
                 </div>
-                <div className="text-right max-w-[45%] hidden sm:block">
-                  <p className="text-xs font-bold text-slate-700 line-clamp-1">{item.irabIndo}</p>
-                  <p className="text-[10px] text-muted-foreground font-arabic line-clamp-1" dir="rtl">{item.irabArab}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </CardContent>
       </Card>
@@ -496,15 +506,20 @@ export default function IrabDetailPage() {
               <div className={cn("h-2 w-full", activeWord.color.split(' ')[0])} />
               <CardContent className="p-4 sm:p-6">
                 {/* Header - RATA KANAN */}
-                <div className="flex justify-between items-start mb-6 text-right" dir="rtl">
+                <div className="flex justify-between items-start gap-3 mb-6 text-right" dir="rtl">
                   <div className="text-right">
                     <h4 className="text-3xl sm:text-4xl font-arabic text-black mb-1">{activeWord.wordArab}</h4>
                     <p className="text-xs font-black text-muted-foreground uppercase tracking-widest" dir="ltr">
                       {activeWord.trans} • &ldquo;{activeWord.meaning}&rdquo;
                     </p>
                   </div>
-                  <Badge className={cn("px-3 py-1 text-[10px] font-black uppercase rounded-lg border", activeWord.color)} dir="ltr">
-                    {activeWord.function}
+                  <Badge className={cn("px-3 py-1 text-[10px] font-black uppercase rounded-lg border whitespace-normal text-left leading-tight", activeWord.color)} dir="ltr">
+                    <span>{activeWord.function}</span>
+                    {activeWordFunctionMeaning && (
+                      <span className="font-semibold normal-case opacity-85 ml-1">
+                        ({activeWordFunctionMeaning})
+                      </span>
+                    )}
                   </Badge>
                 </div>
 

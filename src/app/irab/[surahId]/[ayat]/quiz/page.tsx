@@ -31,9 +31,10 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { QuizModeSelector, QuizMode } from "@/components/mufradat/quiz-mode-selector";
 import { cn } from "@/lib/utils";
+import { useQuizScrollTop } from "@/hooks/use-quiz-scroll-top";
 import { useUser, useCollection, useDoc, authFetch } from "@/db";
 import { useToast } from "@/hooks/use-toast";
-import { getIrabNavigation } from "@/lib/irab-data";
+import { getIrabNavigation, formatIrabFunctionWithMeaning } from "@/lib/irab-data";
 import { generateIrabQuestions, IrabRichQuestion } from "@/lib/irab-quiz";
 import {
   isIrabSoundEnabled,
@@ -81,6 +82,8 @@ export default function IrabQuizPage() {
   const advanceTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const currentAyatKey = `${surahId}:${ayat}`;
+
+  useQuizScrollTop(isUserLoading || loading, hasStarted, isFinished, currentAyatKey);
 
   const {
     currentData,
@@ -608,8 +611,10 @@ export default function IrabQuizPage() {
                         {w.trans} — &ldquo;{w.meaning}&rdquo;
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-slate-700 text-right">
-                      {w.type === "reverse" ? `${w.functionName}` : w.correct}
+                    <span className="text-xs font-bold text-slate-700 text-right max-w-[55%]">
+                      {w.type === "reverse"
+                        ? formatIrabFunctionWithMeaning(w.functionName)
+                        : w.correct}
                     </span>
                   </div>
                 ))}
@@ -1001,7 +1006,12 @@ export default function IrabQuizPage() {
                         <div className="text-xl sm:text-2xl font-black text-[#800000]">
                           {currentQ.functionName}
                         </div>
-                        <div className="text-sm font-medium text-slate-500">
+                        {currentQ.functionMeaning && (
+                          <div className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/60 px-2.5 py-1 rounded-full inline-block">
+                            {currentQ.functionMeaning}
+                          </div>
+                        )}
+                        <div className="text-sm font-medium text-slate-500 pt-0.5">
                           &ldquo;{currentQ.meaning}&rdquo;
                         </div>
                       </div>

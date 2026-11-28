@@ -27,6 +27,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import {db } from "@/db";
 import { cn } from "@/lib/utils";
+import { useQuizScrollTop } from "@/hooks/use-quiz-scroll-top";
 import { useUser } from "@/db";
 import { useCollection, useDoc } from "@/db";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -98,6 +99,8 @@ function MufradatQuizContent() {
 
   // Fetch leaderboard data (RLS will automatically filter by group)
   const { data: allAttempts, isLoading: isLeaderboardLoading, refresh: refreshLeaderboard } = useCollection("quiz_attempts", leaderboardOptions);
+
+  useQuizScrollTop(loading || isUserLoading || isUserDataLoading || isLeaderboardLoading, hasStarted, isFinished, verseKey);
 
   const userIds = useMemo(() => [...new Set(allAttempts?.map(a => a.user_id) || [])], [allAttempts]);
   const usersOptions = useMemo(() => ({
