@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Loader2, BookOpen, Type, Minus, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2, BookOpen } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -10,15 +10,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipPortal
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { Mic2, Check, Play, Pause } from "lucide-react";
+import { Play, Pause } from "lucide-react";
+import { useFontSize } from "@/contexts/font-size-context";
 
 interface Verse {
   id: number;
@@ -31,18 +25,17 @@ interface Verse {
   }[];
 }
 
-import { RECITERS, getAyahAudioUrl } from "@/lib/quran-reciters";
-
-import { isMushafPageFree } from "@/lib/access-control";
+import { getAyahAudioUrl } from "@/lib/quran-reciters";
 
 export function MushafPage({ isStudent = false }: { isStudent?: boolean }) {
+  void isStudent;
   const [page, setPage] = useState(1);
   const [verses, setVerses] = useState<Verse[]>([]);
   const [loading, setLoading] = useState(true);
   const [pageCache, setPageCache] = useState<Record<number, Verse[]>>({});
   const [inputPage, setInputPage] = useState("1");
   const [showTranslation, setShowTranslation] = useState(false);
-  const [fontSize, setFontSize] = useState(32); // Default font size
+  const { fontSize } = useFontSize();
   
   const { toast } = useToast();
   const [selectedReciterId, setSelectedReciterId] = useState<number | null>(null);
@@ -58,9 +51,6 @@ export function MushafPage({ isStudent = false }: { isStudent?: boolean }) {
   useEffect(() => {
     const savedReciter = localStorage.getItem('aqli_reciter_id');
     if (savedReciter) setSelectedReciterId(parseInt(savedReciter));
-
-    const savedSize = localStorage.getItem('aqli_mushaf_font_size');
-    if (savedSize) setFontSize(parseInt(savedSize));
 
     const savedAutoplay = localStorage.getItem('aqli_mushaf_autoplay');
     if (savedAutoplay) {
@@ -118,11 +108,6 @@ export function MushafPage({ isStudent = false }: { isStudent?: boolean }) {
     localStorage.setItem('aqli_mushaf_autoplay', enabled.toString());
   };
 
-  const selectReciter = (reciterId: number) => {
-    setSelectedReciterId(reciterId);
-    localStorage.setItem('aqli_reciter_id', reciterId.toString());
-  };
-
   const toggleAudio = async (verseKey: string) => {
     if (!selectedReciterId) {
       toast({
@@ -166,7 +151,7 @@ export function MushafPage({ isStudent = false }: { isStudent?: boolean }) {
       };
 
       await audio.play();
-    } catch (err) {
+    } catch {
       setLoadingAudioKey(null);
       toast({ variant: "destructive", title: "Audio Error", description: "Gagal memutar qari." });
     }
@@ -180,12 +165,6 @@ export function MushafPage({ isStudent = false }: { isStudent?: boolean }) {
     } else {
       setInputPage(page.toString());
     }
-  };
-
-  const adjustFontSize = (delta: number) => {
-    const newSize = Math.max(20, Math.min(fontSize + delta, 64));
-    setFontSize(newSize);
-    localStorage.setItem('aqli_mushaf_font_size', newSize.toString());
   };
 
   return (
@@ -229,19 +208,6 @@ export function MushafPage({ isStudent = false }: { isStudent?: boolean }) {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-            <div className="flex items-center gap-1 bg-muted/20 p-1 rounded-lg border">
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(-4)} title="Perkecil Font">
-                <Minus className="h-3 w-3" />
-              </Button>
-              <div className="flex items-center gap-1.5 px-2">
-                <Type className="h-3 w-3 text-muted-foreground" />
-                <span className="text-[10px] font-bold w-4 text-center">{fontSize}</span>
-              </div>
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(4)} title="Perbesar Font">
-                <Plus className="h-3 w-3" />
-              </Button>
-            </div>
-
             <div className="flex items-center space-x-2 bg-muted/20 px-3 py-1.5 rounded-full border">
               <Switch 
                 id="autoplay-toggle" 

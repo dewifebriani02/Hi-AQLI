@@ -45,6 +45,7 @@ export default function MatanChapterReader() {
   const params = useParams();
   const router = useRouter();
   const { user } = useUser();
+  const { fontSize } = useFontSize();
   const slug = params.slug as string;
   const chapterId = params.chapterId as string;
 
@@ -550,7 +551,7 @@ export default function MatanChapterReader() {
                     <div className="h-[2px] w-12 bg-[#800000]/10" />
                  </div>
 
-                 <h3 className="text-2xl sm:text-4xl md:text-5xl font-arabic leading-[1.9] text-slate-900 direction-rtl px-1 sm:px-4 font-headline" dir="rtl">
+                 <h3 style={{ fontSize: `${fontSize}px`, lineHeight: 1.9 }} className="font-arabic leading-[1.9] text-slate-900 direction-rtl px-1 sm:px-4 font-headline" dir="rtl">
                     {item.bait_arabic}
                  </h3>
                  
@@ -606,7 +607,7 @@ export default function MatanChapterReader() {
                 {item.example_verse?.text && (
                   <div className="mt-8 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-[#800000]/5 to-white border-2 border-[#800000]/10 text-center space-y-5">
                      <p className="text-[10px] font-black uppercase tracking-widest text-[#800000]">Contoh Penerapan dalam Al-Qur&apos;an</p>
-                     <div className="text-3xl sm:text-4xl font-arabic text-slate-900 leading-loose" dir="rtl">{item.example_verse.text}</div>
+                     <div style={{ fontSize: `${fontSize}px`, lineHeight: 1.9 }} className="font-arabic text-slate-900 leading-loose" dir="rtl">{item.example_verse.text}</div>
                      <Button asChild className="h-12 px-8 rounded-2xl bg-[#800000] text-white font-black shadow-lg">
                         <Link href={`/irab/${item.example_verse.surah}/${item.example_verse.ayat}`}>
                           Buka Ayat Ini di Lab Hi I&apos;rab <Sparkles className="w-4 h-4 ml-2 text-[#D4AF37]" />

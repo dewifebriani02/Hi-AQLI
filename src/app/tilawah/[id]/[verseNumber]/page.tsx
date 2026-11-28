@@ -18,6 +18,7 @@ import { getVerseAnalysis } from "@/app/actions";
 import { type AnalyzeVerseOutput } from "@/ai/flows/verse-analysis";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUser } from "@/db";
+import { useFontSize } from "@/contexts/font-size-context";
 import { useCollection } from "@/db";
 
 interface WordData {
@@ -45,6 +46,7 @@ export default function VerseDetailPage() {
   const currentVerseNum = parseInt(verseNumber);
 
   const { user, isUserLoading } = useUser();
+  const { fontSize } = useFontSize();
 
   const [verse, setVerse] = useState<VerseDetail | null>(null);
   const [surahName, setSurahName] = useState("");
@@ -181,7 +183,8 @@ export default function VerseDetailPage() {
                   <TooltipTrigger asChild>
                     <span
                       tabIndex={0} role="button" onPointerEnter={() => setActiveWordIdx(wordIdx)}
-                      className="text-2xl md:text-4xl font-arabic leading-[2] text-foreground hover:text-[#800000] focus:text-[#800000] outline-none cursor-help px-0.5 inline-block"
+                      style={{ fontSize: `${fontSize}px`, lineHeight: 1.9 }}
+                      className="font-arabic leading-[2] text-foreground hover:text-[#800000] focus:text-[#800000] outline-none cursor-help px-0.5 inline-block"
                     >
                       {word.text_uthmani}
                     </span>
@@ -233,7 +236,7 @@ export default function VerseDetailPage() {
                       {idx + 1}
                     </span>
                     <div className="flex flex-col items-start gap-1">
-                      <span className="text-2xl font-arabic text-[#800000] text-right" dir="rtl">{word.text_uthmani}</span>
+                      <span style={{ fontSize: `${Math.max(20, Math.round(fontSize * 0.85))}px` }} className="font-arabic text-[#800000] text-right" dir="rtl">{word.text_uthmani}</span>
                       {wordCounts[idx] > 0 && (
                         <Badge className="bg-[#D4AF37] hover:bg-[#D4AF37] text-black text-[9px] font-bold h-4 px-1 animate-in zoom-in-50 duration-200">
                           x{wordCounts[idx]}

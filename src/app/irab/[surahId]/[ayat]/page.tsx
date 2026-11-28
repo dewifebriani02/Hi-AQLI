@@ -39,11 +39,13 @@ import {
 import { getAyahAudioUrl } from "@/lib/quran-reciters";
 import { useUser, useCollection } from "@/db";
 import { useToast } from "@/hooks/use-toast";
+import { useFontSize } from "@/contexts/font-size-context";
 
 export default function IrabDetailPage() {
   const params = useParams();
   const router = useRouter();
   const { toast } = useToast();
+  const { fontSize } = useFontSize();
   const surahId = params.surahId as string;
   const ayat = params.ayat as string;
   const currentVerseNum = parseInt(ayat, 10) || 1;
@@ -346,8 +348,8 @@ export default function IrabDetailPage() {
                     : "border-transparent opacity-85 hover:opacity-100 hover:bg-slate-50"
                 )}
               >
-                <p className={cn(
-                  "text-3xl sm:text-4xl font-arabic leading-relaxed transition-colors",
+                <p style={{ fontSize: `${fontSize}px`, lineHeight: 1.8 }} className={cn(
+                  "font-arabic leading-relaxed transition-colors",
                   selectedWord === idx ? "text-[#800000] font-bold" : "text-slate-700"
                 )}>
                   {item.word}
@@ -427,7 +429,7 @@ export default function IrabDetailPage() {
                     </span>
                     <div className="flex flex-col items-start gap-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-2xl font-arabic text-[#800000]" dir="rtl">
+                        <span style={{ fontSize: `${Math.max(20, Math.round(fontSize * 0.85))}px` }} className="font-arabic text-[#800000]" dir="rtl">
                           {item.word}
                         </span>
                         <Badge

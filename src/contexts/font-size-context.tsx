@@ -10,25 +10,31 @@ interface FontSizeContextType {
 }
 
 const FontSizeContext = createContext<FontSizeContextType>({
-  fontSize: 18,
+  fontSize: 28,
   setFontSize: () => {},
   increaseFontSize: () => {},
   decreaseFontSize: () => {},
 });
 
 export const FONT_SIZE_STORAGE_KEY = 'hiaqli_global_font_size';
+export const LEGACY_MUSHAF_FONT_SIZE_KEY = 'aqli_mushaf_font_size';
 
 export function FontSizeProvider({ children }: { children: React.ReactNode }) {
-  const [fontSize, setFontSizeState] = useState<number>(18);
+  const [fontSize, setFontSizeState] = useState<number>(28);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(FONT_SIZE_STORAGE_KEY);
+      const saved =
+        localStorage.getItem(FONT_SIZE_STORAGE_KEY) ||
+        localStorage.getItem(LEGACY_MUSHAF_FONT_SIZE_KEY);
       if (saved) {
         const parsed = parseInt(saved, 10);
-        if (!isNaN(parsed) && parsed >= 12 && parsed <= 60) {
+        if (!isNaN(parsed) && parsed >= 12 && parsed <= 64) {
           setFontSizeState(parsed);
+          document.documentElement.style.setProperty('--global-arabic-font-size', `${parsed}px`);
         }
+      } else {
+        document.documentElement.style.setProperty('--global-arabic-font-size', '28px');
       }
     } catch (e) {
       console.error('Failed to load font size from localStorage', e);
@@ -38,9 +44,13 @@ export function FontSizeProvider({ children }: { children: React.ReactNode }) {
   const setFontSize: React.Dispatch<React.SetStateAction<number>> = (action) => {
     setFontSizeState((prev) => {
       const next = typeof action === 'function' ? action(prev) : action;
-      const clamped = Math.max(12, Math.min(60, next));
+      const clamped = Math.max(12, Math.min(64, next));
       try {
         localStorage.setItem(FONT_SIZE_STORAGE_KEY, clamped.toString());
+        localStorage.setItem(LEGACY_MUSHAF_FONT_SIZE_KEY, clamped.toString());
+        if (typeof document !== 'undefined') {
+          document.documentElement.style.setProperty('--global-arabic-font-size', `${clamped}px`);
+        }
       } catch (e) {
         console.error('Failed to save font size', e);
       }
@@ -49,7 +59,7 @@ export function FontSizeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const increaseFontSize = () => {
-    setFontSize((f) => Math.min(60, f + 2));
+    setFontSize((f) => Math.min(64, f + 2));
   };
 
   const decreaseFontSize = () => {

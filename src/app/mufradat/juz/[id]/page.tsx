@@ -3,7 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Play, Pause, Loader2, Lock, Type, Minus, Plus, ArrowRight, Star, GraduationCap, Check, Grid3X3, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronLeft, Play, Pause, Loader2, Lock, ArrowRight, Star, GraduationCap, Check, Grid3X3, ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
 import { getMufradatStatus } from "@/lib/mufradat-access";
@@ -21,6 +21,7 @@ import { JUZ_PAGE_MAPPING } from "@/lib/quran-mapping";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { checkIsStudent, checkIsVerifiedStudent } from "@/lib/access-control";
+import { useFontSize } from "@/contexts/font-size-context";
 
 interface Word {
   id: number;
@@ -46,10 +47,10 @@ export default function MufradatJuzDetailPage() {
   const id = params.id as string; // Juz ID
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
+  const { fontSize } = useFontSize();
 
   const [verses, setVerses] = useState<Verse[]>([]);
   const [loading, setLoading] = useState(true);
-  const [fontSize, setFontSize] = useState(32);
   const [isIndexOpen, setIsIndexOpen] = useState(false);
 
   const [activeWordKey, setActiveWordKey] = useState<string | null>(null);
@@ -184,9 +185,6 @@ export default function MufradatJuzDetailPage() {
     const savedReciter = localStorage.getItem('aqli_reciter_id');
     if (savedReciter) setSelectedReciterId(parseInt(savedReciter));
 
-    const savedSize = localStorage.getItem('aqli_mushaf_font_size');
-    if (savedSize) setFontSize(parseInt(savedSize));
-
     async function fetchVerses() {
       if (!id) return;
       try {
@@ -227,12 +225,6 @@ export default function MufradatJuzDetailPage() {
       }
     }
   }, [loading, isUserProgressLoading, verses, passedVerses]);
-
-  const adjustFontSize = (delta: number) => {
-    const newSize = Math.max(20, Math.min(fontSize + delta, 64));
-    setFontSize(newSize);
-    localStorage.setItem('aqli_mushaf_font_size', newSize.toString());
-  };
 
   const toggleAudio = async (verseKey: string) => {
     if (!selectedReciterId) {
@@ -314,15 +306,6 @@ export default function MufradatJuzDetailPage() {
                 <span className="hidden sm:inline">Daftar Ayat</span>
                 {isIndexOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
             </Button>
-            <div className="hidden sm:flex items-center gap-1 bg-muted/30 p-1 rounded-lg border mr-2">
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(-4)}>
-                <Minus className="h-3 w-3" />
-              </Button>
-              <Type className="h-3 w-3 text-muted-foreground mx-1" />
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(4)}>
-                <Plus className="h-3 w-3" />
-              </Button>
-            </div>
           </div>
         </div>
 

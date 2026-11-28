@@ -3,7 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Play, Pause, Loader2, Check, GraduationCap, Lock, Type, Minus, Plus, Target, ArrowRight, Star, ShieldAlert, BookOpen } from "lucide-react";
+import { ChevronLeft, Play, Pause, Loader2, Check, GraduationCap, Lock, Target, ArrowRight, Star, ShieldAlert, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
 import { getMufradatStatus } from "@/lib/mufradat-access";
@@ -21,6 +21,7 @@ import { SURAH_START_PAGES } from "@/lib/quran-mapping";
 import { Card, CardContent } from "@/components/ui/card";
 import { checkIsStudent } from "@/lib/access-control";
 import { cn } from "@/lib/utils";
+import { useFontSize } from "@/contexts/font-size-context";
 
 interface Word {
   id: number;
@@ -54,12 +55,12 @@ export default function MufradatSurahDetailPage() {
   const id = params.id as string;
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
+  const { fontSize } = useFontSize();
 
   const [surah, setSurah] = useState<SurahInfo | null>(null);
   const [nextSurah, setNextSurah] = useState<SurahInfo | null>(null);
   const [verses, setVerses] = useState<Verse[]>([]);
   const [loading, setLoading] = useState(true);
-  const [fontSize, setFontSize] = useState(32);
 
   const [activeWordKey, setActiveWordKey] = useState<string | null>(null);
   const [playingKey, setPlayingKey] = useState<string | null>(null);
@@ -212,9 +213,6 @@ export default function MufradatSurahDetailPage() {
     const savedReciter = localStorage.getItem('aqli_reciter_id');
     if (savedReciter) setSelectedReciterId(parseInt(savedReciter));
 
-    const savedSize = localStorage.getItem('aqli_mushaf_font_size');
-    if (savedSize) setFontSize(parseInt(savedSize));
-
     async function fetchData() {
       if (!id) return;
 
@@ -275,12 +273,6 @@ export default function MufradatSurahDetailPage() {
       }
     };
   }, [id]);
-
-  const adjustFontSize = (delta: number) => {
-    const newSize = Math.max(20, Math.min(fontSize + delta, 64));
-    setFontSize(newSize);
-    localStorage.setItem('aqli_mushaf_font_size', newSize.toString());
-  };
 
   const toggleAudio = async (verseKey: string) => {
     if (!selectedReciterId) {
@@ -353,28 +345,6 @@ export default function MufradatSurahDetailPage() {
             <p className="text-[8px] sm:text-[10px] uppercase font-black tracking-widest text-[#800000] truncate">
               Hi Mufradat • Tadabbur Surah
             </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center gap-1 bg-muted/30 p-1 rounded-lg border mr-2">
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(-4)}>
-                <Minus className="h-3 w-3" />
-              </Button>
-              <Type className="h-3 w-3 text-muted-foreground mx-1" />
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(4)}>
-                <Plus className="h-3 w-3" />
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        <div className="sm:hidden flex justify-center">
-          <div className="flex items-center gap-1 bg-muted/30 p-1 rounded-lg border w-full justify-between px-4">
-            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Ukuran Teks</span>
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-[#800000]" onClick={() => adjustFontSize(-4)}><Minus className="h-4 w-4" /></Button>
-              <span className="text-xs font-bold w-6 text-center">{fontSize}</span>
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-[#800000]" onClick={() => adjustFontSize(4)}><Plus className="h-4 w-4" /></Button>
-            </div>
           </div>
         </div>
       </div>

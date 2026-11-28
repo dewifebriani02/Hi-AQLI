@@ -18,6 +18,7 @@ import {
 import { useUser } from "@/db";
 import { useCollection, useDoc } from "@/db";
 import { getJuzForPage } from "@/lib/quran-mapping";
+import { useFontSize } from "@/contexts/font-size-context";
 
 interface WordData {
   id: number;
@@ -43,6 +44,7 @@ export default function MufradatPageDetailPage() {
   const router = useRouter();
   const pageIdId = params.id as string;
   const pageNum = parseInt(pageIdId);
+  const { fontSize } = useFontSize();
 
   const { user, isUserLoading } = useUser();
   const { data: registrations } = useCollection("halaqah_registrations", user?.id ? {
@@ -247,7 +249,8 @@ export default function MufradatPageDetailPage() {
                         <TooltipTrigger asChild>
                           <span
                             tabIndex={0} role="button" onPointerEnter={() => setActiveWordKey(wordKey)}
-                            className="text-2xl md:text-3xl font-arabic leading-[1.8] text-foreground hover:text-[#800000] focus:text-[#800000] outline-none cursor-help px-0.5 inline-block transition-colors"
+                            style={{ fontSize: `${fontSize}px`, lineHeight: 1.8 }}
+                            className="font-arabic leading-[1.8] text-foreground hover:text-[#800000] focus:text-[#800000] outline-none cursor-help px-0.5 inline-block transition-colors"
                           >
                             {word.text_uthmani}
                             {wrongWordIds.has(word.id) && (
@@ -318,7 +321,7 @@ export default function MufradatPageDetailPage() {
                       </span>
                       <div className="flex flex-col items-start gap-1">
                         <div className="flex items-center gap-2">
-                          <span className={cn("text-2xl font-arabic text-right", wrongWordIds.has(word.id) ? "text-rose-600" : "text-[#800000]")} dir="rtl">{word.text_uthmani}</span>
+                          <span style={{ fontSize: `${Math.max(20, Math.round(fontSize * 0.85))}px` }} className={cn("font-arabic text-right", wrongWordIds.has(word.id) ? "text-rose-600" : "text-[#800000]")} dir="rtl">{word.text_uthmani}</span>
                           {wrongWordIds.has(word.id) && (
                             <Badge className="bg-rose-500 hover:bg-rose-600 text-white text-[8px] font-black h-4 px-1 uppercase tracking-tighter">REVIEW</Badge>
                           )}

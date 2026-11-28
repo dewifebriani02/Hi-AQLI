@@ -15,6 +15,7 @@ import {
   TooltipPortal,
 } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
+import { useFontSize } from "@/contexts/font-size-context";
 import { useUser } from "@/db";
 import { useCollection } from "@/db";
 import { cn } from "@/lib/utils";
@@ -58,7 +59,7 @@ export default function TilawahJuzDetailPage() {
   const [verses, setVerses] = useState<Verse[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleLimit, setVisibleLimit] = useState(20);
-  const [fontSize, setFontSize] = useState(32);
+  const { fontSize } = useFontSize();
 
   const [activeWordKey, setActiveWordKey] = useState<string | null>(null);
   const [playingKey, setPlayingKey] = useState<string | null>(null);
@@ -71,8 +72,7 @@ export default function TilawahJuzDetailPage() {
     const savedReciter = localStorage.getItem('aqli_reciter_id');
     if (savedReciter) setSelectedReciterId(parseInt(savedReciter));
 
-    const savedSize = localStorage.getItem('aqli_mushaf_font_size');
-    if (savedSize) setFontSize(parseInt(savedSize));
+    
 
     async function fetchData() {
       if (!id) return;
@@ -102,12 +102,6 @@ export default function TilawahJuzDetailPage() {
       }
     };
   }, [id]);
-
-  const adjustFontSize = (delta: number) => {
-    const newSize = Math.max(20, Math.min(fontSize + delta, 64));
-    setFontSize(newSize);
-    localStorage.setItem('aqli_mushaf_font_size', newSize.toString());
-  };
 
   const selectReciter = (reciterId: number) => {
     setSelectedReciterId(reciterId);
@@ -171,27 +165,6 @@ export default function TilawahJuzDetailPage() {
           <div className="flex-1">
             <h1 className="text-lg font-bold font-headline">Juz {id} </h1>
             <p className="text-[10px] uppercase font-black tracking-widest text-[#800000]">Hi Tilawah • Juz Edition</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center gap-1 bg-muted/30 p-1 rounded-lg border mr-2">
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(-4)}>
-                <Minus className="h-3 w-3" />
-              </Button>
-              <Type className="h-3 w-3 text-muted-foreground mx-1" />
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(4)}>
-                <Plus className="h-3 w-3" />
-              </Button>
-            </div>
-          </div>
-        </div>
-        <div className="sm:hidden flex justify-center">
-          <div className="flex items-center gap-1 bg-muted/30 p-1 rounded-lg border w-full justify-between px-4">
-            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Ukuran Teks</span>
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => adjustFontSize(-4)}><Minus className="h-4 w-4" /></Button>
-              <span className="text-xs font-bold w-6 text-center">{fontSize}</span>
-              <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => adjustFontSize(4)}><Plus className="h-4 w-4" /></Button>
-            </div>
           </div>
         </div>
       </div>

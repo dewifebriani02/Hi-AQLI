@@ -20,6 +20,7 @@ import { useUser } from "@/db";
 import { useCollection, useDoc } from "@/db";
 import { cn } from "@/lib/utils";
 import { checkIsStudent, checkIsVerifiedStudent } from "@/lib/access-control";
+import { useFontSize } from "@/contexts/font-size-context";
 
 interface WordData {
   id: number;
@@ -47,6 +48,7 @@ function VerseDetailContent() {
   const from = searchParams.get('from');
   const success = searchParams.get('success');
   const currentVerseNum = parseInt(verseId);
+  const { fontSize } = useFontSize();
 
   const { user, isUserLoading } = useUser();
   const studyCardRef = useRef<HTMLDivElement>(null);
@@ -302,7 +304,7 @@ function VerseDetailContent() {
             </Tooltip>
           </TooltipProvider>
         </div>
-        </div>
+      </div>
 
       <Card ref={studyCardRef} className="border-none bg-muted/20 scroll-mt-24">
         <CardContent className="pt-8 pb-10 px-6 text-right" dir="rtl">
@@ -313,7 +315,8 @@ function VerseDetailContent() {
                   <TooltipTrigger asChild>
                     <span
                       tabIndex={0} role="button" onPointerEnter={() => setActiveWordIdx(wordIdx)}
-                      className="text-2xl md:text-3xl font-arabic leading-[2] text-foreground hover:text-[#800000] focus:text-[#800000] outline-none cursor-help px-0.5 inline-block"
+                      style={{ fontSize: `${fontSize}px`, lineHeight: 1.9 }}
+                      className="font-arabic leading-[2] text-foreground hover:text-[#800000] focus:text-[#800000] outline-none cursor-help px-0.5 inline-block relative"
                     >
                         {word.text_uthmani}
                         {wrongWordIds.has(word.id) && (
@@ -372,7 +375,7 @@ function VerseDetailContent() {
                     </span>
                     <div className="flex flex-col items-start gap-1">
                       <div className="flex items-center gap-2">
-                        <span className={cn("text-2xl font-arabic text-right", wrongWordIds.has(word.id) ? "text-rose-600" : "text-[#800000]")} dir="rtl">{word.text_uthmani}</span>
+                        <span style={{ fontSize: `${Math.max(20, Math.round(fontSize * 0.85))}px` }} className={cn("font-arabic text-right", wrongWordIds.has(word.id) ? "text-rose-600" : "text-[#800000]")} dir="rtl">{word.text_uthmani}</span>
                         {wrongWordIds.has(word.id) && (
                           <Badge className="bg-rose-500 hover:bg-rose-600 text-white text-[8px] font-black h-4 px-1 uppercase tracking-tighter">REVIEW</Badge>
                         )}

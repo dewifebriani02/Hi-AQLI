@@ -30,6 +30,7 @@ import { QURAN_CHAPTERS } from "@/lib/quran-data";
 import { RECITERS, getAyahAudioUrl } from "@/lib/quran-reciters";
 import { useUser, useCollection } from "@/db";
 import { useToast } from "@/hooks/use-toast";
+import { useFontSize } from "@/contexts/font-size-context";
 import {
   Select,
   SelectContent,
@@ -44,7 +45,7 @@ export default function IrabSurahDetailPage() {
   const { user } = useUser();
   const { toast } = useToast();
 
-  const [fontSize, setFontSize] = useState(28);
+  const { fontSize } = useFontSize();
   const [selectedReciterId, setSelectedReciterId] = useState<number>(7);
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const [loadingAudioKey, setLoadingAudioKey] = useState<string | null>(null);
@@ -56,11 +57,7 @@ export default function IrabSurahDetailPage() {
       const parsed = parseInt(savedReciter, 10);
       if (!isNaN(parsed)) setSelectedReciterId(parsed);
     }
-    const savedSize = localStorage.getItem("aqli_mushaf_font_size");
-    if (savedSize) {
-      const parsed = parseInt(savedSize, 10);
-      if (!isNaN(parsed)) setFontSize(Math.max(20, Math.min(parsed, 48)));
-    }
+    
   }, []);
 
   useEffect(() => {
@@ -72,12 +69,6 @@ export default function IrabSurahDetailPage() {
       setPlayingKey(null);
     };
   }, [surahId]);
-
-  const adjustFontSize = (delta: number) => {
-    const newSize = Math.max(20, Math.min(fontSize + delta, 48));
-    setFontSize(newSize);
-    localStorage.setItem("aqli_mushaf_font_size", newSize.toString());
-  };
 
   const selectReciter = (val: string) => {
     const reciterId = parseInt(val, 10);
@@ -244,15 +235,7 @@ export default function IrabSurahDetailPage() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden sm:flex items-center gap-1 bg-muted/30 p-1 rounded-lg border">
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(-2)}>
-                <Minus className="h-3 w-3" />
-              </Button>
-              <Type className="h-3 w-3 text-muted-foreground mx-1" />
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => adjustFontSize(2)}>
-                <Plus className="h-3 w-3" />
-              </Button>
-            </div>
+            
 
             {verses.length > 0 && (
               <Badge
@@ -288,15 +271,7 @@ export default function IrabSurahDetailPage() {
               </Select>
             </div>
 
-            <div className="sm:hidden flex items-center gap-1 bg-muted/30 p-0.5 rounded-lg border">
-              <Button variant="ghost" size="icon" className="h-7 w-7 text-[#800000]" onClick={() => adjustFontSize(-2)}>
-                <Minus className="h-3.5 w-3.5" />
-              </Button>
-              <span className="text-[11px] font-bold w-6 text-center">{fontSize}</span>
-              <Button variant="ghost" size="icon" className="h-7 w-7 text-[#800000]" onClick={() => adjustFontSize(2)}>
-                <Plus className="h-3.5 w-3.5" />
-              </Button>
-            </div>
+            
           </div>
         )}
       </div>
