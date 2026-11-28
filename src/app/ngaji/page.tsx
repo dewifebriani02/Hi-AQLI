@@ -156,7 +156,7 @@ export default function NgajiPage() {
   };
 
   return (
-    <div className="flex flex-col gap-8 max-w-3xl mx-auto pb-32">
+    <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-32">
       <div className="flex flex-col gap-2 mt-4 px-1">
         <div className="flex items-center gap-2 text-[#800000] mb-1">
           <BookOpen className="w-5 h-5" />
@@ -204,15 +204,15 @@ export default function NgajiPage() {
       </div>
 
       <Tabs defaultValue="all" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 h-12 bg-muted/50 p-1 rounded-xl">
-          <TabsTrigger value="all" className="font-bold text-[10px] uppercase tracking-widest data-[state=active]:bg-[#800000] data-[state=active]:text-white">
-            Semua
+        <TabsList className="grid w-full grid-cols-3 h-auto sm:h-12 bg-muted/50 p-1 rounded-xl gap-1">
+          <TabsTrigger value="all" className="font-bold gap-1.5 py-2 text-xs rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white transition-all">
+            <Library className="w-4 h-4 shrink-0" /> Semua Kelas
           </TabsTrigger>
-          <TabsTrigger value="following" className="font-bold text-[10px] uppercase tracking-widest data-[state=active]:bg-[#800000] data-[state=active]:text-white">
-            Diikuti
+          <TabsTrigger value="following" className="font-bold gap-1.5 py-2 text-xs rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white transition-all">
+            <Users className="w-4 h-4 shrink-0" /> Kelas Diikuti
           </TabsTrigger>
-          <TabsTrigger value="completed" className="font-bold text-[10px] uppercase tracking-widest data-[state=active]:bg-[#800000] data-[state=active]:text-white">
-            Selesai
+          <TabsTrigger value="completed" className="font-bold gap-1.5 py-2 text-xs rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white transition-all">
+            <CheckCircle2 className="w-4 h-4 shrink-0" /> Selesai
           </TabsTrigger>
         </TabsList>
 

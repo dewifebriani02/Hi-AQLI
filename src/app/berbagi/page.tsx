@@ -293,14 +293,14 @@ export default function BerbagiPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8 max-w-4xl mx-auto pb-32">
+    <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-32">
       <div className="flex flex-col gap-2 mt-4 px-1">
-        <div className="flex items-center gap-2 text-[#800000] mb-1">
+        <div className="flex items-center gap-2 text-primary mb-1">
           <HeartHandshake className="w-5 h-5" />
-          <span className="text-xs font-black uppercase tracking-widest text-[#800000]">Hi Berbagi • Infaq Digital</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">Hi Berbagi • Infaq Digital</span>
         </div>
-        <h1 className="text-3xl font-black font-headline tracking-tight uppercase text-[#800000]">Tabungan Akhirat</h1>
-        <p className="text-muted-foreground text-sm font-medium">
+        <h1 className="text-3xl font-bold font-headline tracking-tight">Tabungan Akhirat</h1>
+        <p className="text-muted-foreground text-sm">
           Salurkan infaq terbaik Ukhti untuk mendukung operasional dakwah dan fasilitas hafalan Qur'an para thalibah. Semoga menjadi pemberat timbangan amal di hari akhir.
         </p>
       </div>

@@ -467,58 +467,59 @@ export default function MutabaahPage() {
   // Setup mode removed
 
   return (
-    <div className="flex flex-col min-h-screen bg-orange-50/30 pb-20">
-      <Tabs defaultValue="evaluasi" className="w-full">
-        {/* Guest Preview Banner */}
-        {!user && (
-          <div className="bg-gradient-to-r from-amber-500 to-[#800000] p-3 sm:p-4 text-white text-center animate-in slide-in-from-top-2 duration-500 shadow-lg rounded-2xl mx-1 mb-2">
-            <p className="text-[11px] font-black uppercase tracking-widest flex items-center justify-center gap-2">
-              <Sparkles className="w-4 h-4 animate-pulse" /> 
-              Masuk untuk mencatat amalan harian {salutation}
-              <Sparkles className="w-4 h-4 animate-pulse" />
-            </p>
-            <Button asChild variant="link" className="text-white font-bold p-0 h-auto text-[10px] uppercase underline mt-0.5">
-              <Link href="/login">Klik di sini untuk login</Link>
-            </Button>
+    <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-32">
+      {/* Header — Selaras dengan Halaman Hi Tikrar */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-4 px-1">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2 text-primary mb-1">
+            <CheckSquare className="w-5 h-5" />
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">
+              Hi Mutaba&apos;ah • Amalan Yaumiyah HI AQLI
+            </span>
           </div>
-        )}
-        {/* Sticky Header */}
-        <div className="sticky top-16 sm:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-orange-100 flex flex-col">
-          <div className="px-4 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Button asChild variant="ghost" size="icon" className="rounded-full text-[#800000]">
-                <Link href="/"><ChevronLeft className="w-5 h-5" /></Link>
-              </Button>
-              <div>
-                <h1 className="text-lg font-black text-[#800000] leading-none uppercase">Mutaba'ah</h1>
-                <p className="text-[10px] font-bold text-muted-foreground uppercase mt-1 tracking-tighter">My Consistency Journey</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Badge className="bg-[#800000] text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase">
-                {user ? `${progressPercent}%` : 'PREVIEW'}
-              </Badge>
-            </div>
-          </div>
-          
-          <TabsList className="w-full h-12 bg-transparent border-t border-orange-50 rounded-none p-0">
-            <TabsTrigger 
-              value="evaluasi" 
-              className="flex-1 h-full rounded-none data-[state=active]:bg-white data-[state=active]:text-[#800000] data-[state=active]:border-b-2 data-[state=active]:border-[#800000] font-black text-[10px] uppercase tracking-widest"
-            >
-              Evaluasi
-            </TabsTrigger>
-            <TabsTrigger 
-              value="monitoring" 
-              className="flex-1 h-full rounded-none data-[state=active]:bg-white data-[state=active]:text-[#800000] data-[state=active]:border-b-2 data-[state=active]:border-[#800000] font-black text-[10px] uppercase tracking-widest"
-            >
-              Monitoring
-            </TabsTrigger>
-          </TabsList>
+          <h1 className="text-3xl font-bold font-headline tracking-tight">Mutaba&apos;ah Yaumiyah</h1>
+          <p className="text-muted-foreground text-sm">
+            Catat dan pantau keistiqamahan ibadah harian {salutation} dari bangun tidur hingga menjelang tidur sesuai tuntunan Sunnah.
+          </p>
         </div>
+        <Badge className="bg-primary text-white px-3.5 py-1.5 rounded-xl text-xs font-bold self-start sm:self-end shrink-0">
+          {user ? `${progressPercent}% Tuntas Hari Ini` : 'Mode Preview'}
+        </Badge>
+      </div>
+
+      {/* Guest Preview Banner */}
+      {!user && (
+        <div className="bg-amber-50 border-2 border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+          <div className="flex items-center gap-2.5">
+            <Sparkles className="w-4 h-4 text-amber-700 shrink-0" />
+            <p className="text-xs font-bold text-amber-950">
+              Masuk akun untuk menyimpan amalan harian {salutation} secara permanen &amp; meraih HI Poin.
+            </p>
+          </div>
+          <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold text-xs h-8 px-3.5 rounded-xl shrink-0">
+            <Link href="/login">Masuk Akun</Link>
+          </Button>
+        </div>
+      )}
+
+      <Tabs defaultValue="evaluasi" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 mb-6 h-auto sm:h-12 bg-muted/50 p-1 rounded-xl gap-1">
+          <TabsTrigger 
+            value="evaluasi" 
+            className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all"
+          >
+            <CheckSquare className="w-4 h-4 shrink-0" /> Amalan Hari Ini
+          </TabsTrigger>
+          <TabsTrigger 
+            value="monitoring" 
+            className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all"
+          >
+            <BarChart3 className="w-4 h-4 shrink-0" /> Rekap &amp; Monitoring 30 Hari
+          </TabsTrigger>
+        </TabsList>
 
         <TabsContent value="evaluasi" className="mt-0 outline-none">
-          <div className="px-1 py-4 sm:p-4 max-w-2xl mx-auto w-full space-y-6">
+          <div className="w-full space-y-6">
             {/* Quote Card */}
             <Card className="border-none shadow-sm bg-gradient-to-br from-[#800000] to-red-900 text-white overflow-hidden relative">
               <div className="absolute top-0 right-0 p-2 opacity-10">
@@ -700,7 +701,7 @@ export default function MutabaahPage() {
         </TabsContent>
 
         <TabsContent value="monitoring" className="mt-0 outline-none">
-          <div className="px-1 py-4 sm:p-4 max-w-2xl mx-auto w-full space-y-6">
+          <div className="w-full space-y-6">
             {/* Stats Overview */}
             {/* Main Consistency Dashboard */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
