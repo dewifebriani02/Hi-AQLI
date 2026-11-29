@@ -1036,11 +1036,11 @@ export function MushafPage({
               <PopoverTrigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 px-3 h-8 rounded-full text-[11px] font-black border border-primary/25 bg-white text-primary hover:bg-primary/5 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-primary/25 bg-white text-primary hover:bg-primary/5 transition-colors shrink-0"
                   title="Pengaturan Tampilan Mushaf"
+                  aria-label="Pengaturan Tampilan Mushaf"
                 >
-                  <Settings2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>Pengaturan</span>
+                  <Settings2 className="w-4 h-4 shrink-0" />
                 </button>
               </PopoverTrigger>
               <PopoverContent
