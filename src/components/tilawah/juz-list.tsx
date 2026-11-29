@@ -66,6 +66,7 @@ interface JuzListProps {
   unlockedJuz?: number[];
   isStudent?: boolean;
   externalSearch?: string;
+  showSearch?: boolean;
 }
 
 export function JuzList({ 
@@ -76,7 +77,8 @@ export function JuzList({
   mode = "halaman",
   unlockedJuz = [],
   isStudent = false,
-  externalSearch = ""
+  externalSearch = "",
+  showSearch = true
 }: JuzListProps) {
   const [search, setSearch] = useState("");
   const effectiveSearch = externalSearch || search;
@@ -241,15 +243,17 @@ export function JuzList({
 
   return (
     <div className="space-y-4">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input 
-          placeholder="Cari Juz (contoh: Juz 30)..." 
-          className="pl-10 h-11 bg-muted/50 border-none ring-offset-background text-sm font-medium" 
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+      {showSearch && (
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input 
+            placeholder="Cari Juz (contoh: Juz 30)..." 
+            className="pl-10 h-11 bg-muted/50 border-none ring-offset-background text-sm font-medium" 
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+      )}
 
       <div className={cn(
         "grid gap-3 pb-4",

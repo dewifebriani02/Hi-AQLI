@@ -29,6 +29,7 @@ interface SurahListProps {
   showAudio?: boolean;
   isStudent?: boolean;
   externalSearch?: string;
+  showSearch?: boolean;
 }
 
 export function SurahList({ 
@@ -37,7 +38,8 @@ export function SurahList({
   selectedReciterId = 7,
   showAudio = true,
   isStudent = false,
-  externalSearch = ""
+  externalSearch = "",
+  showSearch = true
 }: SurahListProps) {
   const [surahs, setSurahs] = useState<Surah[]>(QURAN_CHAPTERS as Surah[]);
   const [search, setSearch] = useState("");
@@ -156,15 +158,17 @@ export function SurahList({
 
   return (
     <div className="space-y-4">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input 
-          placeholder="Cari surat..." 
-          className="pl-10 h-11 bg-muted/50 border-none ring-offset-background" 
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+      {showSearch && (
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input 
+            placeholder="Cari surat..." 
+            className="pl-10 h-11 bg-muted/50 border-none ring-offset-background" 
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-4">
         {filteredSurahs.map((surah) => {

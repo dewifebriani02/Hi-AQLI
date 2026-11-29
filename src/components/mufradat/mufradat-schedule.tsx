@@ -1,19 +1,17 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import {
   Dialog,
   DialogContent,
@@ -23,10 +21,10 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import {
-  AlertTriangle,
   ArrowRight,
   BookOpen,
   Calendar,
+  CalendarDays,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -35,6 +33,8 @@ import {
   Flame,
   Loader2,
   MessageCircle,
+  Pencil,
+  Scale,
   Sparkles,
   Target,
   TrendingUp,
@@ -114,20 +114,6 @@ export function MufradatSchedule({
   }, [target?.id]);
 
   const juzRange = useMemo(() => getJuzPageRange(selectedJuz), [selectedJuz]);
-
-  const handleJuzChange = (val: string) => {
-    const j = Number(val) || 30;
-    const r = getJuzPageRange(j);
-    setSelectedJuz(j);
-    setStartFromPage(r.startPage);
-    setEndAtPage(r.endPage);
-  };
-
-  const handleStartPageChange = (val: string) => {
-    const p = Number(val) || juzRange.startPage;
-    setStartFromPage(p);
-    if (endAtPage < p) setEndAtPage(p);
-  };
 
   const previewSchedule = useMemo(
     () =>
@@ -226,117 +212,190 @@ export function MufradatSchedule({
   const todayKey = toDateKeyWIB(new Date());
 
   return (
-    <div className="space-y-6">
-      {/* ACTIVE TARGET HEADER */}
-      {!showForm && target && (
+    <div className="space-y-8 pb-20">
+      {/* DIALOG ISTIQOMAH LEBIH UTAMA (IDENTIK DENGAN HI TIKRAR) */}
+      <Dialog open={showChangeConfirmDialog} onOpenChange={setShowChangeConfirmDialog}>
+        <DialogContent className="max-w-md w-[calc(100%-2rem)] max-h-[88dvh] flex flex-col p-0 overflow-hidden rounded-2xl">
+          <DialogHeader className="p-5 pb-3 shrink-0 border-b border-stone-100">
+            <DialogTitle className="text-primary font-black">Istiqomah Lebih Utama</DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Sebelum mengubah target, renungkan sejenak pesan berikut.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3.5 p-5 overflow-y-auto flex-1">
+            <div className="rounded-2xl bg-primary/5 border border-primary/10 p-3.5 space-y-1.5">
+              <p dir="rtl" className="font-arabic text-xl sm:text-2xl leading-relaxed text-right text-stone-900">
+                أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ
+              </p>
+              <p className="text-xs sm:text-sm font-semibold text-stone-800">
+                &ldquo;Amalan yang paling dicintai Allah adalah yang paling rutin dikerjakan, meskipun sedikit.&rdquo;
+              </p>
+              <p className="text-[10px] font-bold text-stone-500">HR. Al-Bukhari dan Muslim</p>
+            </div>
+            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 space-y-1.5">
+              <p dir="rtl" className="font-arabic text-xl sm:text-2xl leading-relaxed text-right text-stone-900">
+                فَاسْتَقِمْ كَمَا أُمِرْتَ
+              </p>
+              <p className="text-xs sm:text-sm font-semibold text-stone-800">
+                &ldquo;Maka tetaplah (istiqomahlah) engkau sebagaimana telah diperintahkan kepadamu.&rdquo;
+              </p>
+              <p className="text-[10px] font-bold text-stone-500">QS. Hud: 112</p>
+            </div>
+            <p className="text-xs text-stone-600 leading-relaxed">
+              Ukhti saat ini sedang menjalani target{' '}
+              <strong className="text-stone-900">
+                Juz {target?.juz} (Hal. {target?.startPage}–{target?.endPage})
+              </strong>{' '}
+              dengan progres{' '}
+              <strong className="text-emerald-700">
+                {target?.passedCount || 0} dari {target?.totalPages || 0} halaman lulus
+              </strong>
+              . Progres kuis halaman yang sudah lulus tetap tersimpan.
+            </p>
+          </div>
+          <DialogFooter className="p-4 bg-stone-50 border-t border-stone-200/60 shrink-0 flex-col sm:flex-row gap-2">
+            <Button
+              type="button"
+              onClick={() => setShowChangeConfirmDialog(false)}
+              className="bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-10 sm:h-11 text-xs sm:text-sm"
+            >
+              Tetap dengan Target Sekarang
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setShowChangeConfirmDialog(false);
+                setShowForm(true);
+              }}
+              className="font-bold rounded-xl h-10 sm:h-11 text-xs sm:text-sm border-stone-300"
+            >
+              Saya Tetap Ingin Mengubah
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* TARGET & JADWAL BERJALAN (CARD STYLE IDENTIK DENGAN HI TIKRAR) */}
+      {!showForm && target ? (
         <>
-          <Card className="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-            <CardContent className="p-6 space-y-5">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge className="bg-primary/10 text-primary border border-primary/20 font-black text-[10px] uppercase tracking-widest">
-                      Target Aktif • Juz {target.juz} (Hal. {target.startPage}–{target.endPage})
-                    </Badge>
-                    <Badge
-                      className={cn(
-                        'font-black text-[10px] uppercase tracking-widest border',
-                        target.status === 'ahead' &&
-                          'bg-emerald-50 text-emerald-700 border-emerald-200',
-                        target.status === 'on_track' &&
-                          'bg-amber-50 text-amber-800 border-amber-200',
-                        target.status === 'behind' && 'bg-rose-50 text-rose-700 border-rose-200'
-                      )}
-                    >
-                      {target.status === 'ahead'
-                        ? `Lebih Cepat (+${target.deltaPages} Hal)`
-                        : target.status === 'behind'
-                        ? `Tertinggal (${Math.abs(target.deltaPages)} Hal)`
-                        : 'Sesuai Jadwal'}
-                    </Badge>
+          <Card className="border border-stone-200 shadow-md rounded-2xl overflow-hidden bg-white">
+            <CardHeader className="bg-primary text-white border-b-4 border-[#D4AF37] p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2 text-[#D4AF37] text-[10px] font-black uppercase tracking-widest mb-1">
+                    <Target className="w-3.5 h-3.5" /> Target &amp; Jadwal Berjalan
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                    Juz {target.juz} • {target.paceTitle}
-                  </h2>
-                  <p className="text-xs text-slate-500 font-medium">
-                    Periode: {formatDateID(target.startDate)} —{' '}
-                    {formatDateID(target.estimatedEndDate)} • {target.activeDaysPerWeek} hari
-                    aktif/pekan • Pengingat WA Otomatis Aktif
-                  </p>
+                  <CardTitle className="text-xl font-headline font-black">
+                    Juz {target.juz} • Hal. {target.startPage}–{target.endPage}
+                  </CardTitle>
+                  <CardDescription className="text-white/80 text-xs mt-0.5">
+                    Target: {target.paceTitle} ({target.pagesPerWeek} Halaman / Pekan) •{' '}
+                    {target.activeDaysPerWeek} hari aktif/pekan • Periode{' '}
+                    {formatDateID(target.startDate)} – {formatDateID(target.estimatedEndDate)} •
+                    Pengingat WA Otomatis Aktif
+                  </CardDescription>
                 </div>
-
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowChangeConfirmDialog(true)}
-                  className="rounded-xl border-slate-200 text-slate-700 hover:bg-slate-50 font-black text-xs self-start md:self-center"
-                >
-                  Ubah Target
-                </Button>
+                <div className="flex flex-col items-start sm:items-end gap-1">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setShowChangeConfirmDialog(true)}
+                    className="bg-white/10 hover:bg-white/20 text-white border-white/30 font-black text-xs h-9 px-3.5 rounded-xl"
+                  >
+                    <Pencil className="w-3.5 h-3.5 mr-1.5 text-[#D4AF37]" />
+                    Ubah Target
+                  </Button>
+                </div>
               </div>
+            </CardHeader>
 
-              {/* 4 SUMMARY METRICS */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-500 text-[10px] font-black uppercase tracking-widest">
-                    <Flame className="w-3.5 h-3.5 text-amber-500" /> Target Pekanan
-                  </div>
-                  <p className="text-base font-black text-slate-900">
+            <CardContent className="p-5 sm:p-6 space-y-5">
+              {/* 4 SUMMARY METRICS (IDENTIK DENGAN HI TIKRAR) */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
+                  <p className="text-[10px] font-black uppercase text-stone-500">Target Pekanan</p>
+                  <p className="text-sm font-black text-stone-900">
                     {target.pagesPerWeek} Halaman / Pekan
                   </p>
-                  <p className="text-[11px] text-slate-500 font-medium">
+                  <p className="text-[11px] text-stone-600 font-bold">
                     {target.todayPages?.length > 0
                       ? `Hari ini: Hal. ${target.todayPages.join(', ')}`
                       : `Fokus: Hal. ${target.unlockedPage}`}
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-500 text-[10px] font-black uppercase tracking-widest">
-                    <TrendingUp className="w-3.5 h-3.5 text-emerald-600" /> Progres Target
-                  </div>
-                  <p className="text-base font-black text-slate-900">{target.progressPercent}%</p>
-                  <Progress value={target.progressPercent} className="h-1.5 bg-slate-200" />
+                <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
+                  <p className="text-[10px] font-black uppercase text-stone-500">Progres Target</p>
+                  <p className="text-sm font-black text-primary">{target.progressPercent}%</p>
+                  <p className="text-[10px] text-stone-600 font-bold">
+                    {target.passedCount} / {target.totalPages} Halaman Tuntas
+                  </p>
+                  <Progress value={target.progressPercent} className="h-1.5" />
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-500 text-[10px] font-black uppercase tracking-widest">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Lulus Kuis Halaman
-                  </div>
-                  <p className="text-base font-black text-slate-900">
-                    {target.passedCount} / {target.totalPages} Hal
+                <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
+                  <p className="text-[10px] font-black uppercase text-stone-500">
+                    Halaman Lulus Ujian
                   </p>
-                  <p className="text-[11px] text-slate-500 font-medium">Skor kuis halaman ≥ 80%</p>
+                  <p className="text-sm font-black text-stone-900">
+                    {target.passedCount} / {target.totalPages} Hal.
+                  </p>
+                  <p className="text-[11px] text-stone-500">
+                    Halaman aktif: {target.unlockedPage} (Skor ≥ 80%)
+                  </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-500 text-[10px] font-black uppercase tracking-widest">
-                    <Clock className="w-3.5 h-3.5 text-amber-600" /> Posisi Jadwal
-                  </div>
-                  <p className="text-base font-black text-slate-900">
-                    Target s.d. Hari Ini: {target.expectedCompletedCount} Hal
+                <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
+                  <p className="text-[10px] font-black uppercase text-stone-500">Posisi Jadwal</p>
+                  <p
+                    className={cn(
+                      'text-sm font-black',
+                      target.status === 'behind' ? 'text-amber-700' : 'text-emerald-700'
+                    )}
+                  >
+                    {target.status === 'ahead'
+                      ? `Lebih Cepat (+${target.deltaPages} Hal)`
+                      : target.status === 'behind'
+                      ? `Tertinggal ${Math.abs(target.deltaPages)} Halaman`
+                      : 'Sesuai jadwal'}
                   </p>
-                  <p className="text-[11px] text-slate-500 font-medium">
-                    Tercapai: {target.passedCount} Halaman
+                  <p className="text-[11px] text-stone-500">
+                    Seharusnya s.d. hari ini: {target.expectedCompletedCount} halaman
                   </p>
                 </div>
               </div>
 
-              {/* DIRECT CTA + MONITORING GROUP */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-                <div className="p-4 rounded-2xl bg-primary/5 border border-primary/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-0.5">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-primary">
-                      Target Halaman Saat Ini
-                    </p>
-                    <p className="text-sm font-black text-slate-900">
+              {/* CALL TO ACTION BANNER (IDENTIK DENGAN HI TIKRAR) */}
+              <div className="bg-amber-50/70 border border-amber-200/90 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
+                    <BookOpen className="w-5 h-5 text-[#D4AF37]" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs sm:text-sm font-black text-stone-900">
                       Lanjutkan Halaman {target.unlockedPage} (Juz {target.juz})
-                    </p>
-                    <p className="text-[11px] text-slate-600 font-medium">
+                    </h4>
+                    <p className="text-xs text-stone-600">
                       Hafalkan kosakata per ayat lalu selesaikan Ujian Halaman {target.unlockedPage}.
                     </p>
                   </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {assignedGroup?.whatsapp_link && (
+                    <a
+                      href={assignedGroup.whatsapp_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs h-10 px-4 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" /> Grup WA
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
                   <Button
+                    type="button"
                     onClick={() => {
                       if (onStartStudy) {
                         onStartStudy(target.juz, target.unlockedPage);
@@ -344,417 +403,395 @@ export function MufradatSchedule({
                         router.push(`/mufradat/page/${target.unlockedPage}`);
                       }
                     }}
-                    className="rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-xs h-10 px-4 shrink-0"
+                    className="bg-primary hover:bg-primary/90 text-white font-black text-xs h-10 px-5 rounded-xl gap-2"
                   >
-                    Buka Halaman {target.unlockedPage} <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                    <BookOpen className="w-4 h-4 text-[#D4AF37]" /> Buka Mushaf Hal.{' '}
+                    {target.unlockedPage} <ArrowRight className="w-3.5 h-3.5" />
                   </Button>
                 </div>
-
-                {assignedGroup && (
-                  <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="space-y-0.5">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-emerald-800 flex items-center gap-1">
-                        <Users className="w-3 h-3" /> Grup Monitoring Hi Mufradat
-                      </p>
-                      <p className="text-sm font-black text-slate-900">{assignedGroup.name}</p>
-                      <p className="text-[11px] text-slate-600 font-medium">
-                        Grup pengingat target & leaderboard pekanan bersama thalibah lainnya.
-                      </p>
-                    </div>
-                    {assignedGroup.whatsapp_link && (
-                      <a
-                        href={assignedGroup.whatsapp_link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs h-10 px-4 shrink-0 transition-colors"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" /> Grup WA
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                )}
               </div>
             </CardContent>
           </Card>
 
-          {/* WEEKLY SCHEDULE BREAKDOWN */}
-          <Card className="rounded-3xl border border-slate-200 bg-white shadow-sm">
-            <CardContent className="p-6 space-y-4">
+          {/* WEEKLY SCHEDULE BREAKDOWN CARD */}
+          <Card className="border border-stone-200 shadow-md rounded-2xl overflow-hidden bg-white">
+            <CardHeader className="bg-stone-50 border-b border-stone-200 p-5 sm:p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-primary" /> Rincian Jadwal Pekanan (Juz{' '}
+                  <CardTitle className="text-base font-headline font-black text-stone-900 flex items-center gap-2">
+                    <CalendarDays className="w-4 h-4 text-primary" /> Rincian Jadwal Pekanan (Juz{' '}
                     {target.juz})
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium">
-                    Klik halaman untuk langsung membuka mushaf & kuis kosakata halaman tersebut.
-                  </p>
+                  </CardTitle>
+                  <CardDescription className="text-xs text-stone-500 mt-0.5">
+                    Klik halaman untuk langsung membuka mushaf &amp; kuis kosakata halaman tersebut.
+                  </CardDescription>
                 </div>
                 <Badge
                   variant="outline"
-                  className="text-[10px] font-black uppercase tracking-widest border-slate-200 text-slate-600 self-start sm:self-center"
+                  className="text-[10px] font-black uppercase tracking-widest border-stone-300 text-stone-700 self-start sm:self-center"
                 >
                   {weeksMap.length} Pekan • {target.totalPages} Halaman
                 </Badge>
               </div>
+            </CardHeader>
+            <CardContent className="p-5 sm:p-6 space-y-3">
+              {weeksMap.map((week) => {
+                const isExpanded = expandedWeek === week.weekNumber;
+                const allDone = week.totalCount > 0 && week.completedCount === week.totalCount;
+                const isCurrentWeek =
+                  week.startDate &&
+                  week.endDate &&
+                  todayKey >= week.startDate &&
+                  todayKey <= week.endDate;
 
-              <div className="space-y-3">
-                {weeksMap.map((week) => {
-                  const isExpanded = expandedWeek === week.weekNumber;
-                  const allDone =
-                    week.totalCount > 0 && week.completedCount === week.totalCount;
-                  const isCurrentWeek =
-                    week.startDate &&
-                    week.endDate &&
-                    todayKey >= week.startDate &&
-                    todayKey <= week.endDate;
-
-                  return (
-                    <div
-                      key={week.weekNumber}
-                      className={cn(
-                        'rounded-2xl border transition-all overflow-hidden',
-                        allDone
-                          ? 'border-emerald-200 bg-emerald-50/30'
-                          : isCurrentWeek
-                          ? 'border-primary/30 bg-primary/[0.02]'
-                          : 'border-slate-200 bg-white'
-                      )}
+                return (
+                  <div
+                    key={week.weekNumber}
+                    className={cn(
+                      'rounded-2xl border transition-all overflow-hidden',
+                      allDone
+                        ? 'border-emerald-200 bg-emerald-50/30'
+                        : isCurrentWeek
+                        ? 'border-primary/30 bg-primary/[0.02]'
+                        : 'border-stone-200 bg-white'
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setExpandedWeek(isExpanded ? null : week.weekNumber)}
+                      className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-stone-50/80 transition-colors"
                     >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setExpandedWeek(isExpanded ? null : week.weekNumber)
-                        }
-                        className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div
-                            className={cn(
-                              'w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0',
-                              allDone
-                                ? 'bg-emerald-600 text-white'
-                                : isCurrentWeek
-                                ? 'bg-primary text-white'
-                                : 'bg-slate-100 text-slate-700'
-                            )}
-                          >
-                            P{week.weekNumber}
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-sm font-black text-slate-900">
-                                Pekan {week.weekNumber}
-                              </span>
-                              <span className="text-xs font-bold text-slate-600">
-                                • Hal. {week.weekPages[0]}
-                                {week.weekPages.length > 1
-                                  ? `–${week.weekPages[week.weekPages.length - 1]}`
-                                  : ''}
-                              </span>
-                              {isCurrentWeek && (
-                                <Badge className="bg-primary text-white text-[9px] font-black uppercase px-2 py-0">
-                                  Pekan Ini
-                                </Badge>
-                              )}
-                            </div>
-                            <p className="text-[11px] text-slate-500 font-medium truncate">
-                              {formatDateID(week.startDate)} — {formatDateID(week.endDate)}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2.5 shrink-0">
-                          <Badge
-                            variant="outline"
-                            className={cn(
-                              'text-[10px] font-black',
-                              allDone
-                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                : 'bg-slate-50 text-slate-700 border-slate-200'
-                            )}
-                          >
-                            {week.completedCount}/{week.totalCount} Lulus
-                          </Badge>
-                          {isExpanded ? (
-                            <ChevronUp className="w-4 h-4 text-slate-400" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4 text-slate-400" />
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div
+                          className={cn(
+                            'w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0',
+                            allDone
+                              ? 'bg-emerald-600 text-white'
+                              : isCurrentWeek
+                              ? 'bg-primary text-white'
+                              : 'bg-stone-100 text-stone-700'
                           )}
+                        >
+                          P{week.weekNumber}
                         </div>
-                      </button>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-sm font-black text-stone-900">
+                              Pekan {week.weekNumber}
+                            </span>
+                            <span className="text-xs font-bold text-stone-600">
+                              • Hal. {week.weekPages[0]}
+                              {week.weekPages.length > 1
+                                ? `–${week.weekPages[week.weekPages.length - 1]}`
+                                : ''}
+                            </span>
+                            {isCurrentWeek && (
+                              <Badge className="bg-primary text-white text-[9px] font-black uppercase px-2 py-0">
+                                Pekan Ini
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-stone-500 font-medium truncate">
+                            {formatDateID(week.startDate)} — {formatDateID(week.endDate)}
+                          </p>
+                        </div>
+                      </div>
 
-                      {isExpanded && (
-                        <div className="px-4 pb-4 pt-1 border-t border-slate-100 space-y-2">
-                          {week.days.map((day) => {
-                            const isToday = day.date === todayKey;
-                            return (
-                              <div
-                                key={day.date}
-                                className={cn(
-                                  'p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5',
-                                  isToday
-                                    ? 'bg-amber-50/70 border-amber-300'
-                                    : 'bg-slate-50/70 border-slate-200/70'
-                                )}
-                              >
-                                <div className="space-y-1">
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-[11px] font-black text-slate-700">
-                                      Hari Aktif #{day.dayNumber} • {formatDateID(day.date)}
-                                    </span>
-                                    {isToday && (
-                                      <Badge className="bg-amber-500 text-white text-[9px] font-black uppercase px-1.5 py-0">
-                                        Hari Ini
-                                      </Badge>
-                                    )}
-                                  </div>
-                                  <div className="flex flex-wrap gap-1.5">
-                                    {day.items.map((item, idx) => {
-                                      const isPassed = passedPagesSet.has(item.pageNumber);
-                                      return (
-                                        <span
-                                          key={`${day.date}-${item.pageNumber}-${idx}`}
-                                          className={cn(
-                                            'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg border',
-                                            isPassed
-                                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                              : 'bg-white text-slate-800 border-slate-200'
-                                          )}
-                                        >
-                                          {isPassed ? (
-                                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                                          ) : (
-                                            <BookOpen className="w-3.5 h-3.5 text-primary" />
-                                          )}
-                                          Hal. {item.pageNumber} — {item.portionLabel}
-                                        </span>
-                                      );
-                                    })}
-                                  </div>
+                      <div className="flex items-center gap-2.5 shrink-0">
+                        <Badge
+                          variant="outline"
+                          className={cn(
+                            'text-[10px] font-black',
+                            allDone
+                              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                              : 'bg-stone-50 text-stone-700 border-stone-200'
+                          )}
+                        >
+                          {week.completedCount}/{week.totalCount} Lulus
+                        </Badge>
+                        {isExpanded ? (
+                          <ChevronUp className="w-4 h-4 text-stone-400" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-stone-400" />
+                        )}
+                      </div>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="px-4 pb-4 pt-1 border-t border-stone-100 space-y-2">
+                        {week.days.map((day) => {
+                          const isToday = day.date === todayKey;
+                          return (
+                            <div
+                              key={day.date}
+                              className={cn(
+                                'p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5',
+                                isToday
+                                  ? 'bg-amber-50/70 border-amber-300'
+                                  : 'bg-[#fdfbf7] border-stone-200/80'
+                              )}
+                            >
+                              <div className="space-y-1">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[11px] font-black text-stone-700">
+                                    Hari Aktif #{day.dayNumber} • {formatDateID(day.date)}
+                                  </span>
+                                  {isToday && (
+                                    <Badge className="bg-amber-500 text-white text-[9px] font-black uppercase px-1.5 py-0">
+                                      Hari Ini
+                                    </Badge>
+                                  )}
                                 </div>
-
-                                <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                                  {day.items.map((item, idx) => (
-                                    <Button
-                                      key={`btn-${day.date}-${item.pageNumber}-${idx}`}
-                                      size="sm"
-                                      variant={
-                                        passedPagesSet.has(item.pageNumber) ? 'outline' : 'default'
-                                      }
-                                      onClick={() =>
-                                        router.push(`/mufradat/page/${item.pageNumber}`)
-                                      }
-                                      className="rounded-xl text-[11px] font-black h-8 px-3"
-                                    >
-                                      {passedPagesSet.has(item.pageNumber)
-                                        ? `Murojaah Hal. ${item.pageNumber}`
-                                        : `Mulai Hal. ${item.pageNumber}`}
-                                    </Button>
-                                  ))}
+                                <div className="flex flex-wrap gap-1.5">
+                                  {day.items.map((item, idx) => {
+                                    const isPassed = passedPagesSet.has(item.pageNumber);
+                                    return (
+                                      <span
+                                        key={`${day.date}-${item.pageNumber}-${idx}`}
+                                        className={cn(
+                                          'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg border',
+                                          isPassed
+                                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                            : 'bg-white text-stone-800 border-stone-200'
+                                        )}
+                                      >
+                                        {isPassed ? (
+                                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                                        ) : (
+                                          <BookOpen className="w-3.5 h-3.5 text-primary" />
+                                        )}
+                                        Hal. {item.pageNumber} — {item.portionLabel}
+                                      </span>
+                                    );
+                                  })}
                                 </div>
                               </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+
+                              <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                                {day.items.map((item, idx) => (
+                                  <Button
+                                    key={`btn-${day.date}-${item.pageNumber}-${idx}`}
+                                    size="sm"
+                                    variant={
+                                      passedPagesSet.has(item.pageNumber) ? 'outline' : 'default'
+                                    }
+                                    onClick={() => router.push(`/mufradat/page/${item.pageNumber}`)}
+                                    className="rounded-xl text-[11px] font-black h-8 px-3"
+                                  >
+                                    {passedPagesSet.has(item.pageNumber)
+                                      ? `Murojaah Hal. ${item.pageNumber}`
+                                      : `Mulai Hal. ${item.pageNumber}`}
+                                  </Button>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </CardContent>
           </Card>
         </>
-      )}
-
-      {/* CONFIRMATION DIALOG FOR CHANGING TARGET */}
-      <Dialog open={showChangeConfirmDialog} onOpenChange={setShowChangeConfirmDialog}>
-        <DialogContent className="rounded-3xl max-w-md border border-slate-200 bg-white p-6">
-          <DialogHeader className="space-y-2">
-            <div className="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
-              <AlertTriangle className="w-5 h-5" />
-            </div>
-            <DialogTitle className="text-lg font-black text-slate-900">
-              Istiqomah Lebih Utama
-            </DialogTitle>
-            <DialogDescription className="text-xs text-slate-600 leading-relaxed font-medium">
-              Ukhti saat ini sedang menjalani target{' '}
-              <span className="font-bold text-slate-900">
-                Juz {target?.juz} (Hal. {target?.startPage}–{target?.endPage})
-              </span>{' '}
-              dengan progres{' '}
-              <span className="font-bold text-emerald-700">
-                {target?.passedCount || 0} dari {target?.totalPages || 0} halaman lulus
-              </span>
-              . Progres kuis halaman yang sudah lulus tetap tersimpan. Yakin ingin menyesuaikan
-              target?
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter className="flex flex-col-reverse sm:flex-row gap-2 pt-3">
-            <Button
-              variant="outline"
-              onClick={() => setShowChangeConfirmDialog(false)}
-              className="rounded-xl font-black text-xs"
-            >
-              Tetap Istiqomah
-            </Button>
-            <Button
-              onClick={() => {
-                setShowChangeConfirmDialog(false);
-                setShowForm(true);
-              }}
-              className="rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-xs"
-            >
-              Ya, Sesuaikan Target
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* FORM GENERATOR TARGET & JADWAL */}
-      {showForm && (
-        <Card className="rounded-3xl border border-slate-200 bg-white shadow-sm">
-          <CardContent className="p-6 space-y-6">
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1">
-                <Badge className="bg-primary/10 text-primary border border-primary/20 font-black text-[10px] uppercase tracking-widest">
-                  <Sparkles className="w-3 h-3 mr-1" /> Perencanaan Target Hi Mufradat
-                </Badge>
-                <h3 className="text-lg font-black text-slate-900">
-                  {hasExistingSchedule
-                    ? 'Sesuaikan Target & Jadwal Hi Mufradat'
-                    : 'Atur Target & Jadwal Hafalan Kosakata (Hi Mufradat)'}
-                </h3>
-                <p className="text-xs text-slate-500 font-medium">
-                  Pilih Juz, rentang halaman, dan target halaman per pekan sesuai kelapangan waktu
-                  Ukhti. Konfirmasi jadwal akan dikirim otomatis ke WhatsApp Ukhti.
-                </p>
+      ) : (
+        /* FORM GENERATOR TARGET & JADWAL (CARD STYLE IDENTIK DENGAN HI TIKRAR) */
+        <Card className="border border-stone-200 shadow-md rounded-2xl overflow-hidden bg-white">
+          <CardHeader className="bg-primary text-white border-b-4 border-[#D4AF37]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-2 text-[#D4AF37] text-[10px] font-black uppercase tracking-widest mb-1">
+                  <Target className="w-3.5 h-3.5" />{' '}
+                  {hasExistingSchedule ? 'Ubah Target' : 'Langkah Awal Wajib'}
+                </div>
+                <CardTitle className="text-xl font-headline font-black">
+                  Target Hafalan Kosakata &amp; Jadwal Pekanan
+                </CardTitle>
+                <CardDescription className="text-white/80 text-xs mt-1">
+                  Pilih Juz, halaman mulai sampai halaman akhir, dan ritme halaman per pekan.
+                  Konfirmasi jadwal akan dikirim otomatis ke WhatsApp Ukhti, dan progres kuis yang
+                  sudah lulus tidak akan hilang saat target diubah.
+                </CardDescription>
               </div>
-              {hasExistingSchedule && (
+              <div className="flex items-center gap-2 self-start sm:self-center">
+                {hasExistingSchedule && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setShowForm(false)}
+                    className="bg-white/10 hover:bg-white/20 text-white border-white/30 font-bold text-xs h-9 px-3 rounded-xl"
+                  >
+                    Batal
+                  </Button>
+                )}
                 <Button
-                  variant="ghost"
+                  type="button"
                   size="sm"
-                  onClick={() => setShowForm(false)}
-                  className="text-xs font-bold text-slate-500"
+                  disabled={isSaving}
+                  onClick={handleSaveSchedule}
+                  className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-stone-950 font-black text-xs h-9 px-4 rounded-xl border border-amber-300"
                 >
-                  Batal
+                  {isSaving ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> Menyimpan...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-3.5 h-3.5 mr-1.5" /> Simpan &amp; Aktifkan Target
+                    </>
+                  )}
                 </Button>
-              )}
+              </div>
             </div>
+          </CardHeader>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {/* 1. PILIH JUZ */}
-              <div className="space-y-2">
-                <Label className="text-xs font-black uppercase tracking-widest text-slate-600">
-                  1. Pilih Juz
-                </Label>
-                <Select value={String(selectedJuz)} onValueChange={handleJuzChange}>
-                  <SelectTrigger className="rounded-xl h-11 font-bold border-slate-200">
-                    <SelectValue placeholder="Pilih Juz" />
-                  </SelectTrigger>
-                  <SelectContent className="max-h-72">
-                    {Array.from({ length: 30 }, (_, i) => i + 1).map((j) => {
-                      const r = getJuzPageRange(j);
-                      return (
-                        <SelectItem key={j} value={String(j)} className="font-bold">
-                          Juz {j} (Hal. {r.startPage}–{r.endPage})
-                        </SelectItem>
-                      );
-                    })}
-                  </SelectContent>
-                </Select>
+          <CardContent className="p-5 sm:p-6 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {/* 1. JUZ */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-black uppercase tracking-wider text-stone-700">
+                  1. Juz
+                </label>
+                <select
+                  aria-label="Pilih Juz"
+                  value={selectedJuz}
+                  onChange={(e) => {
+                    const j = Number(e.target.value) || 30;
+                    const r = getJuzPageRange(j);
+                    setSelectedJuz(j);
+                    setStartFromPage(r.startPage);
+                    setEndAtPage(r.endPage);
+                  }}
+                  className="w-full h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm font-black text-primary"
+                >
+                  {Array.from({ length: 30 }, (_, idx) => {
+                    const r = getJuzPageRange(idx + 1);
+                    return (
+                      <option key={idx + 1} value={idx + 1}>
+                        Juz {idx + 1} (Hal. {r.startPage}–{r.endPage})
+                      </option>
+                    );
+                  })}
+                </select>
               </div>
 
-              {/* 2. MULAI DARI HALAMAN */}
-              <div className="space-y-2">
-                <Label className="text-xs font-black uppercase tracking-widest text-slate-600">
+              {/* 2. MULAI HALAMAN */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-black uppercase tracking-wider text-stone-700">
                   2. Mulai Halaman
-                </Label>
-                <Select value={String(startFromPage)} onValueChange={handleStartPageChange}>
-                  <SelectTrigger className="rounded-xl h-11 font-bold border-slate-200">
-                    <SelectValue placeholder="Mulai halaman" />
-                  </SelectTrigger>
-                  <SelectContent className="max-h-72">
-                    {Array.from(
-                      { length: juzRange.endPage - juzRange.startPage + 1 },
-                      (_, idx) => juzRange.startPage + idx
-                    ).map((p) => (
-                      <SelectItem key={p} value={String(p)} className="font-bold">
-                        Halaman {p} {p === juzRange.startPage ? '(Awal Juz)' : ''}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                </label>
+                <select
+                  aria-label="Halaman mulai"
+                  value={startFromPage}
+                  onChange={(e) => {
+                    const p = Number(e.target.value) || juzRange.startPage;
+                    setStartFromPage(p);
+                    if (endAtPage < p) setEndAtPage(p);
+                  }}
+                  className="w-full h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm font-bold text-stone-800"
+                >
+                  {Array.from(
+                    { length: juzRange.endPage - juzRange.startPage + 1 },
+                    (_, i) => juzRange.startPage + i
+                  ).map((p) => (
+                    <option key={p} value={p}>
+                      Hal. {p} {p === juzRange.startPage ? '(Awal Juz)' : ''}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* 3. SAMPAI HALAMAN */}
-              <div className="space-y-2">
-                <Label className="text-xs font-black uppercase tracking-widest text-slate-600">
+              <div className="space-y-1.5">
+                <label className="text-xs font-black uppercase tracking-wider text-stone-700">
                   3. Sampai Halaman
-                </Label>
-                <Select
-                  value={String(endAtPage)}
-                  onValueChange={(v) => setEndAtPage(Number(v) || juzRange.endPage)}
+                </label>
+                <select
+                  aria-label="Halaman akhir"
+                  value={endAtPage}
+                  onChange={(e) => setEndAtPage(Number(e.target.value) || juzRange.endPage)}
+                  className="w-full h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm font-bold text-stone-800"
                 >
-                  <SelectTrigger className="rounded-xl h-11 font-bold border-slate-200">
-                    <SelectValue placeholder="Sampai halaman" />
-                  </SelectTrigger>
-                  <SelectContent className="max-h-72">
-                    {Array.from(
-                      { length: juzRange.endPage - startFromPage + 1 },
-                      (_, idx) => startFromPage + idx
-                    ).map((p) => (
-                      <SelectItem key={p} value={String(p)} className="font-bold">
-                        Halaman {p} {p === juzRange.endPage ? '(Akhir Juz)' : ''}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  {Array.from(
+                    { length: juzRange.endPage - startFromPage + 1 },
+                    (_, i) => startFromPage + i
+                  ).map((p) => (
+                    <option key={p} value={p}>
+                      Hal. {p} {p === juzRange.endPage ? '(Akhir Juz)' : ''}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* 4. TANGGAL MULAI */}
-              <div className="space-y-2">
-                <Label className="text-xs font-black uppercase tracking-widest text-slate-600">
+              <div className="space-y-1.5">
+                <label className="text-xs font-black uppercase tracking-wider text-stone-700">
                   4. Tanggal Mulai
-                </Label>
+                </label>
                 <Input
                   type="date"
                   value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                  className="rounded-xl h-11 font-bold border-slate-200"
+                  onChange={(e) => e.target.value && setStartDate(e.target.value)}
+                  className="h-10 rounded-xl border-stone-300 text-sm font-bold"
                 />
               </div>
 
-              {/* 5. HARI AKTIF PER PEKAN */}
-              <div className="space-y-2">
-                <Label className="text-xs font-black uppercase tracking-widest text-slate-600">
+              {/* 5. HARI AKTIF / PEKAN */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-black uppercase tracking-wider text-stone-700">
                   5. Hari Aktif / Pekan
-                </Label>
-                <Select
-                  value={String(activeDaysPerWeek)}
-                  onValueChange={(v) => setActiveDaysPerWeek(Number(v))}
+                </label>
+                <select
+                  aria-label="Hari aktif per pekan"
+                  value={activeDaysPerWeek}
+                  onChange={(e) => setActiveDaysPerWeek(Number(e.target.value))}
+                  className="w-full h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm font-bold text-stone-800"
                 >
-                  <SelectTrigger className="rounded-xl h-11 font-bold border-slate-200">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {[3, 4, 5, 6, 7].map((d) => (
-                      <SelectItem key={d} value={String(d)} className="font-bold">
-                        {d} Hari / Pekan {d === 5 ? '(Rekomendasi)' : ''}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  <option value={5}>5 Hari (Senin – Jumat) • Rekomendasi</option>
+                  <option value={4}>4 Hari (Senin – Kamis)</option>
+                  <option value={6}>6 Hari (Senin – Sabtu)</option>
+                  <option value={7}>7 Hari (Setiap Hari)</option>
+                  <option value={3}>3 Hari (Senin – Rabu)</option>
+                </select>
+              </div>
+
+              {/* 6. GRUP MONITORING */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-black uppercase tracking-wider text-stone-700">
+                  6. Grup Monitoring
+                </label>
+                <select
+                  aria-label="Grup monitoring"
+                  value={selectedGroupId}
+                  onChange={(e) => setSelectedGroupId(e.target.value)}
+                  className="w-full h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm font-bold text-stone-800"
+                >
+                  {groups.length === 0 ? (
+                    <option value="">Grup Utama Hi Mufradat</option>
+                  ) : (
+                    groups.map((g: any) => (
+                      <option key={g.id} value={g.id}>
+                        {g.name}
+                      </option>
+                    ))
+                  )}
+                </select>
               </div>
             </div>
 
-            {/* 6. PILIHAN TARGET PEKANAN */}
-            <div className="space-y-2.5">
-              <Label className="text-xs font-black uppercase tracking-widest text-slate-600">
-                6. Pilih Ritme & Target Halaman Pekanan
-              </Label>
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            {/* 7. PILIHAN TARGET PEKANAN (CARD GRID IDENTIK DENGAN HI TIKRAR) */}
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <label className="text-xs font-black uppercase tracking-wider text-stone-700">
+                  7. Pilihan Target Halaman Pekanan &amp; Estimasi Selesai
+                </label>
+                <span className="text-[11px] text-stone-500 font-medium">
+                  Klik pilihan untuk memilih ritme hafalan kosakata per pekan
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {MUFRADAT_PACE_OPTIONS.map((opt) => {
                   const isSelected = pagesPerWeek === opt.pagesPerWeek;
                   const optPreview = generateMufradatSchedule({
@@ -765,84 +802,113 @@ export function MufradatSchedule({
                     pagesPerWeek: opt.pagesPerWeek,
                     activeDaysPerWeek,
                   });
+                  const isRecommended = opt.pagesPerWeek === 2;
                   return (
-                    <button
+                    <div
                       key={opt.id}
-                      type="button"
                       onClick={() => setPagesPerWeek(opt.pagesPerWeek)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setPagesPerWeek(opt.pagesPerWeek);
+                        }
+                      }}
                       className={cn(
-                        'p-4 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2.5',
+                        'relative text-left rounded-2xl border-2 p-3.5 transition-all flex flex-col justify-between gap-2.5 cursor-pointer select-none',
                         isSelected
-                          ? 'border-primary bg-primary/5 ring-2 ring-primary/15'
-                          : 'border-slate-200 bg-white hover:border-slate-300'
+                          ? 'border-primary bg-primary/5 shadow-md ring-2 ring-primary/25'
+                          : 'border-stone-200 hover:border-stone-300 bg-white'
                       )}
                     >
                       <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-xs font-black text-slate-900">{opt.title}</span>
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <Badge
-                            variant="outline"
                             className={cn(
-                              'text-[9px] font-black uppercase px-1.5 py-0',
-                              isSelected
-                                ? 'bg-primary text-white border-primary'
-                                : 'bg-slate-50 text-slate-600 border-slate-200'
+                              'text-[10px] font-black border-none px-2 py-0.5',
+                              isRecommended
+                                ? 'bg-primary text-[#D4AF37]'
+                                : isSelected
+                                ? 'bg-primary text-white'
+                                : 'bg-stone-100 text-stone-600'
                             )}
                           >
                             {opt.badge}
                           </Badge>
+                          {isSelected && (
+                            <Badge className="bg-emerald-600 text-white border-none text-[10px] font-black px-2 py-0.5">
+                              ✓ Dipilih
+                            </Badge>
+                          )}
                         </div>
-                        <p className="text-[11px] font-bold text-primary">{opt.subtitle}</p>
-                        <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
+                        <p className="text-base font-black text-stone-900 pt-0.5">{opt.title}</p>
+                        <p className="text-xs font-bold text-primary">{opt.subtitle}</p>
+                        <p className="text-[11px] text-stone-600 leading-relaxed">
                           {opt.description}
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-200/70 space-y-1 text-[10px] font-bold text-slate-600">
-                        <div>
-                          Durasi:{' '}
-                          <span className="font-black text-slate-900">
-                            {optPreview.totalWeeks} Pekan ({optPreview.totalActiveDays} Hari Aktif)
-                          </span>
-                        </div>
-                        <div>
-                          Est. Selesai:{' '}
-                          <span className="font-black text-emerald-700">
-                            {formatDateID(optPreview.estimatedEndDate)}
-                          </span>
-                        </div>
+                      <div className="pt-2 border-t border-stone-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-700 font-bold">
+                        <span>
+                          ⏱️ {optPreview.totalWeeks} Pekan ({optPreview.totalActiveDays} Hari Aktif)
+                        </span>
+                        <span className="text-emerald-700 font-black">
+                          Selesai: {formatDateID(optPreview.estimatedEndDate)}
+                        </span>
                       </div>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
             </div>
 
-            {/* RINGKASAN AKAD & SIMPAN */}
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                  <Target className="w-4 h-4 text-primary" /> Ringkasan Target Hi Mufradat: Juz{' '}
-                  {selectedJuz} (Hal. {startFromPage}–{endAtPage} • {previewSchedule.totalPages}{' '}
-                  Halaman)
-                </p>
-                <p className="text-[11px] text-slate-600 font-medium">
-                  Target{' '}
-                  <span className="font-black text-slate-900">{selectedPaceMeta.title}</span> dalam{' '}
-                  <span className="font-black text-slate-900">
-                    {activeDaysPerWeek} hari aktif/pekan
-                  </span>
-                  . Estimasi tuntas pada{' '}
-                  <span className="font-black text-emerald-700">
-                    {formatDateID(previewSchedule.estimatedEndDate)}
-                  </span>{' '}
-                  ({previewSchedule.totalWeeks} pekan). Notifikasi jadwal dikirim otomatis via WhatsApp.
-                </p>
+            {/* RINGKASAN AKAD & SIMPAN (IDENTIK DENGAN HI TIKRAR) */}
+            <div className="bg-[#fdfbf7] border border-primary/20 rounded-xl p-4 text-xs text-stone-700 leading-relaxed space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-black text-sm text-primary">
+                  Ringkasan Akad &amp; Target Hi Mufradat: Juz {selectedJuz} (Hal. {startFromPage}–
+                  {endAtPage} • {previewSchedule.totalPages} Halaman)
+                </span>
+                {selectedPaceMeta.pagesPerWeek === 2 && (
+                  <Badge className="bg-primary text-[#D4AF37] border-none text-[10px] font-black">
+                    Rekomendasi Utama
+                  </Badge>
+                )}
               </div>
+              <p className="text-stone-700">
+                Target ritme: <strong className="text-primary">{selectedPaceMeta.title}</strong> (
+                {selectedPaceMeta.subtitle}) dengan komitmen{' '}
+                <strong>{activeDaysPerWeek} hari aktif per pekan</strong>. Total{' '}
+                <strong>{previewSchedule.totalPages} halaman</strong> diselesaikan dalam waktu{' '}
+                <strong>
+                  {previewSchedule.totalWeeks} pekan ({previewSchedule.totalActiveDays} hari aktif)
+                </strong>
+                .
+              </p>
+              <p className="text-[11px] text-stone-500">
+                📅 Periode estimasi: <strong>{formatDateID(startDate)}</strong> s.d.{' '}
+                <strong>{formatDateID(previewSchedule.estimatedEndDate)}</strong> • Notifikasi
+                jadwal dikirim otomatis via WhatsApp.
+              </p>
+            </div>
+
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 pt-2 border-t border-stone-200/80">
+              {hasExistingSchedule && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowForm(false)}
+                  className="border-stone-300 text-stone-700 hover:bg-stone-100 font-bold text-xs h-11 px-5 rounded-xl w-full sm:w-auto"
+                >
+                  Batal
+                </Button>
+              )}
               <Button
+                type="button"
                 onClick={handleSaveSchedule}
                 disabled={isSaving}
-                className="rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-xs h-11 px-6 shrink-0 shadow-sm"
+                className="bg-primary hover:bg-primary/90 text-white font-black text-xs h-11 px-6 rounded-xl shadow-sm w-full sm:w-auto"
               >
                 {isSaving ? (
                   <>
@@ -850,7 +916,8 @@ export function MufradatSchedule({
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="w-4 h-4 mr-2" /> Simpan & Aktifkan Target
+                    <Sparkles className="w-4 h-4 mr-2 text-[#D4AF37]" /> Simpan &amp; Aktifkan
+                    Target
                   </>
                 )}
               </Button>
