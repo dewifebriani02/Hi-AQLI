@@ -24,9 +24,10 @@ import {
   Users,
   Clock,
   Zap,
-  TrendingUp,
   Share2,
-  Info
+  Info,
+  Send,
+  Wallet
 } from "lucide-react";
 import { useUser } from "@/db";
 import { useDoc, useCollection, useCount } from "@/db";
@@ -115,6 +116,21 @@ export default function BerbagiPage() {
     return mufradatPayouts.reduce((acc, p: any) => acc + (p.payout_breakdown?.hiBerbagiTotal || 0), 0);
   }, [mufradatPayouts]);
 
+  // Penyaluran dana per kampanye (dicatat admin)
+  const { data: disbursementsRaw } = useCollection("campaign_disbursements");
+  const disbursedByCampaign = useMemo(() => {
+    const totals: Record<string, number> = {};
+    (disbursementsRaw || []).forEach((d: any) => {
+      if (!d.campaign_id) return;
+      totals[d.campaign_id] = (totals[d.campaign_id] || 0) + (Number(d.amount) || 0);
+    });
+    return totals;
+  }, [disbursementsRaw]);
+  const totalDisbursed = useMemo(
+    () => (disbursementsRaw || []).reduce((acc: number, d: any) => acc + (Number(d.amount) || 0), 0),
+    [disbursementsRaw]
+  );
+
   // Aggregation Logic
   const { donationStats, totalDonated, totalDonorsCount } = useMemo(() => {
     const stats: Record<string, { total: number; count: number }> = {};
@@ -157,6 +173,7 @@ export default function BerbagiPage() {
         goal: Number(camp.goal || 0),
         current: Number(donationStats[titleKey]?.total || 0),
         donors: Number(donationStats[titleKey]?.count || 0),
+        disbursed: Number(disbursedByCampaign[camp.id] || 0),
         days_left: realDaysLeft
       };
     }) || [];
@@ -165,7 +182,11 @@ export default function BerbagiPage() {
       totalBeneficiaries: manualBeneficiaries + (learnersCount || 0),
       enrichedCampaigns: enriched 
     };
-  }, [campaigns, donationStats, learnersCount]);
+  }, [campaigns, donationStats, disbursedByCampaign, learnersCount]);
+
+  const totalCollected = totalDonated + mufradatContribution;
+  const remainingBalance = Math.max(0, totalCollected - totalDisbursed);
+  const disbursedPercent = totalCollected > 0 ? Math.min(100, (totalDisbursed / totalCollected) * 100) : 0;
 
   const [step, setStep] = useState(1);
   const [selectedCampaign, setSelectedCampaign] = useState<Campaign | null>(null);
@@ -305,38 +326,69 @@ export default function BerbagiPage() {
         </p>
       </div>
 
-      {/* Program Contribution Transparency Card */}
-      {mufradatContribution > 0 && (
-        <div className="px-1">
-          <Card className="border-none shadow-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white overflow-hidden rounded-[2rem] relative group">
-            <div className="absolute right-[-20px] top-[-20px] opacity-10 group-hover:scale-110 transition-transform duration-700">
-              <Zap className="w-40 h-40" />
+      {/* Ringkasan Dana Hi Berbagi */}
+      <div className="px-1">
+        <Card className="border-none shadow-xl bg-gradient-to-br from-[#800000] to-[#5a0000] text-white overflow-hidden rounded-[2rem] relative">
+          <div className="absolute right-[-24px] top-[-24px] opacity-10 pointer-events-none">
+            <HeartHandshake className="w-40 h-40" />
+          </div>
+          <CardContent className="p-5 sm:p-8 space-y-5 relative z-10">
+            <div className="flex items-center gap-2">
+              <Badge className="bg-[#D4AF37] text-[#5a0000] border-none font-black text-[9px] px-2 py-0.5 uppercase tracking-widest">Ringkasan Dana</Badge>
+              <span className="text-[10px] font-bold text-white/70 uppercase tracking-widest">Transparan &amp; Amanah</span>
             </div>
-            <CardContent className="p-8 flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
-              <div className="space-y-2 text-center sm:text-left">
-                <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <Badge className="bg-white/20 text-white border-none font-black text-[9px] px-2 py-0.5 uppercase tracking-widest">Kontribusi Program</Badge>
-                  <div className="h-1 w-1 rounded-full bg-white/40" />
-                  <span className="text-[10px] font-bold text-emerald-100/80 uppercase tracking-widest">Hi Mufradat x Hi Berbagi</span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="bg-white/10 rounded-2xl p-4 border border-white/15">
+                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-white/75">
+                  <Wallet className="w-3.5 h-3.5 text-[#D4AF37]" /> Dana Terkumpul
                 </div>
-                <h2 className="text-2xl font-black font-headline tracking-tight uppercase leading-none">
-                  Dana Operasional & Sosial
-                </h2>
-                <p className="text-xs font-medium text-emerald-50/70 max-w-md leading-relaxed">
-                  Alhamdulillah, sebagian dari infaq pendaftaran & kode unik program **Hi Mufradat** telah disalurkan untuk mendukung kegiatan sosial di Hi Berbagi.
+                <p className="text-2xl sm:text-3xl font-black text-[#D4AF37] mt-1 break-words">
+                  Rp {totalCollected.toLocaleString('id-ID')}
+                </p>
+                {mufradatContribution > 0 && (
+                  <p className="text-[10px] font-medium text-white/65 mt-1">
+                    Termasuk Rp {mufradatContribution.toLocaleString('id-ID')} kontribusi Hi Mufradat
+                  </p>
+                )}
+              </div>
+              <div className="bg-white/10 rounded-2xl p-4 border border-white/15">
+                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-white/75">
+                  <Send className="w-3.5 h-3.5 text-[#D4AF37]" /> Dana Tersalurkan
+                </div>
+                <p className="text-2xl sm:text-3xl font-black text-white mt-1 break-words">
+                  Rp {totalDisbursed.toLocaleString('id-ID')}
+                </p>
+                <p className="text-[10px] font-medium text-white/65 mt-1">
+                  Sisa belum tersalurkan Rp {remainingBalance.toLocaleString('id-ID')}
                 </p>
               </div>
-              <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 flex flex-col items-center sm:items-end gap-1 shadow-2xl">
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-200">Total Kontribusi</span>
-                <span className="text-3xl font-black text-[#D4AF37] drop-shadow-lg">
-                  Rp {Number(mufradatContribution || 0).toLocaleString('id-ID')}
-                </span>
-                <span className="text-[9px] font-bold text-emerald-100/60 italic">*Terakumulasi secara otomatis</span>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-[10px] font-bold text-white/75 uppercase tracking-widest">
+                <span>Persentase Tersalurkan</span>
+                <span className="text-[#D4AF37]">{Math.round(disbursedPercent)}%</span>
               </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
+              <Progress value={disbursedPercent} className="h-1.5 bg-white/15 [&>div]:bg-[#D4AF37]" />
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 pt-1">
+              {[
+                { label: "Donatur", value: Number(totalDonors).toLocaleString('id-ID'), icon: Users },
+                { label: "Kampanye Aktif", value: (enrichedCampaigns?.length || 0).toString(), icon: Target },
+                { label: "Pemanfaat", value: Number(totalBeneficiaries).toLocaleString('id-ID'), icon: Zap },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col items-center text-center gap-0.5 rounded-xl bg-white/5 py-2.5">
+                  <stat.icon className="w-4 h-4 text-[#D4AF37]" />
+                  <span className="text-sm font-black">{stat.value}</span>
+                  <span className="text-[8px] font-bold text-white/65 uppercase tracking-widest">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
 
       {step === 1 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-1">
@@ -403,6 +455,12 @@ export default function BerbagiPage() {
                       <span className="text-[10px] font-black text-[#D4AF37]">{Math.round(progress)}%</span>
                     </div>
                     <Progress value={progress} className="h-1.5 bg-muted [&>div]:bg-[#D4AF37]" />
+                    {camp.disbursed > 0 && (
+                      <div className="flex items-center gap-1.5 text-[9px] font-bold text-[#800000]">
+                        <Send className="w-3 h-3 text-[#D4AF37]" />
+                        <span>Tersalurkan Rp {camp.disbursed.toLocaleString('id-ID')}</span>
+                      </div>
+                    )}
                     <div className="flex items-center justify-between pt-1">
                       <div className="flex items-center gap-1.5 text-[9px] font-bold text-muted-foreground">
                         <Users className="w-3 h-3 text-[#D4AF37]" />
@@ -632,25 +690,6 @@ export default function BerbagiPage() {
         </div>
       )}
 
-      <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 px-1">
-        {[
-          { 
-            label: "Infaq Terkumpul", 
-            value: `Rp ${Number(totalDonated || 0).toLocaleString('id-ID')}`, 
-            icon: TrendingUp 
-          },
-          { label: "Total Donatur", value: Number(totalDonors).toLocaleString('id-ID'), icon: Users },
-          { label: "Kampanye Aktif", value: (enrichedCampaigns?.length || 0).toString(), icon: Target },
-          { label: "Pemanfaat Program", value: Number(totalBeneficiaries).toLocaleString('id-ID'), icon: Zap },
-        ].map((stat, i) => (
-          <div key={i} className="bg-white p-4 rounded-2xl shadow-sm border border-[#800000]/10 flex flex-col items-center text-center gap-1">
-            <stat.icon className="w-5 h-5 text-[#D4AF37] mb-1" />
-            <span className="text-lg font-black text-[#800000]">{stat.value}</span>
-            <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">{stat.label}</span>
-          </div>
-        ))}
-      </div>
-
       {/* Donasi Terbaru Section */}
       <div className="mt-12 space-y-6 px-1">
         <div className="flex items-center justify-between border-b-2 border-dashed pb-4">
@@ -663,7 +702,7 @@ export default function BerbagiPage() {
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none">Aktivitas Kebaikan Thalibah</p>
             </div>
           </div>
-          <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 font-bold text-[9px] uppercase tracking-tighter">Real-time Feed</Badge>
+          <Badge className="bg-[#D4AF37]/10 text-[#800000] border-[#D4AF37]/30 font-bold text-[9px] uppercase tracking-tighter">Real-time Feed</Badge>
         </div>
 
         <div className="space-y-3">
@@ -691,7 +730,7 @@ export default function BerbagiPage() {
                         </span>
                         <Badge className={cn(
                           "text-[7px] font-black px-1.5 py-0 h-4 border-none shrink-0",
-                          don.status === 'verified' ? "bg-emerald-500/10 text-emerald-600" : "bg-amber-500/10 text-amber-600"
+                          don.status === 'verified' ? "bg-[#800000]/10 text-[#800000]" : "bg-amber-500/10 text-amber-600"
                         )}>
                           {don.status === 'verified' ? "VERIFIED" : "PENDING"}
                         </Badge>
@@ -700,7 +739,7 @@ export default function BerbagiPage() {
                     </div>
                   </div>
                   <div className="flex flex-col items-end shrink-0">
-                    <span className="text-xs font-black text-emerald-600">Rp {Number(don.amount || 0).toLocaleString('id-ID')}</span>
+                    <span className="text-xs font-black text-[#800000]">Rp {Number(don.amount || 0).toLocaleString('id-ID')}</span>
                     <span className="text-[8px] font-bold text-muted-foreground flex items-center gap-1 uppercase tracking-tighter">
                       <Calendar className="w-2 h-2" /> {new Date(don.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
                     </span>

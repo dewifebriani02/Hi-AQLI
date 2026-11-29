@@ -47,6 +47,7 @@ const STAFF_ONLY_READ = new Set(['whatsapp_logs', 'mufradat_reminder_templates',
 const PUBLIC_READ = new Set([
   'users',
   'campaigns',
+  'campaign_disbursements',
   'donations',
   'mufradat_payouts',
   'matans',

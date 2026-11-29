@@ -33,7 +33,8 @@ import {
   Search,
   Filter,
   Sparkles,
-  ChevronLeft
+  ChevronLeft,
+  Send
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -47,6 +48,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 const categories = ["SEMUA", "WAKAF", "BEASISWA", "INFAQ", "ZAKAT", "OPERASIONAL"];
 const formCategories = ["WAKAF", "BEASISWA", "INFAQ", "ZAKAT", "OPERASIONAL"];
@@ -62,6 +71,13 @@ export default function AdminCampaignsPage() {
 
   // Delete Alert Dialog state
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
+
+  // Penyaluran dana (campaign_disbursements)
+  const [disburseCampaign, setDisburseCampaign] = useState<any | null>(null);
+  const [disburseAmount, setDisburseAmount] = useState("");
+  const [disburseDate, setDisburseDate] = useState(new Date().toISOString().split('T')[0]);
+  const [disburseNote, setDisburseNote] = useState("");
+  const [disburseSaving, setDisburseSaving] = useState(false);
 
   // Form state
   const [title, setTitle] = useState("");
@@ -87,6 +103,19 @@ export default function AdminCampaignsPage() {
   const { data: allDonations } = useCollection("donations", useMemo(() => ({
     filters: [{ column: 'status', operator: '==', value: 'verified' }]
   }), []));
+
+  const { data: disbursements, refresh: refreshDisbursements } = useCollection("campaign_disbursements", useMemo(() => ({
+    orderBy: { column: 'disbursed_at', ascending: false }
+  }), []));
+
+  const disbursedByCampaign = useMemo(() => {
+    const totals: Record<string, number> = {};
+    (disbursements || []).forEach((d: any) => {
+      if (!d.campaign_id) return;
+      totals[d.campaign_id] = (totals[d.campaign_id] || 0) + (Number(d.amount) || 0);
+    });
+    return totals;
+  }, [disbursements]);
 
   const donationStats = useMemo(() => {
     const stats: Record<string, { total: number; count: number }> = {};
@@ -225,6 +254,52 @@ export default function AdminCampaignsPage() {
     }
   };
 
+  const openDisburse = (camp: any) => {
+    setDisburseCampaign(camp);
+    setDisburseAmount("");
+    setDisburseDate(new Date().toISOString().split('T')[0]);
+    setDisburseNote("");
+  };
+
+  const handleSaveDisbursement = async () => {
+    if (!disburseCampaign) return;
+    const amountNum = parseFloat(disburseAmount);
+    if (!amountNum || amountNum <= 0) {
+      toast({ variant: "destructive", title: "Nominal penyaluran wajib diisi." });
+      return;
+    }
+    setDisburseSaving(true);
+    try {
+      const { error } = await db.from("campaign_disbursements").insert({
+        campaign_id: disburseCampaign.id,
+        campaign_title: disburseCampaign.title,
+        amount: amountNum,
+        disbursed_at: disburseDate,
+        note: disburseNote.trim() || null,
+      });
+      if (error) throw error;
+      toast({ title: "Penyaluran Dicatat", description: `Rp ${amountNum.toLocaleString('id-ID')} untuk "${disburseCampaign.title}".` });
+      setDisburseAmount("");
+      setDisburseNote("");
+      refreshDisbursements();
+    } catch (e: any) {
+      toast({ variant: "destructive", title: "Gagal mencatat penyaluran.", description: e.message });
+    } finally {
+      setDisburseSaving(false);
+    }
+  };
+
+  const handleDeleteDisbursement = async (id: string) => {
+    try {
+      const { error } = await db.from("campaign_disbursements").delete().eq("id", id);
+      if (error) throw error;
+      toast({ title: "Catatan Penyaluran Dihapus" });
+      refreshDisbursements();
+    } catch (e: any) {
+      toast({ variant: "destructive", title: "Gagal menghapus.", description: e.message });
+    }
+  };
+
   const copyPromoMessage = (camp: any) => {
     const totalCollected = donationStats[camp.title]?.total || 0;
     const progress = camp.goal > 0 ? (totalCollected / camp.goal) * 100 : 0;
@@ -250,8 +325,9 @@ export default function AdminCampaignsPage() {
     const active = campaigns?.filter(c => c.is_active).length || 0;
     const totalGoal = campaigns?.reduce((acc, c) => acc + (c.goal || 0), 0) || 0;
     const totalCollected = Object.values(donationStats).reduce((acc, s) => acc + s.total, 0);
-    return { total, active, totalGoal, totalCollected };
-  }, [campaigns, donationStats]);
+    const totalDisbursed = Object.values(disbursedByCampaign).reduce((acc, v) => acc + v, 0);
+    return { total, active, totalGoal, totalCollected, totalDisbursed };
+  }, [campaigns, donationStats, disbursedByCampaign]);
 
   if (isLoading) {
     return (
@@ -312,8 +388,8 @@ export default function AdminCampaignsPage() {
           <p className="text-[10px] font-bold text-emerald-700 mt-1">Dari Donatur Terverifikasi</p>
         </Card>
         <Card className="border-none shadow-sm bg-primary text-white rounded-2xl p-4">
-          <p className="text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">Penyaluran</p>
-          <p className="text-2xl font-black mt-1">Hi Berbagi</p>
+          <p className="text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">Dana Tersalurkan</p>
+          <p className="text-lg sm:text-xl xl:text-2xl font-black mt-1 break-words">Rp {stats.totalDisbursed.toLocaleString('id-ID')}</p>
           <p className="text-[10px] font-bold text-amber-200 mt-1">Transparan & Amanah</p>
         </Card>
       </div>
@@ -552,6 +628,7 @@ export default function AdminCampaignsPage() {
                   <TableHead className="text-[10px] font-black uppercase">Kategori</TableHead>
                   <TableHead className="text-[10px] font-black uppercase">Target</TableHead>
                   <TableHead className="text-[10px] font-black uppercase">Terkumpul</TableHead>
+                  <TableHead className="text-[10px] font-black uppercase">Tersalurkan</TableHead>
                   <TableHead className="text-[10px] font-black uppercase">Penerima</TableHead>
                   <TableHead className="text-[10px] font-black uppercase">Status</TableHead>
                   <TableHead className="text-[10px] font-black uppercase text-right pr-6">Aksi</TableHead>
@@ -560,7 +637,7 @@ export default function AdminCampaignsPage() {
               <TableBody>
                 {filteredCampaigns.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="text-center py-20 text-muted-foreground">
+                    <TableCell colSpan={8} className="text-center py-20 text-muted-foreground">
                       <div className="flex flex-col items-center justify-center gap-2">
                         <HeartHandshake className="w-12 h-12 text-slate-300" />
                         <p className="text-sm font-bold text-slate-600">Belum ada program kampanye yang sesuai</p>
@@ -618,6 +695,11 @@ export default function AdminCampaignsPage() {
                           </div>
                         </TableCell>
                         <TableCell>
+                          <span className="text-xs font-black text-primary">
+                            Rp {(disbursedByCampaign[camp.id] || 0).toLocaleString('id-ID')}
+                          </span>
+                        </TableCell>
+                        <TableCell>
                           <span className="text-xs font-black text-slate-800">
                             {(camp.beneficiaries_count || 0).toLocaleString('id-ID')} Orang
                           </span>
@@ -644,6 +726,13 @@ export default function AdminCampaignsPage() {
                               onClick={() => copyPromoMessage(camp)}
                             >
                               <Copy className="w-3 h-3" /> PROMOSI
+                            </Button>
+                            <Button
+                              size="sm"
+                              className="h-8 font-black text-[9px] gap-1 bg-primary text-white hover:bg-[#520d2f] rounded-lg"
+                              onClick={() => openDisburse(camp)}
+                            >
+                              <Send className="w-3 h-3" /> SALURKAN
                             </Button>
                             <Button
                               variant="ghost"
@@ -697,6 +786,55 @@ export default function AdminCampaignsPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <Dialog open={!!disburseCampaign} onOpenChange={(open) => !open && setDisburseCampaign(null)}>
+        <DialogContent className="max-w-md w-[calc(100%-2rem)] max-h-[88dvh] overflow-y-auto rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-primary font-black uppercase tracking-tight">Catat Penyaluran Dana</DialogTitle>
+            <DialogDescription className="text-xs">
+              {disburseCampaign?.title} &bull; Total tersalurkan: <strong>Rp {(disbursedByCampaign[disburseCampaign?.id] || 0).toLocaleString('id-ID')}</strong>
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Nominal (Rp) *</Label>
+              <Input type="number" value={disburseAmount} onChange={(e) => setDisburseAmount(e.target.value)} placeholder="500000" className="h-11 font-bold border-2 rounded-xl" />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Tanggal Penyaluran</Label>
+              <Input type="date" value={disburseDate} onChange={(e) => setDisburseDate(e.target.value)} className="h-11 font-bold border-2 rounded-xl" />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Keterangan</Label>
+              <Textarea value={disburseNote} onChange={(e) => setDisburseNote(e.target.value)} placeholder="Contoh: Beasiswa bulan November untuk 3 mu'allimah" className="border-2 rounded-xl text-sm" rows={2} />
+            </div>
+            {(disbursements || []).filter((d: any) => d.campaign_id === disburseCampaign?.id).length > 0 && (
+              <div className="space-y-1.5 pt-2 border-t">
+                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Riwayat Penyaluran</p>
+                {(disbursements || []).filter((d: any) => d.campaign_id === disburseCampaign?.id).map((d: any) => (
+                  <div key={d.id} className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
+                    <div className="min-w-0">
+                      <p className="text-xs font-black text-primary">Rp {Number(d.amount || 0).toLocaleString('id-ID')}</p>
+                      <p className="text-[10px] text-muted-foreground truncate">
+                        {new Date(d.disbursed_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        {d.note ? ` • ${d.note}` : ''}
+                      </p>
+                    </div>
+                    <Button variant="ghost" size="icon" className="h-7 w-7 text-rose-500 hover:bg-rose-50 shrink-0" onClick={() => handleDeleteDisbursement(d.id)}>
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <DialogFooter>
+            <Button onClick={handleSaveDisbursement} disabled={disburseSaving} className="w-full bg-primary hover:bg-[#520d2f] text-white font-black rounded-xl h-11 gap-2">
+              {disburseSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Simpan Penyaluran
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

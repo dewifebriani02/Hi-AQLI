@@ -23,6 +23,7 @@ const ALLOWED_TABLES = new Set([
   'user_badges',
   'donations',
   'campaigns',
+  'campaign_disbursements',
   'vouchers',
   'voucher_redemptions',
   'whatsapp_logs',
