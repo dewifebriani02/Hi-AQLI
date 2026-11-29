@@ -18,6 +18,10 @@ import {
   ZoomIn,
   ZoomOut,
   RotateCcw,
+  Settings2,
+  Check,
+  Search,
+  Navigation,
 } from "lucide-react";
 import {
   Tooltip,
@@ -26,6 +30,11 @@ import {
   TooltipTrigger,
   TooltipPortal,
 } from "@/components/ui/tooltip";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -88,11 +97,16 @@ function toArabicIndicDigits(num: number | string): string {
   return String(num).replace(/\d/g, (d) => digits[Number(d)] || d);
 }
 
-function getSurahNameForPage(page: number): string {
+function getSurahIdForPage(page: number): number {
   let surahId = 1;
   Object.entries(SURAH_START_PAGES).forEach(([id, start]) => {
     if (start <= page) surahId = Number(id);
   });
+  return surahId;
+}
+
+function getSurahNameForPage(page: number): string {
+  const surahId = getSurahIdForPage(page);
   return QURAN_CHAPTERS.find((c) => c.id === surahId)?.name_simple || "Al-Qur'an";
 }
 
@@ -195,13 +209,16 @@ const MUSHAF_CANVAS_WIDTH = 640;
 export function MushafPage({
   isStudent = false,
   selectedReciterId: externalReciterId = null,
+  onSelectReciter,
   onOpenReciterDialog,
 }: {
   isStudent?: boolean;
   selectedReciterId?: number | null;
+  onSelectReciter?: (reciterId: number) => void;
   onOpenReciterDialog?: () => void;
 }) {
   void isStudent;
+  void onOpenReciterDialog;
   const [page, setPage] = useState(1);
   const [juz, setJuz] = useState(1);
   const [verses, setVerses] = useState<Verse[]>([]);
@@ -213,10 +230,20 @@ export function MushafPage({
   const [showTranslation, setShowTranslation] = useState(true);
   const { fontSize } = useFontSize();
 
+  // State Popover Murottal & Pengaturan & Lompat ke Ayat
+  const [murottalPopoverOpen, setMurottalPopoverOpen] = useState(false);
+  const [settingsPopoverOpen, setSettingsPopoverOpen] = useState(false);
+  const [goToAyahPopoverOpen, setGoToAyahPopoverOpen] = useState(false);
+  const [reciterSearch, setReciterSearch] = useState("");
+
+  // State Lompat ke Surat & Ayat
+  const [targetSurahId, setTargetSurahId] = useState<number>(1);
+  const [targetAyahNum, setTargetAyahNum] = useState<number>(1);
+  const [jumpingAyah, setJumpingAyah] = useState(false);
+  const [highlightedVerseKey, setHighlightedVerseKey] = useState<string | null>(null);
+  const pendingScrollVerseRef = useRef<string | null>(null);
+
   // Skala zoom halaman Mushaf Madinah (1.0 = 100% pas lebar layar)
-  // Saat pengguna menekan tombol - / + di header atas pada mode Mushaf Madinah,
-  // yang diperbesar/diperkecil adalah HALAMAN Mushaf secara utuh, bukan hurufnya,
-  // sehingga standar 15 baris Mushaf Madinah tetap terjaga 100%.
   const [pageZoomFactor, setPageZoomFactor] = useState<number>(1);
   const prevFontSizeRef = useRef<number | null>(null);
 
@@ -247,6 +274,7 @@ export function MushafPage({
     if (savedPage >= 1 && savedPage <= 604) {
       setPage(savedPage);
       setJuz(getJuzForPage(savedPage) || 1);
+      setTargetSurahId(getSurahIdForPage(savedPage));
     }
     const savedTajwid = localStorage.getItem("aqli_tilawah_tajwid");
     if (savedTajwid !== null) {
@@ -259,6 +287,38 @@ export function MushafPage({
     const savedReciter = Number(localStorage.getItem("aqli_reciter_id"));
     if (savedReciter) setLocalReciterId(savedReciter);
   }, []);
+
+  // Sinkronkan default surat/ayat pada form "Ke Ayat" saat halaman berubah
+  useEffect(() => {
+    if (verses.length > 0) {
+      const [s, a] = verses[0].verse_key.split(":");
+      setTargetSurahId(Number(s) || 1);
+      setTargetAyahNum(Number(a) || 1);
+    } else {
+      setTargetSurahId(getSurahIdForPage(page));
+      setTargetAyahNum(1);
+    }
+  }, [verses, page]);
+
+  // Jika ada ayat target setelah berpindah halaman, sorot & scroll ke ayat tersebut
+  useEffect(() => {
+    if (!loading && verses.length > 0 && pendingScrollVerseRef.current) {
+      const targetKey = pendingScrollVerseRef.current;
+      pendingScrollVerseRef.current = null;
+      setHighlightedVerseKey(targetKey);
+
+      setTimeout(() => {
+        const el = document.querySelector(`[data-verse-key="${targetKey}"]`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 150);
+
+      setTimeout(() => {
+        setHighlightedVerseKey((cur) => (cur === targetKey ? null : cur));
+      }, 5000);
+    }
+  }, [loading, verses]);
 
   // Hubungkan tombol - / + di header global ke zoom halaman saat berada di mode Mushaf Madinah
   useEffect(() => {
@@ -391,8 +451,14 @@ export function MushafPage({
    * Pemutaran audio sinkron (langsung membuat HTMLAudioElement di dalam click handler)
    * dengan fallback otomatis agar tidak pernah gagal di mobile/desktop maupun saat halaman di-zoom.
    */
-  const playVerseAudio = (verseKey: string, continueChain = true) => {
-    if (playingKey === verseKey) {
+  const playVerseAudio = (
+    verseKey: string,
+    continueChain = true,
+    overrideReciterId?: number
+  ) => {
+    const reciterToUse = overrideReciterId ?? selectedReciterId;
+
+    if (playingKey === verseKey && overrideReciterId === undefined) {
       audioRef.current?.pause();
       setPlayingKey(null);
       setLoadingAudioKey(null);
@@ -407,7 +473,7 @@ export function MushafPage({
       audioRef.current = null;
     }
 
-    const primaryUrl = getDirectAyahAudioUrl(selectedReciterId, verseKey);
+    const primaryUrl = getDirectAyahAudioUrl(reciterToUse, verseKey);
     const fallbackUrl = getDirectAyahAudioUrl(7, verseKey);
     let triedFallback = primaryUrl === fallbackUrl;
 
@@ -427,7 +493,7 @@ export function MushafPage({
           const curList = versesRef.current;
           const currentIndex = curList.findIndex((v) => v.verse_key === verseKey);
           if (currentIndex !== -1 && currentIndex < curList.length - 1) {
-            playVerseAudio(curList[currentIndex + 1].verse_key, true);
+            playVerseAudio(curList[currentIndex + 1].verse_key, true, reciterToUse);
           }
         }
       };
@@ -461,15 +527,74 @@ export function MushafPage({
     startAudio(primaryUrl);
   };
 
-  const handleTogglePlayAll = () => {
-    if (playingKey || loadingAudioKey) {
-      audioRef.current?.pause();
-      setPlayingKey(null);
-      setLoadingAudioKey(null);
+  const handleChooseReciterAndPlay = (reciterId: number, autoStart = true) => {
+    setLocalReciterId(reciterId);
+    localStorage.setItem("aqli_reciter_id", String(reciterId));
+    onSelectReciter?.(reciterId);
+    setMurottalPopoverOpen(false);
+
+    if (autoStart && verses.length > 0) {
+      const targetKey = playingKey || verses[0].verse_key;
+      playVerseAudio(targetKey, true, reciterId);
+    }
+  };
+
+  const handleStopAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    setPlayingKey(null);
+    setLoadingAudioKey(null);
+    setMurottalPopoverOpen(false);
+  };
+
+  /**
+   * Lompat langsung ke Surat & Ayat tertentu:
+   * - Jika ayat berada di halaman saat ini, langsung sorot & scroll ke ayat tersebut.
+   * - Jika ayat berada di halaman lain, ambil page_number dari API Quran.com lalu buka halaman tersebut.
+   */
+  const handleGoToSurahAyah = async (surahIdArg?: number, ayahNumArg?: number) => {
+    const sId = surahIdArg ?? targetSurahId;
+    const aNum = ayahNumArg ?? targetAyahNum;
+    const verseKey = `${sId}:${aNum}`;
+
+    // Cek apakah ayat sudah ada di halaman yang sedang tampil
+    const existsOnCurrentPage = verses.some((v) => v.verse_key === verseKey);
+    if (existsOnCurrentPage) {
+      setGoToAyahPopoverOpen(false);
+      setHighlightedVerseKey(verseKey);
+      setTimeout(() => {
+        const el = document.querySelector(`[data-verse-key="${verseKey}"]`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 80);
+      setTimeout(() => {
+        setHighlightedVerseKey((cur) => (cur === verseKey ? null : cur));
+      }, 5000);
       return;
     }
-    if (verses.length > 0) {
-      playVerseAudio(verses[0].verse_key, true);
+
+    setJumpingAyah(true);
+    try {
+      const res = await fetch(
+        `https://api.quran.com/api/v4/verses/by_key/${verseKey}?fields=page_number`
+      );
+      if (!res.ok) throw new Error("Gagal mencari halaman ayat");
+      const data = await res.json();
+      const targetPage = Number(data?.verse?.page_number) || SURAH_START_PAGES[sId] || 1;
+
+      pendingScrollVerseRef.current = verseKey;
+      setPage(targetPage);
+      setJuz(getJuzForPage(targetPage) || 1);
+      setGoToAyahPopoverOpen(false);
+    } catch {
+      const fallbackPage = SURAH_START_PAGES[sId] || 1;
+      pendingScrollVerseRef.current = verseKey;
+      setPage(fallbackPage);
+      setJuz(getJuzForPage(fallbackPage) || 1);
+      setGoToAyahPopoverOpen(false);
+    } finally {
+      setJumpingAyah(false);
     }
   };
 
@@ -482,6 +607,21 @@ export function MushafPage({
     () => RECITERS.find((r) => r.id === selectedReciterId)?.name || "Mishary Rashid",
     [selectedReciterId]
   );
+
+  const selectedTargetSurah = useMemo(
+    () => QURAN_CHAPTERS.find((c) => c.id === targetSurahId) || QURAN_CHAPTERS[0],
+    [targetSurahId]
+  );
+
+  const filteredReciters = useMemo(() => {
+    const q = reciterSearch.trim().toLowerCase();
+    if (!q) return RECITERS;
+    return RECITERS.filter(
+      (r) =>
+        r.name.toLowerCase().includes(q) ||
+        (r.style && r.style.toLowerCase().includes(q))
+    );
+  }, [reciterSearch]);
 
   // Susunan 15 baris standar Mushaf Madinah
   const mushafLines = useMemo(() => buildMushafLines(verses, page), [verses, page]);
@@ -507,9 +647,9 @@ export function MushafPage({
 
   return (
     <div className="flex flex-col gap-3.5">
-      {/* Toolbar Tunggal Terpadu (Tanpa Duplikasi Info atau Tombol) */}
+      {/* Toolbar Tunggal Terpadu */}
       <div className="flex flex-col gap-2.5 bg-white p-2.5 sm:p-3.5 rounded-2xl border shadow-sm sm:sticky sm:top-20 z-20 backdrop-blur-md border-primary/10">
-        {/* Baris 1: Navigasi Juz & Halaman */}
+        {/* Baris 1: Navigasi Juz • Halaman & Surat • Tombol Go ke Ayat */}
         <div className="flex items-center gap-1.5 sm:gap-2 w-full flex-nowrap min-w-0">
           <select
             aria-label="Pilih Juz"
@@ -521,7 +661,7 @@ export function MushafPage({
               const pages = getPagesForJuz(j);
               if (pages.length > 0) setPage(pages[0]);
             }}
-            className="h-9 sm:h-10 rounded-xl border-2 border-primary/20 bg-white px-2 text-xs sm:text-sm font-black text-primary shrink-0 w-[84px] sm:w-auto"
+            className="h-9 sm:h-10 rounded-xl border-2 border-primary/20 bg-white px-2 text-xs sm:text-sm font-black text-primary shrink-0 w-[76px] sm:w-auto"
           >
             {Array.from({ length: 30 }, (_, i) => (
               <option key={i + 1} value={i + 1}>
@@ -545,7 +685,7 @@ export function MushafPage({
             value={page}
             disabled={loading}
             onChange={(e) => setPage(Number(e.target.value))}
-            className="h-9 sm:h-10 rounded-xl border-2 border-primary/20 bg-stone-50 px-2.5 text-xs sm:text-sm font-black text-primary flex-1 min-w-0 truncate"
+            className="h-9 sm:h-10 rounded-xl border-2 border-primary/20 bg-stone-50 px-2 text-xs sm:text-sm font-black text-primary flex-1 min-w-0 truncate"
           >
             {Array.from({ length: endPage - startPage + 1 }, (_, idx) => {
               const pNum = startPage + idx;
@@ -566,10 +706,129 @@ export function MushafPage({
           >
             <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
           </Button>
+
+          {/* Tombol Go ke Surat & Ayat di Samping Halaman & Surat */}
+          <Popover open={goToAyahPopoverOpen} onOpenChange={setGoToAyahPopoverOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={loading}
+                className="rounded-xl h-9 sm:h-10 px-2.5 sm:px-3 shrink-0 border-2 border-primary/20 bg-white text-primary hover:bg-primary/5 font-black text-xs gap-1"
+                title="Lompat ke Surat & Ayat"
+              >
+                <Navigation className="w-3.5 h-3.5 shrink-0" />
+                <span>Ayat</span>
+                <ChevronDown className="w-3 h-3 opacity-70 shrink-0" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent
+              align="end"
+              className="w-80 p-3.5 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-3"
+            >
+              <div className="space-y-0.5">
+                <h4 className="text-xs font-black uppercase tracking-wider text-primary">
+                  Menuju Surat &amp; Ayat
+                </h4>
+                <p className="text-[11px] text-muted-foreground">
+                  Pilih surat dan nomor ayat untuk langsung membuka halamannya.
+                </p>
+              </div>
+
+              {/* Ayat-ayat di Halaman Ini (Quick Jump) */}
+              {verses.length > 0 && (
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-stone-500">
+                    Ayat di Halaman {page} Ini
+                  </span>
+                  <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto pr-1">
+                    {verses.map((v) => {
+                      const [s, a] = v.verse_key.split(":");
+                      const isHigh = highlightedVerseKey === v.verse_key;
+                      return (
+                        <button
+                          key={`quick-${v.verse_key}`}
+                          type="button"
+                          onClick={() => handleGoToSurahAyah(Number(s), Number(a))}
+                          className={cn(
+                            "px-2 py-1 rounded-lg text-[11px] font-bold border transition-colors",
+                            isHigh
+                              ? "bg-primary text-white border-primary"
+                              : "bg-stone-50 text-stone-700 border-stone-200 hover:border-primary/40 hover:text-primary"
+                          )}
+                        >
+                          {v.verse_key}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Pemilih Surat & Nomor Ayat */}
+              <div className="grid grid-cols-1 gap-2 pt-1 border-t border-stone-100">
+                <div className="space-y-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-500">
+                    Pilih Surat
+                  </label>
+                  <select
+                    value={targetSurahId}
+                    onChange={(e) => {
+                      setTargetSurahId(Number(e.target.value));
+                      setTargetAyahNum(1);
+                    }}
+                    className="w-full h-9 rounded-xl border border-primary/20 bg-stone-50 px-2.5 text-xs font-bold text-stone-800"
+                  >
+                    {QURAN_CHAPTERS.map((ch) => (
+                      <option key={ch.id} value={ch.id}>
+                        {ch.id}. {ch.name_simple} ({ch.verses_count} Ayat)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-500">
+                    Pilih Ayat (1 – {selectedTargetSurah.verses_count})
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={targetAyahNum}
+                      onChange={(e) => setTargetAyahNum(Number(e.target.value))}
+                      className="flex-1 h-9 rounded-xl border border-primary/20 bg-stone-50 px-2.5 text-xs font-bold text-stone-800"
+                    >
+                      {Array.from(
+                        { length: selectedTargetSurah.verses_count },
+                        (_, i) => i + 1
+                      ).map((num) => (
+                        <option key={num} value={num}>
+                          Ayat {num}
+                        </option>
+                      ))}
+                    </select>
+
+                    <Button
+                      type="button"
+                      size="sm"
+                      disabled={jumpingAyah}
+                      onClick={() => handleGoToSurahAyah()}
+                      className="h-9 px-4 rounded-xl bg-primary text-white font-black text-xs hover:bg-primary/90 shrink-0"
+                    >
+                      {jumpingAyah ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        "Buka Ayat"
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
 
-        {/* Baris 2: Aksi Ringkas 1 Baris (Mode Mushaf/Ayat • Zoom Halaman • Murottal • Tajwid • Terjemah • Qari) */}
-        <div className="flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+        {/* Baris 2: Mode Tampilan • Zoom Halaman • Murottal (dengan Pilihan Qari) • Pengaturan */}
+        <div className="flex items-center justify-between gap-1.5 pt-0.5 flex-wrap sm:flex-nowrap">
           {/* Switcher Mode Tampilan */}
           <div className="inline-flex items-center bg-muted/60 p-0.5 rounded-xl border border-primary/15 shrink-0">
             <button
@@ -600,8 +859,8 @@ export function MushafPage({
             </button>
           </div>
 
-          {/* Tombol Kontrol Zoom Halaman, Audio, Tajwid, Terjemah & Qari */}
-          <div className="flex items-center gap-1 shrink-0">
+          {/* Kanan: Zoom Halaman + Murottal (Pilih Qari & Putar) + Pengaturan */}
+          <div className="flex items-center gap-1.5 shrink-0 ml-auto">
             {viewMode === "madinah" && (
               <div
                 className="inline-flex items-center bg-stone-50 border border-primary/20 rounded-full h-8 px-1 shrink-0"
@@ -619,7 +878,7 @@ export function MushafPage({
                   type="button"
                   onClick={() => setPageZoomFactor(1)}
                   title="Reset ukuran halaman ke 100%"
-                  className="px-1.5 text-[11px] font-black text-primary hover:underline whitespace-nowrap"
+                  className="px-1 text-[11px] font-black text-primary hover:underline whitespace-nowrap"
                 >
                   {zoomPercentage}%
                 </button>
@@ -634,83 +893,284 @@ export function MushafPage({
               </div>
             )}
 
-            <button
-              type="button"
-              disabled={loading || verses.length === 0}
-              onClick={handleTogglePlayAll}
-              className={cn(
-                "inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border transition-colors whitespace-nowrap shrink-0",
-                playingKey
-                  ? "bg-amber-600 text-white border-amber-600"
-                  : "bg-primary text-white border-primary hover:bg-primary/90"
-              )}
-            >
-              {loadingAudioKey ? (
-                <Loader2 className="w-3 h-3 animate-spin shrink-0" />
-              ) : playingKey ? (
-                <Pause className="w-3 h-3 shrink-0" />
-              ) : (
-                <Play className="w-3 h-3 shrink-0" />
-              )}
-              <span>{playingKey ? `QS ${playingKey}` : "Murottal"}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleTajwid}
-              className={cn(
-                "inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border transition-colors whitespace-nowrap shrink-0",
-                showTajwid
-                  ? "bg-emerald-700 text-white border-emerald-700"
-                  : "bg-white text-primary border-primary/25 hover:bg-primary/5"
-              )}
-            >
-              <Palette className="w-3 h-3 shrink-0" />
-              <span>Tajwid</span>
-            </button>
-
-            {viewMode === "per_ayat" && (
-              <button
-                type="button"
-                onClick={() => setShowPerKata((v) => !v)}
-                className={cn(
-                  "inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border transition-colors whitespace-nowrap shrink-0",
-                  showPerKata
-                    ? "bg-primary text-white border-primary"
-                    : "bg-white text-primary border-primary/25 hover:bg-primary/5"
-                )}
+            {/* Tombol Murottal -> Membuka Pilihan Qari & Kontrol Putar Audio */}
+            <Popover open={murottalPopoverOpen} onOpenChange={setMurottalPopoverOpen}>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  disabled={loading || verses.length === 0}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-[11px] font-black border transition-colors whitespace-nowrap shrink-0",
+                    playingKey
+                      ? "bg-amber-600 text-white border-amber-600 shadow-sm"
+                      : "bg-primary text-white border-primary hover:bg-primary/90"
+                  )}
+                >
+                  {loadingAudioKey ? (
+                    <Loader2 className="w-3 h-3 animate-spin shrink-0" />
+                  ) : playingKey ? (
+                    <Pause className="w-3 h-3 shrink-0" />
+                  ) : (
+                    <Play className="w-3 h-3 shrink-0" />
+                  )}
+                  <span>{playingKey ? `QS ${playingKey}` : "Murottal"}</span>
+                  <ChevronDown className="w-3 h-3 shrink-0 opacity-85" />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                align="end"
+                className="w-80 p-3.5 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-3"
               >
-                <Languages className="w-3 h-3 shrink-0" />
-                <span>Per Kata</span>
-              </button>
-            )}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <h4 className="text-xs font-black uppercase tracking-wider text-primary">
+                      Murottal &amp; Pilihan Qari
+                    </h4>
+                    <p className="text-[11px] text-muted-foreground truncate">
+                      Aktif: {activeReciterName}
+                    </p>
+                  </div>
+                  {playingKey || loadingAudioKey ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="destructive"
+                      onClick={handleStopAudio}
+                      className="h-8 px-3 rounded-xl text-[11px] font-black shrink-0"
+                    >
+                      <Pause className="w-3 h-3 mr-1" /> Berhenti
+                    </Button>
+                  ) : (
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => {
+                        setMurottalPopoverOpen(false);
+                        if (verses.length > 0) {
+                          playVerseAudio(verses[0].verse_key, true);
+                        }
+                      }}
+                      className="h-8 px-3 rounded-xl bg-primary text-white text-[11px] font-black shrink-0"
+                    >
+                      <Play className="w-3 h-3 mr-1" /> Putar Hal. {page}
+                    </Button>
+                  )}
+                </div>
 
-            <button
-              type="button"
-              onClick={() => setShowTranslation((v) => !v)}
-              className={cn(
-                "inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border transition-colors whitespace-nowrap shrink-0",
-                showTranslation
-                  ? "bg-primary text-white border-primary"
-                  : "bg-white text-primary border-primary/25 hover:bg-primary/5"
-              )}
-            >
-              <BookOpen className="w-3 h-3 shrink-0" />
-              <span>Terjemah</span>
-            </button>
+                {/* Pencarian Qari */}
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={reciterSearch}
+                    onChange={(e) => setReciterSearch(e.target.value)}
+                    placeholder="Cari nama Qari..."
+                    className="w-full h-8 pl-8 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
 
-            {onOpenReciterDialog && (
-              <button
-                type="button"
-                onClick={onOpenReciterDialog}
-                title={`Pilih Qari (${activeReciterName})`}
-                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border border-primary/25 bg-white text-primary hover:bg-primary/5 transition-colors whitespace-nowrap shrink-0"
+                {/* Daftar Pilihan Qari (Klik langsung memutar murottal dengan Qari tersebut) */}
+                <div className="max-h-56 overflow-y-auto space-y-1 pr-0.5">
+                  {filteredReciters.map((r) => {
+                    const isSelected = r.id === selectedReciterId;
+                    return (
+                      <button
+                        key={r.id}
+                        type="button"
+                        onClick={() => handleChooseReciterAndPlay(r.id, true)}
+                        className={cn(
+                          "w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-colors border",
+                          isSelected
+                            ? "bg-primary text-white border-primary"
+                            : "bg-stone-50/70 hover:bg-primary/5 text-stone-800 border-stone-200/70"
+                        )}
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div
+                            className={cn(
+                              "w-6 h-6 rounded-full flex items-center justify-center shrink-0",
+                              isSelected
+                                ? "bg-white text-primary"
+                                : "bg-primary/10 text-primary"
+                            )}
+                          >
+                            {isSelected ? (
+                              <Check className="w-3.5 h-3.5" />
+                            ) : (
+                              <Mic2 className="w-3.5 h-3.5" />
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold truncate">{r.name}</p>
+                            {r.style && (
+                              <p
+                                className={cn(
+                                  "text-[10px] truncate",
+                                  isSelected ? "text-white/80" : "text-muted-foreground"
+                                )}
+                              >
+                                {r.style}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <span
+                          className={cn(
+                            "text-[10px] font-black px-2 py-0.5 rounded-full shrink-0",
+                            isSelected
+                              ? "bg-white/20 text-white"
+                              : "bg-primary/10 text-primary"
+                          )}
+                        >
+                          Putar
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </PopoverContent>
+            </Popover>
+
+            {/* Tombol Pengaturan di Samping Murottal (Tajwid, Terjemahan, Per Kata, Zoom) */}
+            <Popover open={settingsPopoverOpen} onOpenChange={setSettingsPopoverOpen}>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1 px-3 h-8 rounded-full text-[11px] font-black border border-primary/25 bg-white text-primary hover:bg-primary/5 transition-colors whitespace-nowrap shrink-0"
+                  title="Pengaturan Tampilan Mushaf"
+                >
+                  <Settings2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Pengaturan</span>
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                align="end"
+                className="w-72 p-3.5 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-2.5"
               >
-                <Mic2 className="w-3 h-3 shrink-0" />
-                <span>Qari</span>
-                <ChevronDown className="w-3 h-3 shrink-0 opacity-70" />
-              </button>
-            )}
+                <div className="space-y-0.5 pb-1 border-b border-stone-100">
+                  <h4 className="text-xs font-black uppercase tracking-wider text-primary">
+                    Pengaturan Mushaf
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground">
+                    Sesuaikan tajwid warna, terjemahan, dan tampilan ayat.
+                  </p>
+                </div>
+
+                {/* Toggle Tajwid Warna */}
+                <button
+                  type="button"
+                  onClick={toggleTajwid}
+                  className="w-full flex items-center justify-between gap-2 p-2.5 rounded-xl border border-stone-200/80 hover:bg-stone-50 transition-colors text-left"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      className={cn(
+                        "w-7 h-7 rounded-lg flex items-center justify-center",
+                        showTajwid
+                          ? "bg-emerald-700 text-white"
+                          : "bg-stone-100 text-stone-600"
+                      )}
+                    >
+                      <Palette className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-stone-800">Tajwid Warna</p>
+                      <p className="text-[10px] text-muted-foreground">
+                        Warna hukum bacaan tajwid
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    className={cn(
+                      "px-2 py-0.5 rounded-full text-[10px] font-black",
+                      showTajwid
+                        ? "bg-emerald-100 text-emerald-800"
+                        : "bg-stone-100 text-stone-500"
+                    )}
+                  >
+                    {showTajwid ? "Aktif" : "Nonaktif"}
+                  </span>
+                </button>
+
+                {/* Toggle Terjemahan Ayat */}
+                <button
+                  type="button"
+                  onClick={() => setShowTranslation((v) => !v)}
+                  className="w-full flex items-center justify-between gap-2 p-2.5 rounded-xl border border-stone-200/80 hover:bg-stone-50 transition-colors text-left"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      className={cn(
+                        "w-7 h-7 rounded-lg flex items-center justify-center",
+                        showTranslation
+                          ? "bg-primary text-white"
+                          : "bg-stone-100 text-stone-600"
+                      )}
+                    >
+                      <BookOpen className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-stone-800">Terjemahan Ayat</p>
+                      <p className="text-[10px] text-muted-foreground">
+                        Tampilkan arti bahasa Indonesia
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    className={cn(
+                      "px-2 py-0.5 rounded-full text-[10px] font-black",
+                      showTranslation
+                        ? "bg-primary/10 text-primary"
+                        : "bg-stone-100 text-stone-500"
+                    )}
+                  >
+                    {showTranslation ? "Aktif" : "Nonaktif"}
+                  </span>
+                </button>
+
+                {/* Toggle Arti Per Kata */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !showPerKata;
+                    setShowPerKata(next);
+                    if (next && viewMode === "madinah") {
+                      handleViewModeChange("per_ayat");
+                    }
+                  }}
+                  className="w-full flex items-center justify-between gap-2 p-2.5 rounded-xl border border-stone-200/80 hover:bg-stone-50 transition-colors text-left"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      className={cn(
+                        "w-7 h-7 rounded-lg flex items-center justify-center",
+                        showPerKata
+                          ? "bg-primary text-white"
+                          : "bg-stone-100 text-stone-600"
+                      )}
+                    >
+                      <Languages className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-stone-800">Arti Per Kata</p>
+                      <p className="text-[10px] text-muted-foreground">
+                        Terjemah di bawah tiap kata (Mode Per Ayat)
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    className={cn(
+                      "px-2 py-0.5 rounded-full text-[10px] font-black",
+                      showPerKata
+                        ? "bg-primary/10 text-primary"
+                        : "bg-stone-100 text-stone-500"
+                    )}
+                  >
+                    {showPerKata ? "Aktif" : "Nonaktif"}
+                  </span>
+                </button>
+              </PopoverContent>
+            </Popover>
           </div>
         </div>
       </div>
@@ -837,12 +1297,15 @@ export function MushafPage({
                             {item.tokens.map((tok, idx) => {
                               if (tok.kind === "end") {
                                 const isCurVerse = playingKey === tok.verseKey;
+                                const isTargetVerse =
+                                  highlightedVerseKey === tok.verseKey;
                                 const isLoadingCurVerse =
                                   loadingAudioKey === tok.verseKey;
                                 return (
                                   <button
                                     key={`end-${ln}-${idx}`}
                                     type="button"
+                                    data-verse-key={tok.verseKey}
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       playVerseAudio(tok.verseKey, true);
@@ -854,7 +1317,7 @@ export function MushafPage({
                                     }
                                     className={cn(
                                       "inline-flex items-center justify-center w-[24px] h-[24px] rounded-full border-2 text-[11px] font-arabic font-bold shrink-0 transition-all select-none cursor-pointer relative z-10",
-                                      isCurVerse
+                                      isCurVerse || isTargetVerse
                                         ? "bg-primary text-white border-primary shadow-sm scale-110"
                                         : "bg-[#FFF8E1] text-[#800000] border-[#C59B27]/85 hover:bg-[#800000] hover:text-white hover:border-[#800000]"
                                     )}
@@ -872,6 +1335,8 @@ export function MushafPage({
 
                               const wid = `madinah-p${page}-l${ln}-${tok.verseKey}-${tok.wordIndex}`;
                               const isCurVerse = playingKey === tok.verseKey;
+                              const isTargetVerse =
+                                highlightedVerseKey === tok.verseKey;
 
                               return (
                                 <Tooltip
@@ -882,6 +1347,9 @@ export function MushafPage({
                                   <TooltipTrigger asChild>
                                     <span
                                       tabIndex={0}
+                                      data-verse-key={
+                                        tok.wordIndex === 0 ? tok.verseKey : undefined
+                                      }
                                       onMouseEnter={() => showWord(wid)}
                                       onMouseLeave={() => hideWordLater(wid)}
                                       onFocus={() => showWord(wid)}
@@ -898,8 +1366,8 @@ export function MushafPage({
                                       }}
                                       className={cn(
                                         "font-arabic text-stone-950 cursor-help rounded px-0.5 outline-none transition-colors select-none whitespace-nowrap",
-                                        isCurVerse
-                                          ? "bg-amber-200/75 text-stone-950"
+                                        isCurVerse || isTargetVerse
+                                          ? "bg-amber-200/80 text-stone-950"
                                           : "hover:bg-[#D4AF37]/25",
                                         pinnedWord === wid &&
                                           "bg-[#D4AF37]/35 ring-1 ring-primary/40"
@@ -949,6 +1417,7 @@ export function MushafPage({
                   <div className="grid gap-2">
                     {verses.map((v) => {
                       const isCur = playingKey === v.verse_key;
+                      const isTarget = highlightedVerseKey === v.verse_key;
                       const transText =
                         v.translations?.[0]?.text?.replace(/<[^>]*>?/gm, "") || "";
                       return (
@@ -957,7 +1426,7 @@ export function MushafPage({
                           onClick={() => playVerseAudio(v.verse_key, true)}
                           className={cn(
                             "rounded-xl border px-3.5 py-2.5 transition-colors cursor-pointer",
-                            isCur
+                            isCur || isTarget
                               ? "bg-amber-50 border-amber-400"
                               : "bg-[#FAF7F5]/70 border-stone-200/80 hover:bg-stone-100/70"
                           )}
@@ -989,6 +1458,7 @@ export function MushafPage({
             <CardContent className="p-3.5 sm:p-5 space-y-3">
               {verses.map((v) => {
                 const isCur = v.verse_key === playingKey;
+                const isTarget = v.verse_key === highlightedVerseKey;
                 const isLoadingCur = v.verse_key === loadingAudioKey;
                 const ayahNo = v.verse_key.split(":")[1];
                 const transText =
@@ -996,9 +1466,10 @@ export function MushafPage({
                 return (
                   <div
                     key={v.verse_key}
+                    data-verse-key={v.verse_key}
                     className={cn(
                       "rounded-2xl border p-3.5 sm:p-4 transition-colors space-y-2.5",
-                      isCur
+                      isCur || isTarget
                         ? "bg-amber-50/90 border-amber-400 shadow-sm"
                         : "bg-[#FAF7F5]/60 border-stone-200/80"
                     )}
