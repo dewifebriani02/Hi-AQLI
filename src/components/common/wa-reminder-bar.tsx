@@ -1,0 +1,238 @@
+'use client';
+
+import React, { useState, useEffect, useCallback } from 'react';
+import { Bell, BellOff, Loader2, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
+import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+
+export type ProgramReminderKey =
+  | 'global'
+  | 'mufradat'
+  | 'tikrar'
+  | 'mutabaah'
+  | 'muhasabah'
+  | 'sehat'
+  | 'tilawah'
+  | 'ngaji';
+
+interface WaReminderBarProps {
+  program: ProgramReminderKey;
+  programLabel: string;
+  description?: string;
+  compact?: boolean;
+  className?: string;
+  /** Optional controlled state callback when toggled */
+  onToggleChange?: (enabled: boolean) => void;
+}
+
+export function WaReminderBar({
+  program,
+  programLabel,
+  description,
+  compact = false,
+  className,
+  onToggleChange,
+}: WaReminderBarProps) {
+  const { toast } = useToast();
+  const [enabled, setEnabled] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [saving, setSaving] = useState<boolean>(false);
+  const [hasWhatsapp, setHasWhatsapp] = useState<boolean>(true);
+
+  const fetchStatus = useCallback(async () => {
+    try {
+      const res = await fetch('/api/reminders', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data?.wa_reminders) {
+        const isGlobalOn = data.wa_reminders.global !== false;
+        const isProgramOn = data.wa_reminders[program] !== false;
+        const active = program === 'global' ? isGlobalOn : isGlobalOn && isProgramOn;
+        setEnabled(active);
+      }
+      if (typeof data?.has_whatsapp === 'boolean') {
+        setHasWhatsapp(data.has_whatsapp);
+      }
+    } catch {
+      // ignore
+    } finally {
+      setLoading(false);
+    }
+  }, [program]);
+
+  useEffect(() => {
+    fetchStatus();
+  }, [fetchStatus]);
+
+  const handleToggle = async (nextVal: boolean) => {
+    const prev = enabled;
+    setEnabled(nextVal);
+    setSaving(true);
+    try {
+      const res = await fetch('/api/reminders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'toggle_reminder',
+          program,
+          enabled: nextVal,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Gagal memperbarui pengingat WhatsApp');
+      }
+
+      onToggleChange?.(nextVal);
+      toast({
+        title: nextVal
+          ? `Pengingat WA ${programLabel} Diaktifkan`
+          : `Pengingat WA ${programLabel} Dinonaktifkan`,
+        description: nextVal
+          ? `Anda akan menerima notifikasi & pengingat ${programLabel} melalui WhatsApp.`
+          : `Pengingat WhatsApp untuk ${programLabel} telah dimatikan. Anda dapat mengaktifkannya kembali kapan saja.`,
+      });
+    } catch (err: any) {
+      setEnabled(prev);
+      toast({
+        variant: 'destructive',
+        title: 'Gagal Memperbarui Pengingat',
+        description: err.message,
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (compact) {
+    return (
+      <div
+        className={cn(
+          'flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 transition-all',
+          enabled
+            ? 'border-emerald-200/80 bg-emerald-50/70 text-emerald-950'
+            : 'border-slate-200 bg-slate-50/80 text-slate-600',
+          className
+        )}
+      >
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div
+            className={cn(
+              'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors',
+              enabled ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'
+            )}
+          >
+            {enabled ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-xs font-black tracking-tight">
+                Pengingat WhatsApp {programLabel}
+              </span>
+              <Badge
+                variant="outline"
+                className={cn(
+                  'h-4 px-1.5 text-[9px] font-black uppercase tracking-wider border-none',
+                  enabled ? 'bg-emerald-600/15 text-emerald-700' : 'bg-slate-200 text-slate-600'
+                )}
+              >
+                {enabled ? 'Aktif' : 'Nonaktif'}
+              </Badge>
+            </div>
+            <p className="text-[11px] font-medium opacity-75 truncate">
+              {description ||
+                (enabled
+                  ? 'Notifikasi pengingat jadwal & target dikirim ke WhatsApp Anda'
+                  : 'Pengingat WhatsApp dimatikan untuk program ini')}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {(loading || saving) && <Loader2 className="h-3.5 w-3.5 animate-spin opacity-60" />}
+          <Switch
+            checked={enabled}
+            disabled={loading || saving}
+            onCheckedChange={handleToggle}
+            aria-label={`Toggle pengingat WhatsApp ${programLabel}`}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        'rounded-2xl border p-4 transition-all shadow-sm',
+        enabled
+          ? 'border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-emerald-50/40'
+          : 'border-slate-200 bg-slate-50/70',
+        className
+      )}
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <div
+            className={cn(
+              'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm transition-colors',
+              enabled ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'
+            )}
+          >
+            {enabled ? <MessageSquare className="h-5 w-5" /> : <BellOff className="h-5 w-5" />}
+          </div>
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h4 className="text-sm font-black text-slate-900">
+                Notifikasi & Pengingat WhatsApp ({programLabel})
+              </h4>
+              <Badge
+                className={cn(
+                  'text-[10px] font-black uppercase tracking-wider border-none px-2 py-0.5',
+                  enabled
+                    ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-100'
+                    : 'bg-slate-200 text-slate-600 hover:bg-slate-200'
+                )}
+              >
+                {enabled ? (
+                  <span className="flex items-center gap-1">
+                    <CheckCircle2 className="h-3 w-3 text-emerald-600" /> Aktif
+                  </span>
+                ) : (
+                  'Dinonaktifkan'
+                )}
+              </Badge>
+            </div>
+            <p className="text-xs text-slate-600 font-medium leading-relaxed">
+              {description ||
+                (enabled
+                  ? `Pengingat otomatis ${programLabel} akan dikirimkan ke nomor WhatsApp Anda. Anda dapat menonaktifkannya kapan saja.`
+                  : `Pengingat WhatsApp untuk ${programLabel} sedang dinonaktifkan. Geser tombol di samping untuk mengaktifkan kembali.`)}
+            </p>
+            {!hasWhatsapp && (
+              <p className="text-[11px] font-bold text-amber-700 pt-1">
+                ⚠️ Nomor WhatsApp belum tercatat di Profil Anda. Lengkapi nomor WA di menu Profil agar notifikasi terkirim.
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60">
+          <span className="text-xs font-bold text-slate-600 sm:hidden">
+            {enabled ? 'Pengingat Aktif' : 'Pengingat Nonaktif'}
+          </span>
+          <div className="flex items-center gap-2">
+            {(loading || saving) && <Loader2 className="h-4 w-4 animate-spin text-slate-400" />}
+            <Switch
+              checked={enabled}
+              disabled={loading || saving}
+              onCheckedChange={handleToggle}
+              aria-label={`Toggle pengingat WhatsApp ${programLabel}`}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

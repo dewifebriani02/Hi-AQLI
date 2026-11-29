@@ -59,7 +59,7 @@ export async function buildMufradatScheduleSummary(userId: string) {
       [userId]
     ),
     pool.query(
-      `SELECT id, mufradat_group_id, mufradat_status, metadata
+      `SELECT id, mufradat_group_id, mufradat_status, wa_opt_out, metadata
        FROM public.users
        WHERE id = $1
        LIMIT 1`,
@@ -81,6 +81,11 @@ export async function buildMufradatScheduleSummary(userId: string) {
 
   const userRow = userRes.rows[0] || {};
   const rawTarget = targetRes.rows[0] || null;
+  const userMeta = userRow.metadata || {};
+  const waReminderEnabled =
+    !userRow.wa_opt_out &&
+    userMeta.wa_reminders?.global !== false &&
+    userMeta.wa_reminders?.mufradat !== false;
 
   // Determine passed pages (score >= 80% on mufradat_page_{pageId})
   const passedPagesSet = new Set<number>();
@@ -212,6 +217,7 @@ export async function buildMufradatScheduleSummary(userId: string) {
     practicedPages: Array.from(practicedPagesSet),
     groups: groupsRes.rows,
     userGroupId: userRow.mufradat_group_id || null,
+    waReminderEnabled,
   };
 }
 
@@ -266,11 +272,18 @@ export async function POST(req: NextRequest) {
 
     // Auto-assign to a mufradat group if user doesn't have one yet
     const existingUser = await client.query(
-      `SELECT id, full_name, username, salutation, whatsapp, phone, mufradat_group_id, wa_blocked_at, wa_opt_out
+      `SELECT id, full_name, username, salutation, whatsapp, phone, mufradat_group_id, wa_blocked_at, wa_opt_out, metadata
        FROM public.users WHERE id = $1 LIMIT 1`,
       [ctx.userId]
     );
     const userInfo = existingUser.rows[0] || {};
+    const existingMeta = typeof userInfo.metadata === 'object' && userInfo.metadata !== null ? userInfo.metadata : {};
+    const existingWaReminders = existingMeta.wa_reminders || {};
+
+    const waReminderEnabled =
+      typeof body.wa_reminder_enabled === 'boolean'
+        ? body.wa_reminder_enabled
+        : existingWaReminders.mufradat !== false;
 
     if (!groupId) {
       groupId = userInfo.mufradat_group_id || null;
@@ -296,11 +309,18 @@ export async function POST(req: NextRequest) {
       [ctx.userId, groupId, juz, startPage, endPage, startDate, pagesPerWeek, activeDaysPerWeek]
     );
 
+    const nextWaReminders = {
+      ...existingWaReminders,
+      mufradat: waReminderEnabled,
+      ...(waReminderEnabled ? { global: true } : {}),
+    };
+
     // Update user record metadata and mufradat_status
     await client.query(
       `UPDATE public.users
        SET mufradat_status = 'active',
            mufradat_group_id = COALESCE($1, mufradat_group_id),
+           wa_opt_out = CASE WHEN $4::boolean = true THEN false ELSE COALESCE(wa_opt_out, false) END,
            metadata = COALESCE(metadata, '{}'::jsonb) || $2::jsonb,
            updated_at = now()
        WHERE id = $3`,
@@ -315,8 +335,10 @@ export async function POST(req: NextRequest) {
             pages_per_week: pagesPerWeek,
             active_days_per_week: activeDaysPerWeek,
           },
+          wa_reminders: nextWaReminders,
         }),
         ctx.userId,
+        waReminderEnabled,
       ]
     );
 
@@ -324,12 +346,12 @@ export async function POST(req: NextRequest) {
 
     const summary = await buildMufradatScheduleSummary(ctx.userId);
 
-    // Kirim notifikasi WhatsApp otomatis saat peserta menyimpan Target & Jadwal Hi Mufradat
+    // Kirim notifikasi WhatsApp otomatis saat peserta menyimpan Target & Jadwal Hi Mufradat (bila pengingat aktif)
     let whatsappSent = false;
     try {
       const rawPhone = userInfo.whatsapp || userInfo.phone || '';
       const phone = normalizePhoneNumber(rawPhone);
-      if (phone && !userInfo.wa_blocked_at && !userInfo.wa_opt_out) {
+      if (phone && !userInfo.wa_blocked_at && waReminderEnabled) {
         const salutation = userInfo.salutation?.trim() || TIKRAR_WA_SALUTATION;
         const displayName = userInfo.full_name || userInfo.username || 'Thalibah';
         const callName = `${salutation} ${String(displayName).trim().split(/\s+/)[0]}`;

@@ -10,6 +10,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useUser, useDoc, useCollection } from "@/db";
 import { isProgramFree } from "@/lib/program-settings";
+import { WaReminderBar } from "@/components/common/wa-reminder-bar";
 
 // Special ID for Tikrar Premium logic
 const TIKRAR_ID = 'tikrar-j30-b1';
@@ -167,6 +168,16 @@ export default function NgajiPage() {
           Pilih program sesuai level {salutation}. Seluruh kelas Hi Ngaji gratis 100% dan langsung aktif setelah mendaftar.
         </p>
       </div>
+
+      {user && (
+        <div className="px-1">
+          <WaReminderBar
+            program="ngaji"
+            title="Pengingat Kelas & Materi Hi Ngaji via WhatsApp"
+            description="Kirim pengingat jadwal kelas, materi baru & ujian Hi Ngaji ke WhatsApp Ukhti (bisa dinonaktifkan kapan saja)"
+          />
+        </div>
+      )}
 
       {/* Asisten Tilawah AI - TERKUNCI (Masih Pengembangan) - DI ATAS CARI PROGRAM */}
       <div className="px-1">

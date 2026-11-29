@@ -9,6 +9,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { Switch } from "@/components/ui/switch";
+import { Input } from "@/components/ui/input";
 import {
   Sparkles, 
   CheckCircle2, 
@@ -36,6 +38,11 @@ import {
   TrendingUp,
   Target as TargetIcon,
   Calendar,
+  Bell,
+  BellOff,
+  Send,
+  Loader2,
+  Check,
 } from 'lucide-react';
 import {
   Tabs,
@@ -44,22 +51,104 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs";
 import Link from "next/link";
-import {useUser, db } from "@/db";
+import { useUser, db } from "@/db";
 import { useDoc, useCollection } from "@/db";
 import React, { useMemo, useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { getRandomQuote } from "@/lib/mutabaah-quotes";
 import { useToast } from "@/hooks/use-toast";
+import { WaReminderBar } from "@/components/common/wa-reminder-bar";
+
+interface MutabaahTargetConfig {
+  preset_id: string;
+  preset_label: string;
+  daily_target_count: number;
+  active_days_per_week: number;
+  focus_categories: string[];
+  morning_reminder_time: string;
+  evening_reminder_time: string;
+  commitment_note: string;
+  updated_at?: string;
+}
+
+const MUTABAAH_PRESETS = [
+  {
+    id: 'pemula',
+    label: 'Pemula Istiqomah',
+    subtitle: 'Fokus Shalat 5 Waktu, Dzikir Pagi-Petang & Tilawah Harian',
+    dailyCount: 12,
+    daysPerWeek: 5,
+    badge: '~43% Amalan',
+    focusCategories: ['Subuh', 'Zhuhur & Ashar', 'Maghrib & Isya', 'Umum'],
+  },
+  {
+    id: 'istiqomah',
+    label: 'Menengah Sunnah',
+    subtitle: 'Shalat Fardhu + Rawatib, Dhuha, Dzikir & Adab Sebelum Tidur',
+    dailyCount: 18,
+    daysPerWeek: 6,
+    badge: '~65% Amalan (Direkomendasikan)',
+    focusCategories: ['Subuh', 'Pagi & Dhuha', 'Zhuhur & Ashar', 'Maghrib & Isya', 'Sebelum Tidur', 'Umum'],
+  },
+  {
+    id: 'kamilah',
+    label: 'Kamilah Yaumiyah',
+    subtitle: 'Komitmen Penuh Qiyamul Lail/Tahajjud hingga Seluruh Sunnah Harian',
+    dailyCount: 25,
+    daysPerWeek: 7,
+    badge: '~90%+ Amalan',
+    focusCategories: [
+      'Malam & Bangun',
+      'Subuh',
+      'Pagi & Dhuha',
+      'Zhuhur & Ashar',
+      'Maghrib & Isya',
+      'Sebelum Tidur',
+      'Umum',
+    ],
+  },
+];
+
+const ALL_MUTABAAH_CATEGORIES = [
+  'Malam & Bangun',
+  'Subuh',
+  'Pagi & Dhuha',
+  'Zhuhur & Ashar',
+  'Maghrib & Isya',
+  'Sebelum Tidur',
+  'Umum',
+];
 
 export default function MutabaahPage() {
   const { user } = useUser();
   const router = useRouter();
   const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState<string>('evaluasi');
   const [quote, setQuote] = useState(() => getRandomQuote());
-  const [localLogs, setLocalLogs] = useState<any[]>([]); // For guest persistence
+  const [localLogs, setLocalLogs] = useState<any[]>([]);
   const [optimisticLogs, setOptimisticLogs] = useState<Record<string, boolean>>({});
   const [hijriData, setHijriData] = useState<any>(null);
+
+  // Target & Reminder States
+  const [presetId, setPresetId] = useState<string>('istiqomah');
+  const [dailyTargetCount, setDailyTargetCount] = useState<number>(18);
+  const [activeDaysPerWeek, setActiveDaysPerWeek] = useState<number>(6);
+  const [focusCategories, setFocusCategories] = useState<string[]>([
+    'Subuh',
+    'Pagi & Dhuha',
+    'Zhuhur & Ashar',
+    'Maghrib & Isya',
+    'Sebelum Tidur',
+    'Umum',
+  ]);
+  const [morningReminderTime, setMorningReminderTime] = useState<string>('05:30');
+  const [eveningReminderTime, setEveningReminderTime] = useState<string>('20:30');
+  const [commitmentNote, setCommitmentNote] = useState<string>('');
+  const [waReminderEnabled, setWaReminderEnabled] = useState<boolean>(true);
+  const [savedTarget, setSavedTarget] = useState<MutabaahTargetConfig | null>(null);
+  const [savingTarget, setSavingTarget] = useState<boolean>(false);
+  const [sendingTestWa, setSendingTestWa] = useState<boolean>(false);
 
   useEffect(() => {
     const fetchHijri = async () => {
@@ -77,6 +166,168 @@ export default function MutabaahPage() {
     };
     fetchHijri();
   }, []);
+
+  // Load saved target & WA reminder preference
+  useEffect(() => {
+    if (!user) {
+      const localTargetRaw = localStorage.getItem('mutabaah_guest_target');
+      if (localTargetRaw) {
+        try {
+          const parsed = JSON.parse(localTargetRaw);
+          setSavedTarget(parsed);
+          setPresetId(parsed.preset_id || 'istiqomah');
+          setDailyTargetCount(Number(parsed.daily_target_count) || 18);
+          setActiveDaysPerWeek(Number(parsed.active_days_per_week) || 6);
+          if (Array.isArray(parsed.focus_categories)) setFocusCategories(parsed.focus_categories);
+          if (parsed.morning_reminder_time) setMorningReminderTime(parsed.morning_reminder_time);
+          if (parsed.evening_reminder_time) setEveningReminderTime(parsed.evening_reminder_time);
+          if (parsed.commitment_note) setCommitmentNote(parsed.commitment_note);
+        } catch {}
+      }
+      return;
+    }
+
+    fetch('/api/reminders', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (data.wa_reminders) {
+          const active =
+            data.wa_reminders.global !== false && data.wa_reminders.mutabaah !== false;
+          setWaReminderEnabled(active);
+        }
+        if (data.mutabaah_target) {
+          const t = data.mutabaah_target as MutabaahTargetConfig;
+          setSavedTarget(t);
+          setPresetId(t.preset_id || 'istiqomah');
+          setDailyTargetCount(Number(t.daily_target_count) || 18);
+          setActiveDaysPerWeek(Number(t.active_days_per_week) || 6);
+          if (Array.isArray(t.focus_categories) && t.focus_categories.length > 0) {
+            setFocusCategories(t.focus_categories);
+          }
+          if (t.morning_reminder_time) setMorningReminderTime(t.morning_reminder_time);
+          if (t.evening_reminder_time) setEveningReminderTime(t.evening_reminder_time);
+          if (t.commitment_note) setCommitmentNote(t.commitment_note);
+        }
+      })
+      .catch(() => {});
+  }, [user]);
+
+  const handleSelectPreset = (preset: (typeof MUTABAAH_PRESETS)[number]) => {
+    setPresetId(preset.id);
+    setDailyTargetCount(preset.dailyCount);
+    setActiveDaysPerWeek(preset.daysPerWeek);
+    setFocusCategories(preset.focusCategories);
+  };
+
+  const toggleFocusCategory = (cat: string) => {
+    setFocusCategories((prev) =>
+      prev.includes(cat)
+        ? prev.length > 1
+          ? prev.filter((c) => c !== cat)
+          : prev
+        : [...prev, cat]
+    );
+  };
+
+  const handleSaveMutabaahTarget = async () => {
+    const selectedPreset =
+      MUTABAAH_PRESETS.find((p) => p.id === presetId) || MUTABAAH_PRESETS[1];
+    const payloadTarget: MutabaahTargetConfig = {
+      preset_id: presetId,
+      preset_label: selectedPreset.label,
+      daily_target_count: dailyTargetCount,
+      active_days_per_week: activeDaysPerWeek,
+      focus_categories: focusCategories,
+      morning_reminder_time: morningReminderTime,
+      evening_reminder_time: eveningReminderTime,
+      commitment_note: commitmentNote,
+      updated_at: new Date().toISOString(),
+    };
+
+    if (!user) {
+      localStorage.setItem('mutabaah_guest_target', JSON.stringify(payloadTarget));
+      setSavedTarget(payloadTarget);
+      toast({
+        title: 'Target Mutaba\'ah Tersimpan (Mode Tamu)',
+        description: 'Silakan masuk akun agar pengingat otomatis terkirim ke WhatsApp Anda.',
+      });
+      return;
+    }
+
+    setSavingTarget(true);
+    try {
+      const res = await fetch('/api/reminders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'save_mutabaah_target',
+          target: payloadTarget,
+          wa_reminder_enabled: waReminderEnabled,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Gagal menyimpan target Mutaba\'ah');
+      }
+
+      setSavedTarget(data.mutabaah_target || payloadTarget);
+      toast({
+        title: 'Target & Pengingat Mutaba\'ah Disimpan!',
+        description: data.wa_sent
+          ? 'Konfirmasi target amalan yaumiyah telah dikirimkan ke WhatsApp Anda.'
+          : waReminderEnabled
+            ? 'Target harian berhasil diperbarui.'
+            : 'Target harian disimpan (Pengingat WhatsApp dalam keadaan nonaktif).',
+      });
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Gagal Menyimpan Target',
+        description: err.message,
+      });
+    } finally {
+      setSavingTarget(false);
+    }
+  };
+
+  const handleSendTestReminder = async () => {
+    if (!user) {
+      toast({
+        variant: 'destructive',
+        title: 'Silakan Masuk Akun',
+        description: 'Masuk akun terlebih dahulu untuk mengirim pengingat ke WhatsApp.',
+      });
+      return;
+    }
+    setSendingTestWa(true);
+    try {
+      const res = await fetch('/api/reminders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'send_test_reminder',
+          program: 'mutabaah',
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Gagal mengirim pengingat WhatsApp');
+      }
+      toast({
+        title: 'Pengingat WhatsApp Terkirim!',
+        description: 'Silakan periksa pesan masuk di WhatsApp Anda.',
+      });
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Gagal Mengirim Pengingat WA',
+        description: err.message,
+      });
+    } finally {
+      setSendingTestWa(false);
+    }
+  };
 
   const baseActivities = useMemo(() => [
     { id: 'bangun', label: 'Doa Bangun Tidur', category: 'Malam & Bangun', dalil: 'HR. Bukhari: Mengidupkan hati setelah mati', icon: 'Sun' },
@@ -178,13 +429,8 @@ export default function MutabaahPage() {
   }, [quizAttempts]);
 
   const todayLogs = useMemo(() => {
-    // Combine real logs with optimistic changes
     const fetched = mutabaahLogs?.filter((l: any) => l.date === todayStr) || [];
-    
-    // Create a working set of logs
     const result = [...fetched];
-    
-    // Apply optimistic overrides
     Object.entries(optimisticLogs).forEach(([activityId, completed]) => {
       const idx = result.findIndex(l => l.activity_id === activityId);
       if (idx !== -1) {
@@ -197,7 +443,6 @@ export default function MutabaahPage() {
     return result;
   }, [mutabaahLogs, todayStr, optimisticLogs]);
 
-  // Load legacy/guest logs from local storage for monitoring
   const [guestHistoricalLogs, setGuestHistoricalLogs] = useState<any[]>([]);
 
   useEffect(() => {
@@ -220,13 +465,8 @@ export default function MutabaahPage() {
     });
   };
 
-  const saveGoals = async () => {
-    // Legacy - removed
-  };
-
   const toggleMutabaah = async (activityId: string) => {
     if (!user) {
-      // Guest local persistence
       const existing = localLogs.find((l: any) => l.activity_id === activityId);
       const completed = !existing?.completed;
       const newLogs = existing 
@@ -245,7 +485,6 @@ export default function MutabaahPage() {
     const existing = todayLogs?.find((l: any) => l.activity_id === activityId);
     const completed = !existing?.completed;
 
-    // Optimistic Update
     setOptimisticLogs(prev => ({ ...prev, [activityId]: completed }));
 
     const { error } = await db
@@ -258,13 +497,11 @@ export default function MutabaahPage() {
       }, { onConflict: 'user_id,activity_id,date' });
 
     if (error) {
-      // Rollback optimistic update
       setOptimisticLogs(prev => {
         const next = { ...prev };
         delete next[activityId];
         return next;
       });
-      console.error("DEBUG [Mutabaah]: Save failed", error);
       toast({
         title: "Gagal Menyimpan",
         description: `Error: ${error.message}. Mohon hubungi admin.`,
@@ -273,25 +510,17 @@ export default function MutabaahPage() {
       return;
     }
 
-    // After successful sync, we can optionally clear the optimistic state 
-    // when the real-time update arrives, but for now we'll keep it to ensure snappiness.
-    // Explicitly reload to sync faster
     reloadMutabaah();
 
-    // reloadMutabaah(); // Optimization: Removed redundant reload; handled by useCollection real-time sync
-    // Update points if completed
     if (completed) {
       const currentPoints = userData?.points || 0;
-      const { error: pointError } = await db.from("users").update({ points: currentPoints + 5 }).eq('id', user.id);
-      if (pointError) console.error("DEBUG [Mutabaah]: Points update failed", pointError);
-      // reloadUser(); // Optimization: Removed redundant reload; handled by useDoc real-time sync
+      await db.from("users").update({ points: currentPoints + 5 }).eq('id', user.id);
     }
   };
 
   const activeActivities = useMemo(() => {
     const activities = [...baseActivities];
     
-    // 1. Add Doa Sahur after Tahajjud
     const tahajjudIdx = activities.findIndex(a => a.id === 'tahajjud');
     if (tahajjudIdx !== -1) {
       activities.splice(tahajjudIdx + 1, 0, { 
@@ -303,7 +532,6 @@ export default function MutabaahPage() {
       });
     }
 
-    // 2. Add Monday/Thursday Fasting
     const day = new Date().getDay();
     if (day === 1 || day === 4) {
       activities.push({ 
@@ -315,10 +543,8 @@ export default function MutabaahPage() {
       });
     }
 
-    // 3. Hijri-based activities
     if (hijriData) {
       const hDay = parseInt(hijriData.day);
-      // Ayyamul Bidh (13, 14, 15)
       if ([13, 14, 15].includes(hDay)) {
         activities.push({ 
           id: 'ayyamul_bidh', 
@@ -328,7 +554,6 @@ export default function MutabaahPage() {
           icon: 'Star' 
         });
       }
-      // Sunnah Bekam (17, 19, 21)
       if ([17, 19, 21].includes(hDay)) {
         activities.push({ 
           id: 'sunnah_bekam', 
@@ -346,8 +571,6 @@ export default function MutabaahPage() {
   const progressCount = useMemo(() => {
     const logs = user ? todayLogs : localLogs;
     if (!logs) return 0;
-    
-    // Fix 143% bug: Count unique completed activity IDs ONLY if they are currently active
     const activeIds = new Set(activeActivities.map(a => a.id));
     const uniqueCompleted = new Set(
       logs
@@ -359,8 +582,7 @@ export default function MutabaahPage() {
 
   const currentWeek = useMemo(() => {
     const today = new Date();
-    const day = today.getDay(); // 0 (Sun) to 6 (Sat)
-    // Adjust to Monday-start: 1 (Mon) to 7 (Sun)
+    const day = today.getDay();
     const diffToMon = day === 0 ? -6 : 1 - day;
     
     return Array.from({ length: 7 }, (_, i) => {
@@ -378,20 +600,17 @@ export default function MutabaahPage() {
     });
   }, []);
 
+  const effectiveDailyTarget = savedTarget?.daily_target_count || activeActivities.length;
   const progressPercent = activeActivities.length > 0 
     ? Math.min(100, Math.round((progressCount / activeActivities.length) * 100)) 
+    : 0;
+  const targetAchievementPercent = effectiveDailyTarget > 0
+    ? Math.min(100, Math.round((progressCount / effectiveDailyTarget) * 100))
     : 0;
 
   const monitoringStats = useMemo(() => {
     const logsData = user ? mutabaahLogs : guestHistoricalLogs;
     if (!logsData) return null;
-    
-    console.log("Trend Debug [Mutabaah]: logsData count", logsData.length);
-    const last7 = history30Days.slice(-7);
-    console.log("Trend Debug [Mutabaah]: history30 last 7", last7);
-    const sampleDay = last7[last7.length - 1];
-    const sampleLogs = logsData.filter((l: any) => l.date === sampleDay);
-    console.log(`Trend Debug [Mutabaah]: logs for ${sampleDay}`, sampleLogs);
     
     const activityStats = activeActivities.map(activity => {
       const logs = logsData.filter((l: any) => l.activity_id === activity.id);
@@ -408,7 +627,6 @@ export default function MutabaahPage() {
 
     const yearlyProjection = Math.round(averageMonthly * 0.9);
 
-    // Calculate Current Streak (Istiqomah)
     let currentStreak = 0;
     let tempDate = new Date();
     for (let i = 0; i < 30; i++) {
@@ -418,7 +636,6 @@ export default function MutabaahPage() {
         currentStreak++;
         tempDate.setDate(tempDate.getDate() - 1);
       } else {
-        // If it's today and 0, we still check yesterday before breaking
         if (i === 0) {
           tempDate.setDate(tempDate.getDate() - 1);
           continue; 
@@ -427,7 +644,6 @@ export default function MutabaahPage() {
       }
     }
 
-    // Unified 30-day History calculation for Heatmap and Trends
     const heatmap = history30Days.map(dStr => {
       const dayLogs = logsData.filter((l: any) => l.date === dStr && l.completed && !l.activity_id.startsWith('m_'));
       const uniqueCount = new Set(dayLogs.map((l: any) => l.activity_id)).size;
@@ -464,8 +680,6 @@ export default function MutabaahPage() {
     Sun, Moon, BookOpen, Clock, Star, Droplets, Shield, Activity, Book, MessageSquare, RotateCcw, Sparkles, Home, CheckSquare, Zap
   };
 
-  // Setup mode removed
-
   return (
     <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-32">
       {/* Header — Selaras dengan Halaman Hi Tikrar */}
@@ -482,10 +696,31 @@ export default function MutabaahPage() {
             Catat dan pantau keistiqamahan ibadah harian {salutation} dari bangun tidur hingga menjelang tidur sesuai tuntunan Sunnah.
           </p>
         </div>
-        <Badge className="bg-primary text-white px-3.5 py-1.5 rounded-xl text-xs font-bold self-start sm:self-end shrink-0">
-          {user ? `${progressPercent}% Tuntas Hari Ini` : 'Mode Preview'}
-        </Badge>
+        <div className="flex items-center gap-2 self-start sm:self-end shrink-0">
+          {savedTarget && (
+            <Badge
+              variant="outline"
+              className="border-emerald-300 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
+              onClick={() => setActiveTab('target')}
+            >
+              Target: {progressCount}/{savedTarget.daily_target_count} Amalan ({targetAchievementPercent}%)
+            </Badge>
+          )}
+          <Badge className="bg-primary text-white px-3.5 py-1.5 rounded-xl text-xs font-bold">
+            {user ? `${progressPercent}% Tuntas Hari Ini` : 'Mode Preview'}
+          </Badge>
+        </div>
       </div>
+
+      {/* Quick WA Reminder Toggle Bar */}
+      {user && (
+        <WaReminderBar
+          program="mutabaah"
+          programLabel="Hi Mutaba'ah"
+          compact
+          onToggleChange={(val) => setWaReminderEnabled(val)}
+        />
+      )}
 
       {/* Guest Preview Banner */}
       {!user && (
@@ -493,7 +728,7 @@ export default function MutabaahPage() {
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-4 h-4 text-amber-700 shrink-0" />
             <p className="text-xs font-bold text-amber-950">
-              Masuk akun untuk menyimpan amalan harian {salutation} secara permanen &amp; meraih HI Poin.
+              Masuk akun untuk menyimpan amalan harian {salutation} secara permanen &amp; mengaktifkan pengingat WhatsApp.
             </p>
           </div>
           <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold text-xs h-8 px-3.5 rounded-xl shrink-0">
@@ -502,8 +737,8 @@ export default function MutabaahPage() {
         </div>
       )}
 
-      <Tabs defaultValue="evaluasi" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 mb-6 h-auto sm:h-12 bg-muted/50 p-1 rounded-xl gap-1">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <TabsList className="grid w-full grid-cols-3 mb-6 h-auto sm:h-12 bg-muted/50 p-1 rounded-xl gap-1">
           <TabsTrigger 
             value="evaluasi" 
             className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all"
@@ -511,10 +746,16 @@ export default function MutabaahPage() {
             <CheckSquare className="w-4 h-4 shrink-0" /> Amalan Hari Ini
           </TabsTrigger>
           <TabsTrigger 
+            value="target" 
+            className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all"
+          >
+            <TargetIcon className="w-4 h-4 shrink-0" /> Target &amp; Pengingat WA
+          </TabsTrigger>
+          <TabsTrigger 
             value="monitoring" 
             className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all"
           >
-            <BarChart3 className="w-4 h-4 shrink-0" /> Rekap &amp; Monitoring 30 Hari
+            <BarChart3 className="w-4 h-4 shrink-0" /> Rekap 30 Hari
           </TabsTrigger>
         </TabsList>
 
@@ -531,7 +772,7 @@ export default function MutabaahPage() {
                     <Sparkles className="w-5 h-5 text-amber-300" />
                   </div>
                   <div className="space-y-3">
-                    <p className="text-sm font-medium italic leading-relaxed">"{quote.text}"</p>
+                    <p className="text-sm font-medium italic leading-relaxed">&ldquo;{quote.text}&rdquo;</p>
                     <div className="flex items-center justify-between">
                       <p className="text-[10px] font-black uppercase tracking-widest text-amber-200">{quote.source}</p>
                       <Button 
@@ -553,16 +794,33 @@ export default function MutabaahPage() {
               <CardContent className="p-6">
                 <div className="flex flex-wrap justify-between items-end gap-3 mb-4">
                   <div className="space-y-1">
-                    <p className="text-[10px] font-black text-amber-600 uppercase tracking-widest">Target Hari Ini</p>
+                    <div className="flex items-center gap-2">
+                      <p className="text-[10px] font-black text-amber-600 uppercase tracking-widest">
+                        {savedTarget ? `Target Komitmen (${savedTarget.preset_label})` : 'Capaian Amalan Hari Ini'}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('target')}
+                        className="text-[10px] font-black text-primary underline hover:opacity-80"
+                      >
+                        Atur Target
+                      </button>
+                    </div>
                     <div className="flex items-end gap-2">
                       <h2 className="text-4xl font-black text-black leading-none">{progressCount}</h2>
                       <div className="flex flex-col">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase leading-none">/ {activeActivities.length} Amalan</p>
-                        <div className="mt-1 flex items-center gap-1.5">
-                           <Badge variant="outline" className="text-[8px] font-black border-emerald-200 text-emerald-700 bg-emerald-50 px-1 h-4 uppercase flex flex-col items-start gap-0.5 py-2 h-auto">
-                              <span>{userWeeklyStats.weeklyPages} / 1 Halaman Pekan Ini</span>
-                              <span className="opacity-60 text-[7px]">Total: {userWeeklyStats.totalPagesEver} Hal</span>
-                           </Badge>
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase leading-none">
+                          / {savedTarget ? `${savedTarget.daily_target_count} Target Amalan` : `${activeActivities.length} Total Amalan`}
+                        </p>
+                        <div className="mt-1 flex items-center gap-1.5 flex-wrap">
+                          {savedTarget && (
+                            <Badge variant="outline" className="text-[9px] font-black border-amber-300 text-amber-900 bg-amber-50 px-1.5 py-0.5">
+                              Total Sunnah: {activeActivities.length} Amalan
+                            </Badge>
+                          )}
+                          <Badge variant="outline" className="text-[8px] font-black border-emerald-200 text-emerald-700 bg-emerald-50 px-1.5 py-0.5 uppercase">
+                            {userWeeklyStats.weeklyPages} Hal Mufradat Pekan Ini
+                          </Badge>
                         </div>
                       </div>
                     </div>
@@ -578,132 +836,446 @@ export default function MutabaahPage() {
                            ))}
                         </div>
                       </div>
-                      <p className="text-2xl font-black text-[#800000]">{progressPercent}%</p>
+                      <p className="text-2xl font-black text-[#800000]">
+                        {savedTarget ? `${targetAchievementPercent}%` : `${progressPercent}%`}
+                      </p>
                     </div>
                   </div>
                 </div>
-                <Progress value={progressPercent} className="h-4 bg-amber-50 rounded-full [&>div]:bg-gradient-to-r [&>div]:from-[#800000] [&>div]:to-[#D4AF37]" />
+                <Progress
+                  value={savedTarget ? targetAchievementPercent : progressPercent}
+                  className="h-4 bg-amber-50 rounded-full [&>div]:bg-gradient-to-r [&>div]:from-[#800000] [&>div]:to-[#D4AF37]"
+                />
               </CardContent>
             </Card>
 
             {/* Checklist Groups */}
             <div className="space-y-8">
-              {Array.from(new Set(activeActivities.map(a => a.category))).map(category => (
-                <div key={category} className="space-y-4">
-                  <div className="flex items-center gap-3 px-1">
-                    <h3 className="text-[11px] font-black text-black uppercase tracking-[0.2em]">{category}</h3>
-                    <div className="h-[1px] flex-1 bg-slate-200" />
-                  </div>
-                  
-                  <div className="grid grid-cols-1 gap-3">
-                    {activeActivities.filter(activity => activity.category === category).map(activity => {
-                      const isDone = user 
-                        ? todayLogs?.find((l: any) => l.activity_id === activity.id)?.completed
-                        : localLogs.find((l: any) => l.activity_id === activity.id)?.completed;
-                      
-                      const IconComponent = IconMap[activity.icon] || Sparkles;
+              {Array.from(new Set(activeActivities.map(a => a.category))).map(category => {
+                const isPriorityCategory = savedTarget?.focus_categories?.includes(category);
+                return (
+                  <div key={category} className="space-y-4">
+                    <div className="flex items-center gap-3 px-1">
+                      <h3 className="text-[11px] font-black text-black uppercase tracking-[0.2em]">{category}</h3>
+                      {isPriorityCategory && (
+                        <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100 border-none text-[9px] font-black px-2 py-0">
+                          Fokus Target
+                        </Badge>
+                      )}
+                      <div className="h-[1px] flex-1 bg-slate-200" />
+                    </div>
+                    
+                    <div className="grid grid-cols-1 gap-3">
+                      {activeActivities.filter(activity => activity.category === category).map(activity => {
+                        const isDone = user 
+                          ? todayLogs?.find((l: any) => l.activity_id === activity.id)?.completed
+                          : localLogs.find((l: any) => l.activity_id === activity.id)?.completed;
+                        
+                        const IconComponent = IconMap[activity.icon] || Sparkles;
 
-                      return (
-                        <Card 
-                          key={activity.id}
-                          className={cn(
-                            "border-none shadow-sm transition-all cursor-pointer active:scale-[0.98] group overflow-hidden relative",
-                            isDone ? "bg-emerald-50/30" : "bg-white hover:shadow-md"
-                          )}
-                          onClick={() => toggleMutabaah(activity.id)}
-                        >
-                          {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500" />}
-                          <CardContent className="p-4 flex items-center justify-between gap-4">
-                            <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                              {/* LEFT: Checkbox Indentifier */}
-                              <div className={cn(
-                                "w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-sm shrink-0 border-2",
-                                isDone 
-                                  ? "bg-emerald-500 border-emerald-500 text-white scale-105" 
-                                  : "bg-slate-50 border-slate-100 text-slate-300 group-hover:border-emerald-200"
-                              )}>
-                                {isDone ? (
-                                  <CheckSquare className="w-5 h-5" />
-                                ) : (
-                                  <div className="w-5 h-5 rounded border-2 border-current opacity-20" />
-                                )}
-                              </div>
-
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2">
-                                  <div className={cn("p-1 rounded-md shrink-0", isDone ? "bg-emerald-100/50 text-emerald-600" : "bg-slate-100 text-slate-400")}>
-                                     <IconComponent className="w-3 h-3" />
-                                  </div>
-                                  <p className={cn("text-sm font-black transition-all truncate", isDone ? "text-emerald-900" : "text-black")}>
-                                    {activity.label}
-                                  </p>
-                                </div>
-                                <div className="flex items-center gap-2 mt-0.5">
-                                  <p className="text-[9px] text-muted-foreground font-bold uppercase truncate">
-                                    {activity.dalil}
-                                  </p>
-                                  {isDone && (
-                                    <Badge variant="outline" className="text-[7px] h-3 px-1 border-emerald-200 text-emerald-600 bg-emerald-50 shrink-0">
-                                      ALHAMDULILLAH
-                                    </Badge>
+                        return (
+                          <Card 
+                            key={activity.id}
+                            className={cn(
+                              "border-none shadow-sm transition-all cursor-pointer active:scale-[0.98] group overflow-hidden relative",
+                              isDone ? "bg-emerald-50/30" : "bg-white hover:shadow-md"
+                            )}
+                            onClick={() => toggleMutabaah(activity.id)}
+                          >
+                            {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500" />}
+                            <CardContent className="p-4 flex items-center justify-between gap-4">
+                              <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                                <div className={cn(
+                                  "w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-sm shrink-0 border-2",
+                                  isDone 
+                                    ? "bg-emerald-500 border-emerald-500 text-white scale-105" 
+                                    : "bg-slate-50 border-slate-100 text-slate-300 group-hover:border-emerald-200"
+                                )}>
+                                  {isDone ? (
+                                    <CheckSquare className="w-5 h-5" />
+                                  ) : (
+                                    <div className="w-5 h-5 rounded border-2 border-current opacity-20" />
                                   )}
                                 </div>
+
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center gap-2">
+                                    <div className={cn("p-1 rounded-md shrink-0", isDone ? "bg-emerald-100/50 text-emerald-600" : "bg-slate-100 text-slate-400")}>
+                                       <IconComponent className="w-3 h-3" />
+                                    </div>
+                                    <p className={cn("text-sm font-black transition-all truncate", isDone ? "text-emerald-900" : "text-black")}>
+                                      {activity.label}
+                                    </p>
+                                  </div>
+                                  <div className="flex items-center gap-2 mt-0.5">
+                                    <p className="text-[9px] text-muted-foreground font-bold uppercase truncate">
+                                      {activity.dalil}
+                                    </p>
+                                    {isDone && (
+                                      <Badge variant="outline" className="text-[7px] h-3 px-1 border-emerald-200 text-emerald-600 bg-emerald-50 shrink-0">
+                                        ALHAMDULILLAH
+                                      </Badge>
+                                    )}
+                                  </div>
+                                </div>
                               </div>
-                            </div>
 
-                             <div className="flex flex-col items-end gap-1 shrink-0">
-                               <p className="text-[8px] font-bold text-muted-foreground uppercase">SEN-MIN</p>
-                               <div className="flex gap-0.5">
-                                  {currentWeek.map((date, i) => {
-                                    const wasDone = user
-                                      ? mutabaahLogs?.find((l: any) => l.activity_id === activity.id && l.date === date)?.completed
-                                      : guestHistoricalLogs.find((l: any) => l.activity_id === activity.id && l.date === date)?.completed;
-                                    
-                                    const dayName = ['S', 'S', 'R', 'K', 'J', 'S', 'M'][i];
-                                    const isToday = date === todayStr;
+                               <div className="flex flex-col items-end gap-1 shrink-0">
+                                 <p className="text-[8px] font-bold text-muted-foreground uppercase">SEN-MIN</p>
+                                 <div className="flex gap-0.5">
+                                    {currentWeek.map((date, i) => {
+                                      const wasDone = user
+                                        ? mutabaahLogs?.find((l: any) => l.activity_id === activity.id && l.date === date)?.completed
+                                        : guestHistoricalLogs.find((l: any) => l.activity_id === activity.id && l.date === date)?.completed;
+                                      
+                                      const dayName = ['S', 'S', 'R', 'K', 'J', 'S', 'M'][i];
+                                      const isToday = date === todayStr;
 
-                                    return (
-                                      <div 
-                                        key={i} 
-                                        className={cn(
-                                          "w-2 h-2 rounded-full flex items-center justify-center text-[5px] font-black transition-all", 
-                                          wasDone ? "bg-emerald-500 text-white scale-110 shadow-sm" : "bg-slate-100 text-slate-400",
-                                          isToday && !wasDone && "border border-emerald-300 animate-pulse"
-                                        )} 
-                                        title={date}
-                                      >
-                                        {dayName}
-                                      </div>
-                                    );
-                                  })}
-                               </div>
+                                      return (
+                                        <div 
+                                          key={i} 
+                                          className={cn(
+                                            "w-2 h-2 rounded-full flex items-center justify-center text-[5px] font-black transition-all", 
+                                            wasDone ? "bg-emerald-500 text-white scale-110 shadow-sm" : "bg-slate-100 text-slate-400",
+                                            isToday && !wasDone && "border border-emerald-300 animate-pulse"
+                                          )} 
+                                          title={date}
+                                        >
+                                          {dayName}
+                                        </div>
+                                      );
+                                    })}
+                                 </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </TabsContent>
+
+        {/* TAB 2: TARGET & PENGINGAT WA HI MUTABA'AH (Dirancang khusus Amalan Yaumiyah, berbeda dari Mufradat/Tikrar) */}
+        <TabsContent value="target" className="mt-0 outline-none">
+          <div className="w-full space-y-6">
+            {/* Active Target Banner if already configured */}
+            {savedTarget && (
+              <Card className="border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/40 shadow-sm overflow-hidden">
+                <CardContent className="p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <Badge className="bg-emerald-600 text-white text-[10px] font-black uppercase">
+                          Target Aktif
+                        </Badge>
+                        <Badge
+                          variant="outline"
+                          className={cn(
+                            "text-[10px] font-black uppercase",
+                            waReminderEnabled
+                              ? "border-emerald-300 bg-emerald-100/60 text-emerald-800"
+                              : "border-slate-300 bg-slate-100 text-slate-600"
+                          )}
+                        >
+                          {waReminderEnabled ? '🔔 Pengingat WA Aktif' : '🔕 Pengingat WA Nonaktif'}
+                        </Badge>
+                      </div>
+                      <h3 className="text-lg font-black text-slate-900">
+                        Paket {savedTarget.preset_label} • Minimal {savedTarget.daily_target_count} Amalan / Hari
+                      </h3>
+                      <p className="text-xs text-slate-600 font-medium">
+                        Komitmen {savedTarget.active_days_per_week} hari aktif/pekan • Jadwal Pengingat WA: Pagi {savedTarget.morning_reminder_time} WIB &amp; Malam {savedTarget.evening_reminder_time} WIB
+                      </p>
+                    </div>
+                    {user && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={sendingTestWa}
+                        onClick={handleSendTestReminder}
+                        className="rounded-xl border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800 font-bold text-xs gap-1.5 shrink-0"
+                      >
+                        {sendingTestWa ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Send className="w-3.5 h-3.5" />
+                        )}
+                        Kirim Pengingat ke WA Sekarang
+                      </Button>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            <Card className="border-none shadow-lg bg-white overflow-hidden">
+              <CardHeader className="bg-gradient-to-r from-[#800000] to-red-900 text-white p-6">
+                <div className="flex items-center gap-2 text-amber-300 text-[10px] font-black uppercase tracking-widest mb-1">
+                  <TargetIcon className="w-4 h-4" /> Komitmen Ibadah Harian
+                </div>
+                <CardTitle className="text-xl font-black">
+                  Atur Target Amalan Yaumiyah &amp; Pengingat WhatsApp
+                </CardTitle>
+                <p className="text-xs text-white/85 leading-relaxed mt-1">
+                  Berbeda dengan target hafalan Juz/Halaman, target Hi Mutaba&apos;ah berfokus pada konsistensi jumlah amalan sunnah &amp; wajib harian serta kategori waktu ibadah yang ingin {salutation} jaga.
+                </p>
+              </CardHeader>
+
+              <CardContent className="p-6 space-y-6">
+                {/* 1. Pilih Paket Komitmen Amalan Harian */}
+                <div className="space-y-3">
+                  <label className="text-xs font-black uppercase tracking-wider text-slate-700 block">
+                    1. Pilih Paket Komitmen Amalan Harian
+                  </label>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {MUTABAAH_PRESETS.map((preset) => {
+                      const selected = presetId === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => handleSelectPreset(preset)}
+                          className={cn(
+                            "text-left rounded-2xl border-2 p-4 transition-all flex flex-col justify-between gap-3",
+                            selected
+                              ? "border-[#800000] bg-red-50/40 shadow-md"
+                              : "border-slate-200 hover:border-slate-300 bg-white"
+                          )}
+                        >
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-sm font-black text-slate-900">{preset.label}</span>
+                              {selected && (
+                                <span className="h-5 w-5 rounded-full bg-[#800000] text-white flex items-center justify-center">
+                                  <Check className="w-3 h-3" />
+                                </span>
+                              )}
                             </div>
-                          </CardContent>
-                        </Card>
+                            <Badge
+                              variant="outline"
+                              className={cn(
+                                "text-[10px] font-black border-none px-2 py-0.5",
+                                selected ? "bg-[#800000]/10 text-[#800000]" : "bg-slate-100 text-slate-700"
+                              )}
+                            >
+                              {preset.dailyCount} Amalan/Hari • {preset.badge}
+                            </Badge>
+                            <p className="text-xs text-slate-600 leading-relaxed pt-1">
+                              {preset.subtitle}
+                            </p>
+                          </div>
+                          <div className="text-[11px] font-bold text-slate-500 border-t border-slate-100 pt-2">
+                            Rekomendasi: {preset.daysPerWeek} Hari Aktif / Pekan
+                          </div>
+                        </button>
                       );
                     })}
                   </div>
                 </div>
-              ))}
-            </div>
 
-            {activeActivities.length === 0 && (
-              <div className="py-20 text-center space-y-4">
-                <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto">
-                  <Activity className="w-10 h-10 text-slate-300" />
+                {/* 2. Kustomisasi Angka Target Amalan & Hari Istiqomah */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div className="rounded-2xl border border-slate-200 p-4 space-y-3 bg-slate-50/50">
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-black uppercase tracking-wider text-slate-700">
+                        2. Target Minimal Amalan / Hari
+                      </label>
+                      <span className="text-sm font-black text-[#800000]">
+                        {dailyTargetCount} / 28 Amalan ({Math.round((dailyTargetCount / 28) * 100)}%)
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={5}
+                      max={28}
+                      value={dailyTargetCount}
+                      onChange={(e) => setDailyTargetCount(Number(e.target.value))}
+                      className="w-full accent-[#800000] cursor-pointer"
+                    />
+                    <div className="flex justify-between text-[10px] font-bold text-slate-400">
+                      <span>5 Amalan (Ringan)</span>
+                      <span>18 Amalan (Ideal)</span>
+                      <span>28 Amalan (Kamilah)</span>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-slate-200 p-4 space-y-3 bg-slate-50/50">
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-black uppercase tracking-wider text-slate-700">
+                        3. Target Hari Istiqomah / Pekan
+                      </label>
+                      <span className="text-sm font-black text-[#800000]">
+                        {activeDaysPerWeek} Hari / Pekan
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-2 pt-1">
+                      {[4, 5, 6, 7].map((d) => (
+                        <button
+                          key={d}
+                          type="button"
+                          onClick={() => setActiveDaysPerWeek(d)}
+                          className={cn(
+                            "py-2 rounded-xl text-xs font-black border transition-all",
+                            activeDaysPerWeek === d
+                              ? "bg-[#800000] text-white border-[#800000] shadow-sm"
+                              : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                          )}
+                        >
+                          {d} Hari
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
+
+                {/* 4. Fokus Waktu Ibadah Prioritas */}
+                <div className="space-y-2.5">
+                  <label className="text-xs font-black uppercase tracking-wider text-slate-700 block">
+                    4. Fokus Waktu Ibadah Prioritas (Pilih Kategori yang Ingin Dijaga Ketat)
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {ALL_MUTABAAH_CATEGORIES.map((cat) => {
+                      const active = focusCategories.includes(cat);
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => toggleFocusCategory(cat)}
+                          className={cn(
+                            "px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5",
+                            active
+                              ? "bg-amber-100/80 border-amber-400 text-amber-950 shadow-sm"
+                              : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                          )}
+                        >
+                          {active && <CheckCircle2 className="w-3.5 h-3.5 text-amber-700" />}
+                          {cat}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 5. Pengaturan Pengingat WhatsApp (Bisa Dinonaktifkan oleh User) */}
+                <div className="rounded-2xl border-2 border-emerald-200/80 bg-emerald-50/40 p-5 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start gap-3">
+                      <div
+                        className={cn(
+                          "p-2.5 rounded-xl shrink-0",
+                          waReminderEnabled ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-500"
+                        )}
+                      >
+                        {waReminderEnabled ? <Bell className="w-5 h-5" /> : <BellOff className="w-5 h-5" />}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h4 className="text-sm font-black text-slate-900">
+                            5. Pengingat WhatsApp Hi Mutaba&apos;ah
+                          </h4>
+                          <Badge
+                            className={cn(
+                              "text-[10px] font-black uppercase border-none",
+                              waReminderEnabled
+                                ? "bg-emerald-600 text-white"
+                                : "bg-slate-300 text-slate-700"
+                            )}
+                          >
+                            {waReminderEnabled ? 'Aktif' : 'Nonaktif'}
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-slate-600 mt-0.5">
+                          {waReminderEnabled
+                            ? 'Sistem akan mengirim konfirmasi target dan pengingat ceklis amalan harian ke WhatsApp Anda.'
+                            : 'Pengingat WhatsApp dinonaktifkan. Anda tidak akan menerima pesan pengingat Mutaba\'ah.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 self-end sm:self-center">
+                      <span className="text-xs font-bold text-slate-600">
+                        {waReminderEnabled ? 'Aktifkan WA' : 'Nonaktif'}
+                      </span>
+                      <Switch
+                        checked={waReminderEnabled}
+                        onCheckedChange={setWaReminderEnabled}
+                      />
+                    </div>
+                  </div>
+
+                  {waReminderEnabled && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-emerald-200/60">
+                      <div className="space-y-1.5">
+                        <label className="text-[11px] font-black text-emerald-950 uppercase">
+                          Waktu Pengingat Pagi (Dzikir Pagi &amp; Dhuha)
+                        </label>
+                        <Input
+                          type="time"
+                          value={morningReminderTime}
+                          onChange={(e) => setMorningReminderTime(e.target.value)}
+                          className="bg-white border-emerald-200 rounded-xl font-bold text-sm"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-[11px] font-black text-emerald-950 uppercase">
+                          Waktu Pengingat Malam (Rekap Sebelum Tidur)
+                        </label>
+                        <Input
+                          type="time"
+                          value={eveningReminderTime}
+                          onChange={(e) => setEveningReminderTime(e.target.value)}
+                          className="bg-white border-emerald-200 rounded-xl font-bold text-sm"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* 6. Catatan / Niat Pribadi */}
                 <div className="space-y-2">
-                  <p className="text-lg font-black text-slate-400 uppercase">Memuat Amalan...</p>
+                  <label className="text-xs font-black uppercase tracking-wider text-slate-700 block">
+                    6. Catatan Niat &amp; Doa Istiqomah (Opsional)
+                  </label>
+                  <Input
+                    placeholder="Contoh: Bismillah, ingin menjaga shalat rawatib & dzikir pagi-petang tanpa putus bulan ini..."
+                    value={commitmentNote}
+                    onChange={(e) => setCommitmentNote(e.target.value)}
+                    className="rounded-xl"
+                  />
                 </div>
-              </div>
-            )}
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+                  <p className="text-xs text-slate-500 font-medium">
+                    {waReminderEnabled
+                      ? '✅ Notifikasi ringkasan target akan langsung dikirim ke WhatsApp Anda saat disimpan.'
+                      : 'ℹ️ Target akan disimpan tanpa mengirim pesan WhatsApp.'}
+                  </p>
+                  <Button
+                    type="button"
+                    onClick={handleSaveMutabaahTarget}
+                    disabled={savingTarget}
+                    className="bg-[#800000] hover:bg-[#6a0000] text-white font-black rounded-xl px-6 py-5 text-sm gap-2 shadow-lg"
+                  >
+                    {savingTarget ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <CheckCircle2 className="w-4 h-4" />
+                    )}
+                    Simpan Target &amp; Pengingat Mutaba&apos;ah
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </TabsContent>
 
         <TabsContent value="monitoring" className="mt-0 outline-none">
           <div className="w-full space-y-6">
-            {/* Stats Overview */}
-            {/* Main Consistency Dashboard */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Streak Card */}
               <Card className="bg-gradient-to-br from-orange-500 to-red-600 border-none shadow-lg p-6 text-white relative overflow-hidden h-full flex flex-col justify-between">
@@ -722,7 +1294,6 @@ export default function MutabaahPage() {
                     Masyallah! Terus jaga amalanmu. {monitoringStats?.currentStreak && monitoringStats.currentStreak > 3 ? 'Pertahankan api semangat ini!' : 'Mulai langkah istiqomahmu hari ini.'}
                   </p>
                 </div>
-                {/* Background Decoration */}
                 <Flame className="absolute -right-6 -bottom-6 w-32 h-32 opacity-10 rotate-12" />
               </Card>
 
@@ -737,17 +1308,21 @@ export default function MutabaahPage() {
                   </div>
                   <div className="flex items-baseline gap-2 mb-2">
                     <span className="text-4xl font-black text-slate-800">{progressCount}</span>
-                    <span className="text-sm font-black text-slate-400 uppercase tracking-tighter">/ {activeActivities.length} amalan</span>
+                    <span className="text-sm font-black text-slate-400 uppercase tracking-tighter">
+                      / {savedTarget ? `${savedTarget.daily_target_count} target` : `${activeActivities.length} amalan`}
+                    </span>
                   </div>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div 
                       className="bg-emerald-500 h-full transition-all duration-1000" 
-                      style={{ width: `${progressPercent}%` }}
+                      style={{ width: `${savedTarget ? targetAchievementPercent : progressPercent}%` }}
                     />
                   </div>
                 </div>
                 <p className="text-[10px] font-bold text-emerald-600 mt-4 uppercase tracking-wide">
-                  {progressPercent >= 100 ? '🎉 Sempurna! Semua tuntas.' : 'Semangat! Selesaikan amalan lainnya.'}
+                  {(savedTarget ? targetAchievementPercent : progressPercent) >= 100
+                    ? '🎉 Sempurna! Target harian tuntas.'
+                    : 'Semangat! Selesaikan amalan lainnya.'}
                 </p>
               </Card>
             </div>
@@ -793,7 +1368,7 @@ export default function MutabaahPage() {
               </div>
             </Card>
 
-            {/* Daily Trend Chart (Simple Bar) */}
+            {/* Daily Trend Chart */}
             <Card className="border-none shadow-sm p-6 overflow-hidden">
                <h3 className="text-[10px] font-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
                  <BarChart3 className="w-4 h-4 text-[#800000]" /> Tren Istiqomah 7 Hari
@@ -819,7 +1394,7 @@ export default function MutabaahPage() {
                 </div>
             </Card>
 
-            {/* Nutrisi Qolbu (Spiritual Motivation) */}
+            {/* Nutrisi Qolbu */}
             <Card className="border-none shadow-sm bg-white overflow-hidden relative border-t-4 border-[#800000]">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-6">
@@ -842,7 +1417,7 @@ export default function MutabaahPage() {
                         </Badge>
                       </div>
                       <p className="text-sm font-medium italic leading-relaxed text-emerald-900">
-                        "{quote.text}"
+                        &ldquo;{quote.text}&rdquo;
                       </p>
                       <div className="flex items-center justify-between">
                          <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700">{quote.source}</p>
@@ -865,7 +1440,7 @@ export default function MutabaahPage() {
             <Card className="bg-gradient-to-r from-[#800000] to-[#5a0000] p-6 rounded-3xl text-white shadow-xl shadow-[#800000]/20">
               <div className="flex items-center justify-between">
                  <div>
-                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-200 mb-1">Total HI Poin Mutaba'ah</p>
+                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-200 mb-1">Total HI Poin Mutaba&apos;ah</p>
                    <h3 className="text-3xl font-black">{(mutabaahLogs?.filter((l: any) => l.completed).length || 0) * 5} <span className="text-sm font-bold opacity-70">POIN</span></h3>
                  </div>
                  <div className="bg-white/20 p-3 rounded-2xl">

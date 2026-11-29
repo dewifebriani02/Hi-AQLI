@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { WaReminderBar } from "@/components/common/wa-reminder-bar";
 
 function TilawahPageContent() {
   const { user } = useUser();
@@ -86,6 +87,14 @@ function TilawahPageContent() {
           Baca, simak murottal qari, dan tadabburi ayat-ayat suci Al-Qur&apos;an {fullSalutation} dengan tajwid warna serta terjemah per kata.
         </p>
       </div>
+
+      {user && (
+        <WaReminderBar
+          program="tilawah"
+          title="Pengingat Harian Hi Tilawah via WhatsApp"
+          description="Kirim pengingat tilawah Al-Qur'an harian ke WhatsApp Ukhti (bisa dinonaktifkan kapan saja)"
+        />
+      )}
 
       {/* Dialog Pilih Qari Terpusat */}
       <Dialog open={showReciterDialog} onOpenChange={setShowReciterDialog}>

@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
 import {
   Dialog,
   DialogContent,
@@ -22,6 +23,8 @@ import {
 } from '@/components/ui/dialog';
 import {
   ArrowRight,
+  Bell,
+  BellOff,
   BookOpen,
   Calendar,
   CalendarDays,
@@ -50,6 +53,7 @@ import {
   MufradatScheduleDay,
 } from '@/lib/mufradat-schedule-generator';
 import { useRouter } from 'next/navigation';
+import { WaReminderBar } from '@/components/common/wa-reminder-bar';
 
 interface MufradatScheduleProps {
   userData: any;
@@ -97,8 +101,17 @@ export function MufradatSchedule({
   const [selectedGroupId, setSelectedGroupId] = useState<string>(
     target?.groupId || summaryData?.userGroupId || userData?.mufradat_group_id || ''
   );
+  const [waReminderEnabled, setWaReminderEnabled] = useState<boolean>(
+    summaryData?.waReminderEnabled !== false
+  );
   const [isSaving, setIsSaving] = useState(false);
   const [expandedWeek, setExpandedWeek] = useState<number | null>(1);
+
+  useEffect(() => {
+    if (typeof summaryData?.waReminderEnabled === 'boolean') {
+      setWaReminderEnabled(summaryData.waReminderEnabled);
+    }
+  }, [summaryData?.waReminderEnabled]);
 
   useEffect(() => {
     setShowForm(!Boolean(target?.id));
@@ -153,6 +166,7 @@ export function MufradatSchedule({
           active_days_per_week: activeDaysPerWeek,
           start_date: startDate,
           group_id: selectedGroupId || undefined,
+          wa_reminder_enabled: waReminderEnabled,
         }),
       });
       const json = await res.json();
@@ -161,7 +175,9 @@ export function MufradatSchedule({
       }
       const waNote = json?.data?.whatsappSent
         ? ' • Notifikasi konfirmasi jadwal telah dikirim ke WhatsApp Ukhti.'
-        : '';
+        : waReminderEnabled
+          ? ''
+          : ' • Pengingat WhatsApp dinonaktifkan.';
       toast({
         title: 'Target & Jadwal Hi Mufradat Tersimpan!',
         description: `Juz ${selectedJuz} (Hal. ${startFromPage}–${endAtPage}) • ${selectedPaceMeta.title}${waNote}`,
@@ -212,7 +228,15 @@ export function MufradatSchedule({
   const todayKey = toDateKeyWIB(new Date());
 
   return (
-    <div className="space-y-8 pb-20">
+    <div className="space-y-6 pb-20">
+      {/* WA Reminder Toggle Bar for Hi Mufradat (Bisa Dinonaktifkan oleh User kapan saja) */}
+      <WaReminderBar
+        program="mufradat"
+        programLabel="Hi Mufradat"
+        compact
+        onToggleChange={(val) => setWaReminderEnabled(val)}
+      />
+
       {/* DIALOG ISTIQOMAH LEBIH UTAMA (IDENTIK DENGAN HI TIKRAR) */}
       <Dialog open={showChangeConfirmDialog} onOpenChange={setShowChangeConfirmDialog}>
         <DialogContent className="max-w-md w-[calc(100%-2rem)] max-h-[88dvh] flex flex-col p-0 overflow-hidden rounded-2xl">
@@ -292,8 +316,8 @@ export function MufradatSchedule({
                   <CardDescription className="text-white/80 text-xs mt-0.5">
                     Target: {target.paceTitle} ({target.pagesPerWeek} Halaman / Pekan) •{' '}
                     {target.activeDaysPerWeek} hari aktif/pekan • Periode{' '}
-                    {formatDateID(target.startDate)} – {formatDateID(target.estimatedEndDate)} •
-                    Pengingat WA Otomatis Aktif
+                    {formatDateID(target.startDate)} – {formatDateID(target.estimatedEndDate)} •{' '}
+                    {waReminderEnabled ? 'Pengingat WA Otomatis Aktif' : 'Pengingat WA Nonaktif'}
                   </CardDescription>
                 </div>
                 <div className="flex flex-col items-start sm:items-end gap-1">
@@ -863,6 +887,48 @@ export function MufradatSchedule({
               </div>
             </div>
 
+            {/* 8. TOGGLE PENGINGAT WHATSAPP HI MUFRADAT */}
+            <div className="rounded-2xl border-2 border-emerald-200/80 bg-emerald-50/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div
+                  className={cn(
+                    'p-2 rounded-xl shrink-0',
+                    waReminderEnabled ? 'bg-emerald-600 text-white' : 'bg-stone-200 text-stone-500'
+                  )}
+                >
+                  {waReminderEnabled ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-black uppercase tracking-wider text-stone-900">
+                      8. Pengingat Jadwal via WhatsApp
+                    </span>
+                    <Badge
+                      className={cn(
+                        'text-[9px] font-black uppercase border-none px-2 py-0',
+                        waReminderEnabled
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-stone-300 text-stone-700'
+                      )}
+                    >
+                      {waReminderEnabled ? 'Aktif' : 'Nonaktif'}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-stone-600 mt-0.5">
+                    {waReminderEnabled
+                      ? 'Notifikasi jadwal dan pengingat kuis halaman Hi Mufradat akan dikirim ke WhatsApp Ukhti.'
+                      : 'Pengingat WhatsApp Hi Mufradat dinonaktifkan. Ukhti dapat mengaktifkannya kembali kapan saja.'}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                <span className="text-xs font-bold text-stone-600">
+                  {waReminderEnabled ? 'Aktif' : 'Nonaktif'}
+                </span>
+                <Switch checked={waReminderEnabled} onCheckedChange={setWaReminderEnabled} />
+              </div>
+            </div>
+
             {/* RINGKASAN AKAD & SIMPAN (IDENTIK DENGAN HI TIKRAR) */}
             <div className="bg-[#fdfbf7] border border-primary/20 rounded-xl p-4 text-xs text-stone-700 leading-relaxed space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -888,8 +954,10 @@ export function MufradatSchedule({
               </p>
               <p className="text-[11px] text-stone-500">
                 📅 Periode estimasi: <strong>{formatDateID(startDate)}</strong> s.d.{' '}
-                <strong>{formatDateID(previewSchedule.estimatedEndDate)}</strong> • Notifikasi
-                jadwal dikirim otomatis via WhatsApp.
+                <strong>{formatDateID(previewSchedule.estimatedEndDate)}</strong> •{' '}
+                {waReminderEnabled
+                  ? 'Notifikasi jadwal dikirim otomatis via WhatsApp.'
+                  : 'Pengingat WhatsApp dinonaktifkan.'}
               </p>
             </div>
 

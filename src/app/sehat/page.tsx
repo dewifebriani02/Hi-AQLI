@@ -42,6 +42,7 @@ import { useCollection } from "@/db";
 import React, { useMemo, useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { WaReminderBar } from "@/components/common/wa-reminder-bar";
 import confetti from 'canvas-confetti';
 
 // Interface definitions
@@ -546,6 +547,14 @@ export default function HiSehatPage() {
           {user ? `${dailyProgressPercent}% Tuntas Hari Ini` : 'Mode Preview'}
         </Badge>
       </div>
+
+      {user && (
+        <WaReminderBar
+          program="sehat"
+          title="Pengingat Harian Hi Sehat via WhatsApp"
+          description="Kirim pengingat harian pola hidup sehat Nabawi & Thibbun Nabawi ke WhatsApp Ukhti (bisa dinonaktifkan kapan saja)"
+        />
+      )}
 
       {/* Guest Preview Banner */}
       {!user && (

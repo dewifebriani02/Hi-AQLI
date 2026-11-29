@@ -115,6 +115,8 @@ async function runTikrarReminderJob(opts: {
      FROM public.users u
      WHERE u.wa_blocked_at IS NULL
        AND COALESCE(u.wa_opt_out, false) = false
+       AND COALESCE((u.metadata->'wa_reminders'->>'global')::boolean, true) = true
+       AND COALESCE((u.metadata->'wa_reminders'->>'tikrar')::boolean, true) = true
        AND COALESCE(NULLIF(TRIM(u.whatsapp), ''), NULLIF(TRIM(u.phone), '')) IS NOT NULL
        AND (
          (u.is_tikrar_paid = true AND u.tikrar_halaqah_id IS NOT NULL)
@@ -202,7 +204,6 @@ async function runTikrarReminderJob(opts: {
 
     const salutation = TIKRAR_WA_SALUTATION;
     const displayName = u.full_name || u.username || 'Thalibah';
-    // Sapaan di tengah kalimat: "Kak {nama depan}"
     const callName = `${salutation} ${String(displayName).trim().split(/\s+/)[0]}`;
     const doaBarakah = TIKRAR_WA_DOA_BARAKAH;
     const doaJazak = TIKRAR_WA_DOA_JAZAK;
@@ -215,24 +216,18 @@ async function runTikrarReminderJob(opts: {
     const loggedToday = userDates.has(dateKey);
     const metrics = computeTikrarStreakAndWeekly(userDates, dateKey);
 
-    // Filter schedules specifically for user's active Juz page range
     const userSchedules = (schedulesByUser.get(u.id) || []).filter(
       (s) => Number(s.page_number) >= startPage && Number(s.page_number) <= endPage
     );
     const pendingBlocks = userSchedules.filter((s) => s.status !== 'completed');
     const exactTodayBlocks = userSchedules.filter((s) => s.scheduled_date === dateKey);
 
-    // Adaptive target determination:
-    // 1. If participant has uncompleted (pending) blocks, remind the EARLIEST uncompleted block so they don't skip ahead!
-    // 2. If on-track (no overdue pending blocks), use today's scheduled block.
-    // 3. Fallback to user's saved current_page & current_block.
     let targetPage = startPage;
     let targetBlockNumbers: number[] = [1];
 
     if (pendingBlocks.length > 0) {
       const earliestPending = pendingBlocks[0];
       targetPage = Number(earliestPending.page_number) || startPage;
-      // Get all pending blocks on that same page scheduled for that session
       const sameSessionPending = pendingBlocks.filter(
         (s) =>
           Number(s.page_number) === targetPage &&
@@ -315,7 +310,6 @@ async function runTikrarReminderJob(opts: {
       ) {
         continue;
       }
-      const remainingDays = Math.max(1, targetDaysPerWeek - metrics.weeklyActiveDays);
       message =
         `Assalamu'alaikum warahmatullah wabarakatuh, ${salutation} ${displayName} 🌙\n\n` +
         `Alhamdulillah hari sudah menjelang malam. Sistem mencatat ${callName} belum menyelesaikan repetisi Hi Tikrar hari ini:\n` +

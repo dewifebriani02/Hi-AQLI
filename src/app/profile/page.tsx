@@ -60,6 +60,7 @@ import { cn } from '@/lib/utils';
 import { normalizeWhatsapp, whatsappErrorMessage } from '@/lib/whatsapp';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import { WaReminderBar } from '@/components/common/wa-reminder-bar';
 
 const STATIC_HALAQAH_TITLES: Record<string, string> = {
   'tikrar-j30-b1': 'Hi Tikrar (Tikrar Daily)',
@@ -430,6 +431,33 @@ export default function ProfilePage() {
               <Button variant="ghost" size="sm" className="h-8 gap-2 text-[#800000] font-bold" onClick={copyUid}>
                 <Copy className="w-3 h-3" /> SALIN
               </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="mb-8 border border-stone-200 shadow-sm rounded-2xl overflow-hidden bg-white">
+            <CardHeader className="p-4 sm:p-5 pb-3 border-b border-stone-100 bg-[#fdfbf7]">
+              <CardTitle className="text-sm font-black uppercase tracking-wider text-[#800000]">
+                Pengaturan Pengingat WhatsApp (Semua Program Hi)
+              </CardTitle>
+              <p className="text-xs text-stone-600">
+                Aktifkan atau nonaktifkan pengingat WhatsApp per program sesuai kenyamanan {fullSalutation}.
+              </p>
+            </CardHeader>
+            <CardContent className="p-4 sm:p-5 space-y-2.5">
+              <WaReminderBar
+                program="global"
+                title="Semua Notifikasi & Pengingat WhatsApp (Master)"
+                description="Matikan saklar ini jika ingin menonaktifkan seluruh pengingat WhatsApp sekaligus"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <WaReminderBar program="tikrar" compact title="Pengingat Hi Tikrar" />
+                <WaReminderBar program="mufradat" compact title="Pengingat Hi Mufradat" />
+                <WaReminderBar program="mutabaah" compact title="Pengingat Hi Mutaba'ah" />
+                <WaReminderBar program="muhasabah" compact title="Pengingat Hi Muhasabah" />
+                <WaReminderBar program="sehat" compact title="Pengingat Hi Sehat" />
+                <WaReminderBar program="tilawah" compact title="Pengingat Hi Tilawah" />
+                <WaReminderBar program="ngaji" compact title="Pengingat Hi Ngaji" />
+              </div>
             </CardContent>
           </Card>
 

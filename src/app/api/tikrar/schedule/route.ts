@@ -88,11 +88,24 @@ export async function POST(req: NextRequest) {
 
     const paceMeta = TIKRAR_PACE_OPTIONS.find((p) => p.durationMonths === durationMonths) || TIKRAR_PACE_OPTIONS[1];
     const { rows: currentUserRows } = await client.query(
-      `SELECT id, full_name, username, salutation, whatsapp, phone, followed_halaqahs, wa_blocked_at, wa_opt_out
+      `SELECT id, full_name, username, salutation, whatsapp, phone, followed_halaqahs, wa_blocked_at, wa_opt_out, metadata
        FROM public.users WHERE id = $1 LIMIT 1`,
       [ctx.userId]
     );
     const userInfo = currentUserRows[0] || {};
+    const existingMeta = typeof userInfo.metadata === 'object' && userInfo.metadata !== null ? userInfo.metadata : {};
+    const existingWaReminders = existingMeta.wa_reminders || {};
+    const waReminderEnabled =
+      typeof body.wa_reminder_enabled === 'boolean'
+        ? body.wa_reminder_enabled
+        : existingWaReminders.tikrar !== false;
+
+    const nextWaReminders = {
+      ...existingWaReminders,
+      tikrar: waReminderEnabled,
+      ...(waReminderEnabled ? { global: true } : {}),
+    };
+
     const existingFollowed: string[] = Array.isArray(userInfo?.followed_halaqahs)
       ? userInfo.followed_halaqahs
       : [];
@@ -111,6 +124,8 @@ export async function POST(req: NextRequest) {
            tikrar_current_block = 1,
            followed_halaqahs = $8::jsonb,
            is_tikrar_paid = true,
+           wa_opt_out = CASE WHEN $10::boolean = true THEN false ELSE COALESCE(wa_opt_out, false) END,
+           metadata = COALESCE(metadata, '{}'::jsonb) || $11::jsonb,
            updated_at = now()
        WHERE id = $9`,
       [
@@ -123,11 +138,11 @@ export async function POST(req: NextRequest) {
         startPage,
         JSON.stringify(nextFollowed),
         ctx.userId,
+        waReminderEnabled,
+        JSON.stringify({ wa_reminders: nextWaReminders }),
       ]
     );
 
-    // Jika thalibah memulai dari pertengahan juz, catat halaman awal juz hanya sebagai sudah dihafal
-    // sebelumnya (tikrar_prior_hafalan), TANPA meluluskan ujian halaman 60 soal secara otomatis.
     const juzRange = getJuzPageRange(juz);
     const markPriorPagesDone = Boolean(body.mark_prior_pages_done);
     if (markPriorPagesDone && startPage > juzRange.startPage) {
@@ -141,7 +156,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Sinkron jadwal per blok (dipakai pengingat WhatsApp): tanggal blok = hari langkah "Gabung Blok X"
     await client.query(
       `DELETE FROM public.tikrar_user_schedules WHERE user_id = $1 AND status <> 'completed'`,
       [ctx.userId]
@@ -167,12 +181,12 @@ export async function POST(req: NextRequest) {
 
     const fresh = await buildTikrarSummary(ctx.userId);
 
-    // Kirim notifikasi WhatsApp otomatis saat peserta menyimpan Target & Jadwal Hi Tikrar
+    // Kirim notifikasi WhatsApp otomatis saat peserta menyimpan Target & Jadwal Hi Tikrar (bila pengingat aktif)
     let whatsappSent = false;
     try {
       const rawPhone = userInfo.whatsapp || userInfo.phone || '';
       const phone = normalizePhoneNumber(rawPhone);
-      if (phone && !userInfo.wa_blocked_at && !userInfo.wa_opt_out) {
+      if (phone && !userInfo.wa_blocked_at && waReminderEnabled) {
         const salutation = userInfo.salutation?.trim() || TIKRAR_WA_SALUTATION;
         const displayName = userInfo.full_name || userInfo.username || 'Thalibah';
         const callName = `${salutation} ${String(displayName).trim().split(/\s+/)[0]}`;

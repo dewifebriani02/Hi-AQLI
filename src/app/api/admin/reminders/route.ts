@@ -226,8 +226,11 @@ export async function POST(req: NextRequest) {
                 mt.juz, mt.start_page, mt.end_page, mt.pages_per_week, mt.active_days_per_week, mt.start_date
          FROM public.mufradat_targets mt
          INNER JOIN public.users u ON u.id = mt.user_id
-         WHERE u.wa_blocked_at IS NULL
+         WHERE mt.is_active = true
+           AND u.wa_blocked_at IS NULL
            AND COALESCE(u.wa_opt_out, false) = false
+           AND COALESCE((u.metadata->'wa_reminders'->>'global')::boolean, true) = true
+           AND COALESCE((u.metadata->'wa_reminders'->>'mufradat')::boolean, true) = true
            AND (u.whatsapp IS NOT NULL OR u.phone IS NOT NULL)`
       );
 

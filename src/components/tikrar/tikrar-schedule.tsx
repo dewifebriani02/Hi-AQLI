@@ -29,8 +29,12 @@ import {
 } from '@/lib/tikrar-schedule-generator';
 import { generateTikrarStepSchedule, STEPS_PER_PAGE, TIKRAR_STEPS } from '@/lib/tikrar-steps';
 import type { TikrarSummary } from '@/lib/tikrar-server';
+import { WaReminderBar } from '@/components/common/wa-reminder-bar';
+import { Switch } from '@/components/ui/switch';
 import {
   ArrowRight,
+  Bell,
+  BellOff,
   BookOpen,
   CalendarDays,
   CheckCircle2,
@@ -183,6 +187,19 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
   const recentChanges = summary?.targetChangesLast30Days || 0;
   const [markPriorPagesDone, setMarkPriorPagesDone] = useState(true);
   const [showFull23StepsReference, setShowFull23StepsReference] = useState(false);
+  const [waReminderEnabled, setWaReminderEnabled] = useState(true);
+
+  useEffect(() => {
+    if (!user) return;
+    authFetch('/api/reminders')
+      .then((r) => r.json())
+      .then((res) => {
+        if (res?.data?.wa_reminders) {
+          setWaReminderEnabled(res.data.wa_reminders.tikrar !== false && res.data.wa_reminders.global !== false);
+        }
+      })
+      .catch(() => {});
+  }, [user]);
 
   useEffect(() => {
     setMarkPriorPagesDone(true);
@@ -278,6 +295,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
           start_date: startDateKey,
           halaqah_id: selectedHalaqahId || null,
           mark_prior_pages_done: startPage > juzRange.startPage ? markPriorPagesDone : false,
+          wa_reminder_enabled: waReminderEnabled,
         }),
       });
       const json = await res.json();
@@ -324,6 +342,13 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
 
   return (
     <div className="space-y-8 pb-20">
+      {user && (
+        <WaReminderBar
+          program="tikrar"
+          title="Pengingat Harian Hi Tikrar via WhatsApp"
+          description="Kirim pengingat jadwal hafalan harian & konfirmasi target ke WhatsApp Ukhti (bisa dinonaktifkan kapan saja)"
+        />
+      )}
       <Dialog open={showIstiqomah} onOpenChange={setShowIstiqomah}>
         <DialogContent className="max-w-md w-[calc(100%-2rem)] max-h-[88dvh] flex flex-col p-0 overflow-hidden rounded-2xl">
           <DialogHeader className="p-5 pb-3 shrink-0 border-b border-stone-100">
@@ -1003,6 +1028,39 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                 </label>
               </div>
             )}
+
+            <div className={cn(
+              "rounded-2xl border p-4 flex items-center justify-between gap-3 transition-colors",
+              waReminderEnabled ? "bg-emerald-50/70 border-emerald-200" : "bg-stone-50 border-stone-200"
+            )}>
+              <div className="flex items-start gap-3">
+                <div className={cn(
+                  "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5",
+                  waReminderEnabled ? "bg-emerald-600 text-white" : "bg-stone-200 text-stone-500"
+                )}>
+                  {waReminderEnabled ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
+                </div>
+                <div>
+                  <p className="text-xs sm:text-sm font-black text-stone-900">
+                    Pengingat Jadwal & Target Hi Tikrar via WhatsApp
+                  </p>
+                  <p className="text-[11px] text-stone-600 leading-relaxed mt-0.5">
+                    {waReminderEnabled
+                      ? "Aktif — Konfirmasi target & pengingat porsi langkah harian dikirim ke WhatsApp Ukhti."
+                      : "Nonaktif — Tidak ada pesan pengingat WhatsApp otomatis untuk Hi Tikrar."}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <span className={cn(
+                  "text-[10px] font-black uppercase px-2 py-0.5 rounded-full",
+                  waReminderEnabled ? "bg-emerald-100 text-emerald-800" : "bg-stone-200 text-stone-600"
+                )}>
+                  {waReminderEnabled ? "Aktif" : "Nonaktif"}
+                </span>
+                <Switch checked={waReminderEnabled} onCheckedChange={setWaReminderEnabled} />
+              </div>
+            </div>
 
             <div className="bg-[#fdfbf7] border border-primary/20 rounded-xl p-4 text-xs text-stone-700 leading-relaxed space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
