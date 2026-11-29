@@ -1,9 +1,21 @@
+import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
-import { getJuzPageRange, TIKRAR_PACE_OPTIONS, toDateKeyWIB } from '@/lib/tikrar-schedule-generator';
+import {
+  formatDateID,
+  getJuzPageRange,
+  TIKRAR_PACE_OPTIONS,
+  TIKRAR_WA_DOA_BARAKAH,
+  TIKRAR_WA_SALUTATION,
+  toDateKeyWIB,
+} from '@/lib/tikrar-schedule-generator';
 import { generateTikrarStepSchedule, normalizeTargetRange, TIKRAR_STEPS } from '@/lib/tikrar-steps';
 import { buildTikrarSummary } from '@/lib/tikrar-server';
+import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
+
+const NO_REPLY_FOOTER =
+  '\n\n━━━━━━━━━━━━━━━━━━━━\n📌 _Pesan ini dikirim secara otomatis oleh sistem HI AQLI. Mohon untuk tidak membalas pesan ini._';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 let durationConstraintMigrated = false;
@@ -76,11 +88,13 @@ export async function POST(req: NextRequest) {
 
     const paceMeta = TIKRAR_PACE_OPTIONS.find((p) => p.durationMonths === durationMonths) || TIKRAR_PACE_OPTIONS[1];
     const { rows: currentUserRows } = await client.query(
-      `SELECT followed_halaqahs FROM public.users WHERE id = $1 LIMIT 1`,
+      `SELECT id, full_name, username, salutation, whatsapp, phone, followed_halaqahs, wa_blocked_at, wa_opt_out
+       FROM public.users WHERE id = $1 LIMIT 1`,
       [ctx.userId]
     );
-    const existingFollowed: string[] = Array.isArray(currentUserRows[0]?.followed_halaqahs)
-      ? currentUserRows[0].followed_halaqahs
+    const userInfo = currentUserRows[0] || {};
+    const existingFollowed: string[] = Array.isArray(userInfo?.followed_halaqahs)
+      ? userInfo.followed_halaqahs
       : [];
     const nextFollowed =
       halaqahId && !existingFollowed.includes(halaqahId) ? [...existingFollowed, halaqahId] : existingFollowed;
@@ -152,8 +166,67 @@ export async function POST(req: NextRequest) {
     await client.query('COMMIT');
 
     const fresh = await buildTikrarSummary(ctx.userId);
+
+    // Kirim notifikasi WhatsApp otomatis saat peserta menyimpan Target & Jadwal Hi Tikrar
+    let whatsappSent = false;
+    try {
+      const rawPhone = userInfo.whatsapp || userInfo.phone || '';
+      const phone = normalizePhoneNumber(rawPhone);
+      if (phone && !userInfo.wa_blocked_at && !userInfo.wa_opt_out) {
+        const salutation = userInfo.salutation?.trim() || TIKRAR_WA_SALUTATION;
+        const displayName = userInfo.full_name || userInfo.username || 'Thalibah';
+        const callName = `${salutation} ${String(displayName).trim().split(/\s+/)[0]}`;
+        const totalPages = Math.max(1, endPage - startPage + 1);
+        const endDateKey = fresh?.target?.endDate || schedule.endDate || startDate;
+
+        const waMessage =
+          `Assalamu'alaikum warahmatullah wabarakatuh, ${salutation} ${displayName} 🌸\n\n` +
+          `Alhamdulillah, ${TIKRAR_WA_DOA_BARAKAH}! Target & Jadwal *Hi Tikrar* ${callName} telah berhasil disimpan dan diaktifkan:\n\n` +
+          `📖 *Target Juz:* Juz ${juz} (Hal. ${startPage}–${endPage} • ${totalPages} Halaman)\n` +
+          `🎯 *Paket Target:* ${paceMeta.juzPaceLabel} (${paceMeta.dailyPortionLabel})\n` +
+          `🔢 *Kuota Harian:* ${schedule.dailyQuota} Langkah / Hari Aktif\n` +
+          `🗓️ *Hari Aktif:* ${activeDaysPerWeek} Hari / Pekan\n` +
+          `⏳ *Periode:* ${formatDateID(startDate)} s.d. ${formatDateID(endDateKey)}\n\n` +
+          `Mari awali langkah pertama menghafal di *Halaman ${startPage}* hari ini:\n` +
+          `🔗 https://hiaqli.pro/tikrar\n\n` +
+          `Semoga Allah senantiasa memudahkan, mengokohkan hafalan, dan memberkahi setiap ayat yang ${callName} lantunkan. Aamiin ya Rabbal 'alamin 🤲✨` +
+          NO_REPLY_FOOTER;
+
+        const sendRes = await whatsappService.sendTextMessage(phone, waMessage);
+        whatsappSent = sendRes.success;
+
+        await pool
+          .query(
+            `INSERT INTO public.whatsapp_logs (id, user_id, recipient, message, status, type, metadata, created_at)
+             VALUES ($1, $2, $3, $4, $5, 'tikrar_schedule_saved', $6, now())`,
+            [
+              crypto.randomUUID(),
+              ctx.userId,
+              phone,
+              waMessage,
+              sendRes.success ? 'sent' : 'failed',
+              JSON.stringify({
+                targetId: targetRows[0]?.id,
+                juz,
+                startPage,
+                endPage,
+                durationMonths,
+                activeDaysPerWeek,
+                dailyQuota: schedule.dailyQuota,
+                provider: sendRes.provider,
+                messageId: sendRes.messageId,
+                error: sendRes.error,
+              }),
+            ]
+          )
+          .catch(() => {});
+      }
+    } catch (waErr) {
+      console.warn('[TIKRAR_SCHEDULE_WA_NOTIFY_WARN]:', waErr);
+    }
+
     return NextResponse.json({
-      data: { targetId: targetRows[0]?.id, summary: fresh },
+      data: { targetId: targetRows[0]?.id, summary: fresh, whatsappSent },
       error: null,
     });
   } catch (err: any) {

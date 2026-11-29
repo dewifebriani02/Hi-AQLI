@@ -1,12 +1,22 @@
+import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
-import { toDateKeyWIB } from '@/lib/tikrar-schedule-generator';
+import {
+  formatDateID,
+  TIKRAR_WA_DOA_BARAKAH,
+  TIKRAR_WA_SALUTATION,
+  toDateKeyWIB,
+} from '@/lib/tikrar-schedule-generator';
 import {
   generateMufradatSchedule,
   MUFRADAT_PACE_OPTIONS,
   normalizeMufradatRange,
 } from '@/lib/mufradat-schedule-generator';
+import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
+
+const NO_REPLY_FOOTER =
+  '\n\n━━━━━━━━━━━━━━━━━━━━\n📌 _Pesan ini dikirim secara otomatis oleh sistem HI AQLI. Mohon untuk tidak membalas pesan ini._';
 
 let schemaMigrated = false;
 
@@ -62,7 +72,7 @@ export async function buildMufradatScheduleSummary(userId: string) {
        ORDER BY created_at ASC`
     ).catch(() => ({ rows: [] as any[] })),
     pool.query(
-      `SELECT quiz_id, page_id, surah_id, verse_id, score, total_questions, completed_at
+      `SELECT quiz_id, page_id, surah_id, verse_id, score, total_questions, created_at
        FROM public.quiz_attempts
        WHERE user_id = $1`,
       [userId]
@@ -255,12 +265,15 @@ export async function POST(req: NextRequest) {
     await client.query('BEGIN');
 
     // Auto-assign to a mufradat group if user doesn't have one yet
+    const existingUser = await client.query(
+      `SELECT id, full_name, username, salutation, whatsapp, phone, mufradat_group_id, wa_blocked_at, wa_opt_out
+       FROM public.users WHERE id = $1 LIMIT 1`,
+      [ctx.userId]
+    );
+    const userInfo = existingUser.rows[0] || {};
+
     if (!groupId) {
-      const existingUser = await client.query(
-        `SELECT mufradat_group_id FROM public.users WHERE id = $1 LIMIT 1`,
-        [ctx.userId]
-      );
-      groupId = existingUser.rows[0]?.mufradat_group_id || null;
+      groupId = userInfo.mufradat_group_id || null;
       if (!groupId) {
         const defaultGroup = await client
           .query(`SELECT id::text as id FROM public.mufradat_groups ORDER BY created_at ASC LIMIT 1`)
@@ -310,8 +323,72 @@ export async function POST(req: NextRequest) {
     await client.query('COMMIT');
 
     const summary = await buildMufradatScheduleSummary(ctx.userId);
+
+    // Kirim notifikasi WhatsApp otomatis saat peserta menyimpan Target & Jadwal Hi Mufradat
+    let whatsappSent = false;
+    try {
+      const rawPhone = userInfo.whatsapp || userInfo.phone || '';
+      const phone = normalizePhoneNumber(rawPhone);
+      if (phone && !userInfo.wa_blocked_at && !userInfo.wa_opt_out) {
+        const salutation = userInfo.salutation?.trim() || TIKRAR_WA_SALUTATION;
+        const displayName = userInfo.full_name || userInfo.username || 'Thalibah';
+        const callName = `${salutation} ${String(displayName).trim().split(/\s+/)[0]}`;
+        const paceOption =
+          MUFRADAT_PACE_OPTIONS.find((o) => o.pagesPerWeek === pagesPerWeek) ||
+          MUFRADAT_PACE_OPTIONS[1];
+        const estEndDate = summary.target?.estimatedEndDate || startDate;
+        const totalPages = summary.target?.totalPages || Math.max(1, endPage - startPage + 1);
+        const activeGroup = (summary.groups || []).find(
+          (g: any) => String(g.id) === String(groupId)
+        );
+
+        const waMessage =
+          `Assalamu'alaikum warahmatullah wabarakatuh, ${salutation} ${displayName} 🌸\n\n` +
+          `Alhamdulillah, ${TIKRAR_WA_DOA_BARAKAH}! Target & Jadwal *Hi Mufradat* ${callName} telah berhasil disimpan dan diaktifkan:\n\n` +
+          `📖 *Target Juz:* Juz ${juz} (Hal. ${startPage}–${endPage} • ${totalPages} Halaman)\n` +
+          `🎯 *Target Pekanan:* ${paceOption.title} (${paceOption.subtitle})\n` +
+          `🗓️ *Hari Aktif:* ${activeDaysPerWeek} Hari / Pekan\n` +
+          `⏳ *Periode:* ${formatDateID(startDate)} s.d. ${formatDateID(estEndDate)}\n` +
+          (activeGroup?.name ? `👥 *Grup Monitoring:* ${activeGroup.name}\n` : '') +
+          `\nMari mulai belajar kosakata per ayat dan selesaikan kuis halaman pertama (${startPage}) hari ini:\n` +
+          `🔗 https://hiaqli.pro/mufradat/page/${startPage}\n\n` +
+          `Semoga Allah senantiasa memudahkan langkah ${callName} dalam memahami dan menghafal kalam-Nya. Aamiin ya Rabbal 'alamin 🤲✨` +
+          NO_REPLY_FOOTER;
+
+        const sendRes = await whatsappService.sendTextMessage(phone, waMessage);
+        whatsappSent = sendRes.success;
+
+        await pool
+          .query(
+            `INSERT INTO public.whatsapp_logs (id, user_id, recipient, message, status, type, metadata, created_at)
+             VALUES ($1, $2, $3, $4, $5, 'mufradat_schedule_saved', $6, now())`,
+            [
+              crypto.randomUUID(),
+              ctx.userId,
+              phone,
+              waMessage,
+              sendRes.success ? 'sent' : 'failed',
+              JSON.stringify({
+                targetId: insertedRows[0]?.id,
+                juz,
+                startPage,
+                endPage,
+                pagesPerWeek,
+                activeDaysPerWeek,
+                provider: sendRes.provider,
+                messageId: sendRes.messageId,
+                error: sendRes.error,
+              }),
+            ]
+          )
+          .catch(() => {});
+      }
+    } catch (waErr) {
+      console.warn('[MUFRADAT_SCHEDULE_WA_NOTIFY_WARN]:', waErr);
+    }
+
     return NextResponse.json({
-      data: { targetId: insertedRows[0]?.id, summary },
+      data: { targetId: insertedRows[0]?.id, summary, whatsappSent },
       error: null,
     });
   } catch (err: any) {

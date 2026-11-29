@@ -283,9 +283,10 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
       const json = await res.json();
       if (!res.ok) throw new Error(json.error?.message || 'Gagal menyimpan target.');
       const targetPaceSaved = TIKRAR_PACE_OPTIONS.find((p) => p.durationMonths === durationMonths) || paceMeta;
+      const waNote = json.data?.whatsappSent ? ' Notifikasi jadwal telah dikirim ke WhatsApp Ukhti.' : '';
       toast({
         title: 'Target & Jadwal Tersimpan',
-        description: `Juz ${selectedJuz} • Hal. ${startPage}–${endPage} • ${targetPaceSaved.juzPaceLabel} (${targetPaceSaved.dailyPortionLabel}). Membuka Mushaf Hal. ${startPage}...`,
+        description: `Juz ${selectedJuz} • Hal. ${startPage}–${endPage} • ${targetPaceSaved.juzPaceLabel} (${targetPaceSaved.dailyPortionLabel}).${waNote} Membuka Mushaf Hal. ${startPage}...`,
       });
       setIsEditing(false);
       onScheduleSaved?.({ page: json.data?.summary?.target?.unlockedPage || startPage, juz: selectedJuz });

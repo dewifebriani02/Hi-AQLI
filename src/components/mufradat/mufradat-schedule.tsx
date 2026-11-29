@@ -41,6 +41,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { authFetch } from '@/db/client';
 import { cn } from '@/lib/utils';
 import { formatDateID, getJuzPageRange, toDateKeyWIB } from '@/lib/tikrar-schedule-generator';
 import {
@@ -156,9 +157,8 @@ export function MufradatSchedule({
   const handleSaveSchedule = async () => {
     setIsSaving(true);
     try {
-      const res = await fetch('/api/mufradat/schedule', {
+      const res = await authFetch('/api/mufradat/schedule', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           juz: selectedJuz,
           start_page: startFromPage,
@@ -173,9 +173,12 @@ export function MufradatSchedule({
       if (!res.ok || json.error) {
         throw new Error(json?.error?.message || 'Gagal menyimpan target Hi Mufradat.');
       }
+      const waNote = json?.data?.whatsappSent
+        ? ' • Notifikasi konfirmasi jadwal telah dikirim ke WhatsApp Ukhti.'
+        : '';
       toast({
         title: 'Target & Jadwal Hi Mufradat Tersimpan!',
-        description: `Juz ${selectedJuz} (Hal. ${startFromPage}–${endAtPage}) • ${selectedPaceMeta.title}.`,
+        description: `Juz ${selectedJuz} (Hal. ${startFromPage}–${endAtPage}) • ${selectedPaceMeta.title}${waNote}`,
       });
       setShowForm(false);
       await onRefresh?.();
@@ -258,7 +261,7 @@ export function MufradatSchedule({
                   <p className="text-xs text-slate-500 font-medium">
                     Periode: {formatDateID(target.startDate)} —{' '}
                     {formatDateID(target.estimatedEndDate)} • {target.activeDaysPerWeek} hari
-                    aktif/pekan
+                    aktif/pekan • Pengingat WA Otomatis Aktif
                   </p>
                 </div>
 
@@ -625,7 +628,7 @@ export function MufradatSchedule({
                 </h3>
                 <p className="text-xs text-slate-500 font-medium">
                   Pilih Juz, rentang halaman, dan target halaman per pekan sesuai kelapangan waktu
-                  Ukhti.
+                  Ukhti. Konfirmasi jadwal akan dikirim otomatis ke WhatsApp Ukhti.
                 </p>
               </div>
               {hasExistingSchedule && (
@@ -833,7 +836,7 @@ export function MufradatSchedule({
                   <span className="font-black text-emerald-700">
                     {formatDateID(previewSchedule.estimatedEndDate)}
                   </span>{' '}
-                  ({previewSchedule.totalWeeks} pekan).
+                  ({previewSchedule.totalWeeks} pekan). Notifikasi jadwal dikirim otomatis via WhatsApp.
                 </p>
               </div>
               <Button

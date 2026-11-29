@@ -4,6 +4,8 @@ import { query } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
 import { isFullAdmin, isStaff } from '@/lib/db-policy';
 import { whatsappService } from '@/lib/services/whatsapp';
+import { formatDateID, toDateKeyWIB } from '@/lib/tikrar-schedule-generator';
+import { generateMufradatSchedule } from '@/lib/mufradat-schedule-generator';
 
 // Actions restricted to full admins (admin / superadmin); musyrifah is denied.
 const FULL_ADMIN_ACTIONS = new Set(['delete_template', 'update_schedule', 'trigger_now']);
@@ -125,59 +127,176 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === 'trigger_now') {
-      if (typeof userId !== 'string' || !userId.trim()) {
-        return NextResponse.json({ success: false, error: 'User ID wajib dipilih.' }, { status: 400 });
-      }
-      const { rows } = await query(
-        `SELECT id, username, full_name, whatsapp, phone FROM public.users WHERE id = $1`,
-        [userId]
-      );
-      if (!rows || rows.length === 0) {
-        return NextResponse.json({ success: false, error: 'Peserta tidak ditemukan.' }, { status: 404 });
-      }
-      const targetUser = rows[0];
-      const targetPhone = targetUser.whatsapp || targetUser.phone;
-      if (!targetPhone) {
-        return NextResponse.json({ success: false, error: 'Nomor WhatsApp peserta belum terisi.' }, { status: 400 });
-      }
-      const message = typeof body?.customMessage === 'string' && body.customMessage.trim()
-        ? body.customMessage.trim()
-        : `Assalamu'alaikum ${targetUser.full_name || targetUser.username},\n\nIni adalah pesan pengingat resmi dari Hi-AQLI. Semangat terus belajar Al-Qur'an hari ini ya! ✨\n\n_Team Hi-AQLI_ 🌸`;
-
-      const sendRes = await whatsappService.sendTextMessage(targetPhone, message);
-
-      // Record to whatsapp_logs for dashboard audit trail
-      try {
-        await query(
-          `INSERT INTO public.whatsapp_logs (id, user_id, recipient, message, status, type, metadata, created_at)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, now())`,
-          [
-            crypto.randomUUID(),
-            userId,
-            targetPhone,
-            message,
-            sendRes.success ? 'sent' : 'failed',
-            'test_reminder',
-            JSON.stringify({
-              provider: sendRes.provider,
-              messageId: sendRes.messageId,
-              watzap_response: sendRes.details
-            })
-          ]
+      // Single user reminder or test
+      if (typeof userId === 'string' && userId.trim()) {
+        const { rows } = await query(
+          `SELECT u.id, u.username, u.full_name, u.salutation, u.whatsapp, u.phone,
+                  mt.juz, mt.start_page, mt.end_page, mt.pages_per_week, mt.active_days_per_week, mt.start_date
+           FROM public.users u
+           LEFT JOIN public.mufradat_targets mt ON mt.user_id = u.id
+           WHERE u.id = $1`,
+          [userId]
         );
-      } catch (logErr) {
-        console.warn('[WHATSAPP_LOG_WARN]: Failed to insert whatsapp_log:', logErr);
+        if (!rows || rows.length === 0) {
+          return NextResponse.json({ success: false, error: 'Peserta tidak ditemukan.' }, { status: 404 });
+        }
+        const targetUser = rows[0];
+        const targetPhone = targetUser.whatsapp || targetUser.phone;
+        if (!targetPhone) {
+          return NextResponse.json({ success: false, error: 'Nomor WhatsApp peserta belum terisi.' }, { status: 400 });
+        }
+
+        const displayName = targetUser.full_name || targetUser.username || 'Sahabat Quran';
+        const salutation = targetUser.salutation ? `${targetUser.salutation} ` : 'Ukhti ';
+
+        let defaultMessage = `Assalamu'alaikum ${salutation}${displayName} 🌸,\n\nIni adalah pesan pengingat resmi dari Hi-AQLI. Semangat terus belajar Al-Qur'an hari ini ya! ✨\n\n_Tim Hi-AQLI_`;
+
+        if (targetUser.juz && targetUser.start_page && targetUser.end_page) {
+          const sched = generateMufradatSchedule({
+            juz: Number(targetUser.juz),
+            startPage: Number(targetUser.start_page),
+            endPage: Number(targetUser.end_page),
+            startDate: String(targetUser.start_date || toDateKeyWIB(new Date())).slice(0, 10),
+            pagesPerWeek: Number(targetUser.pages_per_week) || 2,
+            activeDaysPerWeek: Number(targetUser.active_days_per_week) || 5,
+          });
+          defaultMessage = [
+            `Assalamu'alaikum ${salutation}*${displayName}* 🌸,`,
+            ``,
+            `Pengingat jadwal *Hi Mufradat* untuk pekan ini:`,
+            `• Target: *Juz ${targetUser.juz} (Hal. ${targetUser.start_page}–${targetUser.end_page})*`,
+            `• Ritme: *${targetUser.pages_per_week || 2} Halaman / Pekan* (${targetUser.active_days_per_week || 5} hari aktif/pekan)`,
+            `• Estimasi Selesai: *${formatDateID(sched.estimatedEndDate)}*`,
+            ``,
+            `Yuk lanjutkan hafalan kosakata & kuis halaman hari ini di:`,
+            `https://hiaqli.pro/mufradat`,
+            ``,
+            `Semoga Allah mudahkan setiap langkah menjaga Al-Qur'an. Barakallahu fiik! ✨`,
+            `_Tim Hi-AQLI_`,
+          ].join('\n');
+        }
+
+        const message =
+          typeof body?.customMessage === 'string' && body.customMessage.trim()
+            ? body.customMessage.trim()
+            : defaultMessage;
+
+        const sendRes = await whatsappService.sendTextMessage(targetPhone, message);
+
+        try {
+          await query(
+            `INSERT INTO public.whatsapp_logs (id, user_id, recipient, message, status, type, metadata, created_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, now())`,
+            [
+              crypto.randomUUID(),
+              userId,
+              targetPhone,
+              message,
+              sendRes.success ? 'sent' : 'failed',
+              'mufradat_schedule_reminder',
+              JSON.stringify({
+                provider: sendRes.provider,
+                messageId: sendRes.messageId,
+                watzap_response: sendRes.details,
+              }),
+            ]
+          );
+        } catch (logErr) {
+          console.warn('[WHATSAPP_LOG_WARN]: Failed to insert whatsapp_log:', logErr);
+        }
+
+        if (!sendRes.success) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: sendRes.error || 'Gagal mengirim pesan WhatsApp.',
+            },
+            { status: 502 }
+          );
+        }
+        return NextResponse.json({
+          success: true,
+          message: `Pesan pengingat berhasil dikirim via ${sendRes.provider}! (ID: ${sendRes.messageId || 'OK'})`,
+        });
       }
 
-      if (!sendRes.success) {
-        return NextResponse.json({
-          success: false,
-          error: sendRes.error || 'Gagal mengirim pesan WhatsApp.'
-        }, { status: 502 });
+      // Batch reminder for all users who have an active schedule in mufradat_targets (or active mufradat group)
+      const { rows: scheduledUsers } = await query(
+        `SELECT u.id, u.username, u.full_name, u.salutation, u.whatsapp, u.phone, u.wa_blocked_at, u.wa_opt_out,
+                mt.juz, mt.start_page, mt.end_page, mt.pages_per_week, mt.active_days_per_week, mt.start_date
+         FROM public.mufradat_targets mt
+         INNER JOIN public.users u ON u.id = mt.user_id
+         WHERE u.wa_blocked_at IS NULL
+           AND COALESCE(u.wa_opt_out, false) = false
+           AND (u.whatsapp IS NOT NULL OR u.phone IS NOT NULL)`
+      );
+
+      let sentCount = 0;
+      let failedCount = 0;
+
+      for (const u of scheduledUsers || []) {
+        const phone = u.whatsapp || u.phone;
+        if (!phone) continue;
+
+        const displayName = u.full_name || u.username || 'Sahabat Quran';
+        const salutation = u.salutation ? `${u.salutation} ` : 'Ukhti ';
+        const sched = generateMufradatSchedule({
+          juz: Number(u.juz) || 30,
+          startPage: Number(u.start_page) || 582,
+          endPage: Number(u.end_page) || 604,
+          startDate: String(u.start_date || toDateKeyWIB(new Date())).slice(0, 10),
+          pagesPerWeek: Number(u.pages_per_week) || 2,
+          activeDaysPerWeek: Number(u.active_days_per_week) || 5,
+        });
+
+        const msg = [
+          `Assalamu'alaikum ${salutation}*${displayName}* 🌸,`,
+          ``,
+          `Pengingat jadwal *Hi Mufradat* pekan ini:`,
+          `• Target: *Juz ${u.juz} (Hal. ${u.start_page}–${u.end_page})*`,
+          `• Ritme: *${u.pages_per_week || 2} Halaman / Pekan* (${u.active_days_per_week || 5} hari aktif/pekan)`,
+          `• Estimasi Selesai: *${formatDateID(sched.estimatedEndDate)}*`,
+          ``,
+          `Yuk lanjutkan hafalan kosakata & kuis halaman di:`,
+          `https://hiaqli.pro/mufradat`,
+          ``,
+          `Semangat istiqomah bersama Al-Qur'an! ✨`,
+          `_Tim Hi-AQLI_`,
+        ].join('\n');
+
+        const sendRes = await whatsappService.sendTextMessage(phone, msg);
+        if (sendRes.success) sentCount++;
+        else failedCount++;
+
+        try {
+          await query(
+            `INSERT INTO public.whatsapp_logs (id, user_id, recipient, message, status, type, metadata, created_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, now())`,
+            [
+              crypto.randomUUID(),
+              u.id,
+              phone,
+              msg,
+              sendRes.success ? 'sent' : 'failed',
+              'mufradat_weekly_reminder',
+              JSON.stringify({
+                provider: sendRes.provider,
+                messageId: sendRes.messageId,
+                juz: u.juz,
+                pagesPerWeek: u.pages_per_week,
+              }),
+            ]
+          );
+        } catch (logErr) {
+          console.warn('[WHATSAPP_LOG_WARN]:', logErr);
+        }
       }
+
       return NextResponse.json({
         success: true,
-        message: `Pesan berhasil dikirim via ${sendRes.provider}! (ID: ${sendRes.messageId || 'OK'})`
+        sentCount,
+        failedCount,
+        message: `Pengingat jadwal dikirim ke ${sentCount} peserta terjadwal (${failedCount} gagal).`,
       });
     }
 

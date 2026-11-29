@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { JuzList } from "@/components/tilawah/juz-list";
-import { useDoc, useCollection } from "@/db";
+import { useDoc, useCollection, authFetch } from "@/db";
 import {db, useUser } from "@/db";
 import { useMemo, useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -75,7 +75,7 @@ function MufradatPageContent() {
     if (!user?.id) return;
     setIsScheduleLoading(true);
     try {
-      const res = await fetch('/api/mufradat/schedule', { cache: 'no-store' });
+      const res = await authFetch('/api/mufradat/schedule', { cache: 'no-store' });
       const json = await res.json();
       if (res.ok && json?.data) {
         setScheduleSummary(json.data);
