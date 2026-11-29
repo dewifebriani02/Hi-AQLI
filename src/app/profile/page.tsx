@@ -68,7 +68,7 @@ const STATIC_HALAQAH_TITLES: Record<string, string> = {
   'mufradat-premium': 'Hi Mufradat',
   'tafsir-j30': "Tafsir Juz' Amma",
   'tajwid-adv': 'Tajwid Lanjutan: Sifaat Al-Huroof',
-  'sirah-nabi': 'Sirah Nabi (SAW)',
+  'sirah-nabi': 'Sirah Nabi ﷺ',
 };
 
 export default function ProfilePage() {

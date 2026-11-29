@@ -39,7 +39,7 @@ Perum Griya Sampurna Blok E-136 Desa Sukadana Kecamatan Cimanggung Kabupaten Sum
 Para Pecinta Ilmu dan Pengetahuan
 
 # PENGANTAR PENERJEMAH
-Sebuah Peta Jalan Menuju Pemahaman Logika dan Estetika Bahasa Arab D Dengan penuh rasa syukur ke hadirat Allah Swt., Sang Pemilik Kalam yang tak tertandingi keindahan dan kedalaman maknanya, kami persembahkan kepada khazanah akademis Indonesia terjemahan kitab ‘Ilm al-Ma’ani karya Dr. ‘Abd al-‘Aziz ‘Atiq. Kehadiran karya ini dalam bahasa Indonesia diharapkan dapat menjadi jembatan yang menghubungkan para pembelajar, peneliti, dan peminat kajian bahasa Arab dengan salah satu disiplin ilmu paling fundamental dalam tradisi Balaghah (retorika) Arab. Kitab ini, yang telah menjadi rujukan standar di berbagai institusi pendidikan di Timur Tengah, dipilih karena keunggulannya dalam menyajikan materi yang kompleks secara sistematis, jernih, dan metodologis. Ia ibarat sebuah miftah (kunci pembuka) yang dirancang untuk membuka gerbang pemahaman terhadap arsitektur makna dalam tuturan Arab.
+Sebuah Peta Jalan Menuju Pemahaman Logika dan Estetika Bahasa Arab D Dengan penuh rasa syukur ke hadirat Allah ﷻ, Sang Pemilik Kalam yang tak tertandingi keindahan dan kedalaman maknanya, kami persembahkan kepada khazanah akademis Indonesia terjemahan kitab ‘Ilm al-Ma’ani karya Dr. ‘Abd al-‘Aziz ‘Atiq. Kehadiran karya ini dalam bahasa Indonesia diharapkan dapat menjadi jembatan yang menghubungkan para pembelajar, peneliti, dan peminat kajian bahasa Arab dengan salah satu disiplin ilmu paling fundamental dalam tradisi Balaghah (retorika) Arab. Kitab ini, yang telah menjadi rujukan standar di berbagai institusi pendidikan di Timur Tengah, dipilih karena keunggulannya dalam menyajikan materi yang kompleks secara sistematis, jernih, dan metodologis. Ia ibarat sebuah miftah (kunci pembuka) yang dirancang untuk membuka gerbang pemahaman terhadap arsitektur makna dalam tuturan Arab.
 
 Tugas menerjemahkan karya ini bukanlah sekadar alih bahasa, melainkan sebuah upaya interpretatif untuk mentransplantasikan sebuah bangunan ilmu yang kokoh ke dalam lanskap intelektual dan linguistik Indonesia. Upaya ini menuntut kesetiaan pada terminologi yang telah mapan, ketajaman dalam menangkap nuansa-nuansa argumen, dan kemampuan untuk menyajikannya kembali dalam laras bahasa Indonesia ilmiahakademis yang presisi. Pengantar yang panjang ini disusun bukan sebagai formalitas, melainkan sebagai sebuah peta jalan konseptual (conceptual roadmap). Tujuannya adalah untuk membekali pembaca dengan kerangka pemahaman yang komprehensif sebelum menyelami pembahasan-pembahasan teknis di dalam buku ini. Di sini, kita akan membedah hakikat Balaghah, menyingkap posisi sentral Ilmu Ma’ani di dalamnya, menelusuri kontur-kontur pembahasannya, memosisikan karya Dr. ‘Atiq dalam tradisi keilmuan yang panjang, dan menegaskan relevansinya bagi studi Islam dan linguistik di era kontemporer.
 
@@ -185,13 +185,13 @@ Penyebutan seorang penutur sebagai baligh adalah bentuk perluasan makna (tawassu
 
 Hakikatnya adalah tuturannya yang bersifat baligh, di mana objek yang disifati (maushuf) dihilangkan dan sifatnya (shifah) menggantikan posisinya. Sebagaimana engkau berkata:
 
-fulanun rajulun muhkam (Fulan adalah orang yang terukur), yang engkau maksud adalah perbuatannya yang terukur. Allah Swt. berfirman: “hikmatun balighah” (suatu hikmah yang sempurna) [QS. Al-Qamar: 5], di mana Allah menjadikan balaghah sebagai sifat bagi hikmah, bukan bagi Sang Pemilik hikmah. Namun, frekuensi penggunaan yang tinggi menjadikan penyebutan penutur sebagai baligh seolah-olah menjadi makna hakiki.
+fulanun rajulun muhkam (Fulan adalah orang yang terukur), yang engkau maksud adalah perbuatannya yang terukur. Allah ﷻ berfirman: “hikmatun balighah” (suatu hikmah yang sempurna) [QS. Al-Qamar: 5], di mana Allah menjadikan balaghah sebagai sifat bagi hikmah, bukan bagi Sang Pemilik hikmah. Namun, frekuensi penggunaan yang tinggi menjadikan penyebutan penutur sebagai baligh seolah-olah menjadi makna hakiki.
 
 Sebagaimana frekuensi penggunaan yang tinggi juga menjadikan penyebutan sebuah kata seperti al-muzadah[2] sebagai rawiyah seolah-olah makna hakiki, padahal pada asalnya ar-rawiyah adalah pembawa al-muzadah, yaitu unta atau sejenisnya. Atas dasar inilah, pembawa (penghafal) syair disebut rawiyah.
 
 Demikianlah pengertian Balaghah secara etimologis. Sejak dahulu, para ulama telah berbeda pendapat dalam mendefinisikan dan mendeskripsikannya secara terminologis.
 
-Ibn Rasyiq al-Qayrawani dalam kitabnya, al-‘Umdah[3], telah menyajikan serangkaian definisi dari para ahli balaghah (bulagha’) dalam merumuskan konsep Balaghah sebagaimana 1 Terkadang, istilah al-qalb (hati) digunakan untuk mengungkapkan makna al-‘aql (akal). Allah Swt. berfirman:
+Ibn Rasyiq al-Qayrawani dalam kitabnya, al-‘Umdah[3], telah menyajikan serangkaian definisi dari para ahli balaghah (bulagha’) dalam merumuskan konsep Balaghah sebagaimana 1 Terkadang, istilah al-qalb (hati) digunakan untuk mengungkapkan makna al-‘aql (akal). Allah ﷻ berfirman:
 
 «Sesungguhnya pada yang demikian itu benar-benar terdapat peringatan bagi orang-orang yang mempunyai hati (akal)...» (QS. Qaf: 37).
 
@@ -251,7 +251,7 @@ J Jika kita beralih dari Balaghah ke Fashahah, kita akan mendapati bahwa fashaha
 
 Jika demikian, maka Fashahah dan Balaghah pada dasarnya merujuk pada satu makna yang sama, meskipun asal-usul keduanya berbeda, karena keduanya sama-sama berarti penjelasan dan penampakan makna.
 
-Abu Hilal al-‘Askari, mengutip dari sebagian ulama bahasa Arab, menyebutkan bahwa fashahah adalah kesempurnaan instrumen penjelasan (alat al-bayan). Oleh karena itu, penyifatan dengan “instrumen” tidak boleh dilekatkan pada Allah Swt., namun firman-Nya boleh disifati dengan fashahah karena mengandung kesempurnaan penjelasan.
+Abu Hilal al-‘Askari, mengutip dari sebagian ulama bahasa Arab, menyebutkan bahwa fashahah adalah kesempurnaan instrumen penjelasan (alat al-bayan). Oleh karena itu, penyifatan dengan “instrumen” tidak boleh dilekatkan pada Allah ﷻ, namun firman-Nya boleh disifati dengan fashahah karena mengandung kesempurnaan penjelasan.
 
 Bukti hal ini menurutnya adalah bahwa orang yang cadel (al-altsagh) dan gagap (attamtam) tidak disebut fashih karena kekurangan instrumen mereka dalam melafalkan huruf. Penyair dari masa Bani Umayyah, Ziyad bin Sulayman, seorang mawla dari suku ‘Abd al-Qays, dijuluki “Ziyad al-A’jam” (Ziyad si Non-Arab) karena kekurangan instrumen artikulasinya dalam melafalkan huruf [1].
 
@@ -774,7 +774,7 @@ PARA AHLI BALAGHAH DAN KHABAR PARA ahli balaghah mengatakan: Sesungguhnya kemung
 
 Al-Khabar menemukan bahwa di antara khabar ada yang sudah pasti benar dan tidak mungkin dusta, dan ada yang sudah pasti dusta dan tidak mungkin benar.
 
-Di antara khabar yang sudah pasti kebenarannya dan sama sekali tidak mungkin dusta adalah berita-berita dari Allah Swt., yaitu semua yang Allah beritakan kepada kita; berita-berita dari para Rasul-Nya; dan kebenaran-kebenaran aksiomatik (badihiyyat) yang lazim, seperti: “Langit di atas kita dan bumi di bawah kita,” dan “Air laut asin dan air sungai tawar.” Dan di antara khabar yang sudah pasti kedustaannya dan tidak mungkin benar adalah berita-berita yang bertentangan dengan kebenaran aksiomatik, seperti: “Sebagian lebih besar dari keseluruhan,” dan “Satu minggu ada lima hari.” Demikian pula yang mengandung hakikat yang terbalik, seperti: “Amanah adalah kehinaan dan khianat adalah keutamaan.” Akan tetapi, berita-berita yang sudah pasti benar atau pasti dusta ini, jika kita meninjaunya dari esensinya saja tanpa melihat penuturnya atau realitas, maka ia tetap mengandung kemungkinan benar dan dusta, sama halnya dengan khabar-khabar lainnya.
+Di antara khabar yang sudah pasti kebenarannya dan sama sekali tidak mungkin dusta adalah berita-berita dari Allah ﷻ, yaitu semua yang Allah beritakan kepada kita; berita-berita dari para Rasul-Nya; dan kebenaran-kebenaran aksiomatik (badihiyyat) yang lazim, seperti: “Langit di atas kita dan bumi di bawah kita,” dan “Air laut asin dan air sungai tawar.” Dan di antara khabar yang sudah pasti kedustaannya dan tidak mungkin benar adalah berita-berita yang bertentangan dengan kebenaran aksiomatik, seperti: “Sebagian lebih besar dari keseluruhan,” dan “Satu minggu ada lima hari.” Demikian pula yang mengandung hakikat yang terbalik, seperti: “Amanah adalah kehinaan dan khianat adalah keutamaan.” Akan tetapi, berita-berita yang sudah pasti benar atau pasti dusta ini, jika kita meninjaunya dari esensinya saja tanpa melihat penuturnya atau realitas, maka ia tetap mengandung kemungkinan benar dan dusta, sama halnya dengan khabar-khabar lainnya.
 
 DUA RUKUN KALIMAT (RUKNA AL-JUMLAH) SETIAP kalimat khabar (informatif) memiliki dua rukun: mahkum ‘alaih (sesuatu yang dikenai predikasi), yaitu musnad ilaih; dan mahkum bih (sesuatu yang dijadikan predikasi), yaitu musnad. Unsur tambahan selain keduanya di dalam kalimat, di luar mudhaf ilaih dan shilah al-mawshul, adalah qayd (keterangan/pengikat).
 
@@ -788,7 +788,7 @@ Adapun musnad adalah verba sempurna (fi’l tamm), mubtada’ yang mencukupi den
 
 Barangkali kita telah memperhatikan dari dua kalimat sebelumnya bahwa khabar dapat berupa kalimat nominal (jumlah ismiyyah) atau kalimat verbal (jumlah fi’liyyah). Kalimat nominal, pada makna dasarnya, menunjukkan penetapan (tsubut) sesuatu pada sesuatu yang lain, tidak lebih. Kalimat “ٌالﻨ�اج ِ ﺢُ ﻣ َ ﴪ ْ ُ ور” tidak dipahami kecuali sebagai penetapan rasa bahagia pada orang yang sukses, tanpa mempertimbangkan aspek kejadian (huduts) atau keberlangsungan (istimrar).
 
-Akan tetapi, kalimat nominal terkadang disertai oleh konteks dan indikator (qara’in wa dalalat) yang mengeluarkannya dari makna dasarnya, sehingga ia menunjukkan keberlangsungan (dawam) dan kontinuitas (istimrar). Contohnya adalah ketika tuturan tersebut berada dalam konteks pujian atau celaan, seperti firman Allah Swt.:
+Akan tetapi, kalimat nominal terkadang disertai oleh konteks dan indikator (qara’in wa dalalat) yang mengeluarkannya dari makna dasarnya, sehingga ia menunjukkan keberlangsungan (dawam) dan kontinuitas (istimrar). Contohnya adalah ketika tuturan tersebut berada dalam konteks pujian atau celaan, seperti firman Allah ﷻ:
 
 ا ِ ن َّ ال ْ َﺑ ْ ر َ ار َ ﻟ َ ﱼ ِ ْ  ف َ ع ِ ﲓ ْ ٍ ۙ و َّ ا ِ ن َّ ال ْ � ف ُ ﺠﺎ َّ ر َ ﻟ َ ﱼ ِ ْ ﺟ َ ﺤ ِ ﲓ ْ ٍ “Sesungguhnya orang-orang yang berbakti benar-benar berada dalam kenikmatan, dan sesungguhnya orang-orang yang durhaka benar-benar berada dalam neraka” (QS. Al-Infithar: 13-14).
 
@@ -826,7 +826,7 @@ Tujuan ini, yang oleh para ahli balaghah disebut fa’idah al-khabar, terwujud d
 
 Contohnya adalah berita historis tentang Mu’awiyah bin Abi Sufyan berikut ini:
 
-“Mu’awiyah masuk Islam bersama ayahnya pada tahun Penaklukan Mekkah (‘am alfath). Nabi SAW menjadikannya sebagai juru tulis. ‘Umar mengangkatnya sebagai gubernur Syam selama empat tahun masa kekhalifahannya. ‘Utsman menetapkannya pada jabatan itu selama masa kekhalifahannya, sekitar dua belas tahun. Ia menguasai Syam dengan memerangi ‘Ali selama empat tahun. Jadi, ia menjadi gubernur dan raja di Syam selama sekitar empat puluh tahun. Ia adalah seorang yang bijaksana, tegas, cerdik, dan ahli dalam politik kerajaan. Kebijaksanaannya mampu mengalahkan amarahnya, dan kedermawanannya mengalahkan keengganannya untuk memberi. Ia menyambung (silaturahmi) dan tidak memutuskannya”[1].
+“Mu’awiyah masuk Islam bersama ayahnya pada tahun Penaklukan Mekkah (‘am alfath). Nabi ﷺ menjadikannya sebagai juru tulis. ‘Umar mengangkatnya sebagai gubernur Syam selama empat tahun masa kekhalifahannya. ‘Utsman menetapkannya pada jabatan itu selama masa kekhalifahannya, sekitar dua belas tahun. Ia menguasai Syam dengan memerangi ‘Ali selama empat tahun. Jadi, ia menjadi gubernur dan raja di Syam selama sekitar empat puluh tahun. Ia adalah seorang yang bijaksana, tegas, cerdik, dan ahli dalam politik kerajaan. Kebijaksanaannya mampu mengalahkan amarahnya, dan kedermawanannya mengalahkan keengganannya untuk memberi. Ia menyambung (silaturahmi) dan tidak memutuskannya”[1].
 
 Berita semacam ini dimaksudkan untuk memberitahukan isinya kepada orang yang menerimanya, yaitu fakta-fakta historis yang terkandung di dalamnya tentang khalifah pertama Dinasti Umayyah, Mu’awiyah bin Abi Sufyan, dari segi keislamannya, pengangkatannya sebagai juru tulis Nabi, masa jabatan dan kekuasaannya di Syam, serta akhlaknya. Jadi, tujuan dari khabar di sini adalah fa’idah al-khabar.
 
@@ -937,7 +937,7 @@ Perangkat-perangkat (adawat) yang digunakan untuk menegaskan khabar cukup banyak
 
 hayata jihad, sesungguhnya hidup adalah perjuangan) setara dengan pengulangan kalimat sebanyak dua kali. Hanya saja, perkataanmu “إن الحياة �اد” adalah bagian dari perkataanmu “الحياة �اد، الحياة �اد” (al-hayatu jihad, al-hayatu jihad), dengan tercapainya tujuan penegasan. Jika engkau memasukkan lam dan berkata: “إن الحياة ﳉﻬاد” (inna alhayata la-jihad), maka makna penegasannya bertambah, seolah-olah setara dengan pengulangan kalimat tiga kali. Peringkasan atau ekonomisasi dalam lafal kalimat ini, seraya mencapai tujuan penegasan, adalah yang memberikan nilai retoris pada kalimat semacam ini, atas dasar bahwa balaghah adalah peringkasan (ijaz).
 
-Contoh-contohnya dari Al-Qur’an adalah firman Allah Swt.:
+Contoh-contohnya dari Al-Qur’an adalah firman Allah ﷻ:
 
 ا ِ ن َّ الل ّٰ َ ﻏ َ  ُ ْ ر ٌ ر َّ ﺣ ِ ﲓ ْ ٌ “Sesungguhnya Allah Maha Pengampun lagi Maha Penyayang” (QS. Al-Baqarah: 173); ا ِ ن َّ ال ْ ُ ﺒ َ ذ ﱢ ر ِ ي ْ ن َ  َ ﻧﻮ ُ ْ ٓ ا ا ِ ﺧ ْ ﻮ َ ان َ ا� ش َّ  ْ  ِ � ٰ   ِ “Sesungguhnya para pemboros itu adalah saudara-saudara setan” (QS. Al-Isra’: 27); dan ا ِ ن َّ اﻟﺬ َّ ِ ي ْ ن َ ا ٰ ﻣﻨ َ ُ ﻮ ْ ا  ُ َّ ك َ ﻔﺮ َ ُ و ْ ا  ُ َّ ا ٰ ﻣﻨ َ ُ ﻮ ْ ا  ُ َّ ك َ ﻔﺮ َ ُ و ْ ا  ُ َّ از ْ د َ اد ُ و ْ ا ك ُ ﻔﺮ ْ ً ا  َّ ْ ي َ ك ُ ن ِ الل ّٰ ُ ﻟﯿ ِ َ ﻐ ْ ﻔﺮ ِ َ ﳍ َ ُ ﻢ ْ “Sesungguhnya orang-orang yang beriman kemudian kafir, kemudian beriman (pula), kemudian kafir lagi, kemudian bertambah kekafirannya, maka sekali-kali Allah tidak akan mengampuni mereka” (QS. An-Nisa’: 137).
 
@@ -956,13 +956,13 @@ Sungguh aku berharap kebaikan segera darimu, dan jiwa ini sangat menyukai hal-ha
 
 Dan sungguh beruntunglah orang yang di sore dan pagi harinya selamat, dari (kejahatan) manusia, kecuali apa yang diperbuatnya sendiri.
 
-Al-Khabar Lam al-Ibtida’): Faedahnya adalah menegaskan isi informasi. Ia masuk( ”ﻻم �بتﺪاء“ .2 نْت َ � َ ﲑ ْ ُ ﻣ َ ﻦ ْ ﻋ َ رَﻓْت ُ “ :pada mubtada’, contohnya َ َ la-anta khayru man ‘araftu, sungguh( ”ﻷ engkau adalah orang terbaik yang pernah kukenal). Ia juga bisa masuk pada khabar dari “ ّ إن”, seperti firman Allah Swt.:
+Al-Khabar Lam al-Ibtida’): Faedahnya adalah menegaskan isi informasi. Ia masuk( ”ﻻم �بتﺪاء“ .2 نْت َ � َ ﲑ ْ ُ ﻣ َ ﻦ ْ ﻋ َ رَﻓْت ُ “ :pada mubtada’, contohnya َ َ la-anta khayru man ‘araftu, sungguh( ”ﻷ engkau adalah orang terbaik yang pernah kukenal). Ia juga bisa masuk pada khabar dari “ ّ إن”, seperti firman Allah ﷻ:
 
-ا ِ ن َّ ر َ ب ﱢ ْ  َ � َ ﻤﯿ ِ ْ ﻊ ُ اﻟﺪ ﱡ ﻋﺎ َ ۤء ِ “Sesungguhnya Tuhanku benar-benar Maha Mendengar doa” (QS. Ibrahim: 39). Ia juga bisa masuk pada verba mudhari’ yang menjadi khabar dari “ ّ إن” karena kemiripannya dengan nomina, seperti firman Allah Swt.:
+ا ِ ن َّ ر َ ب ﱢ ْ  َ � َ ﻤﯿ ِ ْ ﻊ ُ اﻟﺪ ﱡ ﻋﺎ َ ۤء ِ “Sesungguhnya Tuhanku benar-benar Maha Mendengar doa” (QS. Ibrahim: 39). Ia juga bisa masuk pada verba mudhari’ yang menjadi khabar dari “ ّ إن” karena kemiripannya dengan nomina, seperti firman Allah ﷻ:
 
 و َ ا ِ ن َّ ر َ ﺑ َّ ﻚ َ ﻟﯿ َ َ ﺤ ْ ك ُ ُ  �َ  ْ ن َ ُ ﻢ ْ “Dan sesungguhnya Tuhanmu benar-benar akan memberi putusan di antara mereka” (QS. AnNahl: 124). Dan bisa masuk pada frasa preposisional (syibh jumlah), seperti: “Dan sesungguhnya engkau benar-benar berbudi pekerti yang agung” (QS. Al-Qalam: 4).
 
-Amma al-Syarthiyyah): yang ber-fathah hamzahnya dan ber-tasydid( ”أﻣا الﴩﻃية“ .3 mim-nya. Ia adalah partikel kondisional, perincian, dan penegasan. Contohnya firman Allah Swt.:
+Amma al-Syarthiyyah): yang ber-fathah hamzahnya dan ber-tasydid( ”أﻣا الﴩﻃية“ .3 mim-nya. Ia adalah partikel kondisional, perincian, dan penegasan. Contohnya firman Allah ﷻ:
 
 اﻟﺬ َّ ِ ي ْ ن َ ك َ ﻔﺮ َ ُ و ْ ا ﻓﯿ َ َ  ُ ْ ﻟﻮ ُ ْ ن َ ﻣ َ اذ َ ا ٓ ا َ ر َ اد َ الل ّٰ ُ ﲠ ِ ٰ ذ َ ا ﻣﺜ َ َ ﻼ ً ا ِ ن َّ الل ّٰ َ ل َ ي َ  ْ ﺘ َ  ْ ٖ ٓ ا َ ن ْ ي َّ  ْ ِ ب َ ﻣﺜ َ َ ﻼ ً ﻣ َّ ا  َ ع ُ ﻮ ْ ﺿ َ ﺔ ً  َ َ ا ﻓﻮ َ ْ  ق َ  َ ا ۗ ﻓﺎ َ َ ﻣ َّ ا اﻟﺬ َّ ِ ي ْ ن َ ا ٰ ﻣﻨ َ ُ ﻮ ْ ا ﻓﯿ َ َ ﻌ ْ ﻠﻤ َ ُ ﻮ ْ ن َ ا َ ﻧ َّ ﻪ ُ اﳊ ْ َ ﻖ ﱡ ﻣﻦ ِ ْ ر َّ ﲠ ﱢ ِ ﻢ ْ ۚ و َ ا َ ﻣ َّ ا “Sesungguhnya Allah tiada segan membuat perumpamaan berupa nyamuk atau yang lebih rendah dari itu. Adapun orang-orang yang beriman, maka mereka yakin bahwa perumpamaan itu benar dari Tuhan mereka, tetapi mereka yang kafir mengatakan: ‘Apakah maksud Allah menjadikan ini sebagai perumpamaan?’” (QS. Al-Baqarah: 26). Dan contoh dari syair:
 
@@ -975,23 +975,23 @@ al-Sin): Ia adalah huruf yang khusus masuk pada verba mudhari’ dan( ”الﺴ
 
 Alasannya adalah karena ia menunjukkan janji atau ancaman akan terjadinya perbuatan tersebut. Maka, masuknya ia pada sesuatu yang menunjukkan janji atau ancaman menuntut adanya penegasan dan pengukuhan maknanya.
 
-Pada contoh firman Allah Swt.:
+Pada contoh firman Allah ﷻ:
 
-ا ُ وﻟ ٰ ۤﺌ ِ ﻚ َ ﺳ َ  َ   ْ ﺣ َ ُ ُ ﻢ ُ ل ّٰ ُ “Mereka itu akan diberi rahmat oleh Allah” (QS. At-Taubah: 71), ia menunjukkan adanya rahmat yang pasti terjadi. Oleh karena itu, ia di sini menegaskan terjadinya perbuatan janji. Demikian pula pada firman Allah Swt.:
+ا ُ وﻟ ٰ ۤﺌ ِ ﻚ َ ﺳ َ  َ   ْ ﺣ َ ُ ُ ﻢ ُ ل ّٰ ُ “Mereka itu akan diberi rahmat oleh Allah” (QS. At-Taubah: 71), ia menunjukkan adanya rahmat yang pasti terjadi. Oleh karena itu, ia di sini menegaskan terjadinya perbuatan janji. Demikian pula pada firman Allah ﷻ:
 
 قَ�  َّ ﺖ ْ ي َ د َ ا ٓ ا َ ب ِ ْ ﳍ َ َ ﺐ ٍ و َّ ق َ َّ ۗ ﻣ َ ا ٓ ا َ ﻏ ْ ﲎ ٰ ﻋﻨ َ ْ ﻪ ُ ﻣ َ اﻟﻪ ُ ฀ و َ ﻣ َ ا ك َ ﺴ َ ﺐ َ ۗ ﺳ َ  َ   ْ ﲆ ٰ ﻧﺎ َ ر ً ا ذ َ ات َ ﳍ َ َ ﺐ ٍ ۙ “Binasalah kedua tangan Abu Lahab dan sesungguhnya dia akan binasa. Tidaklah berfaedah kepadanya harta bendanya dan apa yang ia usahakan. Kelak dia akan masuk ke dalam api yang bergejolak” (QS. Al-Masad: 1-3), ia menegaskan terjadinya perbuatan ancaman yang dimasukinya, dan mengukuhkan maknanya bahwa hal itu pasti terjadi meskipun tertunda untuk sementara waktu.
 
-ad): yang bermakna penegasan (li al-tahqiq). Contohnya fi rman Allah Swt( ”دق“ﻗﺪ َ ْ ا َ ﻓْل َ ﺢ َ ال ْ ُ ﺆ ْ ﻣﻨ ِ ُ ﻮ ْ ن َ ۙ اﻟﺬ َّ ِ ي ْ ن َ ھﻢ ُ ْ ﰱ ِ ْ ﺻ َ ﻼ َ ﲥ ِ ِ ﻢ ْ ح ف ٰ � ش ِ ﻌ ُ ﻮ ْ ن َ “Sesungguhnya beruntunglah orang-orang yang beriman, (yaitu) orang-orang yang khusyu’ dalam shalatnya” (QS. Al-Mu’minun: 1-2). Pada kalimat seperti ini, ia berfungsi menegaskan isinya, yaitu bahwa keberuntungan orang-orang beriman yang khusyuk dalam shalatnya adalah benar dan pasti terjadi.
+ad): yang bermakna penegasan (li al-tahqiq). Contohnya fi rman Allah ﷻ( ”دق“ﻗﺪ َ ْ ا َ ﻓْل َ ﺢ َ ال ْ ُ ﺆ ْ ﻣﻨ ِ ُ ﻮ ْ ن َ ۙ اﻟﺬ َّ ِ ي ْ ن َ ھﻢ ُ ْ ﰱ ِ ْ ﺻ َ ﻼ َ ﲥ ِ ِ ﻢ ْ ح ف ٰ � ش ِ ﻌ ُ ﻮ ْ ن َ “Sesungguhnya beruntunglah orang-orang yang beriman, (yaitu) orang-orang yang khusyu’ dalam shalatnya” (QS. Al-Mu’minun: 1-2). Pada kalimat seperti ini, ia berfungsi menegaskan isinya, yaitu bahwa keberuntungan orang-orang beriman yang khusyuk dalam shalatnya adalah benar dan pasti terjadi.
 
 mir al-Fashl): Ia adalah pronomina rafa’ terpisah, yang didatangkan( ”ﲷﲑ الﻔﺼل“ﶊﺪ ﻫو“ :untuk memisahkan antara khabar (predikat) dan shifah (sifat). Contohnya ”ﻫو“ Muhammadun huwa al-nabiyyu). Jika kita tidak mendatangkan pronomina( ”الﻨﱯ (huwa) dan berkata “ﶊﺪ الﻨﱯ” (Muhammadun al-nabiyyu), maka ada kemungkinan al-nabiyyu) menjadi khabar bagi Muhammad atau menjadi sifatnya. Ketika kita( ”الﻨﱯ“ mendatangkan pronomina pemisah “ﻫو” (huwa), maka pastilah “الﻨﱯ” menjadi khabar dari mubtada’, bukan sifatnya. Atas dasar ini, pronomina pemisah menghilangkan kemungkinan dan ambiguitas dari kalimat yang dimasukinya, dan dengan demikian memberikan semacam penegasan. Oleh karena itu, ia dianggap sebagai salah satu perangkat penegas khabar.
 
 ta( �ء waw), dan( واو ,)’ba( �ء al-Qasam, Sumpah): Huruf-hurufnya adalah( ”الﻘﺴﻢ“,adalah asal dari huruf sumpah karena dapat masuk pada setiap objek sumpah �ء baik itu nomina yang tampak (ism zhahir) maupun pronomina (dhamir), contohnya:
 
-khusus masuk pada nomina yang واو .)uqsimu bika( أقﺴﻢ بك uqsimu billah) dan( أقﺴﻢ �� tampak, bukan pronomina, contohnya: أقﺴﻢ وﷲ (uqsimu wallah). Adapun ء� khusus masuk pada nama Allah Swt. saja, seperti firman-Nya:
+khusus masuk pada nomina yang واو .)uqsimu bika( أقﺴﻢ بك uqsimu billah) dan( أقﺴﻢ �� tampak, bukan pronomina, contohnya: أقﺴﻢ وﷲ (uqsimu wallah). Adapun ء� khusus masuk pada nama Allah ﷻ saja, seperti firman-Nya:
 
 و َ ﺗﺎ َ لل ّٰ ِ ل َ َك ِ ﯿ ْ د َ ن َّ ا َ ﺻ ْ ن َ اﻣ َ ك ُ ْ “Dan demi Allah, sesungguhnya aku akan melakukan tipu daya terhadap berhala-berhalamu” (QS. Al-Anbiya’: 57).
 
-Huruf-huruf yang masuk pada objek yang disumpahkan (al-muqsam ‘alaih), yang disebut jawaban sumpah (jawab al-qasam), ada empat: ﻻم (lam), ّ إن (inna), ﻣا (ma), Al-Khabar dan ﻻ (la). Jika jawaban sumpah itu positif (afirmatif), maka huruf yang masuk padanya adalah “اللام” dan “ ّ إن”, contohnya: “�وﷲ لَﻤ َ و ْ ت ٌ ﴍيﻒ �ﲑ ﻣﻦ ﺣ�اة ذلي” (wallahi la-mawtun syarifun khayrun min hayatin dzalilah) dan firman Allah Swt.:
+Huruf-huruf yang masuk pada objek yang disumpahkan (al-muqsam ‘alaih), yang disebut jawaban sumpah (jawab al-qasam), ada empat: ﻻم (lam), ّ إن (inna), ﻣا (ma), Al-Khabar dan ﻻ (la). Jika jawaban sumpah itu positif (afirmatif), maka huruf yang masuk padanya adalah “اللام” dan “ ّ إن”, contohnya: “�وﷲ لَﻤ َ و ْ ت ٌ ﴍيﻒ �ﲑ ﻣﻦ ﺣ�اة ذلي” (wallahi la-mawtun syarifun khayrun min hayatin dzalilah) dan firman Allah ﷻ:
 
 و َ اﻟ ْ ع َ  ْ ِ ۙ ا ِ ن َّ ال ْ ِ  ف ْ  َ ان َ ﻟ َ ﱼ ِ ْ ﺧ ُ ﴪ ْ ٍ ۙ “Demi masa. Sesungguhnya manusia itu benar-benar dalam kerugian” (QS. Al-‘Asr: 1-2). Jika jawaban sumpah itu negatif, maka huruf yang masuk padanya adalah “ﻣا” dan “ ” ﻻ , وﷲ ﻻ wallahi ma al-‘amalu al-yadawiyyu mahanah) dan( وﷲ ﻣا العﻤل اليﺪوي �انة :contohnya wallahi la qashshartu fi al-qiyami bi-wajibi - seharusnya ma qashshartu( قﴫت ﰲ الﻘ�ام بواجﱯ untuk menafikan masa lalu).
 
@@ -999,7 +999,7 @@ Sumpah, dalam bentuk apa pun, mengandung semacam penegasan, karena ia mengandung
 
 Nuna al-Tawkid): Keduanya adalah nun tawkid tsaqilah (berat), yaitu( ”نو� التو�يﺪ“ .8 yang bertasydid, dan nun tawkid khafifah (ringan), yaitu yang tidak bertasydid.
 
-Keduanya masuk pada verba mudhari’ dengan syarat-syarat tertentu, dan pada verba imperatif (amr) secara boleh. Keduanya terkumpul dalam firman Allah Swt. yang mengisahkan perkataan istri pembesar Mesir dalam kisah Yusuf:
+Keduanya masuk pada verba mudhari’ dengan syarat-syarat tertentu, dan pada verba imperatif (amr) secara boleh. Keduanya terkumpul dalam firman Allah ﷻ yang mengisahkan perkataan istri pembesar Mesir dalam kisah Yusuf:
 
 و َ �َ� َ ﻜ ُ ﻮ ْ ﻧًﺎ ﻣ ِّ ﻦ َ اﻟ ّٰ ﻐ ِ ﺮ ِ ﻳْﻦ َ ﱠ ﻢْ ﻳَﻔ ْ ﻌ َ ﻞ ْ ﻣ َ ﺎٓ اٰﻣ ُ ﺮ ُ ه ٗ ﻟَ�ُﺴ ْ ﺠ َ �َ� ﱠ و َ �َ�ِٕ� ْ ﻟ “Dan sesungguhnya jika dia tidak menaati apa yang aku perintahkan kepadanya, niscaya dia akan dipenjarakan, dan dia akan termasuk golongan orang-orang yang hina” (QS. Yusuf: 32).
 
@@ -1007,11 +1007,11 @@ in) yang( ”إن ْ“ al-Huruf al-Za’idah, Huruf-huruf Tambahan): Yaitu( ”
 
 ﻣا قبﻠت ُ “ ma in qabiltu dhayman), asalnya adalah( ”ﻣا إن ْ قبﻠت ُ ﺿﳰًا“ :)in( ”إن ْ “Contoh untuk in) telah menegaskan makna huruf negasi( ”إن ْ“ ma qabiltu dhayman). Masuknya( ”ﺿﳰًا (nafy) yang mendahuluinya.
 
-”ﳌّا“ an), ia ditambahkan untuk menegaskan tuturan, yaitu setelah( ”أن ْ “ Adapun (lamma) dengan tasydid pada huruf mim. Contohnya firman Allah Swt.:
+”ﳌّا“ an), ia ditambahkan untuk menegaskan tuturan, yaitu setelah( ”أن ْ “ Adapun (lamma) dengan tasydid pada huruf mim. Contohnya firman Allah ﷻ:
 
 ﻓَﻠﻤ َ َّ ا ٓ ا َ ن ْ ﺟﺎ َ ۤء َ ال ْ َ ﺸ ِ  ْ   ُ ا َ ﻟ ْ ﱾ ٰ ه ُ  َ ٰ و َ  ْ   ِ ﻪ ٖ ﻓﺎ َ ر ْ ت َ د َّ  ْ   ِ  َ  ً اۗ “Tatkala telah tiba pembawa kabar gembira itu, maka diletakkannya baju gamis itu ke wajah Yakub, lalu kembalilah dia dapat melihat” (QS. Yusuf: 96). Yang dimaksud adalah “falamma ja’a al-basyir” (maka tatkala pembawa kabar gembira itu datang).
 
-Dan “ﻣا” (ma) ditambahkan dalam tuturan semata-mata untuk penegasan. Hal ini banyak terdapat dalam Al-Qur’an, syair, dan tuturan lainnya. Contohnya dari Al-Qur’an adalah firman Allah Swt.:
+Dan “ﻣا” (ma) ditambahkan dalam tuturan semata-mata untuk penegasan. Hal ini banyak terdapat dalam Al-Qur’an, syair, dan tuturan lainnya. Contohnya dari Al-Qur’an adalah firman Allah ﷻ:
 
 ﻓﺎ َ ِ ﻣ َّ ا قَ� شْ ﻘ َ ﻔ َ ن َّ ُ ﻢ ْ ﰱ ِ اﳊ ْ َ ر ْ ب ِ ﻓَﴩ َ ﱢ د ْ ﲠ ِ ِ ﻢ ْ ﻣﻦ َّ ْ ﺧﻠ َ ْ ف َ  ُ ﻢ ْ ل َ ع َ  َّ  ُ ﻢ ْ ي َ ذ َّ ك َّ ر ُ و ْ ن َ “Maka jika kamu menangkap mereka dalam peperangan, maka cerai-beraikanlah orang-orang yang di belakang mereka dengan (menumpas) mereka, supaya mereka mengambil pelajaran” (QS.
 
@@ -1036,23 +1036,23 @@ idza) pada dua contoh sebelumnya untuk( ”إذا“ ma) ditambahkan setelah( �
 
 Contohnya dari tuturan umum: “ﻏض�ت ُ ﻣﻦ �ﲑ ﻣا جرم” (ghadhibtu min ghayri ma ”ﻣا“ ji’tu li-amrin ma); di sini( ”ج�ت ُ ﻷﻣرٍ ﻣا“ jurm), artinya “dari tanpa kesalahan”. Dan adalah tambahan untuk penegasan, dan maknanya mengarah pada negasi (dan pembatasan), yaitu “ٍﻣا ج�ت ُ إﻻ ﻷﻣر” (ma ji’tu illa li-amrin, aku tidak datang kecuali untuk suatu urusan).
 
-Dan “ ﻻ ” (la) ditambahkan sebagai penegas yang diabaikan (fungsinya), seperti firman Allah Swt.: “Agar Ahli Kitab mengetahui bahwa mereka tidak berkuasa sedikit pun atas karunia Allah” (QS. Al-Hadid: 29). Di sini “ ﻻ ” (la) adalah tambahan, dan maknanya adalah “li-ya’lama ahl al-kitab...” (agar Ahli Kitab mengetahui...). Contoh lain adalah firman Allah Swt.: “Maka Aku bersumpah dengan tempat-tempat terbenamnya bintangbintang” (QS. Al-Waqi’ah: 75). Di sini “ ﻻ ” (la) adalah tambahan, dan maknanya 1 Ayat ini turun mengenai kaum Yahudi di Madinah yang berulang kali melanggar perjanjian mereka dengan Nabi.
+Dan “ ﻻ ” (la) ditambahkan sebagai penegas yang diabaikan (fungsinya), seperti firman Allah ﷻ: “Agar Ahli Kitab mengetahui bahwa mereka tidak berkuasa sedikit pun atas karunia Allah” (QS. Al-Hadid: 29). Di sini “ ﻻ ” (la) adalah tambahan, dan maknanya adalah “li-ya’lama ahl al-kitab...” (agar Ahli Kitab mengetahui...). Contoh lain adalah firman Allah ﷻ: “Maka Aku bersumpah dengan tempat-tempat terbenamnya bintangbintang” (QS. Al-Waqi’ah: 75). Di sini “ ﻻ ” (la) adalah tambahan, dan maknanya 1 Ayat ini turun mengenai kaum Yahudi di Madinah yang berulang kali melanggar perjanjian mereka dengan Nabi.
 
 Maknanya adalah: “Maka jika engkau berhasil mengalahkan mereka, maka berilah mereka hukuman yang berat yang menjadi sebab tercerai-berainya orang-orang yang mendukung mereka dari kalangan kafi r Makkah.” Al-Khabar adalah “fa-uqsimu bi-mawaqi’ al-nujum” (maka Aku bersumpah...).
 
-Dan “ْ ﻣ ِ ﻦ” (min) terkadang ditambahkan untuk menegaskan keumuman ”أ�ﺪ“ ma ja’ana min ahadin). Kata( ”ﻣا �اء� ﻣﻦ أ�ﺪ ٍ “ makna setelahnya, seperti dalam (ahad) adalah bentuk keumuman, yang berarti “tidak ada seorang pun yang datang kepadaku”. “ tidak menjadi tambahan untuk keumuman kecuali jika ia ”ﻣﻦ didahului oleh negasi, larangan, atau pertanyaan dengan “ﻫل” (hal). Contoh negasi adalah firman Allah Swt.:
+Dan “ْ ﻣ ِ ﻦ” (min) terkadang ditambahkan untuk menegaskan keumuman ”أ�ﺪ“ ma ja’ana min ahadin). Kata( ”ﻣا �اء� ﻣﻦ أ�ﺪ ٍ “ makna setelahnya, seperti dalam (ahad) adalah bentuk keumuman, yang berarti “tidak ada seorang pun yang datang kepadaku”. “ tidak menjadi tambahan untuk keumuman kecuali jika ia ”ﻣﻦ didahului oleh negasi, larangan, atau pertanyaan dengan “ﻫل” (hal). Contoh negasi adalah firman Allah ﷻ:
 
 و َ ﻣ َ ا  ق َ  ْ  ق ُ  ُ ﻣﻦ ِ ْ و َّ ر َ ﻗَﺔ ٍ ا ِ ل َّ ي َ ﻌ ْ ل َ  ُ  َ ا “Dan tiada sehelai daun pun yang gugur melainkan Dia mengetahuinya” (QS. Al-An’am: 59), dan firman-Nya:
 
 ﻣ َ ا ت َ ر ٰ ى ﰱ ِ ْ ﺧﻠ َ ْﻖ ِ ا َّ ﲪ ْ ٰ ن ِ ﻣﻦ ِ ْ ت َ  ٰ ُ ت ٍ ۗ “Kamu sekali-kali tidak melihat pada ciptaan Tuhan Yang Maha Pemurah sesuatu yang tidak seimbang” (QS. Al-Mulk: 3).
 
-Contoh larangan adalah “�ﻻ ﲥﻤل ﻣﻦ �ﺬاء ﻋﻘ” (la tuhmil min ghidza’i ‘aqlika, jangan abaikan satu pun nutrisi bagi akalmu). Contoh pertanyaan adalah firman Allah Swt.:
+Contoh larangan adalah “�ﻻ ﲥﻤل ﻣﻦ �ﺬاء ﻋﻘ” (la tuhmil min ghidza’i ‘aqlika, jangan abaikan satu pun nutrisi bagi akalmu). Contoh pertanyaan adalah firman Allah ﷻ:
 
 ھ َ ﻞ ْ ت َ ر ٰ ى ﻣﻦ ِ ْ  ف ُ � ُ ﻮ ْ ر ٍ “Maka lihatlah berulang-ulang, adakah kamu lihat sesuatu yang tidak seimbang?”[1] (QS. AlMulk: 3), dan seperti (hal min sya’irin baynakum?, adakah seorang penyair di antara kalian?). yang ditambahkan untuk menegaskan keumuman makna setelahnya, baik dalam konteks negasi, larangan, maupun pertanyaan ini, membuat nomina setelahnya berkedudukan sebagai subjek (fa’il), objek (maf’ul), atau subjek nominal (mubtada’), sebagaimana dalam contoh-contoh sebelumnya.
 
-al-Ba’): Di antara penggunaannya adalah ditambahkan untuk menegaskan( ”الﺒاء“ makna setelahnya. Ia sering ditambahkan pada khabar (predikat) setelah partikel negasi “ل�ﺲ” (laysa) dan “ﻣا” (ma). Saat itu, penambahannya berfungsi untuk menegaskan negasi pada makna setelahnya. Contohnya adalah firman Allah Swt.:
+al-Ba’): Di antara penggunaannya adalah ditambahkan untuk menegaskan( ”الﺒاء“ makna setelahnya. Ia sering ditambahkan pada khabar (predikat) setelah partikel negasi “ل�ﺲ” (laysa) dan “ﻣا” (ma). Saat itu, penambahannya berfungsi untuk menegaskan negasi pada makna setelahnya. Contohnya adalah firman Allah ﷻ:
 
-و َ ﻣ َ ا الل ّٰ ُ   ِ ع ف َ اﻓ ِ ﻞ ٍ ﻋﻤ َ َّ ا  ق َ ع ْ ﻤ َ ﻠﻮ ُ ْ ن َ “Dan Allah sekali-kali tidak lengah dari apa yang kamu kerjakan” (QS. Al-Baqarah: 74). Dan firman Allah Swt. juga:
+و َ ﻣ َ ا الل ّٰ ُ   ِ ع ف َ اﻓ ِ ﻞ ٍ ﻋﻤ َ َّ ا  ق َ ع ْ ﻤ َ ﻠﻮ ُ ْ ن َ “Dan Allah sekali-kali tidak lengah dari apa yang kamu kerjakan” (QS. Al-Baqarah: 74). Dan firman Allah ﷻ juga:
 
 ﻓﺬ َ َ ك ﱢ ر ْ ۗ ا ِ ﳕ َّ َ ا ٓ ا َ فْ قَ ﻣ ُ ذ َ ك ﱢ ر ٌ ۙ  َّ � ْ ﺖ َ ﻋﻠ َ َ  ْ ِ ﻢ ْ ﲟ ِ ُ ﺼ َ   ْ � ِ ر ٍ ۙ “Maka berilah peringatan, karena sesungguhnya kamu hanyalah orang yang memberi peringatan.
 
@@ -1067,7 +1067,7 @@ Penambahan “الﺒاء” di sini adalah untuk menegaskan makna negasi, yaitu
 
 Huruf al-Tanbih, Huruf-huruf Peringatan): Di antara yang( ”ﺣروف التﻨ��ﻪ“ .10 ”أﻣا“ ala) dan( ”أﻻ“ ditambahkan juga adalah huruf-huruf peringatan, di antaranya (ama) dengan fathah pada hamzah dan tanpa tasydid.
 
-terkadang ditambahkan ”أﻻ“ untuk peringatan, dan saat itu ia menunjukkan kepastian terjadinya apa yang setelahnya. Dari sinilah datang penunjukannya atas makna penegasan. Contohnya adalah firman Allah Swt.:
+terkadang ditambahkan ”أﻻ“ untuk peringatan, dan saat itu ia menunjukkan kepastian terjadinya apa yang setelahnya. Dari sinilah datang penunjukannya atas makna penegasan. Contohnya adalah firman Allah ﷻ:
 
 ا َ ل َ ٓ ا ِ ن َّ ا َ و ْ ﻟﯿ ِ َ اۤء َ الل ّٰ ِ ل َ ﺧ َ ﻮ ْ ف ٌ ﻋﻠ َ َ  ْ ِ ﻢ ْ و َ ل َ ھﻢ ُ ْ ي َ ﺤ ْ ﺰ َ ﻧﻮ ُ ْ ن َ ۚ “Ingatlah, sesungguhnya wali-wali Allah itu, tidak ada kekhawatiran terhadap mereka dan tidak (pula) mereka bersedih hati” (QS. Yunus: 62).
 
@@ -1087,17 +1087,17 @@ Di antara pertimbangan-pertimbangan yang diperhatikan oleh penutur dan mendorong
 
 1. Menempatkan (seseorang) yang netral (khali al-dzihn) pada posisi (seseorang) yang ragu-ragu (mutaraddid syakk), apabila dalam tuturan sebelumnya terdapat isyarat mengenai informasi (hukm) dan isi dari khabar tersebut.
 
-Contoh dari jenis tuturan ini adalah fi rman Allah Swt.:
+Contoh dari jenis tuturan ini adalah fi rman Allah ﷻ:
 
 و َ ﻣ َ ا ٓ ا ُ ﺑ َ ر ﱢ ئ ُ  ف َ � ف ْ ﴗ ِ ْ ۚ ا ِ ن َّ اﻟﻨ َّ ﻔ ْ ﺲ َ ل َ َﻣ َّ ار َ ة ٌ ۢ ب ِ � ﱡ ﻮ ْ ۤء ِ “Dan aku tidak membebaskan diriku (dari kesalahan), karena sesungguhnya nafsu itu selalu menyuruh kepada kejahatan” (QS. Yusuf: 53).
 
 Orang yang merenungkan ayat ini akan mendapati bahwa lawan bicara pada dasarnya dalam keadaan netral terhadap informasi yang terkandung dalam fi rman-Nya: “karena sesungguhnya nafsu itu selalu menyuruh kepada kejahatan”. Akan tetapi, karena informasi ini didahului oleh kalimat “Dan aku tidak membebaskan diriku (dari kesalahan)”—yang isinya mengisyaratkan bahwa “nafsu” (al-nafs) akan dikenai suatu predikasi yang tidak disukai atau tidak diinginkan—maka lawan bicara menjadi ingin mengetahui (yatathalla’) jenis informasi tersebut, yang belum ia ketahui hakikatnya. Oleh karena itu, lawan bicara ini ditempatkan pada posisi orang yang ragu-ragu, dan khabar disampaikan kepadanya dengan penegasan sebagai suatu hal yang baik (istihsanan).
 
-Contoh lain dari jenis penempatan posisi ini adalah fi rman Allah Swt.:
+Contoh lain dari jenis penempatan posisi ini adalah fi rman Allah ﷻ:
 
-ي ٰٓ ا َ ي ﱡ ﮫ َ ا اﻟﻨ َّ اس ُ ات َّ  ُ ْ ا ر َ ﺑ َّ ك ُ ْ ۚ ا ِ ن َّ ز َ  ْ َ ﻟﺔ َ َ ا� َّ اع َ ﺔ ِ ﳽ َ ْ ء ٌ  َ � ف ِ ﲓ ْ ٌ “Hai manusia, bertakwalah kepada Tuhanmu; sesungguhnya kegoncangan hari kiamat itu adalah suatu kejadian yang sangat besar (dahsyat)” (QS. Al-Hajj: 1), dan fi rman Allah Swt.:
+ي ٰٓ ا َ ي ﱡ ﮫ َ ا اﻟﻨ َّ اس ُ ات َّ  ُ ْ ا ر َ ﺑ َّ ك ُ ْ ۚ ا ِ ن َّ ز َ  ْ َ ﻟﺔ َ َ ا� َّ اع َ ﺔ ِ ﳽ َ ْ ء ٌ  َ � ف ِ ﲓ ْ ٌ “Hai manusia, bertakwalah kepada Tuhanmu; sesungguhnya kegoncangan hari kiamat itu adalah suatu kejadian yang sangat besar (dahsyat)” (QS. Al-Hajj: 1), dan fi rman Allah ﷻ:
 
-و َ ﺻ َ ﻞ ﱢ ﻋﻠ َ َ  ْ ِ ﻢ ْ ۗ ا ِ ن َّ ﺻ َ ﻠﻮ ٰ ت َ ﻚ َ ﺳ َ ك َ ن ٌ ﳍ َّ ُ ﻢ ْ ۗ “...dan berdoalah untuk mereka. Sesungguhnya doa kamu itu (menjadi) ketenteraman jiwa bagi mereka” (QS. At-Taubah: 103), serta fi rman Allah Swt. juga:
+و َ ﺻ َ ﻞ ﱢ ﻋﻠ َ َ  ْ ِ ﻢ ْ ۗ ا ِ ن َّ ﺻ َ ﻠﻮ ٰ ت َ ﻚ َ ﺳ َ ك َ ن ٌ ﳍ َّ ُ ﻢ ْ ۗ “...dan berdoalah untuk mereka. Sesungguhnya doa kamu itu (menjadi) ketenteraman jiwa bagi mereka” (QS. At-Taubah: 103), serta fi rman Allah ﷻ juga:
 
 و َ ل َ  قُ  فَ اﻃ ِ ﺒ ْ ﲎ ِ ْ ﰱ ِ اﻟﺬ َّ ِ ي ْ ن َ ﻇ َ ﻠﻤ َ ُ ﻮ ْ ا ۚا ِ ﳖ َّ ُ ﻢ ْ  ﱡ ع ف ْ ر َ ﻗﻮ ُ ْ ن َ “Dan janganlah kamu bicarakan dengan Aku tentang orang-orang yang zalim itu; sesungguhnya mereka itu akan ditenggelamkan” (QS. Hud: 37).
 
@@ -1113,7 +1113,7 @@ Bersikap lembutlah, wahai tuanku, kepada mereka, karena sesungguhnya kelembutan 
 
 2. Memperlakukan orang yang tidak mengingkari (ghayr al-munkir) seolah-olah ia seorang pengingkar (ka al-munkir), karena tampak padanya tanda-tanda pengingkaran.
 
-Contohnya adalah fi rman Allah Swt.:
+Contohnya adalah fi rman Allah ﷻ:
 
 ۗ  ُ َّ ا ِ ﻧ َّ ك ُ ْ  َ ع ْ د َ ذ ٰ ﻟﻚ ِ َ ل َ َ ﯿ ﱢ ﺘ ُ ﻮ ْ ن َ “Kemudian, sesudah itu, sesungguhnya kamu sekalian benar-benar akan mati” (QS. Al-Mu’minun:
 
@@ -1132,9 +1132,9 @@ Syqiq, orang ini, tidak mengingkari keberadaan tombak pada putra-putra pamannya.
 
 Akan tetapi, ia mendatangi mereka sambil menantangkan dan mengacungkan tombaknya, menyombongkan diri dan keberaniannya di hadapan mereka, seolah-olah ia meyakini bahwa mereka tidak bersenjata. Kedatangannya dalam kondisi ini adalah tanda pengingkarannya terhadap adanya senjata pada putra-putra pamannya. Oleh karena itu, ia ditempatkan pada posisi seorang pengingkar, dan khabar disampaikan kepadanya dengan penegasan: “Sungguh di antara putra-putra pamanmu ada tombak-tombak.” 3. Memperlakukan seorang pengingkar (munkir) seolah-olah ia bukan pengingkar, karena di hadapannya terdapat bukti-bukti dan dalil-dalil yang jika ia renungkan, niscaya ia akan meninggalkan pengingkarannya.
 
-Contohnya adalah fi rman Allah Swt.:
+Contohnya adalah fi rman Allah ﷻ:
 
-و َ ا ِ ﳍ ٰ ُ ك ُ ْ ا ِ ﻟﻪ ٰ ٌ و َّ ا ِ ٌ ۚ “Dan Tuhanmu adalah Tuhan Yang Maha Esa” (QS. Al-Baqarah: 163). Dalam ayat ini, kita melihat Allah Swt. menujukan fi rman-Nya kepada para pengingkar keesaan-Nya.
+و َ ا ِ ﳍ ٰ ُ ك ُ ْ ا ِ ﻟﻪ ٰ ٌ و َّ ا ِ ٌ ۚ “Dan Tuhanmu adalah Tuhan Yang Maha Esa” (QS. Al-Baqarah: 163). Dalam ayat ini, kita melihat Allah ﷻ menujukan fi rman-Nya kepada para pengingkar keesaan-Nya.
 
 Tuntutan lahiriah mengharuskan agar khabar disampaikan kepada para pengingkar dengan penegasan. Akan tetapi, kita melihat khabar dalam ayat ini keluar dari tuntutan lahiriah, lalu disampaikan kepada para pengingkar tanpa penegasan, sebagaimana ia disampaikan kepada orang yang tidak mengingkari. Apa sebabnya?
 
@@ -1154,7 +1154,7 @@ Kenyataannya, selain keduanya, khabar terkadang disampaikan untuk tujuan-tujuan 
 
 1. Menampakkan Kelemahan (Izhhar al-Dha’f):
 
-Contohnya adalah fi rman Allah Swt. yang mengisahkan ucapan Zakaria a.s.:
+Contohnya adalah fi rman Allah ﷻ yang mengisahkan ucapan Zakaria a.s.:
 
 ر َ ب ﱢ ا ِ ﱏ ﱢ ْ و َ ھ َ ن َ اﻟ ْ ع َ � ف ْ ﻢ ُ ﻣ ِ ﲎ ﱢ ْ و َ ا شْ  قَ ﻌ َ ﻞ َ ا َّ أ ْ س ُ  شَ  ْ ﺒ ً ا “Ya Tuhanku, sesungguhnya tulangku telah lemah dan kepalaku telah ditumbuhi uban” (QS.
 
@@ -1326,25 +1326,25 @@ bersama kami).
 atasku).
 
 > • Negasi (al-nafy), seperti: “La ba’sa ‘alayka” (Tidak apa-apa bagimu).
-> • Perintah (al-amr), seperti fi rman Allah Swt.:
+> • Perintah (al-amr), seperti fi rman Allah ﷻ:
 و َ اﻟ ْ  ُ � َ ل َّ ﻘ ٰ ﺖ ُ ي َ � قَ ر َ  َّ  ْ ن َ ب ِ َ  ف ْ � ف ُ  ِ  ِ ن َّ ﺛ َ ﻠﺜٰ َ ﺔ َ ﻗُر ُ و ْ ۤء ٍ ۗ “Dan para wanita yang diceraikan hendaklah menahan diri (menunggu) selama tiga kali quru’” (QS.
 
 Al-Baqarah: 228)[1].
 
-> • Larangan (al-nahy), seperti fi rman Allah Swt.:
+> • Larangan (al-nahy), seperti fi rman Allah ﷻ:
 ل َّ ي َ ﻤﺴ َ ﱡ ﻪ฀ٓ ا ِ ل َّ اﻟ ْ  َ  ُ  َّ ر ُ و ْ ن َ ۗ “Tidak ada yang menyentuhnya selain hamba-hamba yang disucikan” (QS. Al-Waqi’ah: 79).
 
 > • Pengagungan (al-ta’zhim), seperti: “Subhanallah” (Mahasuci Allah).
 > • Doa (al-du’a’), seperti: “‘Afa Allahu ‘anhu” (Semoga Allah mengampuninya).
-> • Janji baik (al-wa’d), seperti fi rman Allah Swt.:
+> • Janji baik (al-wa’d), seperti fi rman Allah ﷻ:
 ﺳ َ  ف ُ  ِ ي ْ ﮫﻢ ِ ْ ا ٰ ي ٰ � ق ِ ن َ ا ﰱ ِ ال ْ ٰ ﻓﺎ َ ق ِ “Kelak akan Kami perlihatkan kepada mereka tanda-tanda (kekuasaan) Kami di segenap ufuk” (QS. Fushshilat: 53).
 
-> • Ancaman (al-wa’id), seperti fi rman Allah Swt.:
+> • Ancaman (al-wa’id), seperti fi rman Allah ﷻ:
 ฀ و َ   َ َ ﻌ ْ ﻠﻢ َ ُ اﻟﺬ َّ ِ ي ْ ن َ ﻇ َ ﻠﻤ َ ُ ﻮ ْ ٓ ا ا َ ي َّ ﻣﻨ ُ ْ ﻘ َ ل َ ﺐ ٍ ي َّ � فْ ﻘ َ ﻠﺒ ِ ُ ﻮ ْ ن َ “Dan orang-orang yang zalim itu kelak akan mengetahui ke tempat mana mereka akan kembali” (QS. Asy-Syu’ara’: 227).
 
-Terkadang lafalnya berbentuk khabar, namun maknanya adalah syarat dan konsekuensi (syarth wa jaza’), seperti fi rman Allah Swt.: “Sesungguhnya (kalau) Kami akan melenyapkan siksaan 1 Yatarabbashna: mereka menunggu. Quru’: jamak taksir dari qar’, dapat dibaca dengan dhammah atau fathah pada huruf qaf, dan merujuk pada masa suci seorang wanita di antara dua haid.
+Terkadang lafalnya berbentuk khabar, namun maknanya adalah syarat dan konsekuensi (syarth wa jaza’), seperti fi rman Allah ﷻ: “Sesungguhnya (kalau) Kami akan melenyapkan siksaan 1 Yatarabbashna: mereka menunggu. Quru’: jamak taksir dari qar’, dapat dibaca dengan dhammah atau fathah pada huruf qaf, dan merujuk pada masa suci seorang wanita di antara dua haid.
 
-Al-Khabar itu agak sedikit, sesungguhnya kamu akan kembali (ingkar)” (QS. Ad-Dukhan: 15). Lahiriahnya adalah khabar, namun maknanya adalah: “Sesungguhnya jika Kami melenyapkan siksaan dari kalian, niscaya kalian akan kembali (ingkar)”. Serupa dengan itu: “Talak (yang dapat dirujuki) itu dua kali” (QS. Al-Baqarah: 229), maknanya adalah: “Barang siapa menceraikan istrinya dua kali, maka setelah itu hendaklah ia menahannya dengan cara yang makruf atau melepaskannya dengan cara yang baik.” Dan apa yang kami sebutkan dalam fi rman Allah Swt.:
+Al-Khabar itu agak sedikit, sesungguhnya kamu akan kembali (ingkar)” (QS. Ad-Dukhan: 15). Lahiriahnya adalah khabar, namun maknanya adalah: “Sesungguhnya jika Kami melenyapkan siksaan dari kalian, niscaya kalian akan kembali (ingkar)”. Serupa dengan itu: “Talak (yang dapat dirujuki) itu dua kali” (QS. Al-Baqarah: 229), maknanya adalah: “Barang siapa menceraikan istrinya dua kali, maka setelah itu hendaklah ia menahannya dengan cara yang makruf atau melepaskannya dengan cara yang baik.” Dan apa yang kami sebutkan dalam fi rman Allah ﷻ:
 
 ذ ُ ق ْ ۚ ا ِ ﻧ َّ ﻚ َ ا َ فْ قَ ال ْ ع َ ﺰ ِ ي ْ ﺰ ُ اﻟ ْ ك َ ر ِ ي ْ ﻢ ُ “Rasakanlah, sesungguhnya kamu inilah orang yang perkasa lagi mulia” (QS. Ad-Dukhan: 49) adalah tabkit (celaan pedas). Hal serupa juga terdapat dalam syair. Seorang penyair berkata mencela Jarir:
 
@@ -1358,7 +1358,7 @@ Bukankah engkau telah memiliki tanda-tanda (aib) yang telah ditandai padamu, seb
 
 Dan terkadang lafalnya berbentuk khabar, namun maknanya adalah doa dan permohonan (du’a’ wa thalab), seperti:
 
-ا ِ ي َّ اك َ  ف َ ع ْ ﺒ ُ د ُ و َ ا ِ ي َّ اك َ  ف َ  ْ ﺘ َ ﻌ ِ  ْ  ُ ۗ “Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan” (QS. Al-Fatihah: 5), maknanya adalah: “Maka tolonglah kami dalam beribadah kepadaMu.” Seseorang berkata: “Astaghfi rullah” (Aku memohon ampun kepada Allah), maknanya adalah: “Allahummaghfi r” (Ya Allah, ampunilah). Allah Swt. berfi rman:
+ا ِ ي َّ اك َ  ف َ ع ْ ﺒ ُ د ُ و َ ا ِ ي َّ اك َ  ف َ  ْ ﺘ َ ﻌ ِ  ْ  ُ ۗ “Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan” (QS. Al-Fatihah: 5), maknanya adalah: “Maka tolonglah kami dalam beribadah kepadaMu.” Seseorang berkata: “Astaghfi rullah” (Aku memohon ampun kepada Allah), maknanya adalah: “Allahummaghfi r” (Ya Allah, ampunilah). Allah ﷻ berfi rman:
 
 ل َ قَ� شْ ر ِ ي ْ   َ ﻋﻠ َ َ ﯿ ْ ك ُ ُ اﻟﯿ ْ َ ﻮ ْ م َ ۗ ي َ ﻐ ْ ﻔﺮ ِ ُ الل ّٰ ُ ﻟ َ ك ُ ْ “Pada hari ini tak ada cercaan terhadap kamu, mudah-mudahan Allah mengampuni kamu” (QS. Yusuf:
 
@@ -1395,23 +1395,23 @@ JENIS-JENIS INSYA’ INSYA’ terbagi menjadi dua jenis, yaitu thalabi dan ghayr
 
 A. Al-Insya’ al-Thalabi Insya’ thalabi adalah (tuturan) yang menghendaki suatu permintaan (mathlub) yang belum terwujud pada saat permintaan itu dibuat. Ia terdiri dari lima jenis sebagai berikut:
 
-1. Perintah (al-amr): seperti fi rman Allah Swt.:
+1. Perintah (al-amr): seperti fi rman Allah ﷻ:
 
 ي ٰٓ ا َ ي ﱡ ﮫ َ ا اﻟﺬ َّ ِ ي ْ ن َ ا ٰ ﻣﻨ َ ُ ﻮا اﺻ ْ  ِ  ُ و ْ ا و َ ﺻ َ اﺑ ِ ر ُ و ْ ا و َ ر َ ا  ِ � ُ ﻮ ْ اۗ “Hai orang-orang yang beriman, bersabarlah kamu dan kuatkanlah kesabaranmu dan tetaplah bersiap siaga...” (QS. Ali ‘Imran: 200).
 
-2. Larangan (al-nahy): seperti fi rman Allah Swt.:
+2. Larangan (al-nahy): seperti fi rman Allah ﷻ:
 
 َ َّ ك َ  ِ َّ اس ِ و َ ل َ ﲤ َ ْ ﺶ ِ ﰱ ِ ال ْ َر ْ ض ِ م َ َ ﺣﺎ ً ۗ و َ ل َ ق ُ  َ ﻌ ﱢ ر ْ  “Dan janganlah kamu memalingkan mukamu dari manusia (karena sombong) dan janganlah kamu berjalan di muka bumi dengan angkuh...” (QS. Luqman: 18).
 
-3. Pertanyaan (al-istifham): seperti fi rman Allah Swt.:
+3. Pertanyaan (al-istifham): seperti fi rman Allah ﷻ:
 
 ھ َ ﻞ ْ ﺟ َ ﺰ َ اۤء ُ ال ْ ِ ح ْ � َ ان ِ ا ِ ل َّ ال ْ ِ ح ْ � َ ان ُ ۚ “Tidak ada balasan kebaikan kecuali kebaikan (pula)” (QS. Ar-Rahman: 60).
 
-4. Harapan (al-tamanni): seperti fi rman Allah Swt.:
+4. Harapan (al-tamanni): seperti fi rman Allah ﷻ:
 
 ي ٰ ﻠﯿ َ ْ ﺖ َ ﻟﻨ َ َ ا ﻣﺜ ِ ْ ﻞ َ ﻣ َ ا ٓ ا ُ و ْ ﰏ ِ َ ﻗﺎ َ ر ُ و ْ ن ُ ۙ “Kiranya kita mempunyai seperti apa yang telah diberikan kepada Qarun...” (QS. Al-Qasas: 79).
 
-5. Panggilan (al-nida’): seperti fi rman Allah Swt.:
+5. Panggilan (al-nida’): seperti fi rman Allah ﷻ:
 
 ي ٰٓ ا َ ھ ْ ﻞ َ ي َ � شْ ر ِ ب َ ل َ  ُ � ق َ ام َ ﻟ َ ك ُ ْ ﻓﺎ َ ر ْ   ِ ع ُ ﻮ ْ ا “Hai penduduk Yatsrib, tidak ada tempat bagimu, maka kembalilah kamu...” (QS. Al-Ahzab: 13).
 
@@ -1426,7 +1426,7 @@ Zuhayr berkata:
 > نﻌﻢ اﻣرء ﻫرم لﻢ تﻌر نائبة • إﻻ وكان لمرتاع لــــــها وزرا
 Sebaik-baik orang adalah Haram, tidaklah suatu musibah menimpanya, kecuali ia menjadi pelindung bagi orang yang ketakutan.
 
-Allah Swt. berfi rman:
+Allah ﷻ berfi rman:
 
 و َ ل َ ت َ ﻠﻤ ْ ِ ﺰ ُ و ْ ٓ ا ا َ  ف ْ � ف ُ ﺴ َ ك ُ ْ و َ ل َ قَ� فَ اﺑ َ ﺰ ُ و ْ ا ب ِ ل ْ َل ْ � ق َ اب ِ ۗ   ِ� �ْ ﺲ َ ال ِ ﺳ ْ ﻢ ُ ال ْ � ف ُ ﺴ ُ ﻮ ْ ق ُ  َ ع ْ د َ ال ْ ِ ي ْ ﲈ َ ن ِ ۚ ...dan janganlah mencela dirimu sendiri dan jangan memanggil dengan gelaran yang mengandung ejekan. Seburuk-buruk panggilan adalah (panggilan) yang buruk sesudah iman... (QS. AlHujurat: 11).
 
@@ -1448,7 +1448,7 @@ Alangkah indahnya orang yang memaafkanku dalam cinta, dan alangkah buruknya penc
 > أولﺌﻚ قـــــوم بارك اللﻪ فيهﻢ • ﻋلﻰ كل ﺣال، ﻣا أﻋﻒ وأكرﻣا
 Mereka adalah kaum yang diberkahi Allah dalam segala keadaan, alangkah sucinya dan alangkah mulianya!
 
-Contoh bentuk kedua adalah firman Allah Swt.:
+Contoh bentuk kedua adalah firman Allah ﷻ:
 
 ا َ ﲰ ْ ِ ﻊ ْ ﲠ ِ ِ ﻢ ْ و َ ا َ  ْ  ِ ْ ۙ ي َ ﻮ ْ م َ ي َ أ ْ ﺗﻮ ُ ْ فَ� فَ ا “Alangkah tajam pendengaran mereka dan alangkah terang penglihatan mereka pada hari mereka datang kepada Kami!” (QS. Maryam: 38).
 
@@ -1458,14 +1458,14 @@ Contoh bentuk kedua adalah firman Allah Swt.:
 adalah huruf asal dari ketiga huruf sumpah, dan ia dapat masuk pada setiap ”الﺒاء“ objek sumpah, baik itu nomina yang tampak (ism zhahir) maupun pronomina (dhamir), contohnya “�� أقﺴﻢ” (aqsimu billah) dan “أقﺴﻢ بك” (aqsimu bika).
 
 > •
-,dan ia hanya masuk pada nomina yang tampak ,”الﺒاء“ adalah cabang dari ”الواو“ contohnya firman Allah Swt.:
+,dan ia hanya masuk pada nomina yang tampak ,”الﺒاء“ adalah cabang dari ”الواو“ contohnya firman Allah ﷻ:
 
 و َ اﻟﯿ َّ ْ ﻞ ِ ا ِ ذ َ ا ي َ ﻐ ْ ﴙ ٰ ۙ و َ اﻟن َّ َ ار ِ ا ِ ذ َ ا  قَ   َ ﲆ ّٰ ۙ و َ ﻣ َ ا ﺧﻠ َ َﻖ َ اﻟﺬ َّ ك َ ر َ و َ ال ْ ُﻧ ْ ٰٓ ۙ ا ِ ن َّ  َ ع ْ ﯿ َ ك ُ ْ  َ � ش َ ﱴ ّٰ ۗ “Demi malam apabila menutupi (cahaya siang), dan siang apabila terang benderang, dan penciptaan laki-laki dan perempuan, sesungguhnya usaha kamu memang berbeda-beda” (QS.
 
 Al-Lail: 1-4).
 
 > •
-artinya ia tidak masuk pada semua nomina yang ,”الواو“ adalah cabang dari ”التاء“ tampak, melainkan hanya masuk pada nama Allah Swt., contohnya firman Allah Swt.:
+artinya ia tidak masuk pada semua nomina yang ,”الواو“ adalah cabang dari ”التاء“ tampak, melainkan hanya masuk pada nama Allah ﷻ, contohnya firman Allah ﷻ:
 
 و َ ﺗﺎ َ لل ّٰ ِ ل َ َك ِ ﯿ ْ د َ ن َّ ا َ ﺻ ْ ن َ اﻣ َ ك ُ ْ “Demi Allah, sesungguhnya aku akan melakukan tipu daya terhadap berhala-berhalamu” (QS. Al-Anbiya’: 57).
 
@@ -1494,7 +1494,7 @@ yang dianggap sebagai salah satu bentuk insya’ ghayr thalabi adalah yang ”ل
 > لﻌل انحدار الدﻣﻊ يﻌقﺐ راﺣـــة • ﻣن الوﺟد أو يشﻔﻲ شجﻲ البلابل
 Semoga cucuran air mata ini diikuti oleh ketenangan dari kerinduan, atau menyembuhkan kesedihan hatiku[1].
 
-Adapun “ّ لعل” yang bermakna “ﰾ” (kay, agar/supaya), seperti firman Allah Swt.:
+Adapun “ّ لعل” yang bermakna “ﰾ” (kay, agar/supaya), seperti firman Allah ﷻ:
 
 “agar kamu bertakwa” (QS. Al-Baqarah: 21), “agar kamu selalu ingat” (QS. Al-An’am:
 
@@ -1505,7 +1505,7 @@ Dan aku mengganti (kesehatan) dengan luka yang berdarah setelah sehat, barangkal
 
 Maka “ ّ لعل” dalam kedua kondisi ini tidak menunjukkan makna harapan, dan dengan demikian tidak dianggap sebagai bentuk insya’ ghayr thalabi.
 
-Contoh verba harapan adalah firman Allah Swt.:
+Contoh verba harapan adalah firman Allah ﷻ:
 
  فَ ع َ ﴗ َ الل ّٰ ُ ا َ ن ْ ي َّ أ ْ ﰏ ِ َ ب ِ ل ْ � ف َ � قْ ﺢ ِ ا َ و ْ ا َ م ْ ٍ ﻣﻦ ﱢ ْ ﻋﻨ ِ ْ د ِ ه ٖ “maka mudah-mudahan Allah akan mendatangkan kemenangan (kepada Rasul-Nya), atau sesuatu keputusan dari sisi-Nya...” (QS. Al-Ma’idah: 52). Dan perkataan seorang penyair:
 
@@ -1547,7 +1547,7 @@ Perintah memiliki empat bentuk (shiyagh), yang masing-masing dapat saling mengga
 
 a. Verba Imperatif (Fi’l al-Amr):
 
-Seperti fi rman Allah Swt.:
+Seperti fi rman Allah ﷻ:
 
 و َ ا َ ﻗﯿ ِ ْ ﻤ ُ ﻮا ا َّ ﻠﻮ ٰ ة َ و َ ا ٰ ﺗﻮ ُ ا ا َّ ك ٰ ﻮة َ “Dan dirikanlah shalat, tunaikanlah zakat...” (QS. Al-Baqarah: 43), dan fi rman-Nya:
 
@@ -1568,7 +1568,7 @@ Mereka mewariskan kepadamu kemuliaan yang putih cemerlang, maka bawalah ia seper
 
 b. Verba Mudhari’ yang Disertai Lam al-Amr:
 
-Seperti fi rman Allah Swt.:
+Seperti fi rman Allah ﷻ:
 
 ي ٰٓ ا َ ي ﱡ ﮫ َ ا اﻟﺬ َّ ِ ي ْ ن َ ا ٰ ﻣﻨ َ ُ ﻮ ْ ٓ ا ا ِ ذ َ ا ت َ د َ اي َ � فْ ﱲ ُ ْ ﺑ ِ د َ ي ْ ن ٍ ا ِ ﱃ ٰٓ ا َ ﺟﻞ َ ٍ  ﱡ � َ  ًّ ﻓﺎ َ ك ْ ﺘ ُ ﺒ ُ ﻮ ْ ه ُ ۗ و َ ﻟﯿ ْ َ ك ْ ﺘ ُ ﺐ ْ  �َّ  ْ ن َ ك ُ ْ  َ ق ِ ٌ ۢ ب ِ ل ْ ع َ د ْ ل ِ ۖ al-Qays ketika ia mengancam kabilah ‘Ubayd karena telah membunuh ayahnya, Hujr. ‘Ubayd bin al-Abrash berkata:
 
@@ -1590,7 +1590,7 @@ Demikianlah, hendaklah musibah menjadi besar dan bencana menjadi dahsyat, karena
 
 Nomina Verba Imperatif (Ism Fi’l al-Amr):
 
-”الﺰﻣوا“ alaykum), nomina verba imperatif yang berarti‘( ”�ﻠيﲂ“ Di antaranya adalah (ilzamu, pegang teguhlah), seperti firman Allah Swt.:
+”الﺰﻣوا“ alaykum), nomina verba imperatif yang berarti‘( ”�ﻠيﲂ“ Di antaranya adalah (ilzamu, pegang teguhlah), seperti firman Allah ﷻ:
 
 ﻋﻠ َ َ ﯿ ْ ك ُ ْ ا َ  ف ْ � ف ُ ﺴ َ ك ُ ْ ۚ ل َ ي َ  ُ ﱡ ﻛﻢ ُ ْ ﻣﻦ َّ ْ ﺿ َ ﻞ َّ ا ِ ذ َ ا اھ ْ ﺘ َ د َ ي ْ ﱲ ُ ْ “Jagalah dirimu; tiadalah orang yang sesat itu akan memberi mudarat kepadamu apabila kamu telah mendapat petunjuk...” (QS. Al-Ma’idah: 105). Dan seperti perkataan al-Akhthal alTaghlibi:
 
@@ -1611,7 +1611,7 @@ Berilah tempo pada orang yang telah engkau berikan cinta yang murni, jika ia lup
 
 Al-Insya d. Mashdar (Nomina Verbal) yang Menggantikan Verba Imperatif:
 
-و َ ب ِ ﻟﻮ ْ َ اﻟﺪ ِ َ ي ْ ن ِ ا ِ ح ْ � َ اﻧﺎ ً :.Seperti fi rman Allah Swt “...dan kepada kedua orang tua, berbuat baiklah” (QS. Al-Baqarah: 83), yang berarti “wa ahsinu ila al-walidayni ihsanan”. Dan seperti fi rman Allah Swt. juga:
+و َ ب ِ ﻟﻮ ْ َ اﻟﺪ ِ َ ي ْ ن ِ ا ِ ح ْ � َ اﻧﺎ ً :.Seperti fi rman Allah ﷻ “...dan kepada kedua orang tua, berbuat baiklah” (QS. Al-Baqarah: 83), yang berarti “wa ahsinu ila al-walidayni ihsanan”. Dan seperti fi rman Allah ﷻ juga:
 
 ﻓﺎ َ ِ ذ َ ا ل َ � قِ �  ْ ﱲ ُ ُ اﻟﺬ َّ ِ ي ْ ن َ ك َ ﻔﺮ َ ُ و ْ ا  ف َ  َ ْ ب َ ا ﱢ ﻗﺎ َ ب ِ ۗ “Apabila kamu bertemu dengan orang-orang kafi r (di medan perang) maka pancunglah leher mereka...”[1] (QS. Muhammad: 4). Dan seperti: “Wahai kaum, sambutlah seruan kewajiban, penuhilah panggilan nurani, majulah di medan keberanian, dan belalah tanah air dengan segenap kekuatan yang kalian miliki.” Dan seperti perkataan Qathari bin al-Fuja’ah:
 
@@ -1622,7 +1622,7 @@ KELUARNYA PERINTAH (AL-AMR) DARI MAKNA ASLINYA AKAN tetapi, amr (perintah) terka
 
 Di antara makna-makna ini adalah:
 
-1. Doa (al-Du’a’): Yaitu permintaan dengan cara memohon pertolongan, bantuan, merendahkan diri, memohon ampunan, rahmat, dan sejenisnya. Ibn Faris menamakannya “al-mas’alah” (permohonan). Hal ini terjadi pada setiap bentuk perintah yang ditujukan oleh yang lebih rendah kepada yang lebih tinggi kedudukan dan martabatnya. Contohnya fi rman Allah Swt.:
+1. Doa (al-Du’a’): Yaitu permintaan dengan cara memohon pertolongan, bantuan, merendahkan diri, memohon ampunan, rahmat, dan sejenisnya. Ibn Faris menamakannya “al-mas’alah” (permohonan). Hal ini terjadi pada setiap bentuk perintah yang ditujukan oleh yang lebih rendah kepada yang lebih tinggi kedudukan dan martabatnya. Contohnya fi rman Allah ﷻ:
 
 و َ ﺗﻮ َ َ ﻓﻨ َّ َ ا ﻣﻊ َ َ ا ل ْ َ ﺑ ْ ر َ ا ر ِ ۚ ر َ  َّ� فَ ا ٓ ا ِ فَّ� فَ ا ﲰ َ ِ ﻌ ْ ن َ ا ﻣﻨ ُ َ ا د ِ ي ً ا ي ﱡ � فَ ا د ِ ي ْ ﻟ ِ ﻼ ْ ِ ي ْ ﲈ َ ن ِ ا َ ن ْ ا ٰ ﻣﻨ ِ ُ ﻮ ْ ا ﺑ ِ ر َ ﺑ ﱢ ك ُ ْ ﻓﺎ َ ٰ ﻣﻨ َ َّ ا ۖ ر َ  َّ� فَ ا ﻓﺎ َ  فْ � فِ ر ْ ﻟﻨ َ َ ا ذ ُ ﻧﻮ ُ ْ  َ� فَ ا و َ ك َ ﻔﺮ ﱢ ْ ﻋﻨ َ َّ ا   َ ﱢ ا ٰ قِ� فَ ا “Ya Tuhan kami, sesungguhnya kami mendengar (seruan) yang menyeru kepada iman, (yaitu):
 
@@ -1753,7 +1753,7 @@ Maksudnya adalah jangan puas dengan hal kecil jika bisa meraih yang besar.
 
 2 Muqarif al-dzanb: pelaku dosa.
 
-Al-Insya perbuatan tersebut, dan tidak ada celaan baginya jika ia meninggalkannya. Contohnya adalah fi rman Allah Swt. mengenai orang-orang yang berpuasa:
+Al-Insya perbuatan tersebut, dan tidak ada celaan baginya jika ia meninggalkannya. Contohnya adalah fi rman Allah ﷻ mengenai orang-orang yang berpuasa:
 
 و َ ك ُ ﻠﻮ ُ ْ ا و َ اﴍ ْ َ ﺑﻮ ُ ْ ا ﺣ َ ﱴ ّٰ ي َ � قَ ﺒ َ  َّ  َ ﻟ َ ك ُ ُ اﳋ ْ َ  ْ   ُ ال ْ  �ْ َ َ ﺾ ُ ﻣﻦ ِ َ اﳋ ْ َ  ْ   ِ ال ْ َﺳ ْ ﻮ َ د ِ ﻣﻦ ِ َ ال ْ � ف َ ﺠﺮ ْ ِ ۖ “...makan dan minumlah hingga terang bagimu benang putih dari benang hitam, yaitu fajar...” (QS.
 
@@ -1774,11 +1774,11 @@ Maka katakanlah apa yang kau inginkan tentangku, karena lisanku, penuh dengan pu
 
 Dan perlakukanlah aku dengan adil atau zalim, engkau akan menemukanku dalam segala keadaan, seperti yang kau suka.
 
-7. Melemahkan (al-Ta’jiz): Yaitu menuntut lawan bicara untuk melakukan suatu perbuatan yang tidak mampu ia lakukan, untuk menunjukkan kelemahannya dan ketidakmampuannya, sebagai bentuk tantangan. Contohnya fi rman Allah Swt.:
+7. Melemahkan (al-Ta’jiz): Yaitu menuntut lawan bicara untuk melakukan suatu perbuatan yang tidak mampu ia lakukan, untuk menunjukkan kelemahannya dan ketidakmampuannya, sebagai bentuk tantangan. Contohnya fi rman Allah ﷻ:
 
 ي ٰ ﻤ َ ﻌ ْ ﴩ َ َ اﳉ ْ ِ ن ﱢ و َ ال ْ ِ ﻧ ْ ﺲ ِ ا ِ ن ِ اﺳ ْ  قَ � َ ﻌ ْ ﱲ ُ ْ ا َ ن ْ قَ� فْ ﻔ ُ ذ ُ و ْ ا ﻣﻦ ِ ْ ا َ  ق ْ � َ ار ِ ا� َّ ﻤ ٰ ﻮ ٰ ت ِ و َ ال ْ َر ْ ض ِ ﻓﺎ َ  ف ْ � ف ُ ذ ُ و ْ اۗ ل َ قَ� فْ ﻔ ُ ذ ُ و ْ ن َ ا ِ ل َّ  ُ  ِ   ْ � ٰ ن ٍ ۚ “Hai golongan jin dan manusia, jika kamu sanggup menembus (melintasi) penjuru langit dan bumi, maka lintasilah, kamu tidak dapat menembusnya kecuali dengan kekuatan” (QS. Ar-Rahman:
 
-33). Dan fi rman Allah Swt. mengenai orang-orang yang ragu akan turunnya Al-Qur’an kepada Rasul:
+33). Dan fi rman Allah ﷻ mengenai orang-orang yang ragu akan turunnya Al-Qur’an kepada Rasul:
 
 و َ ا ِ ن ْ ك ُ ن ْ ﱲ ُ ْ ﰱ ِ ْ ر َ ي ْ  ٍ ﳑ ﱢ َّ ا ﻧ َ ﺰ َّ ﻟﻨ ْ َ ا  َ ٰ ﻋﺒ َ ْ د ِ ﻧﺎ َ ﻓَأ ْ ﺗﻮ ُ ْ ا  ِ   ُ ﻮ ْ ر َ ة ٍ ﻣﻦ ﱢ ْ ﻣﺜ ﱢ ْ ﻠﻪ ِ ٖ ۖ و َ اد ْ  ُ ْ ا  شُ  َ د َ اۤء َ ﻛﻢ ُ ْ ﻣﻦ ﱢ ْ د ُ و ْ ن ِ الل ّٰ ِ ا ِ ن ْ ك ُ ن ْ ﱲ ُ ْ ﺻٰد ِ ﻗ ِ  ْ  َ “Dan jika kamu (tetap) dalam keraguan tentang Al Qur’an yang Kami wahyukan kepada hamba Kami (Muhammad), maka buatlah satu surat (saja) yang semisal Al Qur’an itu dan ajaklah penolong1 Ma yaghibbu: tidak terputus, artinya gunjinganmu tidak tertunda dariku sehari pun, melainkan sampai kepadaku setiap hari.
 
@@ -1797,7 +1797,7 @@ Dan perkataan penyair lain:
 > أرونﻲ بﺨيلا ﻃال ﻋمـــــــــــرا ببﺨلﻪ • وﻫاتوا كريما ﻣات ﻣن كﺜرة البﺬل
 Tunjukkan padaku orang kikir yang panjang umurnya karena kekikirannya, dan datangkanlah orang dermawan yang mati karena banyak memberi.
 
-8. Ancaman (al-Tahdid): Yaitu penggunaan bentuk perintah oleh penutur dalam konteks ketidaksukaannya terhadap perbuatan yang dilakukan oleh lawan bicara, untuk menakut-nakuti dan memperingatkannya. Ibn Faris menamakannya “al-wa’id” (ancaman). Contohnya fi rman Allah Swt.:
+8. Ancaman (al-Tahdid): Yaitu penggunaan bentuk perintah oleh penutur dalam konteks ketidaksukaannya terhadap perbuatan yang dilakukan oleh lawan bicara, untuk menakut-nakuti dan memperingatkannya. Ibn Faris menamakannya “al-wa’id” (ancaman). Contohnya fi rman Allah ﷻ:
 
 ا ِ ﻋﻤ ْ َ ﻠﻮ ُ ْ ا ﻣ َ ا  ش ِ  �ْ ﱲ ُ ْ ۙا ِ ﻧ َّ ﻪ฀ ﲟ ِ َ ا  ق َ ع ْ ﻤ َ ﻠﻮ ُ ْ ن َ  ْ   ِ  َ  ٌ “...perbuatlah apa yang kamu kehendaki; sesungguhnya Dia Maha Melihat apa yang kamu kerjakan” (QS. Fushshilat: 40). Perintah di sini ditujukan kepada orang-orang yang mengingkari ayat-ayat Allah. Seperti fi rman-Nya juga:
 
@@ -1810,9 +1810,9 @@ Contohnya dalam syair:
 > إذا لﻢ تﺨﺶ ﻋاقبة الليالﻲ • ولﻢ تﺴتح فاﺻﻨﻊ ﻣا بشاء
 Jika engkau tidak takut akan akibat malam-malam (kehidupan), dan tidak punya rasa malu, maka perbuatlah apa yang kau suka.
 
-9. Persamaan (al-Taswiyah): Yaitu terjadi dalam konteks di mana diduga bahwa salah satu dari dua hal lebih unggul dari yang lain. Contohnya fi rman Allah Swt.:
+9. Persamaan (al-Taswiyah): Yaitu terjadi dalam konteks di mana diduga bahwa salah satu dari dua hal lebih unggul dari yang lain. Contohnya fi rman Allah ﷻ:
 
-Al-Insya ۗ ا َ  ف ْ � فِ  ُ ْ ا ﻃ َ ﻮ ْ ﻋﺎ ً ا َ و ْ ك َ ر ْ ھ ً ا ﻟ َّ ن ْ ي ﱡ � قَ ﻘ َ �  َّ ﻞ َ ﻣﻨ ِ ْ ك ُ ْ “...nafkahkanlah hartamu, baik dengan sukarela ataupun dengan terpaksa, sekali-kali nafkahmu itu tidak akan diterima...” (QS. At-Taubah: 53). Mungkin diduga bahwa berinfak secara sukarela dari pihak yang diperintah di sini lebih unggul dalam hal penerimaan daripada berinfak secara terpaksa. Oleh karena itu, keduanya disamakan dalam hal tidak diterimanya. Seperti fi rman Allah Swt. juga:
+Al-Insya ۗ ا َ  ف ْ � فِ  ُ ْ ا ﻃ َ ﻮ ْ ﻋﺎ ً ا َ و ْ ك َ ر ْ ھ ً ا ﻟ َّ ن ْ ي ﱡ � قَ ﻘ َ �  َّ ﻞ َ ﻣﻨ ِ ْ ك ُ ْ “...nafkahkanlah hartamu, baik dengan sukarela ataupun dengan terpaksa, sekali-kali nafkahmu itu tidak akan diterima...” (QS. At-Taubah: 53). Mungkin diduga bahwa berinfak secara sukarela dari pihak yang diperintah di sini lebih unggul dalam hal penerimaan daripada berinfak secara terpaksa. Oleh karena itu, keduanya disamakan dalam hal tidak diterimanya. Seperti fi rman Allah ﷻ juga:
 
 ﻓﺎ َ ﺻ ْ  ِ  ُ و ْ ٓ ا ا َ و ْ ل َ ق َ  ِ  ْ  ُ و ْ اۚ “...maka sabarlah kamu atau tidak sabar...” (QS. At-Tur: 16). Maksud dari kedua ayat ini bukanlah perintah untuk berinfak atau bersabar, melainkan untuk menyamakan kedudukan kedua perbuatan tersebut.
 
@@ -1823,11 +1823,11 @@ Hiduplah mulia, atau matilah engkau dalam keadaan terhormat, di antara tusukan t
 
 Kehidupan yang mulia dan kematian yang terhormat, keduanya sama saja, dan tidak ada satu pun dari keduanya yang lebih unggul dari yang lain.
 
-10. Penghinaan dan Perendahan (al-Ihanah wa al-Tahqir): Yaitu dengan menujukan perintah kepada lawan bicara dengan maksud merendahkan, mengurangi martabatnya, mencelanya, dan menyalahkannya. Contohnya fi rman Allah Swt.:
+10. Penghinaan dan Perendahan (al-Ihanah wa al-Tahqir): Yaitu dengan menujukan perintah kepada lawan bicara dengan maksud merendahkan, mengurangi martabatnya, mencelanya, dan menyalahkannya. Contohnya fi rman Allah ﷻ:
 
 ذ ُ ق ْ ۚ ا ِ ﻧ َّ ﻚ َ ا َ فْ قَ ال ْ ع َ ﺰ ِ ي ْ ﺰ ُ اﻟ ْ ك َ ر ِ ي ْ ﻢ ُ “Rasakanlah, sesungguhnya kamu inilah orang yang perkasa lagi mulia” (QS. Ad-Dukhan: 49).
 
-Dan fi rman Allah Swt. melalui lisan Musa yang menyapa para penyihir:
+Dan fi rman Allah ﷻ melalui lisan Musa yang menyapa para penyihir:
 
 ا َ ﻟ ْ  ُ ْ ا ﻣ َ ا ٓ ا َ ﻧ ْ ﱲ ُ ْ ﻣ ﱡ ل ْ  ُ ْ ن َ “Lemparkanlah apa yang hendak kamu lemparkan” (QS. Yunus: 80).
 
@@ -1843,11 +1843,11 @@ Itulah makna-makna terpenting yang dapat dikandung oleh lafal perintah dan kelua
 
 dalam kitabnya al-Shahibi beberapa makna lain yang dapat dikandung oleh lafal perintah, meskipun penggunaannya jarang. Berikut adalah penjelasannya:
 
-1. Penciptaan (al-Takwin): Sebagian ahli balaghah menamakannya “al-taskhir” (penundukan). Hal ini terjadi ketika yang diperintah tunduk dan patuh pada apa yang diperintahkan kepadanya, seperti fi rman Allah Swt.:
+1. Penciptaan (al-Takwin): Sebagian ahli balaghah menamakannya “al-taskhir” (penundukan). Hal ini terjadi ketika yang diperintah tunduk dan patuh pada apa yang diperintahkan kepadanya, seperti fi rman Allah ﷻ:
 
 ك ُ ﻮ ْ ﻧﻮ ُ ْ ا ﻗ ِ ر َ د َ ة ً ح ف ٰ � ِ ـ ْ ِٕ َ “Jadilah kamu kera yang hina” (QS. Al-Baqarah: 65). Maksudnya, yang terhina dan terusir. Apa yang diperintahkan kepada mereka—yaitu untuk menjadi kera— bukanlah sesuatu yang mampu mereka lakukan sendiri, tetapi mereka mendapati kekuasaan Allah telah menguasai mereka dan mengubah mereka dari manusia menjadi kera, tanpa mereka memiliki andil dalam apa yang menimpa mereka. Itulah makna takwin dan taskhir.
 
-2. Menimbulkan Penyesalan Mendalam (al-Talhif atau al-Tahsir): Seperti perkataan seseorang: “Matilah dengan amarahmu, dan matilah dengan penyakitmu.” Dan seperti fi rman Allah Swt.:
+2. Menimbulkan Penyesalan Mendalam (al-Talhif atau al-Tahsir): Seperti perkataan seseorang: “Matilah dengan amarahmu, dan matilah dengan penyakitmu.” Dan seperti fi rman Allah ﷻ:
 
 ﻗُﻞ ْ ﻣ ُ ﻮ ْ ﺗﻮ ُ ْ ا   ِ ع ف َ   ْ � ف ِ ك ُ ْ “Katakanlah (kepada mereka): ‘Matilah kamu karena kemarahanmu itu’” (QS. Ali ‘Imran:
 
@@ -1856,7 +1856,7 @@ dalam kitabnya al-Shahibi beberapa makna lain yang dapat dikandung oleh lafal pe
 > إذا لﻢ تﺨﺶ ﻋاقبة الليالﻲ • ولﻢ تﺴتح فاﺻﻨﻊ ﻣا بشاء
 Matilah kalian karena amarah dan duka di pulau kalian, kalian takkan mampu melintasi perut lembah yang di baliknya ada suku Mudhar.
 
-3. Ketakjuban (al-Ta’ajjub): Seperti fi rman Allah Swt.:
+3. Ketakjuban (al-Ta’ajjub): Seperti fi rman Allah ﷻ:
 
 ا َ ﲰ ْ ِ ﻊ ْ ﲠ ِ ِ ﻢ ْ و َ ا َ  ْ  ِ ْ ۙ “Alangkah tajam pendengaran mereka dan alangkah terang penglihatan mereka!” (QS. Maryam:
 
@@ -1865,7 +1865,7 @@ Matilah kalian karena amarah dan duka di pulau kalian, kalian takkan mampu melin
 > إذا لﻢ تﺨﺶ ﻋاقبة الليالﻲ • ولﻢ تﺴتح فاﺻﻨﻊ ﻣا بشاء
 Alangkah indahnya ia sebagai seorang sahabat, seandainya ia menepati, janjinya, dan seandainya nasihat diterima.
 
-4. Anjuran (al-Nadb): Yaitu ketika bentuk verba adalah perintah namun maknanya adalah anjuran. Artinya, lawan bicara bebas untuk melakukannya atau tidak melakukannya. Seperti fi rman Allah Swt.:
+4. Anjuran (al-Nadb): Yaitu ketika bentuk verba adalah perintah namun maknanya adalah anjuran. Artinya, lawan bicara bebas untuk melakukannya atau tidak melakukannya. Seperti fi rman Allah ﷻ:
 
 ﻓﺎ َ ِ ذ َ ا  ق ُ  ف ِ ﯿ َ ﺖ ِ ا َّ ﻠﻮ ٰ ة ُ ﻓﺎ َ فْ� قَ ﴩ ِ ُ و ْ ا ﰱ ِ ال ْ َر ْ ض ِ “Apabila telah ditunaikan shalat, maka bertebaranlah kamu di muka bumi...” (QS. Al-Jumu’ah:
 
@@ -1873,15 +1873,15 @@ Alangkah indahnya ia sebagai seorang sahabat, seandainya ia menepati, janjinya, 
 
 فقلﺖ لراﻋيها انتشر وتبقل Maka aku katakan kepada penggembalanya: ‘Bertebaranlah dan carilah rumput[1].’ 1 Tabaqqala: mencari dan meminta baql (rerumputan) untuk ternak. Al-Baql: tumbuhan yang tumbuh dari biji dan tidak memiliki akar yang kokoh.
 
-Al-Insya 5. Penyerahan Diri (al-Taslim): Yaitu ketika lafalnya adalah perintah namun maknanya adalah penyerahan diri dan pendelegasian agar (yang diperintah) berbuat sesukanya. Seperti fi rman Allah Swt.:
+Al-Insya 5. Penyerahan Diri (al-Taslim): Yaitu ketika lafalnya adalah perintah namun maknanya adalah penyerahan diri dan pendelegasian agar (yang diperintah) berbuat sesukanya. Seperti fi rman Allah ﷻ:
 
 ﻓﺎ َ  ق ْ  ف ِ ﻣ َ ا ٓ ا َ فْ قَ ﻗﺎ َ ض ٍ ۗ “Maka laksanakanlah apa yang hendak kamu laksanakan” (QS. Taha: 72), artinya, perbuatlah apa yang akan engkau perbuat. Dan seperti fi rman-Nya:
 
  ُ َّ ا ق ْ  ف ُ ﻮ ْ ٓ ا ا ِ ﱃ َ َّ “...kemudian putuskanlah (perkaraku)...” (QS. Yunus: 71), artinya, lakukanlah apa yang akan kalian lakukan.
 
-6. Kewajiban (al-Wujub): Yaitu ketika lafalnya adalah perintah namun maknanya adalah kewajiban, seperti fi rman Allah Swt.: “Dan dirikanlah shalat dan tunaikanlah zakat...”.
+6. Kewajiban (al-Wujub): Yaitu ketika lafalnya adalah perintah namun maknanya adalah kewajiban, seperti fi rman Allah ﷻ: “Dan dirikanlah shalat dan tunaikanlah zakat...”.
 
-7. Pemberitaan (al-Khabar): Terkadang lafalnya adalah perintah namun maknanya adalah berita, seperti fi rman Allah Swt.:
+7. Pemberitaan (al-Khabar): Terkadang lafalnya adalah perintah namun maknanya adalah berita, seperti fi rman Allah ﷻ:
 
 ﻓَل ْ  َ   ف ْ ﺤ َ ك ُ ﻮ ْ ا ﻗَﻠﯿ ِ ْ ﻼ ً و َّ ﻟﯿ ْ َ ﺒ ْ ك ُ ﻮ ْ ا ك َ ﺜ ِ  ْ   ً اۚ “Maka hendaklah mereka tertawa sedikit dan menangis banyak...” (QS. At-Taubah: 82).
 
@@ -1889,15 +1889,15 @@ Maknanya adalah bahwa mereka akan tertawa sedikit dan akan menangis banyak.
 
 Kedua - Larangan (al-Nahy) Di antara jenis insya’ thalabi adalah larangan (al-nahy), yaitu: permintaan untuk menahan diri dari suatu perbuatan atau meninggalkannya dengan cara isti’la’ (merasa lebih tinggi) dan bersifat mengikat (ilzam).
 
-Larangan memiliki satu bentuk, yaitu verba mudhari’ yang disertai dengan “ )la( ”ﻻ nahiyah yang men--jazm-kan. Contohnya firman Allah Swt.:
+Larangan memiliki satu bentuk, yaitu verba mudhari’ yang disertai dengan “ )la( ”ﻻ nahiyah yang men--jazm-kan. Contohnya firman Allah ﷻ:
 
 ٰٓ ا َ ي ﱡ ﮫ َ ا اﻟﺬ َّ ِ ي ْ ن َ ا ٰ ﻣﻨ َ ُ ﻮ ْ ا ل َ ت َ د ْ ﺧﻠ ُ ُﻮ ْ ا  �ُ  ُ ﻮ ْ ﺗﺎ ً ﻏ َ  �ُ  َ  ْ   ُ ﻮ ْ ت ِ ك ُ ْ ﺣ َ ﱴ ّٰ  ق َ  ْ ﺘ َ أ ْ  ف ِ  ُ ﻮ ْ ا و َ  ق ُ  َ ﻠﻤ ﱢ ُ ﻮ ْ ا  َ ٰٓ ا َ ھ ْ  ِ  َ اۗ ذ ٰ ﻟ ِ ك ُ ْ ﺧ َ  ْ   ٌ ﻟ َّ ك ُ ْ ل َ ع َ ل َّ ك ُ ْ ت َ ذ َ ك َّ ر ُ و ْ ن َ ي  ق َ ع ْ ﻤ َ ﻠﻮ ُ ْ ن َ ﻋﻠ َ ِ ﲓ ْ ٌ ﻓﺎ َ ِ ن ْ  َّ ْ ت َ  ِ ُ و ْ ا ﻓ ِ  ْ َ ا ٓ ا َ  َ ً ا ﻓَﻼ َ ت َ د ْ ﺧﻠ ُ ُﻮ ْ ھ َ ا ﺣ َ ﱴ ّٰ ي ُ ﺆ ْ ذ َ ن َ ﻟ َ ك ُ ْ و َ ا ِ ن ْ ﻗﯿ ِ ْ ﻞ َ ﻟ َ ك ُ ُ ار ْ   ِ ع ُ ﻮ ْ ا ﻓﺎ َ ر ْ   ِ ع ُ ﻮ ْ ا ھﻮ ُ َ ا َ ز ْ ك ٰ ى ﻟ َ ك ُ ْ ۗو َ الل ّٰ ُ ﲟ ِ َ ا “Hai orang-orang yang beriman, janganlah kamu memasuki rumah yang bukan rumahmu sebelum meminta izin[1] dan memberi salam kepada penghuninya. Yang demikian itu lebih baik bagimu, agar kamu (selalu) ingat. Jika kamu tidak menemui seorangpun di dalamnya, maka janganlah kamu masuk sebelum kamu mendapat izin. Dan jika dikatakan kepadamu: ‘Kembali (saja)lah’, maka hendaklah kamu kembali. Itu lebih bersih bagimu dan Allah Maha Mengetahui apa yang kamu kerjakan” (QS. An-Nur:
 
-27-28). Dan fi rman Allah Swt.:
+27-28). Dan fi rman Allah ﷻ:
 
 1 Hatta tasta’nisu: hingga kalian meminta izin. Ada juga yang menafsirkan: hingga kalian menemukan ada orang di alamnya.
 
-و َ ل َ ت َ ﻠﻤ ْ ِ ﺰ ُ و ْ ٓ ا ا َ  ف ْ � ف ُ ﺴ َ ك ُ ْ و َ ل َ قَ� فَ اﺑ َ ﺰ ُ و ْ ا ب ِ ل ْ َل ْ � ق َ اب ِ ۗ “...dan janganlah kamu mencela dirimu sendiri dan jangan memanggil dengan gelaran yang mengandung ejekan...”[1] (QS. Al-Hujurat: 11). Dan fi rman Allah Swt. juga:
+و َ ل َ ت َ ﻠﻤ ْ ِ ﺰ ُ و ْ ٓ ا ا َ  ف ْ � ف ُ ﺴ َ ك ُ ْ و َ ل َ قَ� فَ اﺑ َ ﺰ ُ و ْ ا ب ِ ل ْ َل ْ � ق َ اب ِ ۗ “...dan janganlah kamu mencela dirimu sendiri dan jangan memanggil dengan gelaran yang mengandung ejekan...”[1] (QS. Al-Hujurat: 11). Dan fi rman Allah ﷻ juga:
 
 ۗ و َ ل َ ت َ ك ْ ﺘ ُ ﻤ ُ ﻮا اﻟ  ش َّ  َ اد َ ة َ ۗ و َ ﻣﻦ َ ْ ي َّ ك ْ ﺘ ُ  ْ  َ ا ﻓﺎ َ ِ ﻧ َّ ﻪ฀ٓ ا ٰ  ِ ٌ ﻗَﻠﺒ ْ ُ ﻪ฀ “...dan janganlah kamu (para saksi) menyembunyikan persaksian. Dan barangsiapa yang menyembunyikannya, maka sesungguhnya ia adalah orang yang berdosa hatinya...” (QS. Al-Baqarah:
 
@@ -1919,7 +1919,7 @@ KELUARNYA LARANGAN (AL-NAHY) DARI MAKNA HAKIKINYA KITA telah mengetahui bahwa la
 
 Di antara makna-makna lain yang dapat dikandung oleh bentuk larangan (shighah alnahy) dan dipahami dari konteks serta indikator situasional adalah:
 
-1. Doa (al-Du’a’): Yaitu ketika larangan berasal dari yang lebih rendah kepada yang lebih tinggi kedudukan dan martabatnya. Contohnya fi rman Allah Swt.:
+1. Doa (al-Du’a’): Yaitu ketika larangan berasal dari yang lebih rendah kepada yang lebih tinggi kedudukan dan martabatnya. Contohnya fi rman Allah ﷻ:
 
 1 La talmizu anfusakum: al-lamz adalah mencela orang lain secara sembunyi-sembunyi, baik dengan isyarat, mata, maupun lisan. Terkadang juga diartikan sebagai pelekatan aib pada orang lain meskipun dengan kebatilan. La tanabazu bi al-alqab: janganlah sebagian dari kalian memberi julukan kepada sebagian yang lain dengan julukan-julukan yang buruk dan dibenci.
 
@@ -1965,7 +1965,7 @@ Dan perkataan seorang penyair kontemporer yang bermunajat kepada Allah:
 > ﻻ تﻜلﻨﻲ إلﻰ.. الــــــــﺰﻣان فﺈنﻲ • بﻔجاج الــــــــــــــــــــﺰﻣان ﻏير ﺧبير
 Janganlah serahkan aku kepada zaman, karena sesungguhnya aku, di jalan-jalan zaman, bukanlah orang yang berpengalaman.
 
-2. Permohonan Setara (al-Iltimas): Yaitu ketika larangan berasal dari seseorang kepada orang lain yang setara kedudukan dan martabatnya. Contohnya fi rman Allah Swt.
+2. Permohonan Setara (al-Iltimas): Yaitu ketika larangan berasal dari seseorang kepada orang lain yang setara kedudukan dan martabatnya. Contohnya fi rman Allah ﷻ
 
 melalui lisan Harun yang menyapa saudaranya, Musa:
 
@@ -2056,7 +2056,7 @@ Janganlah engkau terlelap[2] pada (tipu daya) zaman, karena terkadang ia akan me
 
 Janganlah engkau kehilangan harapan, jika zaman telah berlalu, karena betapa sering ia kembali.
 
-5. Celaan (al-Tawbikh): Yaitu ketika hal yang dilarang adalah perbuatan yang tidak memuliakan manusia dan tidak pantas dilakukan olehnya. Contohnya fi rman Allah Swt.:
+5. Celaan (al-Tawbikh): Yaitu ketika hal yang dilarang adalah perbuatan yang tidak memuliakan manusia dan tidak pantas dilakukan olehnya. Contohnya fi rman Allah ﷻ:
 
 ل َ ي َ  ْ ﺨﺮ َ ْ ﻗﻮ َ ْ م ٌ ﻣﻦ ﱢ ْ ﻗﻮ َ ْ م ٍ ع َ ﴗ ٰٓ ا َ ن ْ ي َّ ك ُ ﻮ ْ ﻧﻮ ُ ْ ا ﺧ َ  ْ   ً ا  ﱢ ْ ُ ﻢ ْ “...janganlah suatu kaum mengolok-olok kaum yang lain (karena) boleh jadi mereka (yang diolokolok) lebih baik dari mereka (yang mengolok-olok)...” (QS. Al-Hujurat: 11).
 
@@ -2106,7 +2106,7 @@ Maka janganlah takut pada panahku yang mengarah, dan janganlah merasa aman dari 
 
 Tetapi yang melindungimu dari keburukannya, adalah kecilnya nilaimu dalam benakku.
 
-7. Membuat Putus Asa (al-Tay’is): Yaitu terjadi pada kondisi lawan bicara yang hendak melakukan suatu perbuatan yang tidak mampu ia lakukan atau tidak ada manfaatnya baginya dari sudut pandang penutur. Seperti engkau berkata kepada seseorang yang ﻻ ﲢاول“ :mencoba menggubah syair padahal ia tidak memiliki bakat dan perangkatnya La tuhawil nazhma al-syi’r, jangan mencoba menggubah syair). Dan seperti( ”نﻈﻢ الﺸعر firman Allah Swt.:
+7. Membuat Putus Asa (al-Tay’is): Yaitu terjadi pada kondisi lawan bicara yang hendak melakukan suatu perbuatan yang tidak mampu ia lakukan atau tidak ada manfaatnya baginya dari sudut pandang penutur. Seperti engkau berkata kepada seseorang yang ﻻ ﲢاول“ :mencoba menggubah syair padahal ia tidak memiliki bakat dan perangkatnya La tuhawil nazhma al-syi’r, jangan mencoba menggubah syair). Dan seperti( ”نﻈﻢ الﺸعر firman Allah ﷻ:
 
 ل َ  ق َ ع ْ ﺘ َ ذ ِ ر ُ و ْ ا ﻗﺪ َ ْ ك َ ﻔﺮ َ ْ   ْ ُ َ ع ْ د َ ا ِ ي ْ ﲈ َ ﻧ ِ ك ُ ْ “...janganlah kamu membuat-buat alasan, karena sesungguhnya kamu telah kafi r sesudah beriman...” (QS. At-Taubah: 66).
 
@@ -2178,7 +2178,7 @@ b. Tashdiq: yaitu pemahaman terhadap relasi, atau penentuannya. Dalam kondisi in
 
 Untuk melengkapi pembahasan tentang “Hamzah” dan “Hal”, perlu dicatat beberapa poin yang berkaitan dengan keduanya atau salah satunya.
 
-Al-Insya Poin pertama adalah bahwa “أم” (am), jika datang setelah Hamzah untuk tashawwur, seperti: “أﺗﻔا� ً ا ا�ﱰيت أم �رﺗﻘاﻻ ً ؟” (Apakah apel yang kau beli ataukah jeruk?), maka ia adalah mutta฀ilah (bersambung). Artinya, apa yang setelahnya masuk ke dalam cakupan pertanyaan sebelumnya. Terkadang, padanannya tidak disebutkan, seperti firman Allah Swt.:
+Al-Insya Poin pertama adalah bahwa “أم” (am), jika datang setelah Hamzah untuk tashawwur, seperti: “أﺗﻔا� ً ا ا�ﱰيت أم �رﺗﻘاﻻ ً ؟” (Apakah apel yang kau beli ataukah jeruk?), maka ia adalah mutta฀ilah (bersambung). Artinya, apa yang setelahnya masuk ke dalam cakupan pertanyaan sebelumnya. Terkadang, padanannya tidak disebutkan, seperti firman Allah ﷻ:
 
 ء َ ا َ فْ قَ  فَ ع َ ل ْ ﺖ َ  ٰ َ ا ب ِ ٰ ﳍ ِ َ ﺘ ِ ن َ ا ي ٰٓ ا ِ ﺑ ْ ر ٰ ھ ِ ﲓ ْ ُ “Apakah kamu yang melakukan perbuatan ini terhadap tuhan-tuhan kami, hai Ibrahim?” (QS. AlAnbiya’: 62). Padanan dalam ayat ini diperkirakan: “am ghayruka?” (ataukah selainmu?).
 
@@ -2256,7 +2256,7 @@ Menurutnya, termasuk dalam pertanyaan dengan tentang genus adalah pertanyaan ten
 
 Jawabannya: “Aku akan datang sebulan lagi”, misalnya.
 
-(Ayyana): Digunakan untuk meminta penentuan waktu masa depan secara khusus, dan paling sering digunakan dalam konteks pengagungan (tafkhim), yaitu dalam konteks di mana dimaksudkan untuk mengagungkan yang ditanyakan dan membuatnya terkesan hebat. Contohnya fi rman Allah Swt.:
+(Ayyana): Digunakan untuk meminta penentuan waktu masa depan secara khusus, dan paling sering digunakan dalam konteks pengagungan (tafkhim), yaitu dalam konteks di mana dimaksudkan untuk mengagungkan yang ditanyakan dan membuatnya terkesan hebat. Contohnya fi rman Allah ﷻ:
 
 ي َ  ْ ـَٔﻞ ُ ا َ ي َّ ان َ ي َ ﻮ ْ م ُ ال ْ � قِ �  ٰﻤ َ ﺔ ِ ۗ “Ia bertanya: ‘Bilakah hari kiamat itu?’” (QS. Al-Qiyamah: 6); ي َ  ْ ـَٔﻠﻮ ُ ْ ﻧ َ ﻚ َ ع َ ن ِ ا� َّ اع َ ﺔ ِ ا َ ي َّ ان َ م ُ ْ ﳻ ٰ ھ َ اۗ “Mereka menanyakan kepadamu tentang kiamat: ‘Bilakah terjadinya?’” (QS. Al-A’raf: 187); ي َ  ْ ـَٔﻠﻮ ُ ْ ن َ ا َ ي َّ ان َ ي َ ﻮ ْ م ُ اﻟﺪ ﱢ ي ْ ن ِ ۗ “Mereka bertanya: ‘Bilakah hari pembalasan itu?’” (QS. Adz-Dzariyat: 12).
 
@@ -2272,11 +2272,11 @@ Anna): Dapat digunakan untuk beberapa makna. Rinciannya adalah ia terkadang( أ�
 
 sementara ia tidak mengerjakannya?). Terkadang ia digunakan dengan makna “ ﻣﻦ .)?Dari mana engkau memperoleh ini( ”أﱏ � ﻫﺬا؟“ :min ayna, dari mana), seperti( ”أ�ﻦ Dan terkadang digunakan dengan makna “ﻣﱴ” (mata, kapan), seperti: “أﱏ ج�ت؟” (Kapan engkau datang?) atau “أﱏ ﲡﻲء؟” (Kapan engkau akan datang?).
 
-:.Kam): Digunakan untuk meminta penentuan jumlah. Seperti firman Allah Swt( ﰼ َ ْ.8 ﺳ َ ﻞ ْ ﺑ َ ﲎ ِ ْ ٓ ا ِ ﴎ ْ َ اۤء ِ ي ْ ﻞ َ ﻛﻢ َ ْ ا ٰ قَ�  ْ ن ٰ ُ ﻢ ْ ﻣﻦ ﱢ ْ ا ٰ ي َ ﺔ ٍ ۢ  �َ  ﱢ ن َ ﺔ ٍ “Tanyakanlah kepada Bani Israil: ‘Berapa banyaknya tanda-tanda (kebenaran) yang nyata, yang telah Kami berikan kepada mereka?’” (QS. Al-Baqarah: 211). Dan firman Allah Swt.:
+:.Kam): Digunakan untuk meminta penentuan jumlah. Seperti firman Allah ﷻ( ﰼ َ ْ.8 ﺳ َ ﻞ ْ ﺑ َ ﲎ ِ ْ ٓ ا ِ ﴎ ْ َ اۤء ِ ي ْ ﻞ َ ﻛﻢ َ ْ ا ٰ قَ�  ْ ن ٰ ُ ﻢ ْ ﻣﻦ ﱢ ْ ا ٰ ي َ ﺔ ٍ ۢ  �َ  ﱢ ن َ ﺔ ٍ “Tanyakanlah kepada Bani Israil: ‘Berapa banyaknya tanda-tanda (kebenaran) yang nyata, yang telah Kami berikan kepada mereka?’” (QS. Al-Baqarah: 211). Dan firman Allah ﷻ:
 
 ﻗ ٰ ﻞ َ ﻛﻢ َ ْ ل َ ِ ﺜ ْ ﱲ ُ ْ ﰱ ِ ال ْ َر ْ ض ِ “Berapa tahunkah lamanya kamu tinggal di bumi?” (QS. Al-Mu’minun: 112).
 
-Ayy): Digunakan untuk meminta penentuan salah satu dari beberapa hal yang( أَي ّ.9 sama-sama memiliki suatu sifat umum. Seperti firman Allah Swt.:
+Ayy): Digunakan untuk meminta penentuan salah satu dari beberapa hal yang( أَي ّ.9 sama-sama memiliki suatu sifat umum. Seperti firman Allah ﷻ:
 
 ا َ ي ﱡ ال ْ � ف َ ر ِ ي ْ ﻘ َ  ْ  ِ ﺧ َ  ٌ  ْ   َّ � ق َ اﻣ ً ا “Manakah dari kedua golongan itu yang lebih baik kedudukannya...?” (QS. Maryam: 73), maksudnya: “Apakah kami ataukah para sahabat Muhammad?”.
 
@@ -2286,7 +2286,7 @@ MAKNA-MAKNA YANG DIPAHAMI DARI PERTANYAAN BERDASARKAN KONTEKS (QARA’IN) KITA t
 
 1. Negasi (al-Nafy): Yaitu ketika lafal tanya datang untuk menafi kan, bukan untuk meminta pengetahuan tentang sesuatu yang tidak diketahui.
 
-Contohnya dalam Al-Qur’an adalah fi rman Allah Swt.:
+Contohnya dalam Al-Qur’an adalah fi rman Allah ﷻ:
 
  َ َ ن ْ ي َّ ﮫ ْ د ِ ي ْ ﻣﻦ َ ْ ا َ ﺿ َ ﻞ َّ الل ّٰ ُ “Maka siapakah yang akan memberi petunjuk sesudah Allah (membiarkannya sesat)?” (QS. ArRum: 29). Dan fi rman-Nya:
 
@@ -2352,9 +2352,9 @@ Maka apa yang bisa diharapkan jiwa dari suatu zaman, yang keadaan terbaiknya pun
 
 Pertanyaan dalam semua bait ini telah keluar dari makna aslinya menjadi negasi yang dipahami dari konteks tuturan.
 
-2. Ketakjuban (al-Ta’ajjub): Seperti fi rman Allah Swt.:
+2. Ketakjuban (al-Ta’ajjub): Seperti fi rman Allah ﷻ:
 
-ﻣ َ ال ِ  ٰ َ ا ا َّ ﺳ ُ ﻮ ْ ل ِ ي َ أ ْ ﻛﻞ ُ ُ ا� َّ ﻌ َ ام َ و َ ي َ ﻤ ْ ﴙ ِ ْ ﰱ ِ ال ْ َﺳ ْ ﻮ َ اق ِ ۗ “Mengapa Rasul ini memakan makanan dan berjalan di pasar-pasar?” (QS. Al-Furqan: 7). Dan fi rman Allah Swt. melalui lisan Sulaiman a.s.:
+ﻣ َ ال ِ  ٰ َ ا ا َّ ﺳ ُ ﻮ ْ ل ِ ي َ أ ْ ﻛﻞ ُ ُ ا� َّ ﻌ َ ام َ و َ ي َ ﻤ ْ ﴙ ِ ْ ﰱ ِ ال ْ َﺳ ْ ﻮ َ اق ِ ۗ “Mengapa Rasul ini memakan makanan dan berjalan di pasar-pasar?” (QS. Al-Furqan: 7). Dan fi rman Allah ﷻ melalui lisan Sulaiman a.s.:
 
 ﻣ َ ا ﱃ ِ َ ل َ ٓ ا َ ر َ ى اﳍ ْ ُ د ْ  ُ َ ۖ “Mengapa aku tidak melihat burung hud-hud?” (QS. An-Naml: 20). Tujuan dari pertanyaan ini adalah ketakjuban, karena burung hud-hud biasanya tidak pernah absen dari hadapan Sulaiman kecuali dengan izinnya. Maka ketika ia tidak melihatnya, ia takjub dengan keadaannya sendiri dan ketidakmampuannya melihat hud-hud.
 
@@ -2452,11 +2452,11 @@ Tidakkah di dalam dirimu ada orang yang hatinya adalah sebuah bangsa, dan yang t
 
 Al-Insya berasal darinya. Engkau berkata: “أأنت ﻓعﻠت؟” (a-anta fa’alta?, bukankah engkau yang melakukannya?), jika engkau ingin ia mengakui bahwa dialah pelakunya. Engkau berkata: “أ�عرًا نﻈﻤت؟” (a-syi’ran nazhamta?, bukankah syair yang engkau gubah?), jika engkau ingin ia mengakui bahwa gubahannya adalah syair, dan seterusnya.
 
-Contoh istifham taqriri adalah firman Allah Swt.:
+Contoh istifham taqriri adalah firman Allah ﷻ:
 
 َ ْ َ ح ْ ﻟﻚ َ َ ﺻ َ د ْ ر َ ك َ ۙ ا َ  ْ َ  “Bukankah Kami telah melapangkan untukmu dadamu?” (QS. Asy-Syarh: 1). Dan firman-Nya:
 
-ۗ ا َ  َ ْ ﻧ ُ ر َ ﺑ ﱢ ﻚ َ ﻓﯿ ِ ْ ن َ ا و َ ﻟﯿ ِ ْ د ً ا “Bukankah Kami telah mengasuhmu di antara (keluarga) kami, waktu kamu masih kanak-kanak?” (QS. Asy-Syu’ara’: 18). Dan firman Allah Swt. melalui lisan kaum Ibrahim:
+ۗ ا َ  َ ْ ﻧ ُ ر َ ﺑ ﱢ ﻚ َ ﻓﯿ ِ ْ ن َ ا و َ ﻟﯿ ِ ْ د ً ا “Bukankah Kami telah mengasuhmu di antara (keluarga) kami, waktu kamu masih kanak-kanak?” (QS. Asy-Syu’ara’: 18). Dan firman Allah ﷻ melalui lisan kaum Ibrahim:
 
 ء َ ا َ فْ قَ  فَ ع َ ل ْ ﺖ َ  ٰ َ ا ب ِ ٰ ﳍ ِ َ ﺘ ِ ن َ ا ي ٰٓ ا ِ ﺑ ْ ر ٰ ھ ِ ﲓ ْ ُ “Apakah kamu yang melakukan perbuatan ini terhadap tuhan-tuhan kami, hai Ibrahim?” (QS. AlAnbiya’: 62). Dan firman-Nya:
 
@@ -2503,7 +2503,7 @@ Jika suatu kaum berkata: “Siapa pemuda (yang berani) untuk urusan besar?” Ma
 
 Jika suatu kaum berkata: “Siapa pemudanya?” Aku mengira akulah yang dipanggil, maka aku tidak bermalas-malasan dan tidak pula ragu-ragu.
 
-6. Perendahan (al-Tahqir): Yaitu ketika pertanyaan keluar dari makna aslinya untuk menunjukkan keremehan dan kecilnya martabat yang ditanyakan, meskipun penutur atau penanya mengetahuinya. Contoh: “ﻣﻦ ﻫﺬا؟” (Siapa ini?). Hubungannya adalah bahwa orang yang direndahkan biasanya tidak dikenal karena tidak dianggap penting, sehingga ditanyakan. Perendahan di sini menunjukkan kehinaan lawan bicara dan keyakinan akan keremehannya. Oleh karena itu, ia juga bisa digunakan untuk yang tidak berakal, seperti: “ﻣا ﻫﺬا؟” (Apa ini?), artinya ini adalah sesuatu yang remeh dan sedikit. Contoh yang terdapat dalam Al-Qur’an adalah firman Allah Swt. melalui lisan ا َ  ٰ َ ا اﻟﺬ َّ ِ ي ْ  َ ع َ ﺚ َ الل ّٰ ُ ر َ ﺳ ُ ﻮ ْ ل ً :orang-orang kafir “Inikah orang yang diutus Allah sebagai Rasul?” (QS. Al-Furqan: 41).
+6. Perendahan (al-Tahqir): Yaitu ketika pertanyaan keluar dari makna aslinya untuk menunjukkan keremehan dan kecilnya martabat yang ditanyakan, meskipun penutur atau penanya mengetahuinya. Contoh: “ﻣﻦ ﻫﺬا؟” (Siapa ini?). Hubungannya adalah bahwa orang yang direndahkan biasanya tidak dikenal karena tidak dianggap penting, sehingga ditanyakan. Perendahan di sini menunjukkan kehinaan lawan bicara dan keyakinan akan keremehannya. Oleh karena itu, ia juga bisa digunakan untuk yang tidak berakal, seperti: “ﻣا ﻫﺬا؟” (Apa ini?), artinya ini adalah sesuatu yang remeh dan sedikit. Contoh yang terdapat dalam Al-Qur’an adalah firman Allah ﷻ melalui lisan ا َ  ٰ َ ا اﻟﺬ َّ ِ ي ْ  َ ع َ ﺚ َ الل ّٰ ُ ر َ ﺳ ُ ﻮ ْ ل ً :orang-orang kafir “Inikah orang yang diutus Allah sebagai Rasul?” (QS. Al-Furqan: 41).
 
 Contohnya dalam syair:
 
@@ -2529,7 +2529,7 @@ Lalu apa gunanya Bani Arqam bagimu?
 
 Jarak ini mengimplikasikan anggapan lambat. Seperti perkataanmu kepada lawan bicara yang engkau panggil namun ia lambat merespons: “ﰼ دﻋوﺗك؟” (Berapa kali sudah aku memanggilmu?). Maksudnya di sini bukanlah bertanya tentang jumlah panggilan, melainkan bahwa berulangnya panggilan telah menjauhkan waktu respons dari waktu pertanyaan, dan hal ini menunjukkan kelambatan. Oleh karena itu, pertanyaan tersebut datang untuk menunjukkan anggapan lambatnya terwujudnya hal yang ditanyakan, yaitu respons terhadap panggilan yang berulang.
 
-ﻣﱴ يعود الﺴلام إﱃ“ Berapa lama sudah aku menunggumu?), dan( ”ﰼ انتﻈرﺗك؟“ :Contohnya Kapan perdamaian akan kembali ke tanah air?). Dan seperti firman Allah( ”ربوع الوﻃﻦ؟ Swt.: ِ ّٰ الل ُ ْ  َ ﻣ َ ﱴ ٰ ف “Kapankah datangnya pertolongan Allah?” (QS. Al-Baqarah: 214).
+ﻣﱴ يعود الﺴلام إﱃ“ Berapa lama sudah aku menunggumu?), dan( ”ﰼ انتﻈرﺗك؟“ :Contohnya Kapan perdamaian akan kembali ke tanah air?). Dan seperti firman Allah( ”ربوع الوﻃﻦ؟ ﷻ: ِ ّٰ الل ُ ْ  َ ﻣ َ ﱴ ٰ ف “Kapankah datangnya pertolongan Allah?” (QS. Al-Baqarah: 214).
 
 Contohnya dalam syair:
 
@@ -2556,7 +2556,7 @@ Lama sudah perjalanan ini bagiku, tetapi kita tak kunjung bertemu, maka kapan ak
 
 9. Anggapan Mustahil (al-Istib’ad): Yaitu menganggap sesuatu jauh (terjadinya), baik secara fisik maupun makna. Terkadang ia adalah hal yang mungkar dan dibenci yang sama sekali tidak diharapkan. Satu situasi terkadang bisa cocok untuk anggapan mustahil ini dan juga untuk anggapan lambat (istibtha’). Atas dasar ini, pertanyaan dapat keluar dari makna aslinya untuk menunjukkan anggapan penanya bahwa hal yang ditanyakan itu mustahil, baik kemustahilannya bersifat fisik-spasial, seperti perkataan Syawqi saat ia diasingkan di Andalusia: “أ�ﻦ ﴍق اﻷرض ﻣﻦ أنﺪلﺲ؟” (Di manakah timur bumi dari Andalusia?). Atau kemustahilan secara makna, seperti perkataan seseorang kepada yang lebih tinggi kedudukannya: “أ�ﻦ أ� ﻣ�ك؟” (Di manakah posisiku darimu?).
 
-Contohnya adalah firman Allah Swt.:
+Contohnya adalah firman Allah ﷻ:
 
 ا َ ﱏ ّٰ ﳍ َ ُ ﻢ ُ اﻟﺬ ﱢ ك ْ ر ٰ ى و َ ﻗﺪ َ ْ ﺟﺎ َ ۤء َ ھﻢ ُ ْ ر َ ﺳ ُ ﻮ ْ ل ٌ ﻣﺒ ﱡ ِ  ۙ ٌ  ْ  ُ َّ ﺗﻮ َ َ ﻟﻮ َّ ْ ا ﻋﻨ َ ْ ﻪ ُ “Bagaimana mereka dapat menerima peringatan, padahal telah datang kepada mereka seorang rasul yang memberi penjelasan, kemudian mereka berpaling daripadanya...” (QS. Ad-Dukhan: 13-14).
 
@@ -2597,19 +2597,19 @@ a. Pengingkaran untuk mencela suatu perbuatan yang telah terjadi di masa lalu, d
 
 b. Pengingkaran untuk mencela suatu perbuatan yang sedang terjadi atau dikhawatirkan akan terjadi di masa depan, dengan makna: “Seharusnya perbuatan ini tidak terjadi.” Seperti: “أﺗعﴢ ربك؟” (Apakah engkau sedang durhaka kepada Tuhanmu?). Engkau mengatakan ini kepada orang yang sedang melakukan kemungkaran atau yang hendak melakukannya, dengan makna: “Seharusnya ini tidak terjadi darimu sekarang atau di masa depan.” Pengingkaran dalam kedua kondisi ini disebut pengingkaran celaan (al-inkar al-tawbikhi).
 
-c. Pengingkaran untuk mendustakan di masa lalu, dengan makna: “Tidak pernah terjadi.” Artinya, jika lawan bicara mengklaim terjadinya sesuatu di masa lalu, atau ia ditempatkan pada posisi pengklaim, maka didatangkan pertanyaan pengingkaran untuk mendustakan klaimnya. Seperti fi rman Allah Swt. kepada orang-orang yang meyakini bahwa malaikat adalah putri-putri Allah:
+c. Pengingkaran untuk mendustakan di masa lalu, dengan makna: “Tidak pernah terjadi.” Artinya, jika lawan bicara mengklaim terjadinya sesuatu di masa lalu, atau ia ditempatkan pada posisi pengklaim, maka didatangkan pertanyaan pengingkaran untuk mendustakan klaimnya. Seperti fi rman Allah ﷻ kepada orang-orang yang meyakini bahwa malaikat adalah putri-putri Allah:
 
 ا َ ﻓﺎ َ َ ﺻ ْ ﱼ ٰ ﻛﻢ ُ ْ ر َ ﺑ ﱡ ك ُ ْ ب ِ ل ْ َ ن ِ  ْ  َ و َ ا قَّ  فَ ذ َ ﻣﻦ ِ َ ال ْ َ ل ٰ ۤﺌ ِ ك َ ﺔ ِ ا ِ ﻧﺎ َ ﺛﺎ ً ۗ “Maka apakah patut Tuhan memilihkan bagimu anak-anak laki-laki dan Dia mengambil dari malaikat anak-anak perempuan?” (QS. Al-Isra’: 40). Artinya, apakah Tuhan mengkhususkan kalian dengan anak laki-laki dan mengkhususkan Diri-Nya dengan anak perempuan? Maksudnya: Dia tidak melakukan ini karena kemahasucian-Nya dari memiliki anak secara mutlak.
 
-d. Pengingkaran untuk mendustakan pada masa sekarang atau masa depan, dengan makna: “Tidak akan terjadi.” Seperti fi rman Allah Swt. melalui lisan Nuh a.s. ketika ia mengajak kaumnya ke tauhid dan mereka mendustakannya:
+d. Pengingkaran untuk mendustakan pada masa sekarang atau masa depan, dengan makna: “Tidak akan terjadi.” Seperti fi rman Allah ﷻ melalui lisan Nuh a.s. ketika ia mengajak kaumnya ke tauhid dan mereka mendustakannya:
 
 و َ ا َ ﻧ ْ ﱲ ُ ْ ﳍ َ َ ا ك ٰ ر ِ ھﻮ ُ ْ ن َ ﻗﺎ َ ل َ ي ٰ  َ ْ م ِ ا َ ر َ ء َ ي ْ ﱲ ُ ْ ا ِ ن ْ ك ُ ن ْ ﺖ ُ  �َ  ٰ َ  ﱢ ن َ ﺔ ٍ ﻣﻦ ﱢ ْ ر َّ ب ﱢ ْ و َ ا ٰ ﰏ ٰ ﱏ ِ ْ ر َ ﲪ ْ َ ﺔ ً ﻣﻦ ﱢ ْ ﻋﻨ ِ ْ د ِ ه ٖ  فَ ع ُ ﻤﯿ ﱢ َ ﺖ ْ ﻋﻠ َ َ ﯿ ْ ك ُ ْ ۗ ا َ ﻧ ُ ل ْ ﺰ ِ ﻣ ُ ك ُ ﻤ ُ ﻮ ْ ھ َ ا “Dia berkata: ‘Hai kaumku, bagaimana pikiranmu jika aku mempunyai bukti yang nyata dari Tuhanku, dan diberi-Nya aku rahmat dari sisi-Nya, tetapi rahmat itu disamarkan bagimu. Apa akan kami paksakan kamu menerimanya, padahal kamu tidak menyukainya?’” (QS. Hud: 28).
 
 Artinya, apakah kami akan memaksa kalian untuk menerimanya, sementara kalian membencinya? Maksudnya: pemaksaan ini tidak akan terjadi. Pengingkaran dalam kedua kondisi ini adalah pengingkaran terhadap perkara yang dusta, oleh karena itu ia disebut pengingkaran pendustaan (al-inkar al-takdzibi).
 
-Dalam istifham inkari, hal yang diingkari harus terletak setelah hamzah tanya. Yang diingkari bisa jadi adalah verba (al-fi ’l), seperti fi rman Allah Swt.:
+Dalam istifham inkari, hal yang diingkari harus terletak setelah hamzah tanya. Yang diingkari bisa jadi adalah verba (al-fi ’l), seperti fi rman Allah ﷻ:
 
-و َ ا ِ ذ ْ ﻗﺎ َ ل َ ا ِ ﺑ ْ ر ٰ ھ ِ ﲓ ْ ُ ل ِ  �ِ  َ ْ ﻪ ِ ا ٰ ز َ ر َ ا َ قَ� قَّ ﺨ ِ ذ ُ ا َ ﺻ ْ ن َ اﻣ ً ا ا ٰ ﳍ ِ َ ﺔ ً “Dan (ingatlah) di waktu Ibrahim berkata kepada bapaknya, Azar: ‘Pantaskah kamu menjadikan berhala-berhala sebagai tuhan-tuhan?’” (QS. Al-An’am: 74). Yang diingkari adalah perbuatan itu sendiri, yaitu menjadikan berhala sebagai tuhan. Seperti fi rman Allah Swt. melalui lisan Ibrahim ketika kaumnya bergegas mendatanginya setelah ia menghancurkan berhala-berhala mereka:
+و َ ا ِ ذ ْ ﻗﺎ َ ل َ ا ِ ﺑ ْ ر ٰ ھ ِ ﲓ ْ ُ ل ِ  �ِ  َ ْ ﻪ ِ ا ٰ ز َ ر َ ا َ قَ� قَّ ﺨ ِ ذ ُ ا َ ﺻ ْ ن َ اﻣ ً ا ا ٰ ﳍ ِ َ ﺔ ً “Dan (ingatlah) di waktu Ibrahim berkata kepada bapaknya, Azar: ‘Pantaskah kamu menjadikan berhala-berhala sebagai tuhan-tuhan?’” (QS. Al-An’am: 74). Yang diingkari adalah perbuatan itu sendiri, yaitu menjadikan berhala sebagai tuhan. Seperti fi rman Allah ﷻ melalui lisan Ibrahim ketika kaumnya bergegas mendatanginya setelah ia menghancurkan berhala-berhala mereka:
 
 ﻗﺎ َ ل َ ا َ  ق َ ع ْ ﺒ ُ د ُ و ْ ن َ ﻣ َ ا قَ� فْ ﺤ ِ ﺘ ُ ﻮ ْ ن َ ۙ و َ الل ّٰ ُ ﺧﻠ َ َﻘ َ ك ُ ْ و َ ﻣ َ ا  ق َ ع ْ ﻤ َ ﻠﻮ ُ ْ ن َ “Ibrahim berkata: ‘Apakah kamu menyembah patung-patung yang kamu pahat itu? Padahal Allahlah yang menciptakan kamu dan apa yang kamu perbuat itu’” (QS. Ash-Shaffat: 95-96). Seperti perkataan Imru’ al-Qays:
 
@@ -2623,27 +2623,27 @@ Apakah aku akan meninggalkan kunjungannya jika dikatakan ‘dirham-dirham Khalid
 
 Jika demikian, sungguh aku adalah orang yang hina.
 
-Terkadang yang diingkari adalah subjek (al-fa’il) secara makna, seperti fi rman Allah Swt.:
+Terkadang yang diingkari adalah subjek (al-fa’il) secara makna, seperti fi rman Allah ﷻ:
 
 ا َ ھﻢ ُ ْ ي َ ﻘ ْ ﺴ ِ ﻤ ُ ﻮ ْ ن َ ر َ ﲪ ْ َ ﺖ َ ر َ ﺑ ﱢ ﻚ َ ۗ “Apakah mereka yang membagi-bagi rahmat Tuhanmu?” (QS. Az-Zukhruf: 32). Maksudnya, diingkari bahwa merekalah yang memilih siapa yang pantas menerima kenabian dan 1 Al-Musyrifi: pedang yang dinisbahkan ke desa-desa di Syam yang disebut al-Masyarif. Al-Masnunah alzurq: panah-panah yang diasah dan jernih. Al-Aghwal: jamak dari al-ghul, yaitu segala sesuatu yang mencelakai dan membinasakan manusia.
 
 Nya:
 
-Al-Insya yang mengatur pembagian rahmat Allah, yang tidak dapat diatur kecuali oleh-Nya dengan kekuasaan-Nya yang agung dan hikmah-Nya yang mendalam. Al-Zamakhsyari memasukkan dalam jenis ini fi rman Allah Swt.:
+Al-Insya yang mengatur pembagian rahmat Allah, yang tidak dapat diatur kecuali oleh-Nya dengan kekuasaan-Nya yang agung dan hikmah-Nya yang mendalam. Al-Zamakhsyari memasukkan dalam jenis ini fi rman Allah ﷻ:
 
 ا َ ﻓﺎ َ َ فْ قَ ت ُ ك ْ ر ِ ه ُ اﻟﻨ َّ اس َ ﺣ َ ﱴ ّٰ ي َ ك ُ ﻮ ْ ﻧﻮ ُ ْ ا ﻣ ُ ﺆ ْ ﻣﻨ ِ ِ  ْ  َ “Maka apakah kamu (hendak) memaksa manusia supaya mereka menjadi orang-orang yang beriman semuanya?” (QS. Yunus: 99), dan fi rman-Nya juga:
 
 ا َ ﻓﺎ َ َ فْ قَ  ق ُ  ْ ﻤ ِ ﻊ ُ ا ﱡ ﻢ َّ ا َ و ْ ﲥ َ ْ د ِ ى ال ْ ع ُ  ْ َ “Apakah kamu dapat menjadikan orang yang pekak bisa mendengar atau (dapatkah) kamu memberi petunjuk kepada orang yang buta?” (QS. Az-Zukhruf: 40). Maknanya adalah: Apakah engkau mampu memaksa mereka untuk beriman? Dan apakah engkau mampu memberi mereka petunjuk dengan cara paksaan dan tekanan? Maksudnya: Hanya Allah yang mampu melakukan itu, bukan engkau.
 
-Terkadang yang diingkari adalah objek (al-maf’ul), seperti fi rman Allah Swt.:
+Terkadang yang diingkari adalah objek (al-maf’ul), seperti fi rman Allah ﷻ:
 
-ا َ ﻏ َ  ْ   َ الل ّٰ ِ ا َ  قَّ  ف ِ ذ ُ و َ ﻟﯿ ِ ًّ ا “Apakah selain Allah yang aku jadikan sebagai pelindung?” (QS. Al-An’am: 14), dan fi rmanا َ ﻏ َ  ْ   َ الل ّٰ ِ ت َ د ْ  ُ ْ ن َ ۚ “Apakah selain Allah yang kamu seru?” (QS. Al-An’am: 40). Terkadang bisa juga objek tujuan (maf’ul li-ajlih), seperti fi rman Allah Swt.:
+ا َ ﻏ َ  ْ   َ الل ّٰ ِ ا َ  قَّ  ف ِ ذ ُ و َ ﻟﯿ ِ ًّ ا “Apakah selain Allah yang aku jadikan sebagai pelindung?” (QS. Al-An’am: 14), dan fi rmanا َ ﻏ َ  ْ   َ الل ّٰ ِ ت َ د ْ  ُ ْ ن َ ۚ “Apakah selain Allah yang kamu seru?” (QS. Al-An’am: 40). Terkadang bisa juga objek tujuan (maf’ul li-ajlih), seperti fi rman Allah ﷻ:
 
 ا َ ىِٕﻓْك ً ا ا ٰ ﳍ ِ َ ﺔ ً د ُ و ْ ن َ الل ّٰ ِ ت ُ ر ِ ي ْ د ُ و ْ ن َ ۗ “Apakah kebohongan[1] yang kamu kehendaki sebagai tuhan-tuhan selain Allah?” (QS. AshShaffat: 86). Artinya, apakah kalian menginginkan tuhan-tuhan selain Allah sebagai suatu kedustaan? Dan seterusnya...
 
 11. Ejekan (al-Tahakkum): Disebut juga cemoohan (sukhriyah) dan olok-olok (istihza’).
 
-Yaitu menunjukkan sikap tidak peduli terhadap yang diolok-olok meskipun ia adalah sesuatu yang agung. Pertanyaan dapat keluar dari makna aslinya untuk menunjukkan makna ini. Contohnya fi rman Allah Swt. yang mengisahkan ucapan orang-orang kafi r kepada Syu’aib:
+Yaitu menunjukkan sikap tidak peduli terhadap yang diolok-olok meskipun ia adalah sesuatu yang agung. Pertanyaan dapat keluar dari makna aslinya untuk menunjukkan makna ini. Contohnya fi rman Allah ﷻ yang mengisahkan ucapan orang-orang kafi r kepada Syu’aib:
 
 ﻗﺎ َ ﻟﻮ ُ ْ ا ي ٰ  شُ ﻌ َ  ْ ُ ا َ ﺻ َ ﻠﻮ ٰ ت ُ ﻚ َ ت َ أ ْ م ُ ُ ك َ ا َ ن ْ فَّ� قْ ر ُ ك َ ﻣ َ ا ي َ ﻌ ْ ﺒ ُ د ُ ا ٰ ب َ ۤؤ ُ ﻧﺎ َ ٓ ا َ و ْ ا َ ن ْ  ف َّ � ف ْ ﻌ َ ﻞ َ ﰱ ِ ْ ٓ ا َ ﻣ ْ ﻮ َ اﻟﻨ ِ َ ا “Mereka berkata: ‘Hai Syu’aib, apakah shalatmu yang menyuruh kamu agar kami meninggalkan apa yang disembah oleh bapak-bapak kami atau melarang kami memperbuat apa yang kami kehendaki tentang harta kami?’” (QS. Hud: 87).
 
@@ -2651,9 +2651,9 @@ Yaitu menunjukkan sikap tidak peduli terhadap yang diolok-olok meskipun ia adala
 
 Maksud di sini adalah meremehkan Syu’aib dalam shalatnya yang ia tekuni. Karena Syu’aib adalah orang yang banyak shalat, dan kaumnya jika melihatnya shalat, mereka akan tertawa. Maka, mereka bermaksud dengan pertanyaan mereka kepada Syu’aib untuk mengolok-olok, mencemooh, dan mengejek, bukan pertanyaan yang sebenarnya.
 
-Serupa dengan itu adalah fi rman Allah Swt. yang mengisahkan tentang Ibrahim a.s.:
+Serupa dengan itu adalah fi rman Allah ﷻ yang mengisahkan tentang Ibrahim a.s.:
 
-ﻓَر َ اغ َ ا ِ ﱃ ٰٓ ا ٰ ﳍ ِ َ  ِ ِ ﻢ ْ  َ َ ال َ ا َ ل َ ت َ أ ْ ك ُ ﻠﻮ ُ ْ ن َ ۚ ﻣ َ ا ﻟ َ ك ُ ْ ل َ قَ� فْ ﻄ ِ  ُ ْ ن َ “Lalu ia pergi dengan diam-diam kepada berhala-berhala mereka, lalu berkata: ‘Apakah kamu tidak makan? Kenapa kamu tidak berbicara?’” (QS. Ash-Shaffat: 91-92). Maknanya adalah Ibrahim pergi secara sembunyi-sembunyi ke berhala-berhala kaumnya lalu mengatakan perkataan ini untuk mengejek, mencemooh, dan mengolok-olok mereka. Dan dari jenis ini adalah fi rman Allah Swt.:
+ﻓَر َ اغ َ ا ِ ﱃ ٰٓ ا ٰ ﳍ ِ َ  ِ ِ ﻢ ْ  َ َ ال َ ا َ ل َ ت َ أ ْ ك ُ ﻠﻮ ُ ْ ن َ ۚ ﻣ َ ا ﻟ َ ك ُ ْ ل َ قَ� فْ ﻄ ِ  ُ ْ ن َ “Lalu ia pergi dengan diam-diam kepada berhala-berhala mereka, lalu berkata: ‘Apakah kamu tidak makan? Kenapa kamu tidak berbicara?’” (QS. Ash-Shaffat: 91-92). Maknanya adalah Ibrahim pergi secara sembunyi-sembunyi ke berhala-berhala kaumnya lalu mengatakan perkataan ini untuk mengejek, mencemooh, dan mengolok-olok mereka. Dan dari jenis ini adalah fi rman Allah ﷻ:
 
 ا َ  ٰ َ ا اﻟﺬ َّ ِ ي ْ ي َ ذ ْ ك ُ ر ُ ا ٰ ﳍ ِ َ ﺘ َ ك ُ ْ ۚ “Apakah ini orang yang mencela tuhan-tuhanmu?” (QS. Al-Anbiya’: 36).
 
@@ -2670,13 +2670,13 @@ Ada apa dengan kalian! Wahai (kaum yang) semoga Allah meminimalkan kebaikan kali
 
 Seorang tetangga yang kami rebut paksa di rumah-rumah kalian, sementara kuda-kuda (kami) menyerbu ksatria-ksatria (kalian).
 
-12. Persamaan (al-Taswiyah): Hamzah digunakan untuk menyatakan persamaan yang eksplisit. Contohnya fi rman Allah Swt.:
+12. Persamaan (al-Taswiyah): Hamzah digunakan untuk menyatakan persamaan yang eksplisit. Contohnya fi rman Allah ﷻ:
 
 ا ِ ن َّ اﻟﺬ َّ ِ ي ْ ن َ ك َ ﻔﺮ َ ُ و ْ ا ﺳ َ ﻮ َ اۤء ٌ ﻋﻠ َ َ  ْ ِ ﻢ ْ ء َ ا َ ﻧ ْ ذ َ ر ْ ﲥ َ ُ ﻢ ْ ا َ م ْ  ْ َ قُ� فْ ذ ِ ر ْ ھﻢ ُ ْ ل َ ي ُ ﺆ ْ ﻣﻨ ِ ُ ﻮ ْ ن َ “Sesungguhnya orang-orang kafi r, sama saja bagi mereka, kamu beri peringatan atau tidak kamu beri peringatan, mereka tidak juga akan beriman” (QS. Al-Baqarah: 6). Mereka (orang kafi r) sudah mengetahui sebelumnya bahwa mereka telah diperingatkan, namun mereka tetap bersikeras dalam kekafi ran dan pembangkangan mereka. Oleh karena itu, pertanyaan di sini datang untuk menunjukkan bahwa peringatan Rasul dan ketiadaannya adalah 1 Al-Dumustuq: komandan pasukan Romawi (Bizantium). Maknanya: Apakah setiap hari si Dumustuq ini maju ke hadapanmu, wahai Sayf al-Dawlah, lalu ia melarikan diri, sehingga tengkuknya menyalahkan wajahnya di atas telapak kakinya, seraya berkata: “Mengapa aku maju hingga membuatku terkena pukulan karena kekalahanku?” Hal ini karena kemajuannya adalah penyebab kekalahannya dan pukulan di tengkuknya.
 
 Al-Insya sama saja bagi mereka. Karena itulah, pertanyaan keluar dari makna hakikinya untuk menyampaikan makna retoris majasi, yaitu persamaan.
 
-Contoh lain dari taswiyah adalah fi rman Allah Swt.:
+Contoh lain dari taswiyah adalah fi rman Allah ﷻ:
 
 و َ ا ِ ن ْ ا َ د ْ ر ِ ي ْ ٓ ا َ ﻗَر ِ ي ْ   ٌ ا َ م ْ  َ ع ِ ﯿ ْ د ٌ ﻣ َّ ا ﺗﻮ ُ ْ ﻋﺪ َ ُ و ْ ن َ “Dan aku tidak mengetahui, apakah (azab) yang diancamkan kepadamu itu sudah dekat atau masih jauh” (QS. Al-Anbiya’: 109).
 
@@ -2685,59 +2685,59 @@ Dan dari jenis ini adalah perkataan al-Mutanabbi:
 > ولﺴﺖ أبالﻲ بﻌد إدراكﻲ الﻌلا • أكان تراثا ﻣا تـﻨاولﺖ أم كﺴبا
 Dan aku tidak peduli setelah meraih kemuliaan, apakah yang kuperoleh itu warisan ataukah hasil usaha?
 
-13. Ancaman (al-Wa’id): Sebagian ahli balaghah menamakannya “al-tahdid”. Contohnya adalah perkataanmu kepada seseorang yang berbuat tidak sopan: “أﱂ أؤدب ﻓلا� ً ؟” (a-lam u’addib fulanan?, Bukankah aku telah menghukum si Fulan?), jika lawan bicara yang tidak sopan itu mengetahui bahwa engkau memang telah menghukum si Fulan. Maka ia akan memahami makna ancaman, peringatan, dan intimidasi, sehingga ia tidak akan memahami ucapanmu sebagai pertanyaan hakiki. Dari jenis ini adalah firman Allah Swt.:
+13. Ancaman (al-Wa’id): Sebagian ahli balaghah menamakannya “al-tahdid”. Contohnya adalah perkataanmu kepada seseorang yang berbuat tidak sopan: “أﱂ أؤدب ﻓلا� ً ؟” (a-lam u’addib fulanan?, Bukankah aku telah menghukum si Fulan?), jika lawan bicara yang tidak sopan itu mengetahui bahwa engkau memang telah menghukum si Fulan. Maka ia akan memahami makna ancaman, peringatan, dan intimidasi, sehingga ia tidak akan memahami ucapanmu sebagai pertanyaan hakiki. Dari jenis ini adalah firman Allah ﷻ:
 
 ا َ  َ ْ ت َ ر َ ك َ ﯿ ْ ﻒ َ  فَ ع َ ﻞ َ ر َ ﺑ ﱡ ﻚ َ   ِ ع َ اد ٍ ۖ “Apakah kamu tidak memperhatikan bagaimana Tuhanmu berbuat terhadap kaum ‘Aad?” (QS. AlFajr: 6).
 
 14. Membuat Terkesan Hebat/Mengerikan (al-Tahwil): Yaitu menggambarkan sesuatu yang ditanyakan sebagai hal yang mengerikan dan agung untuk suatu tujuan.
 
-Contohnya adalah bacaan Ibn ‘Abbas untuk fi rman Allah Swt.:
+Contohnya adalah bacaan Ibn ‘Abbas untuk fi rman Allah ﷻ:
 
-ۗ و َ ل َ � ق َ د ْ  فَ   َّ ﯿﻨ ْ َ ا ﺑ َ ﲎ ِ ْ ٓ ا ِ ﴎ ْ َ اۤء ِ ي ْ ﻞ َ ﻣﻦ ِ َ ال ْ ع َ ذ َ اب ِ اﻟ ْ  ْ  ِ  ُ  ِ ۙ ﻣﻦ ِ ْ ﻓ ِ ر ْ  َ ْ ن َ “Dan sesungguhnya telah Kami selamatkan Bani Israil dari siksa yang menghinakan, dari ﻣ َ ﻦ ْ ﻓرﻋون؟“ Fir’aun...” (QS. Ad-Dukhan: 30-31). Ibn ‘Abbas membaca ” (man Fir’aun?) dengan fathah pada huruf mim dari kata “ man), sehingga ia menjadi ism istifham( ”ﻣﻦ yang berkedudukan sebagai khabar muqaddam, dan “ﻓرﻋون” (Fir’aun) dibaca rafa’ sebagai mubtada’. Pertanyaan hakiki dalam bacaan ini tidaklah dimaksudkan. Yang dimaksud adalah untuk menggambarkan betapa mengerikannya urusan Fir’aun dan untuk menunjukkan kehebatannya (dalam kejahatan) guna menjelaskan dahsyatnya siksaan yang darinya Bani Israil diselamatkan. Dan untuk menggambarkan kehebatan (kejahatan) Fir’aun dan siksanya, Allah Swt. berfirman setelah itu:
+ۗ و َ ل َ � ق َ د ْ  فَ   َّ ﯿﻨ ْ َ ا ﺑ َ ﲎ ِ ْ ٓ ا ِ ﴎ ْ َ اۤء ِ ي ْ ﻞ َ ﻣﻦ ِ َ ال ْ ع َ ذ َ اب ِ اﻟ ْ  ْ  ِ  ُ  ِ ۙ ﻣﻦ ِ ْ ﻓ ِ ر ْ  َ ْ ن َ “Dan sesungguhnya telah Kami selamatkan Bani Israil dari siksa yang menghinakan, dari ﻣ َ ﻦ ْ ﻓرﻋون؟“ Fir’aun...” (QS. Ad-Dukhan: 30-31). Ibn ‘Abbas membaca ” (man Fir’aun?) dengan fathah pada huruf mim dari kata “ man), sehingga ia menjadi ism istifham( ”ﻣﻦ yang berkedudukan sebagai khabar muqaddam, dan “ﻓرﻋون” (Fir’aun) dibaca rafa’ sebagai mubtada’. Pertanyaan hakiki dalam bacaan ini tidaklah dimaksudkan. Yang dimaksud adalah untuk menggambarkan betapa mengerikannya urusan Fir’aun dan untuk menunjukkan kehebatannya (dalam kejahatan) guna menjelaskan dahsyatnya siksaan yang darinya Bani Israil diselamatkan. Dan untuk menggambarkan kehebatan (kejahatan) Fir’aun dan siksanya, Allah ﷻ berfirman setelah itu:
 
 ا ِ ﻧ َّ ﻪ ฀ َ ن َ ﻋﺎ َ ﻟﯿ ِ ً ا ﻣﻦ ﱢ َ ال ْ ُ ﴪ ْ ِ ﻓ ِ  ْ  َ “Sesungguhnya dia adalah orang yang sombong, salah seorang dari orang-orang yang melampaui batas” (QS. Ad-Dukhan: 31). Maksudnya, ia sombong dalam kezalimannya dan melampaui batas dalam kesewenang-wenangannya.
 
-15. Menunjukkan Kesesatan (al-Tanbih ‘ala al-Dhalal): Seperti fi rman Allah Swt.:
+15. Menunjukkan Kesesatan (al-Tanbih ‘ala al-Dhalal): Seperti fi rman Allah ﷻ:
 
 ﻓﺎ َ َ ي ْ ن َ ت َ ذ ْ ھ َ ﺒ ُ ﻮ ْ ن َ ۗ “Maka ke manakah kamu akan pergi?” (QS. At-Takwir: 26). Maksud di sini bukanlah bertanya tentang tujuan dan jalan mereka, melainkan untuk menunjukkan kesesatan mereka dan bahwa tidak ada jalan bagi mereka untuk selamat. Seringkali penggunaan ini ditegaskan dengan penyebutan kesesatan secara eksplisit, seperti dikatakan kepada orang yang tersesat dari tujuannya: “Wahai engkau, ke mana engkau akan pergi?
 
 Engkau telah tersesat, maka kembalilah.” Dengan ini, diketahui bahwa penunjukan kesesatan tidak terlepas dari makna pengingkaran dan negasi.
 
-16. Menimbulkan Minat/Rasa Penasaran (al-Tasywiq): Di sini, penanya tidak meminta untuk mengetahui sesuatu yang belum ia ketahui sebelumnya. Ia hanya ingin mengarahkan lawan bicara dan membuatnya tertarik pada suatu urusan. Contohnya fi rman Allah Swt.:
+16. Menimbulkan Minat/Rasa Penasaran (al-Tasywiq): Di sini, penanya tidak meminta untuk mengetahui sesuatu yang belum ia ketahui sebelumnya. Ia hanya ingin mengarahkan lawan bicara dan membuatnya tertarik pada suatu urusan. Contohnya fi rman Allah ﷻ:
 
-ب ِ َ ﻣ ْ ﻮ َ اﻟ ِ ك ُ ْ و َ ا َ  ف ْ � ف ُ ﺴ ِ ك ُ ْ ۗ ذ ٰ ﻟ ِ ك ُ ْ ﺧ َ  ْ   ٌ ﻟ َّ ك ُ ْ ا ِ ن ْ ك ُ ن ْ ﱲ ُ ْ  ق َ ع ْ ﻠﻤ َ ُ ﻮ ْ ن َ ۙ ي ٰٓ ا َ ي ﱡ ﮫ َ ا اﻟﺬ َّ ِ ي ْ ن َ ا ٰ ﻣﻨ َ ُ ﻮ ْ ا ھ َ ﻞ ْ ا َ د ُ ﻟ ﱡ ك ُ ْ  ٰ َ  ق ِ   َ ار َ ة ٍ قُ� فْ ﺠ ِ ﯿ ْ ك ُ ْ ﻣﻦ ﱢ ْ ﻋﺬ َ َ اب ٍ ا َ ﻟ ِ ﲓ ْ ٍ ت ُ ﺆ ْ ﻣﻨ ِ ُ ﻮ ْ ن َ ب ِ لل ّٰ ِ و َ ر َ ﺳ ُ ﻮ ْ ﻟﻪ ِ ٖ و َ  قُ   َ ا ِ ُ و ْ ن َ ﰱ ِ ْ   َ  ِ ﯿ ْ ﻞ ِ الل ّٰ ِ “Hai orang-orang yang beriman, sukakah kamu Aku tunjukkan suatu perniagaan yang dapat menyelamatkanmu dari azab yang pedih? (yaitu) kamu beriman kepada Allah dan Rasul-Nya dan berjihad di jalan Allah dengan harta dan jiwamu. Itulah yang lebih baik bagimu jika kamu mengetahui” (QS. Ash-Shaff: 10-11). Dari jenis ini adalah fi rman Allah Swt. melalui lisan Iblis ketika ia membisiki Adam dan menggodanya untuk memakan buah dari pohon yang dilarang oleh Allah untuk didekati:
+ب ِ َ ﻣ ْ ﻮ َ اﻟ ِ ك ُ ْ و َ ا َ  ف ْ � ف ُ ﺴ ِ ك ُ ْ ۗ ذ ٰ ﻟ ِ ك ُ ْ ﺧ َ  ْ   ٌ ﻟ َّ ك ُ ْ ا ِ ن ْ ك ُ ن ْ ﱲ ُ ْ  ق َ ع ْ ﻠﻤ َ ُ ﻮ ْ ن َ ۙ ي ٰٓ ا َ ي ﱡ ﮫ َ ا اﻟﺬ َّ ِ ي ْ ن َ ا ٰ ﻣﻨ َ ُ ﻮ ْ ا ھ َ ﻞ ْ ا َ د ُ ﻟ ﱡ ك ُ ْ  ٰ َ  ق ِ   َ ار َ ة ٍ قُ� فْ ﺠ ِ ﯿ ْ ك ُ ْ ﻣﻦ ﱢ ْ ﻋﺬ َ َ اب ٍ ا َ ﻟ ِ ﲓ ْ ٍ ت ُ ﺆ ْ ﻣﻨ ِ ُ ﻮ ْ ن َ ب ِ لل ّٰ ِ و َ ر َ ﺳ ُ ﻮ ْ ﻟﻪ ِ ٖ و َ  قُ   َ ا ِ ُ و ْ ن َ ﰱ ِ ْ   َ  ِ ﯿ ْ ﻞ ِ الل ّٰ ِ “Hai orang-orang yang beriman, sukakah kamu Aku tunjukkan suatu perniagaan yang dapat menyelamatkanmu dari azab yang pedih? (yaitu) kamu beriman kepada Allah dan Rasul-Nya dan berjihad di jalan Allah dengan harta dan jiwamu. Itulah yang lebih baik bagimu jika kamu mengetahui” (QS. Ash-Shaff: 10-11). Dari jenis ini adalah fi rman Allah ﷻ melalui lisan Iblis ketika ia membisiki Adam dan menggodanya untuk memakan buah dari pohon yang dilarang oleh Allah untuk didekati:
 
 ﻗﺎ َ ل َ ي ٰٓ ا ٰ د َ م ُ ھ َ ﻞ ْ ا َ د ُ ﻟﻚ ﱡ َ  َ ٰ ﺷ َ ﺠﺮ َ َ ة ِ اﳋ ْ ُ ﻠﺪ ْ ِ و َ ﻣ ُ  ْ ٍ ل َّ ي َ �  ْ ﲆ ٰ “Ia berkata: ‘Hai Adam, maukah saya tunjukkan kepadamu pohon khuldi (kekekalan) dan kerajaan yang tidak akan binasa?’” (QS. Taha: 120).
 
-17. Perintah (al-Amr): Terkadang pertanyaan keluar dari makna hakikinya untuk menunjukkan makna perintah. Contohnya fi rman Allah Swt.:
+17. Perintah (al-Amr): Terkadang pertanyaan keluar dari makna hakikinya untuk menunjukkan makna perintah. Contohnya fi rman Allah ﷻ:
 
  ف َ  َ ﻞ ْ ا َ ﻧ ْ ﱲ ُ ْ  ﱡ � ْ ﻠﻤ ِ ُ ﻮ ْ ن َ “Maka maukah kamu menjadi orang-orang yang berserah diri (kepada-Nya)?” (QS. Hud: 14), artinya: “aslimu” (berserah dirilah!). Dan fi rman-Nya:
 
  ف َ  َ ﻞ ْ ا َ ﻧ ْ ﱲ ُ ْ ﻣﻨ ﱡ ْ  َ ُ ﻮ ْ ن َ “Maka maukah kamu berhenti?” (QS. Al-Ma’idah: 91), artinya: “intahu” (berhentilah!).
 
-Serupa dengan itu adalah fi rman Allah Swt.:
+Serupa dengan itu adalah fi rman Allah ﷻ:
 
-و َ ل َ � ق َ د ْ ي َ ﴪ َّ ْ ﻧﺎ َ ال ْ � ق ُ ر ْ ا ٰ ن َ ﻟﻠ ِ ذ ﱢ ك ْ ر ِ  ف َ  َ ﻞ ْ ﻣﻦ ِ ْ ﻣ ﱡ د َّ ك ِ ر ٍ Al-Insya “Dan sesungguhnya telah Kami mudahkan Al-Qur’an untuk pelajaran, maka adakah orang yang mengambil pelajaran?” (QS. Al-Qamar: 17), artinya: “tadzakkar wa-t-ta’izh” (ingatlah dan ambillah pelajaran!). Demikian pula fi rman Allah Swt.:
+و َ ل َ � ق َ د ْ ي َ ﴪ َّ ْ ﻧﺎ َ ال ْ � ق ُ ر ْ ا ٰ ن َ ﻟﻠ ِ ذ ﱢ ك ْ ر ِ  ف َ  َ ﻞ ْ ﻣﻦ ِ ْ ﻣ ﱡ د َّ ك ِ ر ٍ Al-Insya “Dan sesungguhnya telah Kami mudahkan Al-Qur’an untuk pelajaran, maka adakah orang yang mengambil pelajaran?” (QS. Al-Qamar: 17), artinya: “tadzakkar wa-t-ta’izh” (ingatlah dan ambillah pelajaran!). Demikian pula fi rman Allah ﷻ:
 
 ۗ و َ ﻗُﻞ ْ ﻟﻠ ﱢ َّ ذ ِ ي ْ ن َ ا ُ و ْ ﺗﻮ ُ ا اﻟ ْ ك ِ ﺘ ٰ ﺐ َ و َ ال ْ ُﻣ ﱢ  ٖ ّ  َ ء َ ا َ ﺳ ْ ﻠﻤ َ ْ ﱲ ُ ْ ۗ “...dan katakanlah kepada orang-orang yang telah diberi Al Kitab dan kepada orang-orang yang ummi: ‘Apakah kamu (mau) masuk Islam?’” (QS. Ali ‘Imran: 20), artinya: “aslimu” (masuk Islamlah!).
 
-Dari jenis ini adalah ungkapan “أرأيت؟” (a-ra’ayta?) atau “أرأيتك؟” (a-ra’aytaka?). Keduanya adalah pertanyaan yang keluar menjadi perintah dengan makna “أ�ﱪﱐ” (akhbirni, beritahukan aku). Gaya bahasa ini banyak terdapat dalam Al-Qur’an. Di antaranya firman Allah Swt.:
+Dari jenis ini adalah ungkapan “أرأيت؟” (a-ra’ayta?) atau “أرأيتك؟” (a-ra’aytaka?). Keduanya adalah pertanyaan yang keluar menjadi perintah dengan makna “أ�ﱪﱐ” (akhbirni, beritahukan aku). Gaya bahasa ini banyak terdapat dalam Al-Qur’an. Di antaranya firman Allah ﷻ:
 
 ا َ ﻓَر َ ء َ ي ْ ﱲ ُ ُ اﻟﻠ ّٰ ﺖ َ و َ ال ْ ع ُ ﺰ ّٰ ى و َ ﻣﻨ َ ٰ ﻮة َ اﻟﺜ َّ اﻟﺜ ِ َ ﺔ َ ال ْ ُﺧ ْ ر ٰ ى “Maka terangkanlah kepadaku tentang (berhala) al-Laata dan al-’Uzza, dan Manaat, yang ketiga, yang paling terkemudian (sebagai anak perempuan Allah)?” (QS. An-Najm: 19-20). Artinya:
 
 Beritahukan aku tentang tiga berhala ini yang mereka klaim sebagai representasi dari sebagian malaikat, dan yang mereka gunakan untuk mendekatkan diri kepada Allah.
 
-Dari jenis ini juga fi rman Allah Swt.:
+Dari jenis ini juga fi rman Allah ﷻ:
 
 ا َ ﻓَر َ ء َ ي ْ  قَ اﻟﺬ َّ ِ ي ْ ﺗﻮ َ َ ﱃ ّٰ ۙ و َ ا َ ع ْ ﴑ ٰ ﻗَﻠﯿ ِ ْ ﻼ ً و َّ ا َ ك ْ د ٰ ى “Maka apakah kamu melihat orang yang berpaling (dari kebenaran), serta memberi sedikit dan tidak mau memberi lagi?” (QS. An-Najm: 33-34). Artinya: Beritahukan aku tentang orang yang memberi sedikit lalu berhenti memberi ini.
 
-Dan fi rman Allah Swt.:
+Dan fi rman Allah ﷻ:
 
 ا َ ر َ ا َ ي ْ  قَ اﻟﺬ َّ ِ ي ْ ي َ ن ْ ٰ ىۙ ﻋﺒ َ ْ د ً ا ا ِ ذ َ ا ﺻ َ ﲆ ّٰ ۗ ا َ ر َ ا َ ي ْ  قَ ا ِ ن ْ  َ ن َ  َ َ اﳍ ْ ُ د ٰ ىٓۙ ا َ و ْ ا َ م َ َ ب ِ ﻟﺘ َّ  ْ ٰ ىۗ ا َ ر َ ا َ ي ْ  قَ ا ِ ن ْ ك َ ذ َّ ب َ و َ ﺗﻮ َ َ ﱃ ّٰ ۗ “Bagaimana pendapatmu tentang orang yang melarang, seorang hamba ketika mengerjakan shalat, bagaimana pendapatmu jika orang yang melarang itu berada di atas kebenaran, atau dia menyuruh bertakwa? Bagaimana pendapatmu jika orang yang melarang itu mendustakan dan berpaling?” (QS.
 
 Al-’Alaq: 9-13). Artinya: Beritahukan aku, wahai pendengar, tentang keadaan orang ini, apakah ia berada di atas petunjuk ketika ia melarang seorang hamba dari ketaatan kepada Tuhannya? Atau apakah ia menyuruh bertakwa ketika ia memerintahkan orang lain untuk tidak taat kepada Penciptanya? Kemudian, beritahukan aku ketika ia mendustakan Rasul Kami dan berpaling dari ketaatan kepada Tuhannya, apakah ia mengira akan lolos dari siksa Kami? Tentu tidak.
 
-18. Larangan (al-Nahy): Terkadang pertanyaan keluar dari makna hakikinya ke makna larangan, yaitu permintaan untuk menahan diri dari suatu perbuatan dengan cara isti’la’. Contohnya fi rman Allah Swt.:
+18. Larangan (al-Nahy): Terkadang pertanyaan keluar dari makna hakikinya ke makna larangan, yaitu permintaan untuk menahan diri dari suatu perbuatan dengan cara isti’la’. Contohnya fi rman Allah ﷻ:
 
 ا َ  قَ  فْ ﺸ َ ﻮ ْ ﳖ َ ُ ﻢ ْ ۚﻓﺎ َ لل ّٰ ُ ا َ ﺣ َ ﻖ ﱡ ا َ ن ْ  قَ  فْ ﺸ َ ﻮ ْ ه ُ “Apakah kamu takut kepada mereka, padahal Allah-lah yang lebih berhak untuk kamu takuti...” (QS.
 
@@ -2757,7 +2757,7 @@ Artinya: Janganlah engkau mengira aku akan rida akan kehinaan, maka waspadalah..
 
 dst.
 
-19. Tawaran Halus (al-‘Ardh): Maknanya adalah permintaan sesuatu dengan kelembutan dan kehalusan. Di antara perangkatnya adalah “أﻻ” (ala) dengan fathah pada hamzah dan tanpa tasydid pada lam, dan “أﻣا” (ama) dengan fathah pada hamzah dan tanpa tasydid pada mim. Kedua perangkat ini, jika digunakan untuk ‘ardh, khusus masuk pada kalimat verbal (jumlah fi’liyyah). Contohnya firman Allah Swt.:
+19. Tawaran Halus (al-‘Ardh): Maknanya adalah permintaan sesuatu dengan kelembutan dan kehalusan. Di antara perangkatnya adalah “أﻻ” (ala) dengan fathah pada hamzah dan tanpa tasydid pada lam, dan “أﻣا” (ama) dengan fathah pada hamzah dan tanpa tasydid pada mim. Kedua perangkat ini, jika digunakan untuk ‘ardh, khusus masuk pada kalimat verbal (jumlah fi’liyyah). Contohnya firman Allah ﷻ:
 
 ا َ ل َ  قُ  ِ ﺒ ﱡ ﻮ ْ ن َ ا َ ن ْ ي َّ ﻐ ْ ﻔﺮ ِ َ الل ّٰ ُ ﻟ َ ك ُ ْ “...dan tidakkah kamu ingin bahwa Allah mengampunimu?” (QS. An-Nur: 22). Dan seperti:
 
@@ -2803,17 +2803,17 @@ Adapun jika terdapat verba mendatang setelah salah satu dari perangkat di atas, 
 
 Tahdhidh dalam semua makna ini telah keluar menjadi desakan atau dorongan kuat untuk melakukan perbuatan, karena adanya verba mendatang setelah perangkat tahdhidh.
 
-Contoh yang terdapat dalam Al-Qur’an adalah firman Allah Swt.:
+Contoh yang terdapat dalam Al-Qur’an adalah firman Allah ﷻ:
 
 ﻟﻮ َ ْ ﻣ َ ا ت َ أ ْ قِ�  ْ ن َ ا ب ِ ل ْ َ ل ٰ ۤىٕ ِ ك َ ﺔ ِ 1 Al-Dibaj: Muhammad bin ‘Abdillah, ia dinamai “al-Dibaj” karena ketampanannya. Ia dipukul oleh (Khalifah) al-Manshur sebanyak delapan puluh kali cambukan di kepalanya. Lihat: Diwan Abi Firas, Jil. 3, hlm. 352, edisi Sami alDahan.
 
 “Mengapa kamu tidak mendatangkan malaikat kepada kami?” (QS. Al-Hijr: 7). Ini adalah bukti adanya verba mendatang setelah perangkat tahdhidh, sehingga ia menunjukkan permintaan untuk melakukan perbuatan dengan desakan. Pertanyaan di sini telah keluar ke makna perintah, yaitu “اﺋ��ا �ﳌلا�ﻜة” (i’tina bi-l-mala’ikah, datangkanlah malaikat kepada kami).
 
-Terkadang verba lampau mengikuti perangkat tahdhidh namun tidak menunjukkan celaan dan teguran, melainkan menunjukkan permintaan dengan desakan. Hal ini karena verba lampau tersebut ditakwilkan sebagai verba mendatang. Contohnya fi rman Allah Swt.:
+Terkadang verba lampau mengikuti perangkat tahdhidh namun tidak menunjukkan celaan dan teguran, melainkan menunjukkan permintaan dengan desakan. Hal ini karena verba lampau tersebut ditakwilkan sebagai verba mendatang. Contohnya fi rman Allah ﷻ:
 
 ﻟﻮ َ ْ ل َ ٓ ا َ ﺧ َّ ر ْ ت َ ﲎ ِ ْ ٓ ا ِ ﱃ ٰٓ ا َ ﺟﻞ َ ٍ ﻗَر ِ ي ْ  ٍ ۚ “...mengapa Engkau tidak menangguhkan (kematian)ku sampai waktu yang dekat...” (QS. AlMunafi qun: 10). Maksudnya adalah: “Mengapa Engkau tidak menangguhkan aku (sekarang)...?”.
 
-Terkadang perangkat ‘ardh“أﻻ” (ala) yang ber-fathah hamzahnya dan tanpa tasydid lam-nya digunakan untuk tahdhidh jika ia menunjukkan permintaan untuk melakukan perbuatan dengan desakan. Contohnya firman Allah Swt.:
+Terkadang perangkat ‘ardh“أﻻ” (ala) yang ber-fathah hamzahnya dan tanpa tasydid lam-nya digunakan untuk tahdhidh jika ia menunjukkan permintaan untuk melakukan perbuatan dengan desakan. Contohnya firman Allah ﷻ:
 
 ا َ ل َ  ق ُ � ق َ ات ِ ﻠﻮ ُ ْ ن َ ﻗﻮ َ ْ ﻣ ً ا ﻧ َّ ك َ ﺜ ُ ﻮ ْ ٓ ا ا َ ي ْ ﲈ َ ﳖ َ ُ ﻢ ْ “Mengapakah kamu tidak memerangi orang-orang yang merusak sumpah (janjinya)...?” (QS. At”أﻻ ﺗﻔﻲ بو�ﺪك؟“ :Taubah: 13). Dan seperti perkataanmu kepada orang yang mengingkari janji أﻻ“ :Mengapa engkau tidak menepati janjimu?). Kepada yang menyia-nyiakan waktunya( Mengapa engkau tidak mengisi waktumu dengan pekerjaan yang( ”ﲤﻸ وق�ك بعﻤل �ﻓﻊ؟ bermanfaat?). Dan seterusnya...
 
@@ -2831,24 +2831,24 @@ Dan terkadang ia adalah istikhbar namun maknanya adalah celaan pedas (tabkit), s
 
 Al-Insya Dan terkadang ia adalah istikhbar namun maknanya adalah meminta petunjuk (istirsyad), seperti:
 
-ا َ  قَ   ْ ﻌ َ ﻞ ُ ﻓ ِ  ْ َ ا ﻣﻦ َ ْ ي ﱡ ﻔ ْ ﺴ ِ د ُ ﻓ ِ  ْ َ ا “Mengapa Engkau hendak menjadikan (khalifah) di bumi itu orang yang akan membuat kerusakan padanya...?” (QS. Al-Baqarah: 30). Dan terkadang ia adalah istikhbar namun maksudnya adalah memberi pemahaman (al-ifham), seperti fi rman Allah Swt.:
+ا َ  قَ   ْ ﻌ َ ﻞ ُ ﻓ ِ  ْ َ ا ﻣﻦ َ ْ ي ﱡ ﻔ ْ ﺴ ِ د ُ ﻓ ِ  ْ َ ا “Mengapa Engkau hendak menjadikan (khalifah) di bumi itu orang yang akan membuat kerusakan padanya...?” (QS. Al-Baqarah: 30). Dan terkadang ia adalah istikhbar namun maksudnya adalah memberi pemahaman (al-ifham), seperti fi rman Allah ﷻ:
 
 و َ ﻣ َ ا ت ِ  �ِ   َ ْ  َ ﻤﯿ ِ ْ ن ِ ﻚ َ ي ٰ ﻤ ُ ﻮ ْ ﳻ ٰ “Apakah itu yang di tangan kananmu, hai Musa?”[1] (QS. Taha: 17). Allah telah mengetahui bahwa benda itu memiliki suatu urusan yang tersembunyi bagi Musa a.s., maka Dia memberitahukan kepadanya keadaan benda itu yang belum ia ketahui.
 
-Dan terkadang lafalnya adalah istikhbar namun maknanya adalah menyatakan banyaknya (taktsir), seperti fi rman Allah Swt.:
+Dan terkadang lafalnya adalah istikhbar namun maknanya adalah menyatakan banyaknya (taktsir), seperti fi rman Allah ﷻ:
 
 و َ ﻛﻢ َ ْ ﻣﻦ ﱢ ْ ﻗَر ْ ي َ ﺔ ٍ ا َ ھ ْ ل َ ك ْ ن ٰ َ ا “Dan berapa banyaknya negeri yang telah Kami binasakan...” (QS. Al-A’raf: 4), dan ُ  ْ   ِ  َ  ْ ا َ ﺧ َ ذ ْ ﲥ ُ َ اۚ و َ ا ِ ﱃ َ َّ اﻟ َّ ُ  ٌ ي ﱢ ن ْ ﻣﻦ ﱢ ْ ﻗَر ْ ي َ ﺔ ٍ ا َ ﻣ ْ ﻠﯿ َ ْ ﺖ ُ ﳍ َ َ ا و َ ﱓ ِ َ ﻇ َ ال ِ َ ﺔ َ َ  َ و ฀ “Dan berapalah banyaknya kota yang Aku tangguhkan (azab-Ku) kepadanya, yang penduduknya berbuat zalim, kemudian Aku azab mereka, dan hanya kepada-Kulah kembalinya (segala sesuatu)” (QS. Al-Hajj: 48). Serupa dengan itu:
 
 > كﻢ ﻣن دنﻲ قد ﺻــــــرت أتبﻌﻪ • ولو ﺻحا القلﺐ ﻋﻨها كان لﻲ تبﻌا
 Betapa banyak orang hina yang akhirnya aku ikuti, padahal andai hati ini sadar darinya, niscaya dialah yang akan mengikutiku.
 
-Dan terkadang lafalnya adalah istikhbar namun maknanya adalah pemberitaan dan penegasan (ikhbar wa tahqiq), seperti fi rman Allah Swt.:
+Dan terkadang lafalnya adalah istikhbar namun maknanya adalah pemberitaan dan penegasan (ikhbar wa tahqiq), seperti fi rman Allah ﷻ:
 
 ھ َ ﻞ ْ ا َ ﰏ ٰ  َ َ ال ْ ِ  ف ْ  َ ان ِ ﺣ ِ  ْ  ٌ ﻣﻦ ﱢ َ اﻟﺪ َّ ھ ْ ر ِ “Bukankah telah datang atas manusia satu waktu dari masa...?” (QS. Al-Insan: 1). Mereka (para mufasir) berkata, maknanya adalah: “Telah datang”.
 
 Kemudian ia melanjutkan: “Dan di antara detail bab istifham adalah bahwa ia diletakkan dalam konteks syarat (syarth), padahal hakikatnya ia adalah untuk konsekuensi (jaza’).
 
-Contohnya perkataan seseorang: ‘In akramtuka tukrimuni?’ (Jika aku memuliakanmu, apakah engkau akan memuliakanku?). Maknanya: ‘Apakah engkau akan memuliakanku jika aku memuliakanmu?’. Allah Swt. berfi rman:
+Contohnya perkataan seseorang: ‘In akramtuka tukrimuni?’ (Jika aku memuliakanmu, apakah engkau akan memuliakanku?). Maknanya: ‘Apakah engkau akan memuliakanku jika aku memuliakanmu?’. Allah ﷻ berfi rman:
 
 ا َ ﻓﺎ َ  ِ � ۟ ْ ﻣ ﱢ ﺖ َّ  ف َ  ُ ﻢ ُ اﳋ ْ ٰﻠﺪ ِ ُ و ْ ن َ 1 Isyarat di sini adalah kepada tongkat Musa.
 
@@ -2875,7 +2875,7 @@ Demi hidupmu, aku tidak tahu, meskipun aku adalah orang yang tahu, apakah dengan
 
 Maksudnya: a-bi-sab’in ramayna al-jamra am bi-tsaman?
 
-Atas dasar inilah sebagian mufasir menafsirkan fi rman Allah Swt. dalam kisah Ibrahim a.s.:
+Atas dasar inilah sebagian mufasir menafsirkan fi rman Allah ﷻ dalam kisah Ibrahim a.s.:
 
 ﻓَﻠﻤ َ َّ ا ر َ ا َ ال ْ � ق َ ﻤ َ ر َ ب َ ز ِ ﻏﺎ ً ﻗﺎ َ ل َ  ٰ َ ا ر َ ب ﱢ ْ “Ketika ia melihat bulan terbit, ia berkata: ‘Inilah Tuhanku.’” (QS. Al-An’am: 77). Maksudnya:
 
@@ -2916,7 +2916,7 @@ Andai musibah-musibah menjual kembali kepadaku apa yang telah ia ambil, dariku, 
 
 Karena masa muda bukanlah penghalang bagi akal[2], terkadang akal ditemukan pada pemuda dan orang tua.
 
-Yang kedua, yaitu permintaan terhadap suatu hal yang dicintai yang tidak diharapkan terjadi karena ia mungkin, namun tidak diharapkan untuk diraih. Contohnya fi rman Allah Swt.:
+Yang kedua, yaitu permintaan terhadap suatu hal yang dicintai yang tidak diharapkan terjadi karena ia mungkin, namun tidak diharapkan untuk diraih. Contohnya fi rman Allah ﷻ:
 
 1 Lihat: Mawahib al-Fattah fi Syarh Talkhish al-Miftah karya Ibn Ya’qub al-Maghribi, pada catatan pinggir Mukhtashar Sa’d al-Din al-Taftazani, Jil. 2, hlm. 239.
 
@@ -2924,7 +2924,7 @@ Yang kedua, yaitu permintaan terhadap suatu hal yang dicintai yang tidak diharap
 
 ي ٰ ﻠﯿ َ ْ ﺖ َ ﻟﻨ َ َ ا ﻣﺜ ِ ْ ﻞ َ ﻣ َ ا ٓ ا ُ و ْ ﰏ ِ َ ﻗﺎ َ ر ُ و ْ ن ُ ۙ “...mudah-mudahan kita diberi (harta kekayaan) seperti apa yang telah diberikan kepada Qarun...” (QS.
 
-Al-Qasas: 79). Dan fi rman Allah Swt. juga:
+Al-Qasas: 79). Dan fi rman Allah ﷻ juga:
 
 ي ٰ ﻠﯿ َ ْ ﺖ َ  �َ  ْ ﲎ ِ ْ و َ  �َ  ْ ن َ ﻚ َ  ُ ع ْ د َ ال ْ َ ﴩ ْ ِ ﻗ ْ َ ِ “...aduhai, semoga (jarak) antaraku dan kamu seperti jarak antara timur dan barat...” (QS. AzZukhruf: 38).
 
@@ -2937,11 +2937,11 @@ Andai orang-orang yang mencelanya menjadi tebusan baginya, dan andai umurnya dip
 
 Tujuan retoris yang dicari di balik penggunaan “ﻫل” dan “ّ لعل” untuk tamanni adalah untuk menampilkan hal yang diharapkan yang bersifat mustahil dalam wujud sesuatu yang mungkin dan dekat untuk terjadi, karena besarnya perhatian dan kerinduan padanya.
 
-Contoh penggunaan “ﻫل”: firman Allah Swt.:
+Contoh penggunaan “ﻫل”: firman Allah ﷻ:
 
  ف َ  َ ﻞ ْ ﻟﻨ َّ َ ا ﻣﻦ ِ ْ  ش ُ � ف َ ﻌ َ اۤء َ ﻓﯿ َ َ ﺸ ْ ﻔ َ ﻌ ُ ﻮ ْ ا ﻟﻨ َ َ ا ٓ “Maka adakah bagi kami pemberi syafaat yang akan memberi syafaat bagi kami...?” (QS. Al-A’raf:
 
-53). Dan fi rman Allah Swt. juga:
+53). Dan fi rman Allah ﷻ juga:
 
  ف َ  َ ﻞ ْ ا ِ ﱃ ٰ ﺧ ُ ر ُ و ْ ج ٍ ﻣﻦ ﱢ ْ   َ  ِ ﯿ ْ ﻞ ٍ “...maka adakah jalan bagi kami untuk keluar (dari neraka ini)?” (QS. Ghafi r: 11).
 
@@ -2950,7 +2950,7 @@ Dan perkataan seorang penyair:
 > أيا ﻣﻨﺰلﻲ سلمﻰ سلام ﻋليﻜما • ﻫل اﻷزﻣن اللائﻲ ﻣضين رواﺟﻊ
 Wahai dua rumah Salma, salam sejahtera bagi kalian berdua, akankah masa-masa yang telah berlalu itu kembali?
 
-Contoh penggunaan “ّ لعل”: firman Allah Swt.:
+Contoh penggunaan “ّ لعل”: firman Allah ﷻ:
 
 و َ ﻗﺎ َ ل َ ﻓ ِ ر ْ  َ ْ ن ُ ي ٰ ﮫ َ اﻣﻦ ٰ ُ ا ْ   ِ ﱃ ِ ْ ﴏ َ ْ ﺣﺎ ً ل َّ ع َ ﲆ ﱢ ْٓ ا َ ﺑ ْ ل ُ ﻎ ُ ال ْ   ْ ََ اب َ ۙ ا َ   ْ َ اب َ ا� َّ ﻤ ٰ ﻮ ٰ ت ِ ﻓﺎ َ َ ﻃ َّ ل ِ ﻊ َ ا ِ ﱃ ٰٓ ا ِ ﻟﻪ ٰ ِ ﻣ ُ ﻮ ْ ﳻ ٰ “Dan berkatalah Fir’aun: ‘Hai Haman, buatkanlah bagiku sebuah bangunan yang tinggi supaya aku sampai ke pintu-pintu, (yaitu) pintu-pintu langit, supaya aku dapat melihat Tuhan Musa...’” (QS.
 
@@ -2963,7 +2963,7 @@ Al-Insya
 > أسرب القﻄا ﻫل ﻣن يﻌير ﺟﻨاﺣﻪ • لﻌلﻲ إلﻰ ﻣــن قد ﻫو يﺖ أﻃير
 Wahai sekawanan burung qatha, adakah yang mau meminjamkan sayapnya, semoga aku bisa terbang kepada orang yang kucintai.
 
-Adapun tujuan retoris dari penggunaan “لو” (law) dalam tamanni adalah untuk menunjukkan betapa berharganya hal yang diharapkan itu. Karena penutur menampilkannya dalam wujud sesuatu yang terlarang, mengingat bahwa “لو” pada dasarnya menunjukkan ketidakmungkinan terjadinya jawaban (jawab) karena ketidakmungkinan terjadinya syarat (syarth). Contohnya adalah firman Allah Swt.:
+Adapun tujuan retoris dari penggunaan “لو” (law) dalam tamanni adalah untuk menunjukkan betapa berharganya hal yang diharapkan itu. Karena penutur menampilkannya dalam wujud sesuatu yang terlarang, mengingat bahwa “لو” pada dasarnya menunjukkan ketidakmungkinan terjadinya jawaban (jawab) karena ketidakmungkinan terjadinya syarat (syarth). Contohnya adalah firman Allah ﷻ:
 
 ﻓَﻠﻮ َ ْ ا َ ن َّ ﻟﻨ َ َ ا ك َ ر َّ ة ً ﻓﻨ َ َ ك ُ ﻮ ْ ن َ ﻣﻦ ِ َ ال ْ ُ ﺆ ْ ﻣﻨ ِ ِ  ْ  َ “...maka sekiranya kami dapat kembali (ke dunia), tentulah kami termasuk orang-orang yang beriman” (QS. Asy-Syu’ara’: 102).
 
@@ -2979,7 +2979,7 @@ Duhai[1] indahnya hari-hari masa kanak-kanak dan zamannya, andai saja ia bisa me
 
 Jika suatu hal yang dicintai termasuk dalam kategori yang diharapkan terjadi, maka permintaannya disebut tarajji (harapan realistis). Lafal-lafal tarajji yang digunakan untuk meminta hal yang dicintai yang diharapkan dan mungkin terjadi adalah: “ّ لعل” (la’alla) dan “ﻋﴗ” (‘asa).
 
-Contohnya dalam Al-Qur’an adalah fi rman Allah Swt.:
+Contohnya dalam Al-Qur’an adalah fi rman Allah ﷻ:
 
 ل َ ع َ ﻞ َّ الل ّٰ َ ي ُ  ْ ِ ث ُ  َ ع ْ د َ ذ ٰ ﻟﻚ ِ َ ا َ م ْ ً ا “...mudah-mudahan Allah mengadakan sesudah itu suatu hal yang baru” (QS. At-Talaq: 1). Dan fi rman-Nya:
 
@@ -3249,7 +3249,7 @@ Posisi-posisi Musnad adalah:
 
 5. 6. Apa yang Asalnya adalah Khabar Mubtada’: Ini mencakup khabar Kana dan saudarasaudaranya, seperti “ً ﻣعتﺪﻻ” (mu’tadilan) dari perkataanmu: “ً ﺻار اﳉو ﻣعتﺪﻻ” (shara al-jawwu mu’tadilan, cuaca menjadi sedang). Khabar Inna dan saudara-saudaranya, seperti “�ﻓضي” (fadhilah) dari perkataanmu: “�إن الﺼﺪق ﻓضي” (inna al-shidqa fadhilah, sesungguhnya kejujuran adalah keutamaan). Objek kedua dari verba yang men-nashab-kan dua objek yang asalnya mubtada’ dan khabar, seperti “درًا�” (nadiran) dari perkataanmu: “و�ﺪت الوﻓاء �درًا” (wajadtu al-wafa’a nadiran, aku mendapati kesetiaan itu langka). Dan objek ketiga dari verba yang men--nashab-kan tiga objek, seperti a’lamtu al-mujtahida( ”أ�ﻠﻤت ا�ﳤﺪ الﻨ�اح َ ﳏﻘ�ﻘًا“ :muhaqqaqan) dari perkataanmu( ”ﳏﻘ�ﻘًا“ al-najaha muhaqqaqan, aku memberitahukan kepada orang yang sungguh-sungguh bahwa kesuksesan itu pasti).
 
-Mashdar yang Menggantikan Verba Imperatif, seperti “ً �إﺣﺴا” (ihsanan) dari firman Allah Swt.:
+Mashdar yang Menggantikan Verba Imperatif, seperti “ً �إﺣﺴا” (ihsanan) dari firman Allah ﷻ:
 
 و َ ب ِ ﻟﻮ ْ َ اﻟﺪ ِ َ ي ْ ن ِ ا ِ ح ْ � َ اﻧﺎ ً “...dan kepada kedua orang tua, berbuat baiklah” (QS. Al-Baqarah: 83).
 
@@ -3287,26 +3287,26 @@ Motif-motif Penghilangan Musnad Ilaih Jika Berupa Mubtada’ 1. Menghindari Kesi
 
 Berdasarkan hal ini, kami katakan: mubtada’ sering dihilangkan karena motif menghindari kesia-siaan pada posisi-posisi berikut:
 
-(a) Jika mubtada’, yang merupakan musnad ilaih, terletak sebagai jawaban atas sebuah pertanyaan. Contohnya fi rman Allah Swt. mengenai si pengumpat (al-humazah)[1] dan pencela (al-lumazah):
+(a) Jika mubtada’, yang merupakan musnad ilaih, terletak sebagai jawaban atas sebuah pertanyaan. Contohnya fi rman Allah ﷻ mengenai si pengumpat (al-humazah)[1] dan pencela (al-lumazah):
 
 > ك َ ﻼ َّ ﻟﯿ َ ُ ن ْ ۢﺒ َ ذ َ ن َّ ﰱ ِ ا ْ  ُ � َ ﻤ َ ﺔ ِ ۖ• و َ ﻣ َ ا ٓ ا َ د ْ ر ٰ ىك َ ﻣ َ ا ا ْ  ُ � َ ﻤ َ ﺔ ُ • ۗ ﻧﺎ َ ر ُ الل ّٰ ِ ال ْ ُ ﻮ ْ ﻗﺪ َ َ ة ُ ۙ
 “Sekali-kali tidak! Sesungguhnya dia benar-benar akan dilemparkan ke dalam Huthamah.
 
 Dan tahukah kamu apakah Huthamah itu? (yaitu) api (yang disediakan) Allah yang dinyalakan” (QS. Al-Humazah: 4-6). Maksudnya: Ia (hiya) adalah api Allah yang menyala-nyala dengan hebat.
 
-Dan fi rman Allah Swt.:
+Dan fi rman Allah ﷻ:
 
 > ฀ ا َ د ْ ر ٰ ىك َ ﻣ َ ا ھ ِ ﯿ َ ﻪ ْ ۗ • ﻧﺎ َ ر ٌ ﺣﺎ َ ﻣﯿ ِ َ ﺔ ٌ ﻓﺎ َ َ ﻣ َّ ا ﻣﻦ َ ْ  ش َ � ق ُ ل َ ﺖ ْ ﻣ َ ﻮ َ از ِ ي ْ � فُ ﻪ฀ۙ • ﻓَ ُ َ ﰱ ِ ْ ﻋﯿ ِ ْ ﺸ َ ﺔ ٍ ر َّ اﺿ ِ ﯿ َ ﺔ ٍ ۗ • و َ ا َ ﻣ َّ ا ﻣﻦ َ ْ  ف َ � ف َّ ﺖ ْ ﻣ َ ﻮ َ از ِ ي ْ � فُ ﻪ฀ۙ • ﻓﺎ َ ُ ﻣ ﱡ ﻪ฀ ھ َ او ِ ي َ ﺔ ٌ ۗ • و َ ﻣ َ ا ٓ
 “Maka adapun orang yang berat timbangan (kebaikan)nya, maka dia berada dalam kehidupan yang memuaskan. Dan adapun orang yang ringan timbangan (kebaikan)nya, maka tempat kembalinya[2] adalah neraka Hawiyah. Dan tahukah kamu apakah neraka Hawiyah itu? (Yaitu) api yang sangat panas” (QS. Al-Qari’ah: 6-11). Maksudnya: Ia (hiya) adalah api yang sangat panas.
 
-Dan fi rman Allah Swt.:
+Dan fi rman Allah ﷻ:
 
 > و َ ا َ  ْ  ٰ ﺐ ُ اﻟﯿ ْ َ ﻤ ِ  ْ  ِ ۙ ﻣ َ ا ٓ ا َ  ْ  ٰ ﺐ ُ اﻟﯿ ْ َ ﻤ ِ  ْ  ِ ۗ • ﰱ ِ ْ ﺳ ِ د ْ ر ٍ  َّ  ف ْ  ف ُ ﻮ ْ د ٍ ۙ • و َّ ﻃ َ ل ْ ﺢ ٍ ﻣ َّ  فْ  ف ُ ﻮ ْ د ٍ ۙ
 “Dan golongan kanan, alangkah bahagianya golongan kanan itu. (Mereka) berada di antara pohon bidara yang tidak berduri, dan pohon pisang yang bersusun-susun (buahnya)”[3] (QS.
 
 Al-Waqi’ah: 27-29). Maksudnya: Mereka (hum) berada di antara pohon bidara...
 
-(b) Jika ia terletak setelah huruf fa’ yang menyertai jawaban syarat (jawab alsyarth). Contohnya fi rman Allah Swt.:
+(b) Jika ia terletak setelah huruf fa’ yang menyertai jawaban syarat (jawab alsyarth). Contohnya fi rman Allah ﷻ:
 
 ﻣﻦ َ ْ ﻋﻤ َ ِ ﻞ َ ﺻ َ اﳊ ِ ً ا ﻓَﻠﻨ ِ َ ﻔ ْ ﺴ ِ ﻪ ٖ ۙو َ ﻣﻦ َ ْ ا َ ﺳ َ اۤء َ  فَ ع َ ل َ  ْ َ ا 1 Al-Humazah: orang yang banyak mengumpat dan mencela di hadapan orang lain. Al-Lumazah: orang yang banyak mencela orang lain secara diam-diam. Layanbadzanna: sungguh ia akan dilemparkan.
 
@@ -3320,25 +3320,25 @@ Al-Jumlah (Kalimat) “Barangsiapa yang mengerjakan amal yang saleh maka (pahala
 
 Fushshilat: 46). Maksudnya: maka perbuatannya (‘amaluhu) adalah untuk dirinya sendiri, dan kejahatannya (isa’atuhu) atasnya sendiri.
 
-Dan fi rman Allah Swt.:
+Dan fi rman Allah ﷻ:
 
 و َ ا ِ ن ْ  قُ  فَ ا ِ � ُ ﻮ ْ ھﻢ ُ ْ ﻓﺎ َ ِ ﺧ ْ ﻮ َ اﻧ ُ ك ُ ْ “...dan jika kamu bergaul dengan mereka, maka (anggaplah) mereka sebagai saudarasaudaramu...” (QS. Al-Baqarah: 220). Maksudnya: maka mereka (fa-hum) adalah saudara-saudaramu.
 
-Dan fi rman Allah Swt.:
+Dan fi rman Allah ﷻ:
 
 ﻓﺎ َ ِ ن ْ  َّ ْ ي ُ ﺼ ِ  ْ َ ا و َ اﺑﻞ ِ ٌ  ف َ � َ ﻞ ﱞ “...jika tidak ada hujan lebat, maka hujan gerimis (pun memadai)...” (QS. Al-Baqarah:
 
 265). Maksudnya: maka ia (fa-huwa) adalah hujan gerimis.
 
-Dan seperti fi rman Allah Swt.:
+Dan seperti fi rman Allah ﷻ:
 
 ل َ ي َ  ْ ـَٔﻢ ُ ال ْ ِ  ف ْ  َ ان ُ ﻣﻦ ِ ْ د ُ ﻋﺎ َ ۤء ِ اﳋ ْ َ  ْ   ِ ۖ و َ ا ِ ن ْ  َّ � َّ ﻪ ُ اﻟﴩ َّ ﱡ  َ َ ٔ ُ ﻮ ْ س ٌ ﻗﻨ َ ُ ﻮ ْ ط ٌ “Manusia tidak jemu memohon kebaikan, dan jika ia ditimpa malapetaka maka ia menjadi putus asa lagi putus harapan” (QS. Fushshilat: 49). Maksudnya: maka ia (fa-huwa) menjadi putus asa.
 
-Dan seperti fi rman Allah Swt.:
+Dan seperti fi rman Allah ﷻ:
 
 و َ ا ْ  قَ  ش ْ  ِ د ُ و ْ ا  شَ  ِ ﯿ ْ د َ ي ْ ن ِ ﻣﻦ ِ ْ ر ﱢ ﺟﺎ َ ﻟ ِ ك ُ ْ ۚ ﻓﺎ َ ِ ن ْ  َّ ْ ي َ ك ُ ﻮ ْ ﻧﺎ َ ر َ ﺟﻠ ُ  ْ َ ِ ﻓَر َ ﺟﻞ ُ ٌ و َّ ام ْ َ ا َ  ق ٰ  ِ “...dan persaksikanlah dengan dua orang saksi dari orang-orang lelaki di antaramu. Jika tak ada dua oang lelaki, maka (boleh) seorang lelaki dan dua orang perempuan...” (QS. AlBaqarah: 282). Maksudnya: maka saksinya (fa-al-syahid) adalah seorang lelaki dan dua orang perempuan.
 
-Jika mubtada’ terletak setelah kata “قال” (qala) dan derivasinya. Contohnya firman Allah Swt.:
+Jika mubtada’ terletak setelah kata “قال” (qala) dan derivasinya. Contohnya firman Allah ﷻ:
 
 ﻓﺎ َ َ ﻗﺒ ْ َ ل َ ﺖ ِ ام ْ َ ا َ ت ُ ﻪ฀ ﰱ ِ ْ ﴏ َ َّ ة ٍ  ف َ  َ ك َّ ﺖ ْ و َ  َ  ْ   َ ا و َ ﻗﺎ َ ﻟﺖ َ ْ   َ  ُ ﻮ ْ ز ٌ  َ � قِ ﲓ ْ ٌ “Kemudian isterinya datang memekik (tercengang) lalu menepuk mukanya dan berkata:
 
@@ -3346,7 +3346,7 @@ Jika mubtada’ terletak setelah kata “قال” (qala) dan derivasinya. Conto
 
 Aku (ana) adalah seorang wanita tua yang mandul.
 
-Dan fi rman Allah Swt.:
+Dan fi rman Allah ﷻ:
 
 و َ ﻗﺎ َ ﻟﻮ ُ ْ ٓ ا ا َ ﺳ َ اﻃ ِ  ْ   ُ ال ْ َو َّ ﻟ ِ  ْ  َ اك ْ ﺘ َ ﺘ َ  َ َ ا ﻓَ ِ َ ﲤ ُ ْ ﲆ ٰ ﻋﻠ َ َ ﯿ ْ ﻪ ِ ﺑ ُ ك ْ ر َ ة ً و َّ ا َ ﺻ ِ ﯿ ْ ﻼ ً 1 Imra’atuhu: istri Ibrahim a.s., yaitu Sarah. Fisharrah: dengan suara yang keras seraya berkata: “Aduhai celakanya aku...”, karena terkejut. Fakkhat wajhaha: memukul wajahnya dengan ujung-ujung jarinya.
 
@@ -3354,7 +3354,7 @@ Dan fi rman Allah Swt.:
 
 5). Maksudnya: Mereka berkata: Al-Qur’an adalah dongeng-dongeng orang dahulu.
 
-Dan fi rman Allah Swt. mengenai para penghuni gua:
+Dan fi rman Allah ﷻ mengenai para penghuni gua:
 
   َ ْ ﻌ َ ﺔ ٌ و َّ ﺛﺎ َ  ِ ُ ُ ﻢ ْ ك َ ل ْ  ُ ُ ﻢ ْ  َ  َ  ُ ْ ﻟﻮ ُ ْ ن َ ﺛ َ ﻠﺜٰ َ ﺔ ٌ ر َّ ا ﺑ ِ ع ُ  ُ ﻢ ْ ك َ ل ْ  ُ ُ ﻢ ْ ۚ و َ ي َ  ُ ْ ﻟﻮ ُ ْ ن َ ﲬ َ ْﺴ َ ﺔ ٌ ﺳ َ ا د ِ  ُ  ُ ﻢ ْ ك َ ل ْ  ُ ُ ﻢ ْ ر َ ﲫ ْ ًاۢ ب ِ ل ْ ع ف َ  ْ ِ ۚ و َ ي َ  ُ ْ ﻟﻮ ُ ْ ن َ “Nanti (ada orang yang akan) mengatakan (jumlah mereka) adalah tiga orang, yang keempat adalah anjingnya, dan (yang lain) mengatakan: ‘(jumlah mereka) adalah lima orang, yang keenam adalah anjingnya’, sebagai terkaan terhadap yang gaib; dan (yang lain lagi) mengatakan: ‘(jumlah mereka) tujuh orang, yang kedelapan adalah anjingnya.’” (QS. AlKahf: 22). Maksudnya: Mereka mengatakan: mereka (hum) tiga orang; mereka mengatakan: mereka (hum) lima orang; mereka mengatakan: mereka (hum) tujuh orang.
 
@@ -3415,7 +3415,7 @@ Maksudnya: Dia (huwa) yang malang.
 
 Motif-motif Penghilangan Musnad Ilaih Jika Berupa Fa’il Motif atau tujuan yang mendorong penutur untuk menghilangkan fa’il (subjek verbal) sangat banyak. Namun, sebanyak apa pun, penyebabnya tidak lepas dari faktor lafzhi (linguistik) atau ma’nawi (maknawi).
 
-Di antara motif linguistik untuk menghilangkan fa’il adalah tujuan meringkas ungkapan. Contohnya fi rman Allah Swt.:
+Di antara motif linguistik untuk menghilangkan fa’il adalah tujuan meringkas ungkapan. Contohnya fi rman Allah ﷻ:
 
 و َ ا ِ ن ْ ﻋﺎ َ ﻗﺒ َ ْ ﱲ ُ ْ  فَ ع َ اﻗﺒ ِ ُ ﻮ ْ ا ﲟ ِ ِ ﺜ ْ ﻞ ِ ﻣ َ ا  ُ ْ ﻗﺒ ِ ْ ﱲ ُ ْ ﺑ ِ ﻪ ٖ ۗ “Dan jika kamu membalas, maka balaslah dengan (balasan) yang sama dengan siksaan yang ditimpakan kepadamu...” (QS. An-Nahl: 126). Maksudnya: dengan balasan yang sama dengan siksaan yang ditimpakan oleh si penyerang kepadamu. Karena dalam tuturan terdapat indikator yang menunjukkan subjeknya, maka balaghah menuntut penghilangannya demi menjaga keringkasan dan menempatkan objek (maf’ul) pada posisinya.
 
@@ -3432,11 +3432,11 @@ Di antara motif maknawi untuk menghilangkan fa’il adalah:
 
 1. Subjeknya telah diketahui oleh lawan bicara, sehingga tidak perlu disebutkan.
 
-Contohnya fi rman Allah Swt.:
+Contohnya fi rman Allah ﷻ:
 
 و َ ﺧﻠ ُ ِ ﻖ َ ال ْ ِ  ف ْ  َ ان ُ  ف َ ع ِ ﯿﻔ ْ ً ا “...dan manusia diciptakan bersifat lemah” (QS. An-Nisa’: 28). Maksudnya: Allah menciptakan manusia bersifat lemah.
 
-2. Subjeknya tidak diketahui oleh penutur, sehingga ia tidak dapat menentukannya bagi lawan bicara, dan tidak ada faedah dalam menyebutkannya dengan deskripsi ”ﴎ ُ ق ﻣ�اﻋﻲ“ :yang sudah dipahami dari verbanya. Seperti ketika engkau berkata (suriqa mata’i, barangku dicuri), karena engkau tidak mengetahui identitas si pencuri, ﴎق“ :sehingga tidak ada faedah tambahan dalam pemahaman jika engkau berkata saraqa al-sariqu mata’i, si pencuri telah mencuri barangku) dibandingkan( ”الﺴارق ﻣ�اﻋﻲ dengan “ﴎ ُ ق ﻣ�اﻋﻲ”. Dan firman Allah Swt. juga:
+2. Subjeknya tidak diketahui oleh penutur, sehingga ia tidak dapat menentukannya bagi lawan bicara, dan tidak ada faedah dalam menyebutkannya dengan deskripsi ”ﴎ ُ ق ﻣ�اﻋﻲ“ :yang sudah dipahami dari verbanya. Seperti ketika engkau berkata (suriqa mata’i, barangku dicuri), karena engkau tidak mengetahui identitas si pencuri, ﴎق“ :sehingga tidak ada faedah tambahan dalam pemahaman jika engkau berkata saraqa al-sariqu mata’i, si pencuri telah mencuri barangku) dibandingkan( ”الﺴارق ﻣ�اﻋﻲ dengan “ﴎ ُ ق ﻣ�اﻋﻲ”. Dan firman Allah ﷻ juga:
 
 ﻓﺎ َ ِ ذ َ ا  ق ُ  ف ِ ﯿ َ ﺖ ِ ا َّ ﻠﻮ ٰ ة ُ ﻓﺎ َ فْ� قَ ﴩ ِ ُ و ْ ا ﰱ ِ ال ْ َر ْ ض ِ و َ ا ْ� قَ ﻐ ُ ﻮ ْ ا ﻣﻦ ِ ْ  ف َ  ف ْ ﻞ ِ الل ّٰ ِ “Apabila telah ditunaikan shalat, maka bertebaranlah kamu di muka bumi; dan carilah karunia Allah...” (QS. Al-Jumu’ah: 10). Maksudnya: Apabila kalian telah menunaikan shalat...
 
@@ -3452,7 +3452,7 @@ yuhanu wa yudzallu fala yaghdhabu, ia dihina dan direndahkan( ”ﳞ ُ ان و�
 
 6. Ketakutan Penutur terhadap Subjek atau Khawatir terhadapnya, seperti perkataan seseorang: “قُ�ل ﻓلان” (qutila fulan, si Fulan dibunuh), ia tidak menyebut si pembunuh karena takut padanya atau khawatir terhadapnya (si pembunuh).
 
-7. Tidak Tercapainya Tujuan Tertentu dalam Tuturan dengan Menyebutkan Subjek. Contohnya fi rman Allah Swt.:
+7. Tidak Tercapainya Tujuan Tertentu dalam Tuturan dengan Menyebutkan Subjek. Contohnya fi rman Allah ﷻ:
 
 ا ِ ﳕ َّ َ ا ال ْ ُ ﺆ ْ ﻣﻨ ِ ُ ﻮ ْ ن َ اﻟﺬ َّ ِ ي ْ ن َ ا ِ ذ َ ا ذ ُ ك ِ ر َ الل ّٰ ُ و َ ﺟﻠ ِ َﺖ ْ ﻗُﻠﻮ ُ ْ ﲠ ُ ُ ﻢ ْ و َ ا ِ ذ َ ا ت ُ ﻠﯿ ِ َ ﺖ ْ ﻋﻠ َ َ  ْ ِ ﻢ ْ ا ٰ ي ٰ � قُ ﻪ฀ ز َ اد َ ﲥ ْ ُ ﻢ ْ ا ِ ي ْ ﲈ َ ﻧﺎ ً “Sesungguhnya orang-orang yang beriman itu adalah mereka yang apabila disebut nama Allah gemetarlah hati mereka, dan apabila dibacakan kepada mereka ayat-ayat-Nya, bertambahlah iman mereka...” (QS. Al-Anfal: 2). Kedua verba “ذُ�ر” (dzukira) dan “ﺗُﻠيت” (tuliyat) dibangun dalam bentuk pasif karena tujuan tuturan tidak berkaitan dengan identitas si penyebut atau si pembaca.
 
@@ -3473,11 +3473,11 @@ Motif-motif Penghilangan Musnad yang Berupa Khabar 1. Menghindari Kesia-siaan de
 
 Demikian pula, khabar sering dihilangkan jika kalimatnya terletak setelah fuja’iyyah (yang menunjukkan keterkejutan), menurut pendapat yang ”إذا“ menganggapnya sebagai partikel keterkejutan, dan khabar yang dihilangkan ﺧرجت“ :tersebut menunjukkan makna umum yang dipahami dari konteks. Contoh ,kharajtu min al-bayti wa idza al-‘awashif, aku keluar dari rumah( ”ﻣﻦ الﺒ�ت وإذا العواﺻﻒ tiba-tiba badai). Dan: “ﴎت ﰲ الﻄريﻖ وإذا اﳌﻄر” (sirtu fi al-thariqi wa idza al-mathar, aku Al-Jumlah (Kalimat) berjalan di jalan, tiba-tiba hujan!). Maksudnya: tiba-tiba badai sangat kencang, dan tiba-tiba hujan turun! Khabar dalam kedua contoh ini menunjukkan makna umum, yaitu “kencang” pada contoh pertama dan “turun” pada contoh kedua, dan keduanya dipahami dari konteks.
 
-2. Khabar juga sering dihilangkan jika kalimat yang khabar-nya dihilangkan di-‘athfkan pada kalimat nominal lain, atau di-‘athf-i oleh kalimat nominal lain, dan kedua mubtada’-nya memiliki predikasi (hukm) yang sama. Contohnya fi rman Allah Swt.:
+2. Khabar juga sering dihilangkan jika kalimat yang khabar-nya dihilangkan di-‘athfkan pada kalimat nominal lain, atau di-‘athf-i oleh kalimat nominal lain, dan kedua mubtada’-nya memiliki predikasi (hukm) yang sama. Contohnya fi rman Allah ﷻ:
 
 ا ُ ك ُ  ُ  َ ا د َ اۤىِٕم ٌ و َّ ﻇ ِ  ﱡ  َ اۗ “Buahnya tak henti-hentinya dan naungannya (demikian pula)” (QS. Ar-Ra’d: 35).
 
-Maksudnya: dan naungannya juga tak henti-hentinya. Dan fi rman Allah Swt. juga:
+Maksudnya: dan naungannya juga tak henti-hentinya. Dan fi rman Allah ﷻ juga:
 
 اﻟﺬ َّ ِ ي ْ ن َ ا ُ و ْ ﺗﻮ ُ ا اﻟ ْ ك ِ ﺘ ٰ ﺐ َ ﻣﻦ ِ ْ ﻗﺒ َ ْ ل ِ ك ُ ْ و َ  َ ع َ ام ُ اﻟﺬ َّ ِ ي ْ ن َ ا ُ و ْ ﺗﻮ ُ ا اﻟ ْ ك ِ ﺘ ٰ ﺐ َ ﺣﻞ ِ ﱞ ﻟ َّ ك ُ ْ ۖو َ  َ ع َ اﻣ ُ ك ُ ْ ﺣﻞ ِ ﱞ ﳍ َّ ُ ﻢ ْ ۖو َ ال ْ ُ  ْ  َ نٰﺖ ُ ﻣﻦ ِ َ ال ْ ُ ﺆ ْ ﻣ ِ  ف ٰ  ق ِ و َ ال ْ ُ  ْ  َ نٰﺖ ُ ﻣﻦ ِ َ “...dan makanan (sembelihan) orang-orang yang diberi Al Kitab itu halal bagimu, dan makanan kamu halal (pula) bagi mereka. (Dan dihalalkan mangawini) wanita yang menjaga kehormatan di antara wanita-wanita yang beriman dan wanita-wanita yang menjaga kehormatan di antara orang-orang yang diberi Al Kitab sebelum kamu...” (QS. Al-Ma’idah: 5). Maksudnya: dan wanita-wanita yang menjaga kehormatan dari kalangan mukminat dan wanitawanita yang menjaga kehormatan dari kalangan orang-orang yang diberi Al Kitab halal bagimu.
 
@@ -3497,7 +3497,7 @@ Maksudnya: Kami rida dengan apa yang kami miliki, dan engkau rida dengan apa yan
 
 Motif penghilangan di sini adalah menghindari kesia-siaan dan bertujuan untuk meringkas dalam situasi yang terbatas, dan penunjukan khabar dari mubtada’ kedua terhadap khabar dari mubtada’ pertama adalah yang membuat penghilangannya absah dan mudah.
 
-Motif-motif Penghilangan Musnad yang Berupa Verba (Fi’l) Motif terpenting untuk menghilangkan musnad yang berupa verba adalah menghindari kesia-siaan dengan tidak menyebutkan apa yang tidak perlu disebutkan juga. Hal ini sering terjadi dalam jawaban atas pertanyaan, yaitu jika kalimat yang musnad-nya dihilangkan merupakan jawaban atas pertanyaan yang nyata. Contohnya fi rman Allah Swt.:
+Motif-motif Penghilangan Musnad yang Berupa Verba (Fi’l) Motif terpenting untuk menghilangkan musnad yang berupa verba adalah menghindari kesia-siaan dengan tidak menyebutkan apa yang tidak perlu disebutkan juga. Hal ini sering terjadi dalam jawaban atas pertanyaan, yaitu jika kalimat yang musnad-nya dihilangkan merupakan jawaban atas pertanyaan yang nyata. Contohnya fi rman Allah ﷻ:
 
 و َ ﱃ َ ٕ ِ ن ْ ﺳ َ ا َ ﻟ ْ  َ ُ ﻢ ْ ﻣﻦ َّ ْ ﺧﻠ َ َﻖ َ ا� َّ ﻤ ٰ ﻮ ٰ ت ِ و َ ال ْ َر ْ ض َ ﻟﯿ َ َ  ُ ْ ﻟ ُ ن َّ الل ّٰ ُ “Dan sesungguhnya jika kamu tanyakan kepada mereka: ‘Siapakah yang menciptakan langit dan bumi?’, tentulah mereka akan menjawab: ‘Allah’” (QS. Luqman: 25). Maksudnya: tentulah mereka akan menjawab: Allah telah menciptakannya.
 
@@ -3512,11 +3512,11 @@ Penghilangan Maf’ul Bih (Objek Langsung) Maf’ul bih terkadang dapat dihilang
 
 1. Menunjukkan Keumuman (Ta’mim) disertai Peringkasan (Ikhtishar).
 
-Contohnya fi rman Allah Swt.:
+Contohnya fi rman Allah ﷻ:
 
 و َ الل ّٰ ُ ي َ د ْ  ُ ْ ا ٓ ا ِ ﱃ ٰ د َ ار ِ ا� َّ ﻠﻢ ٰ ِ “...dan Allah menyeru (manusia) ke Darussalam (surga)...” (QS. Yunus: 25). Maksudnya: Dia menyeru seluruh hamba-Nya. Karena penghilangan objek (ma’mul) mengisyaratkan keumuman. Keumuman ini bisa juga didapat dengan menyebutkan objek dalam bentuk umum, seperti jika kita berkata “يﺪﻋو ﲨيﻊ ﻋﺒاده” (yad’u jami’a ‘ibadih), namun hal itu akan menghilangkan kelebihan peringkasan atau ijaz.
 
-2. Menempatkan Verba Transitif pada Posisi Verba Intransitif. Hal ini dilakukan karena tidak ada kepentingan untuk menyebutkan objeknya. Sebab, yang dimaksud dalam kondisi seperti ini hanyalah untuk menyatakan penetapan adanya perbuatan pada subjek atau menafi kannya. Contohnya fi rman Allah Swt.:
+2. Menempatkan Verba Transitif pada Posisi Verba Intransitif. Hal ini dilakukan karena tidak ada kepentingan untuk menyebutkan objeknya. Sebab, yang dimaksud dalam kondisi seperti ini hanyalah untuk menyatakan penetapan adanya perbuatan pada subjek atau menafi kannya. Contohnya fi rman Allah ﷻ:
 
 1 Dhari’ li-khushumih: orang yang memohon pertolongan dari musuh-musuhnya. Al-dhari’ juga berarti lakilaki yang lemah. Al-mukhtabith: peminta sedekah, orang yang meminta kebaikanmu tanpa ada pengetahuan atau kekerabatan sebelumnya. Mimma tuthihu al-thawa’ih: dari apa yang ditimpakan oleh bencana-bencana. Al-tha’ih:
 
@@ -3535,46 +3535,46 @@ Maka perpisahannya membuat sakit, dan pertemuannya menyembuhkan.
 
 Ia tidak mengatakan: “أبﻠتﲏ و �ﻔ�ﲏ” (ablatni wa syafatni, ia membuatku sakit dan menyembuhkanku) karena tujuan penyair tidak berkaitan dengan penyebutan objek. Sebab, apa yang ingin ia ungkapkan adalah: penjauhannya adalah penderitaan dan penyakit, dan kedekatannya adalah kesembuhan.
 
-3. Sekadar Peringkasan atau Ijaz. Contohnya fi rman Allah Swt.:
+3. Sekadar Peringkasan atau Ijaz. Contohnya fi rman Allah ﷻ:
 
 ر َ ب ﱢ ا َ ر ِ ﱏ ِ ْ ٓ ا َ ف ْ � ف ُ ر ْ ا ِ ﻟﯿ َ ْ ﻚ َ ۗ “...ya Tuhanku, tampakkanlah (diri-Mu) kepadaku agar aku dapat melihat-Mu...” (QS. Al”أﺻﻐيت إليﻪ“ :A’raf: 143). Maksudnya: Tampakkanlah Zat-Mu kepadaku. Dan seperti (ashghaytu ilayh), maksudnya: Aku memasang telingaku padanya.
 
 4. Merealisasikan Penjelasan Setelah Penyamaran (Tahqiq al-Bayan ba’da alIbham), untuk mengokohkan makna dalam jiwa. Hal ini sering terjadi pada verba kehendak (masyi’ah), keinginan (iradah), atau yang sejenisnya, jika ia menjadi verba syarat (fi ’l syarth), maka jawabannya akan menunjukkan dan menjelaskannya.
 
-و َ ﻟﻮ َ ْ ﺷ َ اۤء َ الل ّٰ ُ ﻣ َ ا اﻗﺘ ْ َ ﺘ َ ﻠﻮ ُ ْ اۗ :.Contohnya fi rman Allah Swt “...Dan kalau Allah menghendaki, tidaklah mereka saling membunuh...” (QS. Al-Baqarah: 253).
+و َ ﻟﻮ َ ْ ﺷ َ اۤء َ الل ّٰ ُ ﻣ َ ا اﻗﺘ ْ َ ﺘ َ ﻠﻮ ُ ْ اۗ :.Contohnya fi rman Allah ﷻ “...Dan kalau Allah menghendaki, tidaklah mereka saling membunuh...” (QS. Al-Baqarah: 253).
 
 Maksudnya: Kalau Allah menghendaki agar mereka tidak saling membunuh atau ketiadaan pembunuhan di antara mereka, niscaya mereka tidak akan saling membunuh. Karena ketika dikatakan: “ولو �اء” (wa-law sya’a, dan kalau Dia menghendaki), pendengar mengetahui bahwa ada sesuatu yang menjadi objek kehendak Ilahi, namun ia tersembunyi dan samar. Ketika jawaban syarat (jawab alsyarth) didatangkan, ia menjadi jelas dan nyata, serta lebih meresap dalam jiwa.
 
-Serupa dengan itu adalah fi rman Allah Swt.:
+Serupa dengan itu adalah fi rman Allah ﷻ:
 
-و َ ﻟﻮ َ ْ ﺷ َ اۤء َ ﳍ َ َ د ٰ ىﻛﻢ ُ ْ ا َ ﲫ ْ َﻌ ِ  ْ  َ “Dan kalau Allah menghendaki, niscaya Dia memberi petunjuk kepadamu semuanya” (QS. AnNahl: 9). Maksudnya: Kalau Dia menghendaki petunjuk untuk kalian, niscaya Dia memberi petunjuk kepadamu semuanya. Firman Allah Swt.:
+و َ ﻟﻮ َ ْ ﺷ َ اۤء َ ﳍ َ َ د ٰ ىﻛﻢ ُ ْ ا َ ﲫ ْ َﻌ ِ  ْ  َ “Dan kalau Allah menghendaki, niscaya Dia memberi petunjuk kepadamu semuanya” (QS. AnNahl: 9). Maksudnya: Kalau Dia menghendaki petunjuk untuk kalian, niscaya Dia memberi petunjuk kepadamu semuanya. Firman Allah ﷻ:
 
 و َ ﻟﻮ َ ْ  ش ِ  �ْ ن َ ا ل َ ٰ قَ�  ْ ن َ ا ﻛﻞ ُ َّ  ف َ � ف ْ ﺲ ٍ  ُ ٰ ىھ َ ا “Dan sesungguhnya kalau Kami menghendaki, niscaya Kami berikan kepada tiap-tiap jiwa petunjuk (bagi)nya...” (QS. As-Sajdah: 13). Maksudnya: Kalau Kami menghendaki petunjuk bagi jiwa-jiwa, niscaya Kami berikan kepada tiap-tiap jiwa petunjuknya.
 
 Demikian pula, ia (objek) sering dihilangkan setelah negasi ilmu dan sejenisnya.
 
-Seperti fi rman Allah Swt.:
+Seperti fi rman Allah ﷻ:
 
 و َ ﻋﺪ ْ َ الل ّٰ ِ ۗ ل َ ي ُ ﺨ ْ  ِ ُ الل ّٰ ُ و َ ﻋﺪ ْ َ ه฀ و َ ﻟ ٰ ك ِ ن َّ ا َ ك ْ  ش َ  َ اﻟﻨ َّ اس ِ ل َ ي َ ﻌ ْ ﻠﻤ َ ُ ﻮ ْ ن َ “.(Itulah) janji Allah. Allah tidak akan menyalahi janji-Nya, tetapi kebanyakan manusia tidak mengetahui.” (QS. Ar-Rum: 6). Maksudnya: tidak mengetahui bahwa janji Allah itu benar.
 
-Dan seperti fi rman Allah Swt.:
+Dan seperti fi rman Allah ﷻ:
 
 و َ ا ِ ذ َ ا ﻗﯿ ِ ْ ﻞ َ ﳍ َ ُ ﻢ ْ ا ٰ ﻣﻨ ِ ُ ﻮ ْ ا ك َ ﲈ َ ٓ ا ٰ ﻣﻦ َ َ اﻟﻨ َّ اس ُ ﻗﺎ َ ﻟﻮ ُ ْ ٓ ا ا َ ﻧﺆ ُ ْ ﻣﻦ ِ ُ ك َ ﲈ َ ٓ ا ٰ ﻣﻦ َ َ ا� ﱡ  ف َ  َ اۤء ُ ۗ ا َ ل َ ٓ ا ِ ﳖ َّ ُ ﻢ ْ ھﻢ ُ ُ ا� ﱡ  ف َ  َ اۤء ُ و َ ﻟ ٰ ك ِ ن ْ ل َّ ي َ ﻌ ْ ﻠﻤ َ ُ ﻮ ْ ن َ “Dan apabila dikatakan kepada mereka: ‘Berimanlah kamu sebagaimana orang-orang lain telah beriman’, mereka menjawab: ‘Akan berimankah kami sebagaimana orang-orang yang bodoh itu telah beriman?’ Ingatlah, sesungguhnya merekalah orang-orang yang bodoh, tetapi mereka tidak mengetahui” (QS. Al-Baqarah: 13). Maksudnya: tidak mengetahui bahwa mereka adalah orang-orang bodoh.
 
-Dan fi rman Allah Swt. juga:
+Dan fi rman Allah ﷻ juga:
 
 و َ  فَ  ْ ن ُ ا َ ﻗْر َ ب ُ ا ِ ﻟﯿ َ ْ ﻪ ِ ﻣﻨ ِ ْ ك ُ ْ و َ ﻟ ٰ ك ِ ن ْ ل َّ ق ْ  ُ ِ ُ و ْ ن َ “...dan Kami lebih dekat kepadanya dari pada kamu. Tetapi kamu tidak melihat” (QS. AlWaqi’ah: 85). Maksudnya: tidak melihat bahwa Kami lebih dekat kepadamu.
 
-Maf’ul bih juga sering dihilangkan pada penutup ayat (fawashil). Seperti penghilangan objek dari “قﲆ” (qala) dalam firman Allah Swt.:
+Maf’ul bih juga sering dihilangkan pada penutup ayat (fawashil). Seperti penghilangan objek dari “قﲆ” (qala) dalam firman Allah ﷻ:
 
 > و َ ا ف ﱡ  ٰ ۙ •و َ اﻟﯿ َّ ْ ﻞ ِ ا ِ ذ َ ا ﺳ َ  ٰ ۙ •ﻣ َ ا و َ د َّ ع َ ﻚ َ ر َ ﺑ ﱡ ﻚ َ و َ ﻣ َ ا ﻗَﲆ ٰ ۗ
-“Demi waktu matahari sepenggalahan naik, dan demi malam apabila telah sunyi, Tuhanmu tiada meninggalkan kamu dan tiada (pula) benci (kepadamu)” (QS. Ad-Dhuha: 1-3). Seperti penghilangan objek dari “ﳜﴙ” (yakhsya) dari firman Allah Swt. juga:
+“Demi waktu matahari sepenggalahan naik, dan demi malam apabila telah sunyi, Tuhanmu tiada meninggalkan kamu dan tiada (pula) benci (kepadamu)” (QS. Ad-Dhuha: 1-3). Seperti penghilangan objek dari “ﳜﴙ” (yakhsya) dari firman Allah ﷻ juga:
 
 > ۙ ﻃ ٰ ﻪ ٰ ۚ • ﻣ َ ا ٓ ا َ ﻧ ْ ﺰ َ ﻟﻨ ْ َ ا ﻋﻠ َ َ ﯿ ْ ﻚ َ ال ْ � ق ُ ر ْ ا ٰ ن َ ﻟﺘ ِ َ ﺸ ْ ﱾ ٰٓ ۙ • ا ِ ل َّ ت َ ذ ْ ك ِ ر َ ة ً ل ﱢ َ ن ْ ي َّ ﺨ ْ ﴙ ٰ
-“Thaa Haa. Kami tidak menurunkan Al Quran ini kepadamu agar kamu menjadi susah; tetapi sebagai peringatan bagi orang yang takut (kepada Allah)” (QS. Taha: 1-3). Seperti penghilangan objek dari “أﻋﻄﻰ” (a’tha) dan “اﺗﻘﻰ” (ittaqa) dari firman Allah Swt.:
+“Thaa Haa. Kami tidak menurunkan Al Quran ini kepadamu agar kamu menjadi susah; tetapi sebagai peringatan bagi orang yang takut (kepada Allah)” (QS. Taha: 1-3). Seperti penghilangan objek dari “أﻋﻄﻰ” (a’tha) dan “اﺗﻘﻰ” (ittaqa) dari firman Allah ﷻ:
 
 > ﻓﺎ َ َ ﻣ َّ ا ﻣﻦ َ ْ ا َ ع ْ ﴑ ٰ و َ ات َّ ﱾ ٰ ۙ • و َ ﺻ َ د َّ ق َ ب ِ ﻟ ْ ح ُ � ْ ﲎ ٰ ۙ •  ف َ � َ ﻨﯿ ُ َ ﴪ ﱢ ُ ه ฀ ِ ْ ُ ﴪ ْ ٰ ىۗ
-Al-Jumlah (Kalimat) “Adapun orang yang memberikan (hartanya di jalan Allah) dan bertakwa, dan membenarkan adanya pahala yang terbaik (surga), maka Kami kelak akan menyiapkan baginya jalan yang mudah” (QS. Al-Lail: 5-7). Dan seperti penghilangan objek dari “يﴬون” (yadhurrun) dari firman Allah Swt.:
+Al-Jumlah (Kalimat) “Adapun orang yang memberikan (hartanya di jalan Allah) dan bertakwa, dan membenarkan adanya pahala yang terbaik (surga), maka Kami kelak akan menyiapkan baginya jalan yang mudah” (QS. Al-Lail: 5-7). Dan seperti penghilangan objek dari “يﴬون” (yadhurrun) dari firman Allah ﷻ:
 
 > ي َ  ْ ﻤ َ ﻌ ُ ﻮ ْ ﻧ َ ك ُ ْ ا ِ ذ ْ ت َ د ْ  ُ ْ ن َ ۙ • ا َ و ْ ي َ � فْ ﻔ َ ﻌ ُ ﻮ ْ ﻧ َ ك ُ ْ ا َ و ْ ي َ  ُ ﱡ و ْ ن َ و َ اﺗﻞ ْ ُ ﻋﻠ َ َ  ْ ِ ﻢ ْ فَ�  َ ا َ ا ِ ﺑ ْ ر ٰ ھ ِ ﲓ ْ َ ۘ • ا ِ ذ ْ ﻗﺎ َ ل َ ل ِ  �ِ  َ ْ ﻪ ِ و َ ﻗﻮ َ ْ ﻣ ِ ﻪ ٖ ﻣ َ ا  ق َ ع ْ ﺒ ُ د ُ و ْ ن َ • ﻗﺎ َ ﻟﻮ ُ ْ ا  ف َ ع ْ ﺒ ُ د ُ ا َ ﺻ ْ ن َ اﻣ ً ا ﻓَ فَ � ف َ ﻞ ﱡ ﳍ َ َ ا ع ٰ ك ِ ﻔ ِ  ْ  َ • ﻗﺎ َ ل َ ھ َ ﻞ ْ
 “Dan bacakanlah kepada mereka kisah Ibrahim. Ketika ia berkata kepada bapaknya dan kaumnya: ‘Apakah yang kamu sembah?’ Mereka menjawab: ‘Kami menyembah berhala-berhala dan kami senantiasa tekun menyembahnya’. (Ibrahim) berkata: ‘Apakah berhala-berhala itu mendengar (doa)mu sewaktu kamu berdoa (kepadanya)? atau (dapatkah) mereka memberi manfaat kepadamu atau memberi mudarat?’” (QS. Asy-Syu’ara’: 69-73).
@@ -3587,7 +3587,7 @@ PENYEBUTAN (AL-DZIKR) a. Penyebutan Musnad Ilaih Asal dari musnad ilaih adalah d
 
 Contoh: Jika seorang guru memanggil salah satu muridnya dan berbicara dengannya mengenai suatu hal, lalu salah seorang temannya bertanya: “Apa yang dikatakan oleh guru kita kepadamu?”. Pertanyaan seperti ini bisa dijawab dengan menghilangkan musnad ilaih, dengan mengatakan: “Ia berkata padaku begini dan begitu.” Bisa juga dijawab dengan menyebutkannya, dengan mengatakan: “Guru kita berkata begini dan begitu.” Tidak diragukan lagi bahwa penyebutan musnad ilaih dalam konteks ini lebih retoris (ablagh) karena lemahnya ketergantungan pada indikator pertanyaan dalam kondisi penghilangan. Sebab, sebagian pendengar mungkin saja lalai dalam menyimak indikator tersebut, atau tidak cukup peka untuk memahaminya, meskipun pemahaman dari indikator itu sendiri jelas.
 
-2. Bertujuan untuk Menambah Penegasan dan Penjelasan (al-Qashd ila Ziyadah al-Taqrir wa al-Idhah): Contohnya firman Allah Swt.:
+2. Bertujuan untuk Menambah Penegasan dan Penjelasan (al-Qashd ila Ziyadah al-Taqrir wa al-Idhah): Contohnya firman Allah ﷻ:
 
 ا ُ وﻟ ٰ ۤﺌ ِ ﻚ َ  ٰ َ  ُ ً ى ﻣﻦ ﱢ ْ ر َّ ﲠ ﱢ ِ ﻢ ْ ۙ و َ ا ُ وﻟ ٰ ۤﺌ ِ ﻚ َ ھﻢ ُ ُ ال ْ ُ ﻔ ْ ل ِ ﺤﻮ ُ ْ ن َ “Mereka itulah yang tetap mendapat petunjuk dari Tuhan mereka, dan merekalah orang-orang yang beruntung” (QS. Al-Baqarah: 5). Pengulangan ism isyarah “أولﺌك” (ula’ika) di sini memberikan tambahan penegasan dan penjelasan untuk membedakan kemuliaan mereka dari yang lain. Sebagaimana telah ditetapkan bahwa mereka istimewa dengan memperoleh petunjuk di dunia, ditetapkan pula bahwa mereka istimewa dengan memperoleh keberuntungan di akhirat.
 
@@ -3597,7 +3597,7 @@ Dan seperti perkataan seseorang: “Nasionalisme yang sejati adalah engkau tulus
 
 Hal ini dilakukan ketika perhatian pendengar sangat diharapkan oleh penutur karena agungnya kedudukan (yang dibicarakan) atau kedekatannya di hati. Oleh karena itu, pembicaraan diperpanjang ketika bersama orang-orang terkasih, orang-orang yang memiliki kedudukan, dan para ulama, karena merasa nikmat mendengarkan mereka, merasa terhormat berbicara dengan mereka, dan mengambil manfaat dari ucapan mereka.
 
-Contohnya adalah fi rman Allah Swt. yang mengisahkan tentang Musa a.s.:
+Contohnya adalah fi rman Allah ﷻ yang mengisahkan tentang Musa a.s.:
 
 > و َ ﻣ َ ا ت ِ  �ِ   َ ْ  َ ﻤﯿ ِ ْ ن ِ ﻚ َ ي ٰ ﻤ ُ ﻮ ْ ﳻ ٰ • ﻗﺎ َ ل َ ﱓ ِ َ  َ  َ اي َ ۚ
 “Apakah itu yang di tangan kananmu, hai Musa? Dia berkata: “Ini adalah tongkatku...”” (QS.
@@ -3639,7 +3639,7 @@ Contoh lain dari jenis ini: “ﻋﻘل ﰲ الﺴﲈء وﺣﻆ ﻣﻊ اﳉو
 
 Oleh karena itu, dijawab dengan menyebutkan semua bagian kalimat untuk memberitahukan bahwa penanya seperti ini adalah bodoh dan tidak cukup baginya kecuali dengan penegasan eksplisit, karena ia tidak mampu memahami dari indikator yang jelas.
 
-4. Termasuk dalam Menyindir Kebodohan Pendengar Juga Adalah Penyebutan Musnad “ﻓعله” (fa’alahu)) dalam firman Allah Swt.:
+4. Termasuk dalam Menyindir Kebodohan Pendengar Juga Adalah Penyebutan Musnad “ﻓعله” (fa’alahu)) dalam firman Allah ﷻ:
 
 > ء َ ا َ فْ قَ  فَ ع َ ل ْ ﺖ َ  ٰ َ ا ب ِ ٰ ﳍ ِ َ ﺘ ِ ن َ ا ي ٰٓ ا ِ ﺑ ْ ر ٰ ھ ِ ﲓ ْ ُ ۗ • ﻗﺎ َ ل َ ﺑﻞ َ ْ  فَ ع َ ﻠﻪ َ ฀ ك َ ﺒ ِ  ْ   ُ ھﻢ ُ ْ  ٰ َ ا  ف َ � ْ ـَٔﻠﻮ ُ ْ ھﻢ ُ ْ ا ِ ن ْ  َ ﻧﻮ ُ ْ ا ي َ � فْ ﻄ ِ  ُ ْ ن َ
 “Apakah kamu yang melakukan perbuatan ini terhadap tuhan-tuhan kami, hai Ibrahim? (Ibrahim) menjawab: ‘Sebenarnya patung yang besar itulah yang melakukannya... maka tanyakanlah kepada berhala itu, jika mereka dapat berbicara’” (QS. Al-Anbiya’: 62-63).
@@ -3648,11 +3648,11 @@ Musnad “ﻓعله” (fa’alahu, ia melakukannya) di sini dituntut oleh konte
 
 4. Memberikan Faedah bahwa Musnad adalah Verba atau Nomina. Jika ia berupa verba, maka pada dasarnya ia menunjukkan pembaharuan (tajaddud) dan kejadian (huduts) yang terikat pada salah satu dari tiga kala (waktu) dengan cara yang ringkas.
 
-Dan jika ia berupa nomina, maka pada dasarnya ia menunjukkan ketetapan (tsubut) tanpa penunjukan waktu. Contohnya fi rman Allah Swt.:
+Dan jika ia berupa nomina, maka pada dasarnya ia menunjukkan ketetapan (tsubut) tanpa penunjukan waktu. Contohnya fi rman Allah ﷻ:
 
 ا ِ ن َّ ال ْ ُ ﻨﻔ ٰ ِ ﻘ ِ  ْ  َ ي ُ  ِ ٰ  ُ ْ ن َ الل ّٰ َ و َ ھﻮ ُ َ ﺧﺎ َ د ِ  ُ  ُ ﻢ ْ ۚ “Sesungguhnya orang-orang munafi k itu menipu Allah, dan Allah akan membalas tipuan mereka...”[1] (QS. An-Nisa’: 142).
 
-Perkataan-Nya “ﳜادﻋون” (yukhadi’un, mereka menipu) menunjukkan pembaharuan tipuan dari mereka berulang kali, terikat oleh waktu, tanpa memerlukan indikator 1 Yukhadi’unallah: mereka melakukan perbuatan terhadap Allah Swt. seperti perbuatan seorang penipu, di mana mereka menampakkan tanda-tanda keimanan dan menyembunyikan kekafi ran. Wa-huwa khadi’uhum: dan Allah Swt. juga melakukan hal serupa kepada mereka; Dia membiarkan mereka dalam tipu daya mereka, menjaga darah dan harta mereka di dunia, dan mempersiapkan bagi mereka di akhirat kerak neraka yang paling bawah.
+Perkataan-Nya “ﳜادﻋون” (yukhadi’un, mereka menipu) menunjukkan pembaharuan tipuan dari mereka berulang kali, terikat oleh waktu, tanpa memerlukan indikator 1 Yukhadi’unallah: mereka melakukan perbuatan terhadap Allah ﷻ seperti perbuatan seorang penipu, di mana mereka menampakkan tanda-tanda keimanan dan menyembunyikan kekafi ran. Wa-huwa khadi’uhum: dan Allah ﷻ juga melakukan hal serupa kepada mereka; Dia membiarkan mereka dalam tipu daya mereka, menjaga darah dan harta mereka di dunia, dan mempersiapkan bagi mereka di akhirat kerak neraka yang paling bawah.
 
 Al-Jumlah (Kalimat) ”وﻫو �ادﻋﻬﻢ“ lain seperti penyebutan “sekarang” atau “besok”. Dan perkataan-Nya (wa-huwa khadi’uhum, dan Dia adalah penipu mereka) menunjukkan ketetapan tanpa penunjukan waktu.
 
@@ -3691,7 +3691,7 @@ kerugian di pasukannya sangat besar, dan tembakan-tembakan senjata yang berbeda-
 
 3. Menjadikan Unsur yang Didahulukan sebagai Fokus Pengingkaran dan Keheranan.
 
-Contohnya fi rman Allah Swt.:
+Contohnya fi rman Allah ﷻ:
 
 ا َ ر َ اﻏ ِ ﺐ ٌ ا َ فْ قَ ع َ ن ْ ا ٰ ﳍ ِ َ ﱴ ِ ْ ي ٰٓ ا ِ ﺑ ْ ر ٰ ھ ِ ﲓ ْ ُ “Apakah kamu benci kepada tuhan-tuhanku, hai Ibrahim?” (QS. Maryam: 46). Di sini, khabar dari mubtada’ didahulukan dalam firman-Nya “أراﻏﺐ أنت” (a-raghibun anta) dan tidak dikatakan “أأنت راﻏﺐ” (a-anta raghibun). Hal ini karena pentingnya unsur yang didahulukan dan besarnya perhatian padanya. Dalam hal ini terkandung semacam keheranan dan pengingkaran terhadap kebencian Ibrahim pada tuhan-tuhannya; أأنت“ :seolah tuhan-tuhannya tidak pantas untuk dibenci. Ini berbeda jika dikatakan .”راﻏﺐ ﻋﻦ آلﻬﱵ؟ Contohnya dalam syair adalah perkataan Abu Firas al-Hamdani:
 
@@ -3730,7 +3730,7 @@ Tidak semua perkataanku dapat dijelaskan kepada kalian, maka ambillah apa yang k
 
 Menguatkan dan Menegaskan Hukum (Taqwiyah al-Hukm wa Taqriruh): Seperti perkataanmu tentang seseorang yang dermawan: “وﻫو يعﻄﻲ اﳉﺰيل” (wa huwa yu’thi aljazil, dan dia memberikan yang banyak). Engkau tidak bermaksud bahwa orang lain tidak memberikan yang banyak, tidak pula untuk menyindir orang lain yang memberi sedikit. Engkau hanya ingin menegaskan dan meyakinkan dalam benak pendengar bahwa ia benar-benar melakukan perbuatan memberi yang banyak. Pendahuluan musnad ilaih “ﻫو” (huwa) dan pengulangannya dalam pronomina tersembunyi pada .yu’thi) berujung pada penguatan dan penegasan hukum( ”يعﻄﻲ“ Sebab dari penguatan ini, menurut apa yang disebutkan oleh ‘Abd al-Qahir alJurjani, adalah bahwa nomina tidak didatangkan tanpa adanya faktor-faktor gramatikal (‘awamil) kecuali untuk suatu pembicaraan yang memang diniatkan untuk disandarkan kepadanya. Jika engkau berkata: “ﻋﺒﺪ ﷲ” (‘Abdullah), engkau telah memberitahukan kepada pendengar bahwa engkau hendak berbicara tentangnya. Ini adalah sebuah pengantar dan pendahuluan untuk menginformasikannya. Maka ketika engkau mendatangkan pembicaraan itu, misalnya dengan berkata: “قام” (qama, telah berdiri), ia akan masuk ke dalam hati sebagai sesuatu yang sudah familiar. Hal ini, tanpa diragukan lagi, akan lebih menguatkan penetapannya, menafikan keraguan, dan mencegah kesangsian. Ringkasnya, memberitahukan sesuatu secara tiba-tiba tidaklah sama dengan memberitahukannya setelah memberikan sinyal sebelumnya, karena hal itu (yang kedua) setara dengan pengulangan informasi dalam hal penegasan dan penetapan hukum. Berdasarkan hal ini, menjadi jelas perbedaan dari segi penguatan ”يعﻄﻲ وﻫو اﳉﺰيل“ huwa yu’thi al-jazil) dan( ”ﻫو يعﻄﻲ اﳉﺰيل“ dan penegasan hukum antara (yu’thi wa huwa al-jazil).
 
-Dari jenis ini adalah firman Allah Swt.:
+Dari jenis ini adalah firman Allah ﷻ:
 
 ۙ و َ اﻟﺬ َّ ِ ي ْ ن َ ھﻢ ُ ْ ﺑ ِ ر َ ﲠ ﱢ ِ ﻢ ْ ل َ ي ُ ﴩ ْ ِ ك ُ ﻮ ْ ن َ “...dan mereka itulah orang-orang yang tidak mempersekutukan dengan Tuhan mereka” (QS. AlMu’minun: 59). Ini lebih retoris dalam menegaskan penafian syirik daripada jika .”ﻻ �ﴩ�ون �رﲠﻢ“ atau ”وا��ﻦ �رﲠﻢ ﻻ �ﴩ�ون“ dikatakan Dari jenis ini juga adalah perkataan Abu Firas al-Hamdani saat menyapa Sayf alDawlah:
 
@@ -3752,17 +3752,17 @@ Bukan aku yang membuat tubuhku sakit karenanya, bukan pula aku yang menyalakan a
 
 Sakitnya tubuh karena cinta dan menyalanya api di dalam hati, keduanya ada dan nyata. Akan tetapi, pembatasan dan pengkhususan keduanya pada musnad ilaih yang didahulukan, “�أ” (ana), bertujuan untuk menafikan bahwa si penutur adalah penyebab sakitnya tubuhnya dan menyalanya api di hatinya, dan menetapkan bahwa penyebabnya adalah orang lain, seperti sang kekasih misalnya.
 
-Sebagaimana musnad ilaih didahulukan untuk membatasinya pada musnad yang berbentuk verba (agar makna tidak melampaui ke yang lain), demikian pula terkadang musnad didahulukan dan musnad ilaih diakhirkan, dengan tujuan untuk membatasi musnad padanya. Contohnya fi rman Allah Swt.:
+Sebagaimana musnad ilaih didahulukan untuk membatasinya pada musnad yang berbentuk verba (agar makna tidak melampaui ke yang lain), demikian pula terkadang musnad didahulukan dan musnad ilaih diakhirkan, dengan tujuan untuk membatasi musnad padanya. Contohnya fi rman Allah ﷻ:
 
 و َ لل ِ ّٰ ِ ﻣ ُ  ْ ُ ا� َّ ﻤ ٰ ﻮ ٰ ت ِ و َ ال ْ َر ْ ض ِ “Kepunyaan Allah-lah kerajaan langit dan bumi...” (QS. Al-Ma’idah: 17). Kerajaan langit dan bumi dikhususkan sebagai milik Allah, yaitu dibatasi dan terlingkup hanya pada-Nya.
 
-Dari jenis ini adalah fi rman Allah Swt. mengenai arak surga:
+Dari jenis ini adalah fi rman Allah ﷻ mengenai arak surga:
 
 ل َ ﻓ ِ  ْ َ ا  َ ْ ل ٌ “Di dalamnya tidak ada (unsur) yang memabukkan...” (QS. Ash-Shaffat: 47). Unsur yang memabukkan (al-ghawl) dibatasi pada sifat ketiadaannya dalam arak surga, namun ia ada pada arak-arak dunia. Pendahuluan musnad “ﻓﳱا” (fiha, di dalamnya) menuntut adanya keutamaan bagi yang dinafikan (arak surga) atas selainnya (arak-arak dunia).
 
 Artinya, tidak ada di dalamnya unsur ghawl yang ada pada selainnya, yang dapat menghilangkan akal dan menyebabkan pusing serta beratnya anggota tubuh.
 
-7. Memberi Sinyal bahwa Unsur yang Didahulukan adalah Khabar, Bukan Na’t (Sifat). Ini khusus berlaku pada pendahuluan khabar (musnad) sebelum mubtada’ (musnad ilaih). Contohnya fi rman Allah Swt.:
+7. Memberi Sinyal bahwa Unsur yang Didahulukan adalah Khabar, Bukan Na’t (Sifat). Ini khusus berlaku pada pendahuluan khabar (musnad) sebelum mubtada’ (musnad ilaih). Contohnya fi rman Allah ﷻ:
 
 و َ ﻟ َ ك ُ ْ ﰱ ِ ال ْ َر ْ ض ِ  ُ � ْ ﺘﻘ َ َ ر ﱞ و َّ ﻣﺘ َ َ اع ٌ ا ِ ﱃ ٰ ﺣ ِ  ْ  ٍ “...dan bagi kamu ada tempat kediaman di bumi dan kesenangan hidup sampai waktu yang ditentukan” (QS. Al-Baqarah: 36). Fokus di sini adalah pada firman-Nya “ولﲂ ﻣﺴشتﻘر” (wa lakum mustaqarrun). Seandainya dikatakan “وﻣﺴشتﻘر لﲂ” (wa mustaqarrun lakum), akan timbul dugaan awal bahwa “لﲂ” (lakum) adalah na’t (sifat) dan khabar dari mubtada’ akan disebutkan nanti. Hal ini karena kebutuhan nomina tak tentu (nakirah) terhadap sifat lebih besar daripada kebutuhannya terhadap khabar. Oleh karena itu, musnad harus didahulukan untuk memberi sinyal bahwa ia adalah khabar, bukan na’t.
 
@@ -3771,7 +3771,7 @@ Contohnya dalam syair adalah perkataan al-Mutanabbi:
 > وفيﻚ إذا ﺟﻨﻰ الجانﻰ أناة • تﻈن كراﻣة وﻫﻰ اﺣتقار
 Dan padamu, jika seorang pendosa berbuat dosa, ada kesabaran, yang engkau sangka sebagai kemuliaan, padahal ia adalah perendahan.
 
-Dan perkataan Hassan bin Tsabit dalam memuji Rasulullah saw.:
+Dan perkataan Hassan bin Tsabit dalam memuji Rasulullah ﷺ:
 
 > لﻪ ﻫمﻢ ﻻ ﻣﻨتهﻰ لﻜـــــــــبارﻫا • وﻫمتﻪ الﺼﻐرى أﺟل ﻣن الدﻫر
 > لﻪ راﺣة لو أن ﻣﻌــــشار ﺟودﻫا • ﻋلﻰ البر كان البر أندى ﻣن البحر
@@ -3787,7 +3787,7 @@ PENDAHULUAN UNSUR-UNSUR TERKAIT VERBA (MUTA’ALLIQAT AL-FI’L) DI DEPANNYA 1. 
 
 Muhammadan akramtu - Muhammad yang aku muliakan). Asalnya( ”ﶊﺪ ً ا أ�رﻣت ُ “ adalah “أ�رﻣت ُ ﶊﺪ ً ا” (akramtu Muhammadan - aku memuliakan Muhammad). Dalam perkataanmu dengan pendahuluan, yaitu “ُ ﶊﺪ ً ا أ�رﻣت”, terdapat pengkhususan perbuatan memuliakan hanya kepada Muhammad, tidak kepada yang lain. Hal ini berbeda dengan perkataanmu “أ�رﻣت ُ ﶊﺪ ً ا”, karena jika engkau mendahulukan verba, engkau bebas untuk menimpakan perbuatan memuliakan pada objek mana pun yang ”�ﻠيًا“ aku memuliakan Khalid) atau( ”أ�رﻣت ُ �ا�ًا“ :engkau kehendaki, dengan berkata (Ali) atau selainnya. Jadi, pendahuluan objek sebelum verba di sini bertujuan untuk mengkhususkannya dengan verba tersebut, yaitu mengkhususkan Muhammad, bukan yang lain, dengan perbuatan memuliakan.
 
-2. Di antara contoh pendahuluan frasa preposisional (jar wa majrur) sebelum verba adalah fi rman Allah Swt.:
+2. Di antara contoh pendahuluan frasa preposisional (jar wa majrur) sebelum verba adalah fi rman Allah ﷻ:
 
 ฀ و َ ا ِ ﱃ َ الل ّٰ ِ ت ُ ر ْ ﺟ َ ﻊ ُ ال ْ ُﻣ ُ ﻮ ْ ر ُ “...dan hanya kepada Allah-lah dikembalikan segala urusan” (QS. Al-Baqarah: 210). Pendahuluan frasa preposisional di sini menunjukkan bahwa tempat kembalinya segala urusan Taqdim wa Takhir hanyalah kepada Allah semata. Sebaliknya, seandainya ayat tersebut datang tanpa pendahuluan dan dikatakan: “رجﻊ اﻷﻣور إﱃ ﷲ�” (turja’u al-umuru ila Allah), maka ada kemungkinan bahwa tempat kembalinya urusan bisa jadi kepada selain Allah, dan ini adalah suatu kemustahilan.
 
@@ -3797,31 +3797,31 @@ Para ulama balaghah, termasuk al-Zamakhsyari, berpendapat bahwa pendahuluan unsu
 
 Akan tetapi, Ibn al-Atsir berpendapat bahwa pendahuluan unsur-unsur terkait verba di depannya bisa jadi untuk salah satu dari dua tujuan: yang pertama adalah pengkhususan, dan yang lainnya adalah menjaga keharmonisan struktur tuturan (mura’ah nazhm alkalam). Maksudnya adalah bahwa struktur tuturan tersebut tidak akan indah kecuali dengan pendahuluan, dan jika unsur yang didahulukan itu diakhirkan, maka keindahan itu akan hilang. Aspek ini, menurutnya, lebih retoris dan lebih kuat daripada aspek pengkhususan.
 
-Contoh yang pertama menurutnya—yaitu pendahuluan yang tujuan retorisnya adalah pengkhususan—adalah fi rman Allah Swt.:
+Contoh yang pertama menurutnya—yaitu pendahuluan yang tujuan retorisnya adalah pengkhususan—adalah fi rman Allah ﷻ:
 
 ﺑﻞ َ ِ الل ّٰ َ ﻓﺎ َ ﻋﺒ ْ ُ د ْ و َ ك ُ ن ْ ﻣﻦ ﱢ َ ا� ش ّٰ ك ِ ر ِ ي ْ ن َ “...karena itu, maka hendaklah Allah saja kamu sembah dan hendaklah kamu termasuk orang-orang yang bersyukur” (QS. Az-Zumar: 66). Dikatakan: “بل ﷲَ ﻓاﻋﺒﺪ” (bal Allaha fa’bud) dan tidak dikatakan: “بل اﻋﺒﺪ ﷲ” (bal i’budillah), karena jika objek, yaitu lafal jalalah “ﷲ”, didahulukan, maka wajib untuk mengkhususkan ibadah hanya kepada-Nya, tidak kepada yang lain.
 
 Seandainya dikatakan “بل اﻋﺒﺪ”, maka perbuatan ibadah bisa saja ditujukan pada objek mana pun yang dikehendaki.
 
-Contoh yang kedua—yaitu pendahuluan yang tujuan retorisnya adalah menjaga keharmonisan struktur tuturan—adalah fi rman Allah Swt.:
+Contoh yang kedua—yaitu pendahuluan yang tujuan retorisnya adalah menjaga keharmonisan struktur tuturan—adalah fi rman Allah ﷻ:
 
 ا ِ ي َّ اك َ  ف َ ع ْ ﺒ ُ د ُ و َ ا ِ ي َّ اك َ  ف َ  ْ ﺘ َ ﻌ ِ  ْ  ُ ۗ “Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan” (QS. Al-Fatihah: 5). Al-Zamakhsyari berpendapat bahwa pendahuluan di sini bertujuan untuk pengkhususan. Akan tetapi, Ibn al-Atsir berpendapat bahwa objek tidak didahulukan sebelum verba untuk tujuan pengkhususan, melainkan didahulukan karena pertimbangan struktur tuturan. Sebab, seandainya dikatakan: “نعﺒﺪك و�ﺴشتعيﻨك” (na’buduka wa nasta’inuka), maka ia tidak akan memiliki (keindahan) yang sama dengan firman-Nya:
 
-Tidakkah engkau lihat bahwa sebelumnya telah didahului oleh .”إ�ك نعﺒﺪ وإ�ك �ﺴشتعﲔ“ firman Allah Swt.:
+Tidakkah engkau lihat bahwa sebelumnya telah didahului oleh .”إ�ك نعﺒﺪ وإ�ك �ﺴشتعﲔ“ firman Allah ﷻ:
 
 > ا َ ﳊ ْ َ ﻤ ْ د ُ لل ِ ّٰ ِ ر َ ب ﱢ ال ْ عٰﻠﻤ َ ِ  ْ  َ ۙ • ا َّ ﲪ ْ ٰ ن ِ ا َّ ﺣ ِ ﲓ ْ ِ ۙ • ﻣ ٰ  ِ ِ ي َ ﻮ ْ م ِ اﻟﺪ ﱢ ي ْ ن ِ ۗ
 “Segala puji bagi Allah, Tuhan semesta alam. Maha Pemurah lagi Maha Penyayang. Yang menguasai di إ�ك نعﺒﺪ“ :Hari Pembalasan” (QS. Al-Fatihah: 2-4)? Maka setelah itu datanglah firman-Nya untuk menjaga keindahan struktur rima (nazhm al-saj’i) yang berakhiran huruf ”وإ�ك �ﺴشتعﲔ nun. Seandainya dikatakan: “نعﺒﺪك و�ﺴشتعيﻨك”, niscaya keindahan itu akan hilang dan pesona itu akan sirna. Hal ini tidaklah samar bagi siapa pun, apalagi bagi para ahli Ilmu Bayan.
 
-Contoh lain di mana pendahuluan dilakukan untuk menjaga keharmonisan struktur tuturan adalah firman Allah Swt.:
+Contoh lain di mana pendahuluan dilakukan untuk menjaga keharmonisan struktur tuturan adalah firman Allah ﷻ:
 
 > ﺧ ُ ذ ُ و ْ ه ُ  فَ ع ف ُ ﻠﻮ ﱡ ْ ه ُ ۙ •  ُ َّ اﳉ ْ َ ﺤ ِ ﲓ ْ َ ﺻ َ ﻠﻮ ﱡ ْ ه ُ ۙ
 “Peganglah dia lalu belenggulah tangannya ke lehernya. Kemudian masukkanlah dia ke dalam api neraka yang menyala-nyala” (QS. Al-Haqqah: 30-31). Pendahuluan kata “اﳉﺤيم” (al-jahim) sebelum kata “ﺻﻠوه” (shalluhu), meskipun merupakan pendahuluan objek sebelum verba, namun di sini bukanlah untuk pengkhususan. Ia semata-mata untuk keutamaan rima (al-fadhilah al-saj’iyyah). Tidak diragukan lagi bahwa struktur dalam bentuk ini lebih indah daripada jika dikatakan: “ﺬوه ﻓﻐﻠوه ﰒ ﺻﻠوه اﳉﺤيم�” (khudzuhu fa-ghulluhu tsumma shalluhu al-jahim).
 
-Jenis pendahuluan ini memiliki banyak contoh serupa dalam Al-Qur’an, di antaranya firman Allah Swt.:
+Jenis pendahuluan ini memiliki banyak contoh serupa dalam Al-Qur’an, di antaranya firman Allah ﷻ:
 
 و َ ال ْ � ق َ ﻤ َ ر َ ﻗﺪ َ َّ ر ْ ﻧ ٰ ﻪ ُ ﻣﻨ َ َ از ِ ل َ ﺣ َ ﱴ ّٰ ﻋﺎ َ د َ  َ ل ْ ع ُ ر ْ ﺟ ُ ﻮ ْ ن ِ ال ْ � ق َ د ِ ي ْ ﻢ ِ “Dan telah Kami tetapkan bagi bulan manzilah-manzilah, sehingga (setelah dia sampai ke manzilah yang terakhir) kembalilah dia sebagai bentuk tandan yang tua[1]” (QS. Yasin: 39).
 
-Pendahuluan objek “الﻘﻤر” (al-qamar) sebelum verba di sini bukanlah untuk pengkhususan, وقﺪر�“ :melainkan untuk menjaga keharmonisan struktur tuturan. Seandainya dikatakan wa qaddarna al-qamara manazil), maka ia tidak akan memiliki keindahan yang( ”الﻘﻤر ﻣ�ازل sama. Dari jenis ini pula adalah firman Allah Swt.:
+Pendahuluan objek “الﻘﻤر” (al-qamar) sebelum verba di sini bukanlah untuk pengkhususan, وقﺪر�“ :melainkan untuk menjaga keharmonisan struktur tuturan. Seandainya dikatakan wa qaddarna al-qamara manazil), maka ia tidak akan memiliki keindahan yang( ”الﻘﻤر ﻣ�ازل sama. Dari jenis ini pula adalah firman Allah ﷻ:
 
 > ﻓﺎ َ َ ﻣ َّ ا اﻟﯿ ْ َ ﺘ ِ ﲓ ْ َ ﻓَﻼ َ ت َ  ق ْ  َ ر ْ ۗ • و َ ا َ ﻣ َّ ا ا� َّ اۤىِٕل َ ﻓَﻼ َ ت َ ن ْ َ ر ْ
 “Adapun terhadap anak yatim, maka janganlah kamu berlaku sewenang-wenang. Dan terhadap orang yang meminta-minta, maka janganlah kamu menghardiknya” (QS. Ad-Dhuha: 9-10). Tujuan retoris di balik pendahuluan objek sebelum kedua verba dalam dua ayat ini adalah untuk menjaga keindahan struktur rima.
@@ -3832,16 +3832,16 @@ Taqdim wa Takhir Ada jenis pendahuluan lain yang tidak merujuk pada pendahuluan 
 
 1. Mendahulukan Sebab sebelum Akibat (Taqdim al-Sabab ‘ala al-Musabbab):
 
-Contohnya adalah fi rman Allah Swt.:
+Contohnya adalah fi rman Allah ﷻ:
 
 ا ِ ي َّ اك َ  ف َ ع ْ ﺒ ُ د ُ و َ ا ِ ي َّ اك َ  ف َ  ْ ﺘ َ ﻌ ِ  ْ  ُ ۗ “Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan” (QS. Al-Fatihah: 5). Di sini, ibadah didahulukan sebelum permohonan pertolongan, karena mendahulukan pendekatan diri dan sarana sebelum meminta suatu hajat akan mempercepat terkabulnya permintaan dan lebih cepat mendatangkan jawaban. Seandainya dikatakan: “إ�ك �ﺴشتعﲔ وإ�ك نعﺒﺪ” (iyyaka nasta’inu wa iyyaka na’budu), hal itu boleh saja, tetapi tidak akan mencapai tujuan yang sama dan tidak akan menempati posisi yang sama.
 
-Serupa dengan itu adalah firman Allah Swt.:
+Serupa dengan itu adalah firman Allah ﷻ:
 
 > و َ ھﻮ ُ َ اﻟﺬ َّ ِ ي ْ ٓ ا َ ر ْ ﺳ َ ﻞ َ ا ﱢ ي َ اح َ  ُ ْ ً اۢ ﺑ َ  ْ  َ ي َ د َ ي ْ ر َ ﲪ ْ َ ﺘ ِ ﻪ ٖ ۚ و َ ا َ ﻧ ْ ﺰ َ ﻟﻨ ْ َ ا ﻣﻦ ِ َ ا� َّ ﲈ َ ۤء ِ ﻣ َ اۤء ً ﻃ َ  ُ ْ ر ً ا ۙ • ﻟﻨ ﱢ ُ  ْ ِ َۧ ﺑ ِ ﻪ ٖ ﺑ َ ﻠﺪ ْ َ ة ً ﻣﯿ َّ ْ ﺘ ً ا و َّ  ف ُ  ْ ﻘ ِ �  َ ﻪ฀
 ﳑ ِ َّ ا ﺧﻠ َ َﻘ ْ � فَ ا ٓ ا َ  ف ْ ع َ اﻣ ً ا و َّ ا َ ﻧﺎ َ ﳻ ِ َّ ك َ ﺜ ِ  ْ   ً ا “Dan Kami turunkan dari langit air yang amat bersih, agar Kami menghidupkan dengan air itu negeri (tanah) yang mati, dan agar Kami memberi minum dengan air itu sebagian besar dari makhluk Kami, binatang-binatang ternak dan manusia yang banyak” (QS. Al-Furqan: 48-49). Di sini, bumi dan pemberian minum kepada ternak didahulukan sebelum pemberian minum kepada manusia, meskipun manusia lebih mulia kedudukannya. Hal ini karena kehidupan bumi adalah sebab bagi kehidupan ternak, dan keduanya adalah sarana penghidupan bagi manusia. Ia mendahulukannya dalam penyebutan sebelum manusia, karena kehidupan manusia bergantung pada kehidupan tanah dan ternak mereka. Maka, didahulukan pemberian minum kepada apa yang menjadi sebab pertumbuhan dan penghidupan mereka sebelum pemberian minum kepada mereka.
 
-2. Mendahulukan yang Lebih Banyak sebelum yang Lebih Sedikit (Taqdim al-Aktsar ‘ala al-Aqall): Seperti fi rman Allah Swt.:
+2. Mendahulukan yang Lebih Banyak sebelum yang Lebih Sedikit (Taqdim al-Aktsar ‘ala al-Aqall): Seperti fi rman Allah ﷻ:
 
  ُ َّ ا َ و ْ ر َ شْ� فَ ا اﻟ ْ ك ِ ﺘ ٰ ﺐ َ اﻟﺬ َّ ِ ي ْ ن َ ا ْ � َ ﻔ َ �  ْ ن َ ا ﻣﻦ ِ ْ ﻋﺒ ِ َ اد ِ ﻧﺎ َ ۚ  َ ِ ن ْ ُ ﻢ ْ ﻇ َ ا ِ ٌ ﻟﻨ ﱢ َ ﻔ ْ ﺴ ِ ﻪ ٖ ۚو َ  ِ ْ ُ ﻢ ْ  ﱡ � ق ْ � قَ ﺼ ِ د ٌ ۚو َ  ِ ْ ُ ﻢ ْ ﺳ َ اﺑ ِ ﻖ ٌ ۢ ب ِ ﳋ ْ َ  ْ   ٰ ت ِ “Kemudian Kitab itu Kami wariskan kepada orang-orang yang Kami pilih di antara hamba-hamba Kami, lalu di antara mereka ada yang menganiaya diri mereka sendiri dan di antara mereka ada yang pertengahan dan di antara mereka ada (pula) yang lebih dahulu berbuat kebaikan...” (QS. Fatir: 32).
 
@@ -3849,14 +3849,14 @@ Orang yang zalim terhadap dirinya didahulukan untuk mengisyaratkan banyaknya jum
 
 Kaidah dari jenis ini adalah: jika ada dua hal yang masing-masing memiliki sifat khusus, maka engkau bebas untuk mendahulukan mana saja yang engkau kehendaki dalam penyebutan, seperti pada ayat ini. Orang yang lebih dahulu berbuat kebaikan memiliki sifat keutamaan, dan orang yang zalim terhadap dirinya memiliki sifat banyaknya jumlah. Atas dasar ini, diukur pula contoh-contoh serupa yang akan datang.
 
-Dari jenis ini adalah fi rman Allah Swt.:
+Dari jenis ini adalah fi rman Allah ﷻ:
 
 و َ الل ّٰ ُ ﺧﻠ َ َﻖ َ ﻛﻞ ُ َّ د َ اۤﺑ َّ ﺔ ٍ ﻣﻦ ﱢ ْ ﻣ َّ اۤء ٍ ۚ  َ ِ ن ْ ُ ﻢ ْ ﻣﻦ َّ ْ ي َّ ﻤ ْ ﴙ ِ ْ  ٰ َ  َ � ْ ن ِ ﻪ ٖ ۚ و َ  ِ ْ ُ ﻢ ْ ﻣﻦ َّ ْ ي َّ ﻤ ْ ﴙ ِ ْ  َ ٰ ر ِ ﺟﻠ ْ  ْ َ ِ ۚ و َ  ِ ْ ُ ﻢ ْ ﻣﻦ َّ ْ ي َّ ﻤ ْ ﴙ ِ ْ  َ ٰٓ ا َ ر ْ ﺑ َ ﻊ ٍ ۗ “Dan Allah telah menciptakan semua jenis hewan dari air, maka sebagian dari hewan itu ada yang berjalan di atas perutnya dan sebagian berjalan dengan dua kaki, sedang sebagian (yang lain) berjalan dengan empat kaki...” (QS. An-Nur: 45). Hewan yang berjalan di atas perutnya didahulukan karena hal itu lebih menunjukkan kekuasaan daripada yang berjalan dengan dua kaki, sebab ia berjalan tanpa alat yang diciptakan untuk berjalan. Kemudian, disebutkan yang berjalan dengan dua kaki dan didahulukan sebelum yang berjalan dengan empat kaki, karena hal itu juga lebih menunjukkan kekuasaan, sementara alat berjalan lebih banyak pada yang berkaki empat. Ini termasuk dalam kategori mendahulukan yang lebih menakjubkan lalu yang lebih menakjubkan[1].
 
 1 Lihat al-Matsal al-Sa’ir karya Ibn al-Atsir, hlm. 180-186.
 
 ### AL-QASHR
-(PEMBATASAN/RESTRIKSI) qashartu nafsi ‘ala al-syay’), jika engkau menahan dan mewajibkan dirimu( ”�ﲆ الﴚء قﴫت نﻔﴘ“ :Q Qashr secara bahasa berarti menahan dan mewajibkan. Engkau berkata padanya. Sebagaimana engkau berkata: “قﴫت الﴚء �ﲆ ﻛﺬا” (qashartu al-syay’a ‘ala kadza), jika engkau tidak membuatnya melampaui kepada selainnya. Termasuk qashr dengan makna menahan adalah firman Allah Swt.:
+(PEMBATASAN/RESTRIKSI) qashartu nafsi ‘ala al-syay’), jika engkau menahan dan mewajibkan dirimu( ”�ﲆ الﴚء قﴫت نﻔﴘ“ :Q Qashr secara bahasa berarti menahan dan mewajibkan. Engkau berkata padanya. Sebagaimana engkau berkata: “قﴫت الﴚء �ﲆ ﻛﺬا” (qashartu al-syay’a ‘ala kadza), jika engkau tidak membuatnya melampaui kepada selainnya. Termasuk qashr dengan makna menahan adalah firman Allah ﷻ:
 
 ﺣ ُ ﻮ ْ ر ٌ ﻣ َّ  ق ْ  ُ ﻮ ْ ر ٰ ت ٌ ﰱ ِ اﳋ ْ ِ ﯿ َ ام ِ ۚ “Bidadari-bidadari yang dipingit di dalam kemah-kemah” (QS. Ar-Rahman: 72). Maksudnya, mereka dibatasi dan ditahan hanya untuk suami-suami mereka, sehingga mereka tidak mendambakan selainnya.
 
@@ -3866,7 +3866,7 @@ Gaya bahasa qashr memiliki dua kutub (tharafan), memiliki cara-cara (thuruq) yan
 
 Contoh-contoh:
 
-1. Allah Swt. berfi rman:
+1. Allah ﷻ berfi rman:
 
 2. 3. 4. ﻗُﻞ ْ ل َّ ي َ ﻌ ْ ﻠﻢ َ ُ ﻣﻦ َ ْ ﰱ ِ ا� َّ ﻤ ٰ ﻮ ٰ ت ِ و َ ال ْ َر ْ ض ِ ال ْ ع ف َ  ْ َ ا ِ ل َّ الل ّٰ ُ “Katakanlah: ‘Tidak ada seorangpun di langit dan di bumi yang mengetahui perkara yang ghaib, kecuali Allah’...”.
 
@@ -3992,7 +3992,7 @@ Untuk menjelaskan hal ini, kami sajikan berikut ini serangkaian contoh, kemudian
 
 Contoh-contoh:
 
-1. Allah Swt. berfi rman:
+1. Allah ﷻ berfi rman:
 
 وﻣابرﺟا ِ ﳕ َّ َ ا ي  ق َ ك َّ ر ُ ا ُ وﻟﻮ ُ ا ال ْ َل ْ َ اب ِ ۙ “...Hanyalah orang-orang yang berakal saja yang dapat mengambil pelajaran.” (QS. Ar-Ra’d: 19).
 
@@ -4003,7 +4003,7 @@ Contoh-contoh:
 > قلﺖ إﻻالحﻖ فيﻚ ولﻢ تﺰل • ﻋلﻰ ﻣﻨهﺞ ﻣن سﻨة المجد ﻻﺣﺐ(Dan aku tidak mengatakan kecuali kebenaran tentangmu, dan engkau senantiasa, di
 atas jalan[1] dari tradisi kemuliaan yang terang benderang).
 
-4. Allah Swt. berfi rman:
+4. Allah ﷻ berfi rman:
 
 ا َ ﻓﺎ َ  ِ � ۟ ْ ﻣ َّ ات َ ا َ و ْ ﻗﺘ ُ ِ ﻞ َ ا ف ْ � ق َ ﻠﺒ َ ْ ﱲ ُ ْ  َ ٰٓ ا َ  ْ � ق َ اﺑ ِ ك ُ ْ “Muhammad itu tidak lain hanyalah seorang rasul, sungguh telah berlalu sebelumnya beberapa orang rasul. Apakah Jika dia wafat atau dibunuh kamu berbalik ke belakang (murtad)?...” (QS. Ali ‘Imran: 144).
 
@@ -4016,9 +4016,9 @@ Jika kita merenungkan contoh pertama, kita dapati bahwa qashr di dalamnya termas
 
 Cara qashr di sini adalah إﳕا (innama).
 
-Jika kita merenungkan contoh kedua, kita dapati ia mencakup tiga gaya bahasa qashr: yang pertama “�� وﻣا ﺗوﻓ�ﻘﻲ إﻻ” (wa ma tawfiqi illa billah), yang kedua “ﻠيﻪ ﺗوﳇت�” (‘alayhi tawakkaltu), dan yang ketiga “وإليﻪ أن�ﺐ” (wa ilayhi unib). Dan qashr pada masing-masingnya adalah pembatasan sifat pada yang disifati. Jika kita melihat sifat pada setiap qashr, kita dapati bahwa ia sama sekali tidak meninggalkan yang disifatinya untuk beralih kepada yang disifati lainnya. “Taufik” adalah sifat yang tidak melampaui Allah Swt.
+Jika kita merenungkan contoh kedua, kita dapati ia mencakup tiga gaya bahasa qashr: yang pertama “�� وﻣا ﺗوﻓ�ﻘﻲ إﻻ” (wa ma tawfiqi illa billah), yang kedua “ﻠيﻪ ﺗوﳇت�” (‘alayhi tawakkaltu), dan yang ketiga “وإليﻪ أن�ﺐ” (wa ilayhi unib). Dan qashr pada masing-masingnya adalah pembatasan sifat pada yang disifati. Jika kita melihat sifat pada setiap qashr, kita dapati bahwa ia sama sekali tidak meninggalkan yang disifatinya untuk beralih kepada yang disifati lainnya. “Taufik” adalah sifat yang tidak melampaui Allah ﷻ
 
-kepada selain-Nya. Demikian pula, “tawakkal” dan “kembali” adalah sifat-sifat yang tidak melampaui yang disifatinya, yaitu Allah Swt., kepada yang disifati lain mana pun. Cara qashr dalam contoh ini adalah: negasi dan pengecualian pada gaya bahasa pertama, dan mendahulukan apa yang seharusnya diakhirkan (frasa preposisional) pada dua gaya bahasa lainnya.
+kepada selain-Nya. Demikian pula, “tawakkal” dan “kembali” adalah sifat-sifat yang tidak melampaui yang disifatinya, yaitu Allah ﷻ, kepada yang disifati lain mana pun. Cara qashr dalam contoh ini adalah: negasi dan pengecualian pada gaya bahasa pertama, dan mendahulukan apa yang seharusnya diakhirkan (frasa preposisional) pada dua gaya bahasa lainnya.
 
 1 Al-Manhaj: jalan yang jelas. Al-Lahib: juga berarti jalan yang jelas.
 
@@ -4026,7 +4026,7 @@ Al-Qashr Qashr pada contoh ketiga adalah “وﻣا قﻠت إﻻ الحﻖ” (
 
 Qashr dalam ketiga contoh ini disebut qashr hakiki. Demikian pula setiap qashr di mana yang dibatasi dikhususkan pada tempat pembatasannya dengan pengkhususan yang meninjau hakikat dan realitas, dalam arti ia sama sekali tidak melampaui kepada yang lain. Dari diskusi contoh-contoh sebelumnya, dapat diamati bahwa qashr di dalamnya semua adalah qashr shifah ‘ala mawshuf (pembatasan sifat pada yang disifati). Ini berarti bahwa qashr hakiki terjadi pada pembatasan sifat pada yang disifati dan hampir tidak ditemukan pada pembatasan yang disifati pada sifat.
 
-Jika kita melihat gaya bahasa qashr pada contoh keempat, yaitu firman Allah Swt.
+Jika kita melihat gaya bahasa qashr pada contoh keempat, yaitu firman Allah ﷻ
 
 wa ma Muhammadun illa rasul), kita dapati ia termasuk dalam kategori( ”وﻣا ﶊﺪ إﻻ رﺳول“ pembatasan yang disifati pada sifat. Jika kita menelaah yang dibatasi di sini, yaitu “Muhammad”, kita dapati ia dikhususkan pada yang menjadi tempat pembatasan secara relatif, yaitu relatif terhadap sesuatu yang spesifik, bukan terhadap semua hal selainnya.
 
@@ -4151,14 +4151,14 @@ Manusia untuk manusia, baik dari pedalaman maupun perkotaan, sebagian untuk seba
 
 Jika kita merenungkan kedua kalimat dalam bait ini, kita akan menemukan kesatuan makna yang sempurna di antara keduanya. Kalimat kedua, yaitu “sebagian untuk sebagian yang lain, meskipun mereka tidak merasa, adalah pelayan”, tidak lain datang untuk menjelaskan kesamaran dari kalimat pertama, yaitu “Manusia untuk manusia, baik dari pedalaman maupun perkotaan”. Maka ia adalah penjelas baginya.
 
-c. Contoh fashl di mana kalimat kedua menjadi pengganti dari kalimat pertama adalah fi rman Allah Swt.:
+c. Contoh fashl di mana kalimat kedua menjadi pengganti dari kalimat pertama adalah fi rman Allah ﷻ:
 
 > و َ ات َّ  ُ ا اﻟﺬ َّ ِ ي ْ ٓ ا َ ﻣ َ د َّ ﻛﻢ ُ ْ ﲟ ِ َ ا  ق َ ع ْ ﻠﻤ َ ُ ﻮ ْ ن َ ۚ • ا َ ﻣ َ د َّ ﻛﻢ ُ ْ ب ِ َ  ف ْ ع َ ام ٍ و َّ  َ� ف ِ  ْ  َ ۙ • و َ ﺟﻨ َ ّٰ ﺖ ٍ و َّ ﻋﯿ ُ ُ ﻮ ْ ن ٍ ۚ
 “...apakah Dia telah menganugerahkan kepadamu nikmat yang kamu ketahui, (yaitu) Dia telah menganugerahkan kepadamu binatang-binatang ternak, dan anak-anak, dan kebun-kebun dan mata air...” (QS. Asy-Syu’ara’: 132-134).
 
 Perenungan terhadap ayat ini menunjukkan bahwa antara kalimat “Dia telah menganugerahkan kepadamu nikmat yang kamu ketahui” dan kalimat “Dia telah menganugerahkan kepadamu binatang-binatang ternak, dan anak-anak, dan kebunkebun dan mata air” terdapat kamal al-ittishal. Hal ini karena kalimat kedua merupakan badal ba’dh min kull (pengganti sebagian dari keseluruhan) dari kalimat pertama, sebab ternak, anak-anak, kebun, dan mata air adalah sebagian dari apa yang mereka ketahui.
 
-Contoh lain dari jenis ini adalah fi rman Allah Swt.:
+Contoh lain dari jenis ini adalah fi rman Allah ﷻ:
 
 ي َ  ُ ﻮ ْ ﻣ ُ ﻮ ْ ﻧ َ ك ُ ْ ﺳ ُ ﻮ ْ ۤء َ ال ْ ع َ ذ َ اب ِ ي ُ ذ َ   ﱢ  ُ ﻮ ْ ن َ ا َ  ْ� فَ اۤء َ ﻛﻢ ُ ْ “...mereka menimpakan kepadamu siksaan yang seberat-beratnya, mereka menyembelih anakanakmu yang laki-laki...” (QS. Al-Baqarah: 49). Kalimat kedua di sini, yaitu “mereka menyembelih anak-anakmu yang laki-laki”, adalah badal ba’dh min kull dari kalimat pertama, karena penyembelihan anak laki-laki adalah sebagian dari siksaan berat yang mereka timpakan.
 
@@ -4201,7 +4201,7 @@ Tidak ada rahasia lain untuk hal ini selain adanya perbedaan yang sempurna dan j
 
 ketika kalimat kedua menjadi Jawaban atas Pertanyaan yang Dipahami dari Kalimat Pertama. Saat itu dikatakan: di antara kedua kalimat terdapat syibhu kamal al-ittishal (kemiripan kesempurnaan keterhubungan).
 
-Contohnya adalah fi rman Allah Swt.:
+Contohnya adalah fi rman Allah ﷻ:
 
 و َ ا َ و ْ ح  َ  َ ِ ْ ُ ﻢ ْ ﺧ ِ ﯿﻔ ْ َ ﺔ ً ۗﻗﺎ َ ﻟﻮ ُ ْ ا ل َ  قَ  فَ ﻒ ْ “Dan (Ibrahim) merasa takut terhadap mereka. Mereka berkata: ‘Janganlah kamu takut’...”[1] (QS.
 
@@ -4242,15 +4242,15 @@ Dalam ketiga kondisi ini, dikatakan bahwa alasan pemisahan (mujib al-fashl) adal
 
 Berikut ini adalah serangkaian contoh lain dari fashl di mana pembelajar dapat mengidentifi kasi posisi dan alasan pemisahannya berdasarkan penjelasan sebelumnya:
 
-1. Allah Swt. berfi rman:
+1. Allah ﷻ berfi rman:
 
 ا ِ ن َّ اﻟﺬ َّ ِ ي ْ ن َ ك َ ﻔﺮ َ ُ و ْ ا ﺳ َ ﻮ َ اۤء ٌ ﻋﻠ َ َ  ْ ِ ﻢ ْ ء َ ا َ ﻧ ْ ذ َ ر ْ ﲥ َ ُ ﻢ ْ ا َ م ْ  ْ َ قُ� فْ ذ ِ ر ْ ھﻢ ُ ْ ل َ ي ُ ﺆ ْ ﻣﻨ ِ ُ ﻮ ْ ن َ “Sesungguhnya orang-orang kafi r, sama saja bagi mereka, kamu beri peringatan atau tidak kamu beri peringatan, mereka tidak juga akan beriman.” (QS. Al-Baqarah: 6).
 
-2. Allah Swt. berfi rman:
+2. Allah ﷻ berfi rman:
 
 ي ُ د َ ﺑ ﱢ ر ُ ال ْ َم ْ َ ي ُ  ف َ  ﱢ ﻞ ُ ال ْ ٰ ي ٰ  ق ِ “Dia mengatur urusan (makhluk-Nya), menjelaskan tanda-tanda (kebesaran-Nya)...” (QS. ArRa’d: 2).
 
-3. Allah Swt. berfi rman:
+3. Allah ﷻ berfi rman:
 
 > و َ ﻣ َ ا ي َ � فْ ﻄ ِ ﻖ ُ ع َ ن ِ اﳍ ْ َ ﻮ ٰ ى • ا ِ ن ْ ھﻮ ُ َ ا ِ ل َّ و َ ﳿ ْ ٌ ي ﱡ ﻮ ْ ﳿ ٰ ۙ
 “dan tiadalah yang diucapkannya itu menurut kemauan hawa nafsunya. Ucapannya itu tiada lain hanyalah wahyu yang diwahyukan (kepadanya).” (QS. An-Najm: 3-4).
@@ -4366,7 +4366,7 @@ Dan sang penyair bermaksud menyekutukan kalimat kedua dengannya dalam .”و“ 
 
 Wajib Melakukan Washl di Antara Dua Kalimat Jika Keduanya Sama-sama Khabar atau Insya’, dan Terdapat Sisi Penghubung (Jihah Jami’ah) di Antara Keduanya, yaitu kesesuaian yang sempurna, serta tidak ada sebab yang menuntut pemisahan di antara keduanya. Berikut adalah serangkaian contoh untuk posisi kedua dari posisiposisi washl ini:
 
-1. Allah Swt. berfi rman:
+1. Allah ﷻ berfi rman:
 
 > ا ِ ن َّ ال ْ َﺑ ْ ر َ ار َ ﻟ َ ﱼ ِ ْ  ف َ ع ِ ﲓ ْ ٍ ۙ • و َّ ا ِ ن َّ ال ْ � ف ُ ﺠﺎ َّ ر َ ﻟ َ ﱼ ِ ْ ﺟ َ ﺤ ِ ﲓ ْ ٍ
 “Sesungguhnya orang-orang yang berbakti benar-benar berada dalam kenikmatan, dan sesungguhnya orang-orang yang durhaka benar-benar berada dalam neraka.” (QS. Al-Infi thar:
@@ -4427,7 +4427,7 @@ akan menimbulkan dugaan yang berlawanan dengan maksud.
 
 Berikut ini adalah serangkaian contoh lain dari washl, di mana tugas untuk mengenali posisi dan alasan washl pada masing-masingnya diserahkan kepada pembelajar.
 
-1. Allah Swt. berfi rman:
+1. Allah ﷻ berfi rman:
 
 ﻓَل ْ  َ   ف ْ ﺤ َ ك ُ ﻮ ْ ا ﻗَﻠﯿ ِ ْ ﻼ ً و َّ ﻟﯿ ْ َ ﺒ ْ ك ُ ﻮ ْ ا ك َ ﺜ ِ  ْ   ً اۚ “Maka hendaklah mereka tertawa sedikit, dan hendaklah mereka menangis banyak...” (QS. AtTaubah: 82).
 
@@ -4467,7 +4467,7 @@ Maka aku akan menahan haus hingga tombak dan pedang terpuaskan (dengan darah), d
 
 )!Tidak, dan semoga Allah menjadikanku tebusanmu( ﻻ وجعﻠﲎ ﷲ ﻓﺪاءك .12 )!Tidak, dan semoga Allah menguatkanmu( ﻻ وأيﺪك ﷲ .13 KEINDAHAN DAN AIB WASHL DI ANTARA keindahan washl adalah keserasian antara dua kalimat dalam hal jenisnya, apakah keduanya nominal atau verbal. Juga keserasian antara dua kalimat verbal dalam hal kala waktunya, apakah lampau atau mendatang, dan dalam hal kemutlakan atau keterikatannya (al-ithlaq wa al-taqyid), kecuali jika ada penghalang, sebagaimana pada contoh-contoh sebelumnya. Oleh karena itu, tidaklah baik untuk menyimpang dari hal ini dalam washl kecuali untuk suatu tujuan. Di antara tujuan-tujuan ini adalah ketika dimaksudkan adanya pembaharuan (tajaddud) pada salah satu kalimat dan ketetapan (tsabat) pada kalimat lainnya. Seperti perkataanmu: “أقام ﶊﺪ وأﺧوه ﻣﺴاﻓر” (Muhammad menetap, dan saudaranya sedang bepergian). Ini jika engkau bermaksud bahwa menetapnya Muhammad bersifat dinamis (terjadi berulang kali), sementara bepergiannya saudaranya bersifat tetap dan berkelanjutan. Karena penunjukan makna pembaharuan adalah dengan kalimat verbal, dan makna ketetapan dengan kalimat nominal.
 
-Di antara tujuan lain adalah ketika dimaksudkan adanya kemutlakan pada salah satu kalimat dan keterikatan pada yang lainnya. Seperti fi rman Allah Swt.:
+Di antara tujuan lain adalah ketika dimaksudkan adanya kemutlakan pada salah satu kalimat dan keterikatan pada yang lainnya. Seperti fi rman Allah ﷻ:
 
 و َ ﻗﺎ َ ﻟﻮ ُ ْ ا ﻟﻮ َ ْ ل َ ٓ ا ُ ﻧ ْ ﺰ ِ ل َ ﻋﻠ َ َ ﯿ ْ ﻪ ِ ﻣ َ  َ ٌ ۗو َ ﻟﻮ َ ْ ا َ ﻧ ْ ﺰ َ ﻟﻨ ْ َ ا ﻣ َ ل َ ك ً ا ﻟ َّ  ق ُ ﴣ ِ َ ال ْ َم ْ ُ “Dan mereka berkata: ‘Mengapa tidak diturunkan kepadanya seorang malaikat?’ dan kalau Kami turunkan (kepadanya) seorang malaikat, tentulah selesai urusan itu...” (QS. Al-An’am: 8). Kalimat ولو أ�ﺰلﻨا“ bersifat mutlak. Kalimat kedua, yaitu ,”وقالوا لوﻻ أ�ﺰل �ﻠيﻪ ﻣ�“ pertama, yaitu ,law) mengikat jawabannya. Maka( ”لو“ bersifat terikat, karena syarat ,”ﻣﻠﲀ لﻘﴤ اﻷﻣر selesainya urusan—yaitu selesainya urusan dengan kebinasaan mereka—terikat dengan diturunkannya malaikat.
 
@@ -4520,15 +4520,15 @@ a. Ijaz Qashr: Yaitu meminimalkan lafal dan memperbanyak makna. Ada juga yang me
 
 Jika ditemukan dalam tuturan sebagian ahli balaghah, maka ia ditemukan secara langka dan jarang.
 
-Di antara contoh ijaz qashr dalam Al-Qur’an adalah firman Allah Swt.:
+Di antara contoh ijaz qashr dalam Al-Qur’an adalah firman Allah ﷻ:
 
 و َ ﻟ َ ك ُ ْ ﰱ ِ اﻟ ْ  ق ِ  َ اص ِ ﺣﯿ َ ٰ ﻮة ٌ “Dan dalam qishash itu ada (jaminan kelangsungan) hidup bagimu...” (QS. Al-Baqarah: 179).
 
-Firman Allah Swt. “الﻘﺼاص ﺣ�اة” (al-qishashu hayah) tidak mungkin diungkapkan kecuali dengan lafal-lafal yang banyak, karena maknanya adalah bahwa jika si pembunuh dihukum mati, maka orang lain akan tercegah dari membunuh, sehingga hal itu menjamin kelangsungan hidup manusia.
+Firman Allah ﷻ “الﻘﺼاص ﺣ�اة” (al-qishashu hayah) tidak mungkin diungkapkan kecuali dengan lafal-lafal yang banyak, karena maknanya adalah bahwa jika si pembunuh dihukum mati, maka orang lain akan tercegah dari membunuh, sehingga hal itu menjamin kelangsungan hidup manusia.
 
 Keutamaan tuturan ini menjadi jelas jika kita bandingkan dengan apa yang datang ”الﻘ�ل أنﻔﻰ �ﻠﻘ�ل“ :dari bangsa Arab dalam makna yang sama, yaitu perkataan mereka (al-qatlu anfa li-l-qatl, pembunuhan lebih menafikan pembunuhan). Mungkin bagi yang tidak tahu, ia akan mengira bahwa perkataan ini setara nilainya dengan ayat tersebut, padahal tidak demikian. Di antara keduanya terdapat perbedaan dari tiga sisi: pertama, .terdiri dari tiga lafal ”الﻘ�ل أنﻔﻰ �ﻠﻘ�ل“ terdiri dari dua lafal, sedangkan ”الﻘﺼاص ﺣ�اة“ Sisi kedua: dalam perkataan mereka “الﻘ�ل أنﻔﻰ �ﻠﻘ�ل” terdapat pengulangan yang tidak ada dalam ayat. Sisi ketiga: tidak setiap pembunuhan menafikan pembunuhan, kecuali jika pembunuhan itu dilakukan berdasarkan hukum qishash.
 
-Di antara contoh ijaz qashr dalam Al-Qur’an juga adalah fi rman Allah Swt.:
+Di antara contoh ijaz qashr dalam Al-Qur’an juga adalah fi rman Allah ﷻ:
 
 1 Al-Matsal al-Sa’ir, hlm. 194-217.
 
@@ -4552,7 +4552,7 @@ An-Nazi’at: 31). Dengan dua hal (“air” dan “tumbuh-tumbuhan”), Dia men
 
 ﻣﺘ َ َ اﻋﺎ ً ﻟ َّ ك ُ ْ و َ ل ِ َ ف ْ ع َ اﻣ ِ ك ُ ْ ۗ “...untuk kesenanganmu dan untuk binatang-binatang ternakmu.” (QS. An-Nazi’at: 33).
 
-Di antara contoh ijaz qashr dalam hadis Rasul SAW adalah sabdanya:
+Di antara contoh ijaz qashr dalam hadis Rasul ﷺ adalah sabdanya:
 
 ك َ ﱼ َ ب ِ � َّ ﻼﻣ َ ﺔ َ د َ اء ٌ “Cukuplah keselamatan sebagai penyakit (karena membuat lalai).” Dan sabdanya:
 
@@ -4592,7 +4592,7 @@ Telah kami sebutkan sebelumnya bahwa ijaz dengan penghilangan terjadi dengan men
 
 Al-Ijaz dalam jenis gaya bahasa ijaz ini, kita akan mendapatinya datang dalam berbagai bentuk, di antaranya:
 
-1. Yang Dihilangkan Adalah Sebuah Huruf: Contohnya fi rman Allah Swt.:
+1. Yang Dihilangkan Adalah Sebuah Huruf: Contohnya fi rman Allah ﷻ:
 
 ﻗﺎ َ ﻟﻮ ُ ْ ا ﺗﺎ َ لل ّٰ ِ  ق َ � ف ْ � قَ ﺆ ُ ا ت َ ذ ْ ك ُ ر ُ ي ُ ﻮ ْ ﺳ ُ ﻒ َ ﺣ َ ﱴ ّٰ ت َ ك ُ ﻮ ْ ن َ ﺣ َ ر َ ﺿ ً ا ا َ و ْ ت َ ك ُ ﻮ ْ ن َ ﻣﻦ ِ َ اﳍ ْ ٰ ل ِ ك ِ  ْ  َ “Mereka berkata: ‘Demi Allah, senantiasa kamu mengingat Yusuf, sehingga kamu mengidap penyakit yang berat atau termasuk orang-orang yang binasa’.”[1] (QS. Yusuf: 85).
 
@@ -4613,13 +4613,13 @@ Maka demi Allah, aku akan meminumnya seumur hidupku, dan tidak akan pernah kuber
 
 Maksudnya: “ﻻ أﴍﲠا” (aku tidak akan meminumnya). Maka, “ﻻ” (la) dihilangkan dari tuturan, padahal ia dipahami darinya.
 
-2. Yang Dihilangkan Adalah Mudhaf (Kata yang Disandari): Contohnya fi rman Allah Swt.:
+2. Yang Dihilangkan Adalah Mudhaf (Kata yang Disandari): Contohnya fi rman Allah ﷻ:
 
 و َ ﺳ ْ ـَٔﻞ ِ ال ْ � ق َ ر ْ ي َ ﺔ َ اﻟ َّ ﱴ ِ ْ ك ُ ن َّ ا ﻓ ِ  ْ َ ا و َ ال ْ ع ِ  ْ   َ اﻟ َّ ﱴ ِ ْٓ ا َ ﻗﺒ ْ َ ﻠﻨ ْ َ ا ﻓ ِ  ْ َ اۗ و َ ا ِ ﻧﺎ َّ  َ ٰد ِ ﻗﻮ ُ ْ ن َ “...dan tanyakanlah (penduduk) negeri yang kami berada di situ, dan kafi lah yang kami datang bersamanya, dan sesungguhnya kami adalah orang-orang yang benar.”[2] (QS. Yusuf: 82).
 
 Maksudnya: Tanyakanlah penduduk negeri dan pemilik kafi lah.
 
-Dari jenis ini juga adalah fi rman Allah Swt.:
+Dari jenis ini juga adalah fi rman Allah ﷻ:
 
  َ   َ َ  ف ْ ﺖ ُ ﻗ ْ  َ ف َ ﺔ ً ﻣﻦ ﱢ ْ ا َ ﺛ َ ر ِ ا َّ ﺳ ُ ﻮ ْ ل ِ 1 Al-Haradh: mashdar dari haridha, maknanya adalah mendekati kebinasaan. Yang dimaksud di sini adalah orang yang sangat tua yang mendekati kebinasaan, sebagai bentuk hiperbola. Maknanya: hingga engkau mendekati kebinasaan atau benar-benar binasa.
 
@@ -4633,16 +4633,16 @@ Dan fi rman-Nya:
 
 78). Maksudnya: Dan berjihadlah di jalan Allah...
 
-3. Yang Dihilangkan Adalah Mawshuf (Yang Disifati): Contohnya fi rman Allah Swt.:
+3. Yang Dihilangkan Adalah Mawshuf (Yang Disifati): Contohnya fi rman Allah ﷻ:
 
 و َ ا ٰ قَ�  ْ ن َ ا ﲦ َ ُ ﻮ ْ د َ اﻟﻨ َّ اﻗَﺔ َ ﻣ ُ  ْ   ِ َ ة ً “Dan Kami telah memberikan kepada Tsamud unta betina itu (sebagai mukjizat) yang dapat dilihat...” (QS. Al-Isra’: 59). Maksud-Nya bukanlah bahwa unta betina itu dapat melihat dan tidak buta, melainkan yang dimaksud adalah: ayat (tanda kekuasaan) yang dapat dilihat. Maka, mawshuf, yaitu “آية” (ayah), dihilangkan dan shifah (sifat) menggantikan posisinya.
 
 Penghilangan mawshuf paling sering terjadi dalam panggilan (nida’) dan pada mashdar.
 
-> • Untuk panggilan, contohnya fi rman Allah Swt.:
+> • Untuk panggilan, contohnya fi rman Allah ﷻ:
 و َ ﻗﺎ َ ﻟﻮ ُ ْ ا ي ٰٓ ا َ ي ﱡ ﻪ َ ا� َّ اﺣ ِ ر ُ “Dan mereka berkata: ‘Hai tukang sihir...” (QS. Az-Zukhruf: 49). Maksudnya: Wahai lelaki tukang sihir. Dan firman-Nya: “أﳞا ا��ﻦ آﻣ�وا �” (Wahai orang-orang yang beriman). Maksudnya: Wahai kaum yang beriman.
 
-> • Untuk mashdar, contohnya fi rman Allah Swt.:
+> • Untuk mashdar, contohnya fi rman Allah ﷻ:
 و َ ﻣﻦ َ ْ ﺗﺎ َ ب َ و َ ﻋﻤ َ ِ ﻞ َ ﺻ َ اﳊ ِ ً ا ﻓﺎ َ ِ ﻧ َّ ﻪ฀ ي َ � قُ ﻮ ْ ب ُ ا ِ ﱃ َ الل ّٰ ِ ﻣﺘ َ َ اب ً “...dan barangsiapa yang bertaubat dan mengerjakan amal saleh, maka sesungguhnya dia bertaubat kepada Allah dengan taubat yang sebenar-benarnya.” (QS. Al-Furqan: 71). Taksirannya:
 
 dan barangsiapa yang bertaubat dan mengerjakan amalan yang saleh...
@@ -4663,7 +4663,7 @@ Perkataannya “أﺻﻔر” (ashfar, kuning) maksudnya adalah kuda kuning. Ini
 4. Yang Dihilangkan Adalah Sifat (Shifah): Hal ini tidak dibenarkan kecuali jika sifat tersebut didahului atau diikuti oleh sesuatu yang menunjukkannya, atau dipahami dari sesuatu di luar tuturan itu sendiri.
 
 > • Adapun sifat yang didahului oleh sesuatu yang menunjukkannya, contohnya fi rman
-Allah Swt.:
+Allah ﷻ:
 
 ا َ ﻣ َّ ا ا � َّ ﻔ ِ �  ْ ن َ ﺔ ُ ﻓَك َ ا فَ قْ ل ِ َ ﺴ ٰ ك ِ  ْ  َ ي َ ﻌ ْ ﻤ َ ﻠﻮ ُ ْ ن َ ﰱ ِ ا ل ْ َ ﺤﺮ ْ ِ ﻓﺎ َ َ ر َ د ْ ت ﱡ ا َ ن ْ ا َ ﻋﯿ ِ ْ  َ َ اۗ و َ  َ ن َ و َ ر َ اۤ ء َ ھﻢ ُ ْ ﻣ َّ  ِ ٌ ي َّ أ ْ ﺧ ُ ذ ُ ﻛﻞ ُ َّ  َ � فِ �  ْ ن َ ﺔ ٍ  فَ  ْ ﺒ ً ا “Adapun bahtera itu, adalah kepunyaan orang-orang miskin yang bekerja di laut, maka aku bertujuan merusaknya, karena di hadapan mereka ada seorang raja yang merampas tiap-tiap bahtera secara paksa.” (QS. Al-Kahf: 79). Di sini, dihilangkan sifat, maksudnya: ia merampas setiap bahtera yang baik secara paksa. Yang menunjukkan bagian yang dihilangkan adalah firman-Nya: “ﻓأردت أن أﻋيﳢا” (fa-aradtu an u’ibaha, maka aku bertujuan merusaknya). Karena perbuatannya merusak bahtera tidak menghilangkan statusnya sebagai bahtera. Yang dirampas adalah yang baik, bukan yang cacat. Maka, sifat dihilangkan di sini karena didahului oleh sesuatu yang menunjukkannya.
 
@@ -4682,7 +4682,7 @@ Maksudnya: setiap orang yang menikah. Hal ini ditunjukkan oleh apa yang datang s
 disifati datanglah apa yang menunjukkannya. Seandainya tidak demikian, makna bait tersebut tidak akan benar, karena tidak setiap orang akan ditinggal mati oleh pasangannya atau ditinggal mati oleh pasangannya kecuali jika ia menikah.
 
 > • Adapun yang penghilangan sifatnya dipahami dari sesuatu di luar tuturan,
-contohnya sabda Nabi SAW:
+contohnya sabda Nabi ﷺ:
 
 ل َ ﺻ َ ﻼ َ ة َ ﳉ ِ َ ار ِ ال ْ َ ﺴ ْ  ِ ِ إ ِ ل َّ ﰱ ِ ال ْ َ ﺴ ْ  ِ ِ (Tidak ada shalat bagi tetangga masjid kecuali di masjid). Telah diketahui dari hadis lain di luar ini bahwa shalat tetangga masjid di selain masjid itu boleh. Maka, saat itu dipahami bahwa yang dimaksud adalah keutamaan dan kesempurnaan.
 
@@ -4693,7 +4693,7 @@ Maksudnya: Tidak ada shalat yang lebih utama atau lebih sempurna bagi tetangga m
 > • Adapun penghilangan sumpah, contohnya perkataanmu: “ﻷﻓعﻠﻦ” (la-af’alanna).
 Maksudnya: Demi Allah, aku pasti akan melakukannya. Atau sumpah-sumpah lainnya.
 
-> • Adapun penghilangan jawaban sumpah, contohnya fi rman Allah Swt.:
+> • Adapun penghilangan jawaban sumpah, contohnya fi rman Allah ﷻ:
 > ۚ قۤ ۗو َ ال ْ � ق ُ ر ْ ا ٰ ن ِ ال ْ َ ﺠ ِ ﯿ ْ د ِ ۖ • ﺑﻞ َ ْ   َ  ِ ﺒ ُ ﻮ ْ ٓ ا ا َ ن ْ ﺟﺎ َ ۤء َ ھﻢ ُ ْ ﻣﻨ ﱡ ْ ذ ِ ر ٌ  ﱢ ْ ُ ﻢ ْ  َ َ ال َ اﻟ ْ ك ٰ ﻔﺮ ِ ُ و ْ ن َ  ٰ َ ا ﳽ َ ْ ء ٌ  ِ   َ  ْ ٌ
 “Qaaf. Demi Al Quran yang sangat mulia. (Mereka tidak menerimanya) bahkan mereka tercengang karena telah datang kepada mereka seorang pemberi peringatan dari (kalangan) mereka sendiri, maka berkatalah orang-orang kafi r: ‘Ini adalah suatu yang amat ajaib’.” (QS. Qaf: 1-2).
 
@@ -4715,13 +4715,13 @@ Yang Dihilangkan Adalah “لو” (Law) Beserta Syaratnya, atau Hanya Jawabanny
 Dan ini adalah salah satu jenis ijaz yang paling halus dan indah.
 
 > • Adapun penghilangan “لو” beserta syaratnya secara bersamaan, contohnya firman
-Allah Swt.:
+Allah ﷻ:
 
 ﻣ َ ا ا قَّ  فَ ذ َ الل ّٰ ُ ﻣﻦ ِ ْ و َّ ﻟﺪ َ ٍ و َّ ﻣ َ ا  َ ن َ  َ ع َ ﻪ฀ ﻣﻦ ِ ْ ا ِ ﻟﻪ ٰ ٍ ا ِ ذ ً ا ﻟﺬ َّ َ ھﺐ َ َ ﻛﻞ ُ ﱡ ا ِ ﻟﻪ ٰ ٍ ۢ ﲟ ِ َ ا ﺧﻠ َ َﻖ َ و َ ل َ ع َ ﻼ َ ﺑ َ ع ْ  ف ُ  ُ ﻢ ْ  َ ٰ ﺑ َ ع ْ  ف ٍ ۗ “Allah sekali-kali tidak mempunyai anak, dan sekali-kali tidak ada tuhan (yang lain) besertaNya, kalau ada tuhan beserta-Nya, masing-masing tuhan itu akan membawa makhluk yang diciptakannya, dan sebagian dari tuhan-tuhan itu akan mengalahkan sebagian yang lain...”.
 
 Taksiran dari itu adalah: sebab seandainya ada tuhan-tuhan beserta-Nya, niscaya masing-masing tuhan akan membawa makhluk yang diciptakannya.
 
-Demikian pula firman Allah Swt.:
+Demikian pula firman Allah ﷻ:
 
 و َ ﻣ َ ا ك ُ ن ْ ﺖ َ قَ� قْ ﻠﻮ ُ ْ ا ﻣﻦ ِ ْ ﻗﺒ َ ْ ﻠﻪ ِ ٖ ﻣﻦ ِ ْ ك ِ ﺘ ٰ ﺐ ٍ و َّ ل َ  قَ  ف ُ � ﱡ ﻪ �ِ   ฀ َ ﻤﯿ ِ ْ ن ِ ﻚ َ ا ِ ذ ً ا ل َّ ر ْ ﺗﺎ َ ب َ ال ْ ُ   ْ � ِ ﻠﻮ ُ ْ ن َ “Dan kamu tidak pernah membaca sebelumnya (Al Quran) sesuatu Kitabpun dan kamu tidak (pernah) menulis suatu Kitab dengan tangan kananmu; andaikata (kamu pernah membaca dan menulis), benar-benar ragulah orang-orang yang mengingkarimu.”.
 
@@ -4742,7 +4742,7 @@ jawabannya, yaitu “ﱂ �ﺴ�بﺢ إبﲇ” (lam tustabah ibili). Lalu ia
 > • Adapun penghilangan jawaban “لو”, maka ia banyak dan umum terjadi. Contohnya:
 law almamta bina). Maknanya: niscaya kami( ”لو أﳌﻤت بﻨا“ law zurtana) atau( ”لو زرﺗﻨا“ akan berbuat baik padamu atau niscaya kami akan memuliakanmu, atau yang semakna dengannya.
 
-Dari jenis ini adalah firman Allah Swt.:
+Dari jenis ini adalah firman Allah ﷻ:
 
 و َ ﻟﻮ َ ْ ا َ ن َّ ﻗُر ْ ا ٰ ﻧﺎ ً ﺳ ُ   ﱢ  َ ت ْ ﺑ ِ ﻪ ِ اﳉ ْ ِ ﺒ َ ال ُ ا َ و ْ  ق ُ � ﱢ ﻌ َ ﺖ ْ ﺑ ِ ﻪ ِ ال ْ َر ْ ض ُ ا َ و ْ ك ُ ﻠﻢ ﱢ َ ﺑ ِ ﻪ ِ ال ْ َ ﻮ ْ ﰏ ٰ ۗ ﺑﻞ َ ْ لل ﱢ ّٰ ِ ال ْ َم ْ ُ ﲫ َ ِ ﯿ ْ ﻌ ً اۗ “Dan sekiranya ada suatu bacaan (kitab suci) yang dengan bacaan itu gunung-gunung dapat digoncangkan atau bumi jadi terbelah atau oleh karenanya orang-orang yang sudah mati dapat berbicara, (tentulah Al Quran itulah dia). Sebenarnya segala urusan itu adalah kepunyaan Allah...” (QS. Ar-Ra’d: 31). Yang dimaksud: niscaya (bacaan) itu adalah Al-Qur’an ini.
 
@@ -4750,12 +4750,12 @@ Jawabannya dihilangkan untuk meringkas, karena lawan bicara sudah mengetahui bah
 
 Ini adalah jenis pertama dari pembagian ijaz dengan penghilangan, yaitu penghilangan kata tunggal (mufrad) atau sebuah kata. Jenis penghilangan ini terbagi menjadi empat belas macam, dan kami telah menyajikan di sini enam di antaranya sebagai contoh[1].
 
-Adapun jenis kedua dari pembagian ijaz dengan penghilangan, yaitu penghilangan satu kalimat atau lebih, di antara contohnya adalah fi rman Allah Swt. dalam kisah Musa a.s. bersama kedua putri Syu’aib:
+Adapun jenis kedua dari pembagian ijaz dengan penghilangan, yaitu penghilangan satu kalimat atau lebih, di antara contohnya adalah fi rman Allah ﷻ dalam kisah Musa a.s. bersama kedua putri Syu’aib:
 
 > َ َ  ْ ِ ىﳘ ُ َ ا ﲤ َ ْ ﴙ ٰ ْ  ِ اۤء َ ت ْ ﻪ ُ ا َ   َ ف  • ٌ  ْ   ِ َ  ٍ  ْ   َ ال َ ر َ ب ﱢ ا ِ ﱏ ﱢ ْ ل ِ َ ا ٓ ا َ ﻧ ْ ﺰ َ ﻟﺖ ْ َ ا ِ ﱃ َ َّ ﻣﻦ ِ ْ ﺧ َ َ  ف ﱢ ﻞ ﱢ �ﺗﻮ َ َ ﱃ ّٰ ٓ ا ِ ﱃ َ ا َّ ُ  َ ف َ � َ ﱾ ٰ ﳍ َ ُ ﲈ 
 ا ْ  ق ِ ﺤ ْ ﯿ َ اۤء ٍ ۖﻗﺎ َ ﻟﺖ َ ْ ا ِ ن َّ ا َ ب ِ ْ ي َ د ْ  ُ ْ ك َ ﻟﯿ ِ َ ﺠ ْ ﺰ ِ ي َ ﻚ َ ا َ ﺟ ْ ر َ ﻣ َ ا  َ � ق َ �  ْ ﺖ َ ﻟﻨ َ َ اۗ “Maka Musa memberi minum (ternak) itu untuk (menolong) keduanya, kemudian dia kembali ke tempat yang teduh lalu berdoa: ‘Ya Tuhanku sesungguhnya aku sangat memerlukan sesuatu kebaikan yang Engkau turunkan kepadaku’. Kemudian datanglah kepada Musa salah seorang dari kedua wanita itu berjalan kemalu-maluan, ia berkata: ‘Sesungguhnya bapakku memanggil kamu agar ia memberikan balasan terhadap (kebaikan)mu memberi minum (ternak) kami’.” (QS. Al-Qasas: 24-25). Yang dihilangkan di sini adalah beberapa kalimat. Susunan tuturan tanpa penghilangan adalah sebagai berikut: “Maka keduanya (putri Syu’aib) pergi kepada ayah mereka dan menceritakan kepadanya apa yang telah dilakukan oleh Musa. Lalu ia (ayah mereka) mengutus (salah seorang) kepadanya. Kemudian datanglah kepada Musa salah seorang dari kedua wanita itu berjalan kemalumaluan...”.
 
-Di antara contoh ijaz dengan penghilangan lebih dari satu kalimat juga adalah fi rman Allah Swt. dalam kisah Sulaiman dan burung Hud-hud saat mengirimkannya dengan 1 Barang siapa ingin melengkapi jenis-jenis lainnya, hendaklah merujuk pada kitab al-Matsal al-Sa’ir karya Ibn alAtsir, hlm. 203-212.
+Di antara contoh ijaz dengan penghilangan lebih dari satu kalimat juga adalah fi rman Allah ﷻ dalam kisah Sulaiman dan burung Hud-hud saat mengirimkannya dengan 1 Barang siapa ingin melengkapi jenis-jenis lainnya, hendaklah merujuk pada kitab al-Matsal al-Sa’ir karya Ibn alAtsir, hlm. 203-212.
 
 Al-Ijaz surat kepada Balqis:
 
@@ -4827,26 +4827,26 @@ Al-Ithnab Ithnab, sebagaimana dijelaskan oleh para ahli balaghah, datang dalam t
 
 1. Penjelasan Setelah Penyamaran (al-Idhah ba’da al-Ibham): Jenis ithnab ini menampilkan makna dalam dua bentuk yang berbeda: yang pertama bersifat ringkas dan samar, dan yang kedua bersifat rinci dan jelas. Hal ini akan membuat makna lebih meresap dalam jiwa. Karena jika makna disampaikan secara ringkas dan samar, jiwa pendengar akan penasaran untuk mengetahuinya secara rinci dan jelas, sehingga ia akan lebih fokus pada apa yang akan datang setelahnya. Ketika makna itu disampaikan (secara rinci), ia akan meresap dengan lebih kuat, dan perasaan terhadapnya akan lebih sempurna serta kenikmatan dalam mengetahuinya akan lebih lengkap.
 
-Di antara contohnya adalah fi rman Allah Swt.:
+Di antara contohnya adalah fi rman Allah ﷻ:
 
-و َ  ق َ  ف َ ﯿﻨ ْ َ ا ٓ ا ِ ﻟﯿ َ ْ ﻪ ِ ذ ٰ ﻟﻚ ِ َ ال ْ َم ْ َ ا َ ن َّ د َ اﺑ ِ ر َ ھ ٰٓ ﺆ ُ ل َ ۤء ِ ﻣ َ  ق ْ � ُ ﻮ ْ ع ٌ  ﱡ  ْ ﺒ ِ ﺤ ِ  ْ  َ “Dan telah Kami tetapkan terhadap Bani Israil dalam Kitab itu, (yaitu) urusan tersebut: bahwa akar mereka akan ditumpas habis pada waktu subuh.” (QS. Al-Hijr: 66). Firman Allah Swt.
+و َ  ق َ  ف َ ﯿﻨ ْ َ ا ٓ ا ِ ﻟﯿ َ ْ ﻪ ِ ذ ٰ ﻟﻚ ِ َ ال ْ َم ْ َ ا َ ن َّ د َ اﺑ ِ ر َ ھ ٰٓ ﺆ ُ ل َ ۤء ِ ﻣ َ  ق ْ � ُ ﻮ ْ ع ٌ  ﱡ  ْ ﺒ ِ ﺤ ِ  ْ  َ “Dan telah Kami tetapkan terhadap Bani Israil dalam Kitab itu, (yaitu) urusan tersebut: bahwa akar mereka akan ditumpas habis pada waktu subuh.” (QS. Al-Hijr: 66). Firman Allah ﷻ
 
 anna dabira ha’ula’i maqthu’un mushbihin) adalah penjelasan( ”أن دا�ر ﻫﺆﻻء ﻣﻘﻄوع ﻣﺼﺒ�ﲔ“ bagi kesamaran yang terkandung dalam lafal “اﻷﻣر” (al-amr). Hal ini bertujuan untuk menambah penegasan makna dalam benak pendengar dengan menyebutkannya dua kali: sekali dengan cara ringkas dan samar, dan sekali lagi dengan cara rinci dan jelas.
 
-Dari jenis ithnab ini juga adalah fi rman Allah Swt.:
+Dari jenis ithnab ini juga adalah fi rman Allah ﷻ:
 
 ﻓﻮ َ َ ﺳ ْ ﻮ َ س َ ا ِ ﻟﯿ َ ْ ﻪ ِ ا� ش َّ   ْ � ٰ ن ُ ﻗﺎ َ ل َ ي ٰٓ ا ٰ د َ م ُ ھ َ ﻞ ْ ا َ د ُ ﻟﻚ ﱡ َ  َ ٰ ﺷ َ ﺠﺮ َ َ ة ِ اﳋ ْ ُ ﻠﺪ ْ ِ و َ ﻣ ُ  ْ ٍ ل َّ ي َ �  ْ ﲆ ٰ “Lalu setan membisikkan pikiran jahat kepadanya, dengan berkata: ‘Hai Adam, maukah saya tunjukkan kepadamu pohon khuldi dan kerajaan yang tidak akan binasa?’” (QS. Taha: 120).
 
 Firman-Nya “ﻓوﺳوس إليﻪ الﺸشيﻄان” (fa-waswasa ilayhi al-syaithan) adalah tuturan ringkas yang dirinci dan dijelaskan oleh tuturan yang datang setelahnya.
 
-Dari jenis ini pula adalah fi rman Allah Swt.:
+Dari jenis ini pula adalah fi rman Allah ﷻ:
 
 > و َ ات َّ  ُ ا اﻟﺬ َّ ِ ي ْ ٓ ا َ ﻣ َ د َّ ﻛﻢ ُ ْ ﲟ ِ َ ا  ق َ ع ْ ﻠﻤ َ ُ ﻮ ْ ن َ ۚ • ا َ ﻣ َ د َّ ﻛﻢ ُ ْ ب ِ َ  ف ْ ع َ ام ٍ و َّ  َ� ف ِ  ْ  َ ۙ
 “...dan Dia telah menganugerahkan kepadamu nikmat yang kamu ketahui. Dia telah menganugerahkan kepadamu binatang-binatang ternak dan anak-anak...” (QS. Asy-Syu’ara’: 132-133). Penyebutan “binatang-binatang ternak dan anak-anak” adalah penjelasan bagi apa yang disamarkan sebelumnya dalam firman-Nya “ﲟا ﺗعﻠﻤون” (bima ta’lamun).
 
 Termasuk dalam idhah ba’da al-ibham adalah al-tawsyi’, yaitu penyebutan di akhir tuturan, biasanya, sebuah bentuk ganda (mutsanna) yang dijelaskan oleh dua nomina, di mana salah satunya di-‘athf-kan pada yang lain.
 
-Contohnya adalah sabda Rasulullah SAW:
+Contohnya adalah sabda Rasulullah ﷺ:
 
 ي َ  ش ِ  ْ ُ ا ْ   ُ آد َ م َ و َ  ق َ  ش ِ  ُ ْ  َ ع َ ﻪ ُ  ف َ  ْ ﻠﺘ َ َ ان ِ : ا ْ ﳊ ِ ر ْ ص ُ و َ ﻃ ُ ﻮ ْ ل ُ اﻷ ْ َ ﻣ َ ﻞ ِ “Anak Adam menjadi tua, dan dua sifat menjadi muda bersamanya: ketamakan dan panjang anganangan.” Contohnya dalam syair adalah perkataan al-Buhturi:
 
@@ -4878,7 +4878,7 @@ Penyebutan yang Khusus Setelah yang Umum (Dzikr al-Khashsh ba’da al-‘Amm):
 
 Tujuan retoris dari jenis ithnab ini adalah untuk menunjukkan keutamaan yang khusus dan menambah penekanan pada martabatnya, seolah-olah ia bukanlah bagian dari jenis yang umum.
 
-Di antara contohnya adalah fi rman Allah Swt.:
+Di antara contohnya adalah fi rman Allah ﷻ:
 
 ﺣﺎ َ  ف ِ � ف ُ ﻮ ْ ا  َ َ ا َّ ﻠﻮ َ ٰ ت ِ و َ ا َّ ﻠﻮ ٰ ة ِ اﻟﻮ ْ ُ ﺳ ْ ﴑ ٰ “Peliharalah semua shalat(mu), dan (peliharalah) shalat wustha...” (QS. Al-Baqarah: 238). Allah mengkhususkan shalat wustha—yaitu shalat Ashar—dengan penyebutan, meskipun ia termasuk dalam keumuman shalat-shalat, untuk menunjukkan keutamaan khususnya. Saking utamanya, seolah-olah ia adalah jenis lain yang berbeda dari yang sebelumnya. Tujuan retoris dari ithnab ini adalah untuk menekankan martabat yang khusus.
 
@@ -4888,15 +4888,15 @@ Dari jenis ini adalah fi rman-Nya dalam menggambarkan Lailatul Qadar:
 
 2.
 
-Al-Ithnab قَ� فَ ﺰ َّ ل ُ ال ْ َ ل ٰ ۤىٕ ِ ك َ ﺔ ُ و َ ا ﱡ و ْ ح ُ ﻓ ِ  ْ َ ا ب ِ ِ ذ ْ ن ِ ر َ ﲠ ﱢ ِ ﻢ ْ ۚ ﻣﻦ ِ ْ ﻛﻞ ُ ﱢ ا َ م ْ ٍ ۛ “Pada malam itu turun malaikat-malaikat dan malaikat Jibril dengan izin Tuhannya...” (QS. AlQadr: 4). Allah Swt. mengkhususkan “الروح” (al-ruh), yaitu Jibril, dengan penyebutan, meskipun ia termasuk dalam keumuman malaikat, untuk memuliakannya dan mengagungkan martabatnya, seolah-olah ia adalah jenis lain. Faedah dari penambahan di sini juga adalah untuk menekankan martabat yang khusus.
+Al-Ithnab قَ� فَ ﺰ َّ ل ُ ال ْ َ ل ٰ ۤىٕ ِ ك َ ﺔ ُ و َ ا ﱡ و ْ ح ُ ﻓ ِ  ْ َ ا ب ِ ِ ذ ْ ن ِ ر َ ﲠ ﱢ ِ ﻢ ْ ۚ ﻣﻦ ِ ْ ﻛﻞ ُ ﱢ ا َ م ْ ٍ ۛ “Pada malam itu turun malaikat-malaikat dan malaikat Jibril dengan izin Tuhannya...” (QS. AlQadr: 4). Allah ﷻ mengkhususkan “الروح” (al-ruh), yaitu Jibril, dengan penyebutan, meskipun ia termasuk dalam keumuman malaikat, untuk memuliakannya dan mengagungkan martabatnya, seolah-olah ia adalah jenis lain. Faedah dari penambahan di sini juga adalah untuk menekankan martabat yang khusus.
 
-Dari jenis ini pula adalah fi rman Allah Swt.:
+Dari jenis ini pula adalah fi rman Allah ﷻ:
 
 و َ ﻟﺘ ْ َ ك ُ ن ْ ﻣﻨ ﱢ ْ ك ُ ْ ا ُ ﻣ َّ ﺔ ٌ ي َّ د ْ  ُ ْ ن َ ا ِ ﱃ َ اﳋ ْ َ  ْ   ِ و َ ي َ أ ْ م ُ ُ و ْ ن َ ب ِ ل ْ َ ﻌ ْ ر ُ و ْ ف ِ و َ ي َ ن ْ َ ﻮ ْ ن َ ع َ ن ِ ال ْ ُ ن ْ ك َ ر ِ “Dan hendaklah ada di antara kamu segolongan umat yang menyeru kepada kebajikan, menyuruh kepada yang ma’ruf dan mencegah dari yang munkar...” (QS. Ali ‘Imran: 104). “Menyuruh kepada yang ma’ruf dan mencegah dari yang munkar” termasuk dalam keumuman “menyeru kepada kebajikan”, tetapi Allah mengkhususkan keduanya sekali lagi dengan penyebutan untuk menekankan martabat khusus keduanya. Makna di sini disajikan dalam dua bentuk yang berbeda, penyamaran dan penjelasan, agar ia lebih meresap dalam jiwa pendengar.
 
 3 Penyebutan yang Umum Setelah yang Khusus (Dzikr al-‘Amm ba’da al-Khashsh):
 
-Tujuannya adalah untuk memberikan faedah keumuman sambil tetap memberi perhatian pada yang khusus. Contohnya fi rman Allah Swt.:
+Tujuannya adalah untuk memberikan faedah keumuman sambil tetap memberi perhatian pada yang khusus. Contohnya fi rman Allah ﷻ:
 
 ر َ ب ﱢ ا فْ � فِ ر ْ ﱃ ِ ْ و َ ﻟﻮ ِ َ اﻟﺪ ِ َ ي َّ و َ ل ِ َ ن ْ د َ ﺧﻞ َ َ  �َ  ْ ﱴ ِ َ ﻣ ُ ﺆ ْ ﻣﻨ ِ ً ا و َّ  ِ ْ ُ ﺆ ْ ﻣﻨ ِ ِ  ْ  َ و َ ال ْ ُ ﺆ ْ ﻣ ِ  ف ٰ  ق ِ ۗ “Ya Tuhanku! Ampunilah aku, ibu bapakku, orang yang masuk ke rumahku dengan beriman dan semua orang yang beriman laki-laki dan perempuan...” (QS. Nuh: 28). Lafal “ﱄ ولوا�ي ” (li wa li-walidayya, untukku dan untuk kedua orang tuaku) adalah tambahan dalam ayat, karena maknanya sudah masuk dalam keumuman “ﻠﻤﺆﻣ�ﲔ واﳌﺆﻣ�ات�” (li-l-mu’minina wal-mu’minat). Kedua lafal “ﻠﻤﺆﻣ�ﲔ واﳌﺆﻣ�ات�” ini adalah lafal umum yang mencakup apa yang disebutkan sebelumnya, yaitu “ﱄ ولوا�ي ”. Tujuannya adalah untuk memberikan faedah keumuman sambil tetap memberi perhatian pada yang khusus dengan menyebutkannya dua kali: sekali secara tersendiri, dan sekali lagi termasuk di bawah yang umum.
 
@@ -4906,7 +4906,7 @@ Pengulangan yang bermanfaat datang dalam tuturan untuk menegaskannya dan menguat
 
 Motif ithnab dengan pengulangan cukup banyak, di antaranya:
 
-a. Menegaskan Peringatan (Ta’kid al-Indzar): Contohnya fi rman Allah Swt.:
+a. Menegaskan Peringatan (Ta’kid al-Indzar): Contohnya fi rman Allah ﷻ:
 
 > ك َ ﻼ َّ ﺳ َ ﻮ ْ ف َ  ق َ ع ْ ﻠﻤ َ ُ ﻮ ْ ن َ ۙ •  ُ َّ ك َ ﻼ َّ ﺳ َ ﻮ ْ ف َ  ق َ ع ْ ﻠﻤ َ ُ ﻮ ْ ن َ
 “Sekali-kali tidak! Kelak kamu akan mengetahui (akibat perbuatanmu itu). Kemudian sekali-kali tidak! Kelak kamu akan mengetahui.” (QS. At-Takatsur: 3-4). Firman-Nya yang pertama adalah teguran dan peringatan bagi mereka yang dilalaikan oleh ”� ﺳوف ﺗعﻠﻤون“ perlombaan bermegah-megahan di dunia dari beramal untuk akhirat. Dalam pengulangan firman-Nya “ﺳوف ﺗعﻠﻤون �”, terdapat penegasan atas peringatan ini.
@@ -4923,7 +4923,7 @@ Dan duhai kubur Ma’n, bagaimana engkau sembunyikan kedermawanannya, padahal da
 
 Tujuan dari pengulangan “قﱪ ﻣعﻦ �” adalah untuk menunjukkan rasa duka dan penyesalan atas (kematian) Ma’n.
 
-c. Jarak yang Panjang (Thul al-Fashl): Seperti dalam fi rman Allah Swt.:
+c. Jarak yang Panjang (Thul al-Fashl): Seperti dalam fi rman Allah ﷻ:
 
 ل َ  قَ  ْ ﺴ َ  َ  َّ اﻟﺬ َّ ِ ي ْ ن َ ي َ ﻔﺮ ْ َ ﺣ ُ ﻮ ْ ن َ ﲟ ِ َ ا ٓ ا َ ﺗﻮ َ ْ ا و َّ ي ُ ﺤ ِ ﺒ ﱡ ﻮ ْ ن َ ا َ ن ْ ي ﱡ ﺤ ْ ﻤ َ د ُ و ْ ا ﲟ ِ َ ا  َ ْ ي َ ﻔ ْ ﻌ َ ﻠﻮ ُ ْ ا ﻓَﻼ َ  قَ  ْ ﺴ َ ﺒ َ ن َّ ُ ﻢ ْ ﲟ ِ َ ﻔ َ از َ ة ٍ ﻣﻦ ﱢ َ ال ْ ع َ ذ َ اب ِ ۚ “Janganlah sekali-kali kamu menyangka bahwa orang-orang yang gembira dengan apa yang telah mereka kerjakan dan mereka suka supaya dipuji terhadap perbuatan yang belum mereka kerjakan, janganlah kamu menyangka bahwa mereka akan terlepas dari siksa...” (QS. Ali ‘Imran:
 
@@ -4989,7 +4989,7 @@ Dan perkataan Shafi al-Din al-Hilli:
 > فوفﻨﻰ ﻏير ﻣﺄسور وﻋودك قليس • رؤيـــــــــــــــــــــاك أﺿﻐاثا ﻣن الحلﻢ
 Maka penuhilah janjimu padaku tanpa diperintah, bukanlah penglihatanmu (dalam mimpi) itu bunga-bunga tidur.
 
-Ihtiras di sini terletak pada “(ﲑ ﻣأﻣور�)” (ghayra ma’mur, tanpa diperintah). Karena lafal “وﻓﲏ” (waffini) dalam bait ini adalah verba perintah, dan kedudukan orang yang memerintah lebih tinggi dari yang diperintah, maka ia melakukan ihtiras dengan .”)�ﲑ ﻣأﻣور(“ perkataannya Terkadang ihtiras berada di akhir tuturan, seperti firman Allah Swt.:
+Ihtiras di sini terletak pada “(ﲑ ﻣأﻣور�)” (ghayra ma’mur, tanpa diperintah). Karena lafal “وﻓﲏ” (waffini) dalam bait ini adalah verba perintah, dan kedudukan orang yang memerintah lebih tinggi dari yang diperintah, maka ia melakukan ihtiras dengan .”)�ﲑ ﻣأﻣور(“ perkataannya Terkadang ihtiras berada di akhir tuturan, seperti firman Allah ﷻ:
 
 ا ُ ﺳ ْ  ُ ْ ي َ د َ ك َ ﰱ ِ ْ ﺟ َ ﯿ ْ ﺒ ِ ﻚ َ  قَ  فْ ر ُ ج ْ  �َ  ْ ﻀ َ اۤء َ ﻣﻦ ِ ْ ﻏ َ  ْ   ِ ﺳ ُ ﻮ ْ ۤء ٍ “Masukkanlah tanganmu ke leher bajumu, niscaya ia akan keluar putih (bercahaya) tanpa cacat...” (QS. Al-Qasas: 32). Makna tanpa firman-Nya “ﻣﻦ �ﲑ ﺳوء” (min ghayri su’in) akan menimbulkan dugaan bahwa warna putih itu disebabkan oleh penyakit seperti kusta ﻣﻦ“ atau keburukan yang menimpa tangan. Oleh karena itu, didatangkan firman-Nya .untuk menolak dugaan ini ”�ﲑ ﺳوء Dan seperti perkataan seorang penyair:
 
@@ -5004,9 +5004,9 @@ Sang penyair mendatangkan kalimat “أﺳشتﻐﻔر ﷲ” (astaghfirullah) s
 
 Dari sini dipahami bahwa ithnab dengan i’tiradh didatangkan dalam tuturan untuk suatu faedah atau tujuan yang dikehendaki oleh ahli balaghah. Di antara tujuan-tujuan retoris ithnab dengan i’tiradh adalah:
 
-a. Penyucian (al-Tanzih): Seperti fi rman Allah Swt.:
+a. Penyucian (al-Tanzih): Seperti fi rman Allah ﷻ:
 
-و َ ي َ ﺠ ْ ﻌ َ ﻠﻮ ُ ْ ن َ لل ِ ّٰ ِ ال ْ َ نٰﺖ ِ   ُ ْ ﺤ ٰ ن َ ﻪ฀ۙ و َ ﳍ َ ُ ﻢ ْ ﻣ َّ ا ي َ  شْ  َ ُ ﻮ ْ ن َ “Dan mereka menetapkan bagi Allah anak-anak perempuan. Maha Suci Dia, sedang untuk mereka ”ﺳشﺒ�انﻪ“ sendiri (mereka tetapkan) apa yang mereka sukai.” (QS. An-Nahl: 57). Kalimat (subhanahu) dalam ayat ini disisipkan di tengah tuturan untuk tujuan retoris, yaitu untuk segera menyucikan Allah Swt. dan mengagungkan-Nya dari apa yang mereka nisbahkan kepada-Nya.
+و َ ي َ ﺠ ْ ﻌ َ ﻠﻮ ُ ْ ن َ لل ِ ّٰ ِ ال ْ َ نٰﺖ ِ   ُ ْ ﺤ ٰ ن َ ﻪ฀ۙ و َ ﳍ َ ُ ﻢ ْ ﻣ َّ ا ي َ  شْ  َ ُ ﻮ ْ ن َ “Dan mereka menetapkan bagi Allah anak-anak perempuan. Maha Suci Dia, sedang untuk mereka ”ﺳشﺒ�انﻪ“ sendiri (mereka tetapkan) apa yang mereka sukai.” (QS. An-Nahl: 57). Kalimat (subhanahu) dalam ayat ini disisipkan di tengah tuturan untuk tujuan retoris, yaitu untuk segera menyucikan Allah ﷻ dan mengagungkan-Nya dari apa yang mereka nisbahkan kepada-Nya.
 
 b. Doa: Di antara contohnya adalah perkataan ‘Awf bin Muhallim al-Syaibani saat mengeluhkan usia tuanya dan kelemahannya:
 
@@ -5064,14 +5064,14 @@ Dan sesungguhnya aku—meskipun engkau telah mendahuluiku—tahu benar, bahwa ak
 
 Pada bait ini terdapat ithnab dengan i’tiradh pada kedua paruhnya. Pada paruh pertama adalah “(وإن قﺪﻣت قبﲇ)” (wa in quddimta qabli), dan pada yang kedua adalah wa in ukhkhirtu). Tujuan retoris yang dimaksud oleh penyair di balik( ”)وإن أﺧرت(“ kedua sisipan ini adalah untuk menunjukkan rasa duka dan penyesalan bahwa kematian telah mendahului putranya.
 
-e. Pengagungan (al-Ta’zhim): Seperti fi rman Allah Swt.:
+e. Pengagungan (al-Ta’zhim): Seperti fi rman Allah ﷻ:
 
 > ﻓَﻼ َ ٓ ا ُ  ق ْ � ِ ﻢ ُ ﲟ ِ َ ﻮ ٰ ﻗ ِ ﻊ ِ اﻟﻨ ﱡ ﺠﻮ ُ ْ م ِ • و َ ا ِ ﻧ َّ ﻪ฀ ل َ � ق َ ﺴ َ ﻢ ٌ ﻟﻮ َّ ْ  ق َ ع ْ ﻠﻤ َ ُ ﻮ ْ ن َ  َ � ف ِ ﲓ ْ ٌ ۙ • ا ِ ﻧ َّ ﻪ฀ ل َ � ق ُ ر ْ ا ٰ ن ٌ ك َ ر ِ ي ْ ﻢ ٌ ۙ • ﰱ ِ ْ ك ِ ﺘ ٰ ﺐ ٍ ﻣ َّ ك ْ ن ُ ﻮ ْ ن ٍ ۙ
 “Maka Aku bersumpah dengan tempat-tempat terbenamnya bintang-bintang. Dan sesungguhnya itu benar-benar sumpah yang besar kalau kamu mengetahui. Sesungguhnya Al-Quran ini adalah bacaan yang sangat mulia, pada kitab yang terpelihara (Lauh Mahfuzh)” (QS. Al-Waqi’ah:
 
 وإنﻪ لﻘﺴﻢ“ :Letak ithnab dengan i’tiradh dalam ayat ini adalah pada firman-Nya .)75-78 wa innahu la-qasamun law ta’lamuna ‘azhim). Sisipan ini pada hakikatnya( ”لو ﺗعﻠﻤون ﻋﻈيم adalah dua sisipan: yang pertama “(إنﻪ لﻘﺴﻢ ﻋﻈيم)” (innahu la-qasamun ‘azhim) dan yang kedua adalah “(لو ﺗعﻠﻤون)” (law ta’lamuna). Tujuan retoris dari keduanya adalah untuk mengagungkan sumpah dengan tempat terbenamnya bintang-bintang dan membesarkan urusannya. Dan hal itu sekaligus mengagungkan objek sumpah dan menekankan ketinggian martabatnya, yaitu Al-Qur’an al-Karim.
 
-Dan di antara ithnab yang benar-benar mukjizat adalah apa yang terdapat dalam firman Allah Swt.:
+Dan di antara ithnab yang benar-benar mukjizat adalah apa yang terdapat dalam firman Allah ﷻ:
 
 > ﺻٰد ِ ﻗ ِ  ْ  َ • ﻓﺎ َ ِ ن ْ  ْ َّ  ق َ � ف ْ ﻌ َ ﻠﻮ ُ ْ ا و َ ﻟ َ ن ْ  ق َ � ف ْ ﻌ َ ﻠﻮ ُ ْ ا ﻓﺎ َ ت َّ  ُ ا ا ﻟﻨ َّ ا ر َ ا ﻟ َّ ﱴ ِ ْ و َ ﻗﻮ ُ ْ د ُ ھ َ ا ا ﻟﻨ َّ ا س ُ و َ ا ﳊ ْ ِ ﺠﺎ َ ر َ ة ُ ۖ ا ُ ﻋﺪ ِ َّ ت ْ ﻟﻠ ِ ْ ك ٰ ﻔﺮ ِ ِ ي ْ ن َ و َ ا ِ ن ْ ك ُ ن ْ ﱲ ُ ْ ﰱ ِ ْ ر َ ي ْ  ٍ ﳑ ﱢ َّ ا ﻧ َ ﺰ َّ ﻟﻨ ْ َ ا  َ ٰ ﻋﺒ َ ْ د ِ ﻧﺎ َ ﻓَأ ْ ﺗﻮ ُ ْ ا  ِ   ُ ﻮ ْ ر َ ة ٍ ﻣﻦ ﱢ ْ ﻣﺜ ﱢ ْ ﻠﻪ ِ ٖ ۖ و َ ا د ْ  ُ ْ ا  شُ  َ د َ اۤ ء َ ﻛﻢ ُ ْ ﻣﻦ ﱢ ْ د ُ و ْ ن ِ ا لل ّٰ ِ ا ِ ن ْ ك ُ ن ْ ﱲ ُ ْ
 “Dan jika kamu (tetap) dalam keraguan tentang Al Quran yang Kami wahyukan kepada hamba Kami (Muhammad), maka buatlah satu surat (saja) yang semisal Al Quran itu dan ajaklah penolong-penolongmu selain Allah, jika kamu orang-orang yang benar. Maka jika kamu tidak dapat membuat(nya)—dan pasti kamu tidak akan dapat membuat(nya)—peliharalah dirimu dari neraka yang bahan bakarnya manusia dan batu, yang disediakan bagi orang-orang kafir.” (QS. AlBaqarah: 23-24). Sisipan dengan firman-Nya “(ولﻦ ﺗﻔعﻠوا)” (wa lan taf’alu) menunjukkan kemustahilan menandingi Al-Qur’an dan membuat satu surat pun yang sejenisnya.
@@ -5084,11 +5084,11 @@ Abu Hilal al-‘Askari telah berbicara mengenai pengaruh tadzyil dalam tuturan d
 
 PEMBAGIAN TADZYIL Ithnab dengan tadzyil terbagi menjadi dua jenis:
 
-a. Tadzyil yang Berlaku seperti Pepatah (Jarin Majra al-Matsal): Yaitu jika maknanya independen dan tidak bergantung pada kalimat sebelumnya. Contohnya fi rman Allah Swt.:
+a. Tadzyil yang Berlaku seperti Pepatah (Jarin Majra al-Matsal): Yaitu jika maknanya independen dan tidak bergantung pada kalimat sebelumnya. Contohnya fi rman Allah ﷻ:
 
 و َ ﻣ َ ا ٓ ا ُ ﺑ َ ر ﱢ ئ ُ  ف َ � ف ْ ﴗ ِ ْ ۚ ا ِ ن َّ اﻟﻨ َّ ﻔ ْ ﺲ َ ل َ َﻣ َّ ار َ ة ٌ ۢ ب ِ � ﱡ ﻮ ْ ۤء ِ “Dan aku tidak membebaskan diriku (dari kesalahan), karena sesungguhnya nafsu itu selalu menyuruh kepada kejahatan.” (QS. Yusuf: 53). Kalimat “sesungguhnya nafsu itu selalu menyuruh kepada kejahatan” mencakup makna kalimat sebelumnya, yaitu “Dan aku tidak membebaskan diriku”, dan ia mengikutinya untuk menegaskan maknanya. Jika kita merenungkan kalimat tadzyil ini, yaitu “sesungguhnya nafsu itu selalu menyuruh kepada kejahatan”, kita akan mendapatinya independen dalam maknanya dan pemahamannya tidak bergantung pada pemahaman kalimat sebelumnya. Oleh karena itu, jenis ithnab dengan tadzyil ini dikatakan berlaku seperti pepatah.
 
-Dari jenis ini juga adalah fi rman Allah Swt.:
+Dari jenis ini juga adalah fi rman Allah ﷻ:
 
 و َ ﻗُﻞ ْ ﺟﺎ َ ۤء َ اﳊ ْ َ ﻖ ﱡ و َ ز َ ھ َ ﻖ َ ال ْ َ اﻃ ِ ﻞ ُ ۖا ِ ن َّ ال ْ َ اﻃ ِ ﻞ َ  َ ن َ ز َ ھﻮ ُ ْ ﻗﺎ ً “Dan katakanlah: ‘Yang benar telah datang dan yang batil telah lenyap’. Sesungguhnya yang batil itu adalah sesuatu yang pasti lenyap.” (QS. Al-Isra’: 81). Kalimat “sesungguhnya yang batil itu adalah sesuatu yang pasti lenyap” adalah penutup penegas bagi kalimat sebelumnya yang mencakup maknanya untuk menegaskannya. Pada saat yang sama, ia independen 1 Kitab al-Shina’atayn, hlm. 373. Laqina al-kalama: memahaminya. Al-laqin: pemahaman.
 
@@ -5126,11 +5126,11 @@ b. Tadzyil yang Tidak Berlaku seperti Pepatah: Ini adalah jenis kedua dari pemba
 
 1 ‘Arama al-zamanu: zaman menjadi keras dan ganas. Al-‘uram: kekerasan, keganasan, dan gangguan.
 
-Di antara contohnya adalah fi rman Allah Swt.:
+Di antara contohnya adalah fi rman Allah ﷻ:
 
 ذ ٰ ﻟﻚ ِ َ ﺟ َ ﺰ َ ي ْ ن ٰ ُ ﻢ ْ ﲟ ِ َ ا ك َ ﻔﺮ َ ُ و ْ اۗ و َ ھ َ ﻞ ْ  فُ   ٰ ﺰ ِ ي ْ ٓ ا ِ ل َّ اﻟ ْ ك َ  ُ ْ ر َ “Demikianlah Kami memberi balasan kepada mereka karena kekafiran mereka. Dan Kami tidak menjatuhkan azab (yang demikian itu), melainkan hanya kepada orang-orang yang sangat kafir.” (QS. Saba’: 17). Firman-Nya “وﻫل ﳒازي إﻻ الﻜﻔور” (wa hal nujazi illa al-kafur) adalah tadzyil bagi firman-Nya “ذ� جﺰيﻨاﱒ ﲟا ﻛﻔروا” (dzalika jazaynahum bima kafaru). Tadzyil ini datang sebagai penegas bagi kalimat sebelumnya karena mencakup maknanya. Akan tetapi, ia tidak independen dalam maknanya dan tujuannya tidak dapat dipahami kecuali dengan bantuan kalimat sebelumnya. Oleh karena itu, ia disebut ithnab dengan tadzyil yang tidak berlaku seperti pepatah. Maknanya adalah: “Dan apakah Kami akan membalas dengan balasan yang telah Kami sebutkan itu, kecuali kepada orang yang sangat kafir?”.
 
-Dari jenis ini juga adalah firman Allah Swt.:
+Dari jenis ini juga adalah firman Allah ﷻ:
 
 ۙ و َ ﱃ َ ٕ ِ ن ْ ا َ  َ ع ْ ﱲ ُ ْ  َ َ ً ا ﻣﺜ ﱢ ْ ل َ ك ُ ْ ا ِ ﻧ َّ ك ُ ْ ا ِ ذ ً ا ﳋ َّ ٰﴪ ِ ُ و ْ ن َ “Kami tidak menjadikan hidup abadi bagi seorang manusiapun sebelum kamu (Muhammad); maka jikalau kamu mati, apakah mereka akan kekal?”. Firman-Nya “أﻓﺈن ﻣت ﻓﻬﻢ اﳋا�ون” (a-fa-in mitta fa-hum al-khalidun) adalah tadzyil bagi firman-Nya “�وﻣا جعﻠﻨا ل�ﴩ ﻣﻦ قب� اﳋ” (wa ma ja’alna li-basyarin min qablika al-khulda). Ia adalah ithnab dengan tadzyil yang tidak berlaku seperti pepatah, karena ia tidak independen dalam maknanya dari apa yang mendahuluinya.
 
@@ -5185,7 +5185,7 @@ Ibn al-Atsir menganggapnya sebagai pasangan dari ijaz qashr dan menamakannya “
 
 Agar kita dapat memahami hakikat musawah, yang merupakan jalan tengah dalam pengungkapan antara ijaz dan ithnab, kami sajikan berikut ini beberapa contohnya, lalu kami akan mengikutinya dengan penjelasan:
 
-1. Allah Swt. berfirman:
+1. Allah ﷻ berfirman:
 
 ي َ ع ِ � ف ُ ك ُ ْ ل َ ع َ ل َّ ك ُ ْ ت َ ذ َ ك َّ ر ُ و ْ ن َ ا ِ ن َّ ا لل ّٰ َ ي َ أ ْ م ُ ُ ب ِ ل ْ ع َ د ْ ل ِ و َ ا ل ْ ِ ح ْ � َ ا ن ِ و َ ا ِ ي ْ � قَ اۤ ئ ِ ذ ِ ى ا ل ْ � ق ُ ر ْ ب ٰ و َ ي َ ن ْ ٰ ى ع َ ن ِ ا ل ْ � ف َ ح ْ � ش َ اۤ ء ِ و َ ا ل ْ ُ ن ْ ك َ ر ِ و َ ا ل ْ َ غ ْ ِ “Sesungguhnya Allah menyuruh (kamu) berlaku adil dan berbuat kebajikan, memberi kepada kaum kerabat, dan Allah melarang dari perbuatan keji, kemungkaran dan permusuhan. Dia memberi pengajaran kepadamu agar kamu dapat mengambil pelajaran.” 1 Kitab al-Shina’atayn, hlm. 179.
 
@@ -5193,7 +5193,7 @@ Agar kita dapat memahami hakikat musawah, yang merupakan jalan tengah dalam peng
 
 2. Dan Dia berfi rman:
 
-و َ ل َ ي َ ﺤ ِ ﯿ ْ ﻖ ُ ال ْ َ ك ْ ر ُ ا� َّ ﯿ ﱢ ﺊ ُ ا ِ ل َّ ب ِ َ ھ ْ ﻠﻪ ِ ٖ “...rencana yang jahat itu tidak akan menimpa selain orang yang merencanakannya sendiri.” 3. Dan Rasulullah SAW bersabda:
+و َ ل َ ي َ ﺤ ِ ﯿ ْ ﻖ ُ ال ْ َ ك ْ ر ُ ا� َّ ﯿ ﱢ ﺊ ُ ا ِ ل َّ ب ِ َ ھ ْ ﻠﻪ ِ ٖ “...rencana yang jahat itu tidak akan menimpa selain orang yang merencanakannya sendiri.” 3. Dan Rasulullah ﷺ bersabda:
 
 اﳊ ْ َ ﻼ َ ل ُ ﺑ َ  ﱢ  ٌ و َ اﳊ ْ َ ر َ ام ُ ﺑ َ  ﱢ  ٌ و َ  �َ  ْ ن َ ُ ﲈ َ أ ُ ﻣ ُ ﻮ ْ ر ٌ ﻣﺘ ُ َ ﺸ َ اﲠ ِ َ ات ٌ “Yang halal itu jelas dan yang haram itu jelas, dan di antara keduanya terdapat perkara-perkara yang syubhat (samar-samar)...” 4. Dan seorang penyair berkata:
 
@@ -5207,7 +5207,7 @@ Jika kita merenungkan contoh-contoh ini, kita akan mendapati bahwa lafal-lafal d
 
 Berikut ini adalah serangkaian contoh lain dari musawah yang akan menambah kejelasan dan memperjelas hakikatnya:
 
-1. Allah Swt. berfi rman:
+1. Allah ﷻ berfi rman:
 
 ۗ َ َ  َ ﻣ َ ا ﺳ ฀ َ ى ﻓَﻠﻪ ٰ َ  ْ ف َ ﺔ ٌ ﻣﻦ ﱢ ْ ر َّ ﺑ ﱢ ﻪ ٖ ﻓﺎ َ ﻧ � ِ  ْ ﻣ َ ﻮ ฀ن ْ ﺟﺎ َ ۤء َ ه َ َ  “...maka barangsiapa yang telah sampai kepadanya larangan dari Tuhannya, lalu terus berhenti (dari mengambil riba), maka baginya apa yang telah diambilnya dahulu...” (QS. Al-Baqarah: 275).
 
@@ -5219,7 +5219,7 @@ Firman-Nya “ﻓله ﻣا ﺳﻠﻒ” (fa-lahu ma salaf) termasuk dalam jawam
 
 fa-’alayhi kufruh) adalah kalimat yang komprehensif yang mencukupi( ”ﻓعﻠيﻪ ﻛﻔره“ .)44 dari penyebutan berbagai macam azab, karena barang siapa yang diliputi oleh kekafirannya, maka ia telah diliputi oleh setiap dosa.
 
-Al-Musawah 3. Dan Rasulullah SAW bersabda:
+Al-Musawah 3. Dan Rasulullah ﷺ bersabda:
 
 ل َ ت َ ﺰ َ ال ُ أ ُ ﻣ َّ ﱴ ِ ْ  ِ   فَ  ْ   ِ ﻣ َ ا  َ ْ ت َ ر َ اﻷ ْ َ ﻣ َ اﻧ َ ﺔ َ  ُ ع ف َ ن ﱢ ﲈ ً و َ ا َّ  َ ة َ  ُ ع ف ْ ر َ ﻣ ً ا “Umatku akan senantiasa dalam kebaikan selama mereka tidak menganggap amanah sebagai rampasan dan zakat sebagai beban.”. Lafal-lafal di sini setara dengan makna-maknanya secara sempurna. Setiap penambahan atau pengurangan pada lafal hadis ini akan merusak maknanya.
 

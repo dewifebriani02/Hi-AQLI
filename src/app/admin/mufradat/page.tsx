@@ -1188,7 +1188,7 @@ function MufradatMonitoringContent() {
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="0">Minggu</SelectItem>
+                            <SelectItem value="0">Ahad</SelectItem>
                             <SelectItem value="1">Senin</SelectItem>
                             <SelectItem value="2">Selasa</SelectItem>
                             <SelectItem value="3">Rabu</SelectItem>

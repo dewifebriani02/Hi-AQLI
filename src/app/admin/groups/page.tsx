@@ -126,7 +126,7 @@ Setelah jadwal tersimpan, masuk ke tab *Mushaf*:
 2. Kerjakan tes sambung ayat / tebak kata untuk menguji daya ingat.
 3. Catat setoran harian dan periksa checklist ketercapaian di halaman profil Anda.
 
-Semoga Allah Subhanahu wa Ta'ala memudahkan setiap lisan dan hati kita dalam menjaga ayat-ayat suci Al-Qur'an. Aamiin 🤲✨
+Semoga Allah ﷻ memudahkan setiap lisan dan hati kita dalam menjaga ayat-ayat suci Al-Qur'an. Aamiin 🤲✨
 
 _Wassalamu'alaikum Warahmatullahi Wabarakatuh_
 — *Tim Musyrifah & Admin Hi Tikrar AQLI* 🌷`;

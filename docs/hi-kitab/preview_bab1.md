@@ -55,7 +55,7 @@ Hakikatnya adalah tuturannya yang bersifat baligh, di mana objek yang disifati (
 ## Item 5
 
 **Penjelasan:**
-fulanun rajulun muhkam (Fulan adalah orang yang terukur), yang engkau maksud adalah perbuatannya yang terukur. Allah Swt. berfirman: “hikmatun balighah” (suatu hikmah yang sempurna) [QS. Al-Qamar: 5], di mana Allah menjadikan balaghah sebagai sifat bagi hikmah, bukan bagi Sang Pemilik hikmah. Namun, frekuensi penggunaan yang tinggi menjadikan penyebutan penutur sebagai baligh seolah-olah menjadi makna hakiki.
+fulanun rajulun muhkam (Fulan adalah orang yang terukur), yang engkau maksud adalah perbuatannya yang terukur. Allah ﷻ berfirman: “hikmatun balighah” (suatu hikmah yang sempurna) [QS. Al-Qamar: 5], di mana Allah menjadikan balaghah sebagai sifat bagi hikmah, bukan bagi Sang Pemilik hikmah. Namun, frekuensi penggunaan yang tinggi menjadikan penyebutan penutur sebagai baligh seolah-olah menjadi makna hakiki.
 
 **Tanda Tanya Kuis:**
 > **Q:** Dalam ayat 'hikmatun balighah', Balaghah menjadi sifat bagi apa?
@@ -91,7 +91,7 @@ Demikianlah pengertian Balaghah secara etimologis. Sejak dahulu, para ulama tela
 ## Item 8
 
 **Penjelasan:**
-Ibn Rasyiq al-Qayrawani dalam kitabnya, al-‘Umdah[3], telah menyajikan serangkaian definisi dari para ahli balaghah (bulagha’) dalam merumuskan konsep Balaghah sebagaimana 1 Terkadang, istilah al-qalb (hati) digunakan untuk mengungkapkan makna al-‘aql (akal). Allah Swt. berfirman:
+Ibn Rasyiq al-Qayrawani dalam kitabnya, al-‘Umdah[3], telah menyajikan serangkaian definisi dari para ahli balaghah (bulagha’) dalam merumuskan konsep Balaghah sebagaimana 1 Terkadang, istilah al-qalb (hati) digunakan untuk mengungkapkan makna al-‘aql (akal). Allah ﷻ berfirman:
 
 **Tanda Tanya Kuis:**
 > **Q:** Siapa tokoh yang menyajikan serangkaian definisi Balaghah dalam kitab al-‘Umdah?

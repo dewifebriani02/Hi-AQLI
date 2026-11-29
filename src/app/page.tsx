@@ -438,7 +438,7 @@ export default function DashboardPage() {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
-  }).format(new Date());
+  }).format(new Date()).replace(/\bMinggu\b/g, 'Ahad');
 
   const [hijriDate, setHijriDate] = useState<string>("");
 

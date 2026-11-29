@@ -621,7 +621,7 @@ export default function HiSehatPage() {
                 </div>
                 
                 <p className="text-xs font-medium text-slate-500 mb-6 leading-relaxed">
-                  Nabi Muhammad SAW mengajarkan pembagian lambung demi kesehatan jasmani. Klik bagian lambung di bawah untuk melihat rincian medis serta rekomendasi porsinya:
+                  Nabi Muhammad ﷺ mengajarkan pembagian lambung demi kesehatan jasmani. Klik bagian lambung di bawah untuk melihat rincian medis serta rekomendasi porsinya:
                 </p>
 
                 {/* SVG Plate representation */}

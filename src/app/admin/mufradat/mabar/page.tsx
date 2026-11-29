@@ -694,7 +694,7 @@ export default function AdminMabarManagementPage() {
                 Nama Sesi Mabar
               </Label>
               <Input
-                placeholder="Contoh: Mabar Malam Minggu Juz 30"
+                placeholder="Contoh: Mabar Malam Ahad Juz 30"
                 value={formState.title}
                 onChange={(e) =>
                   setFormState((v) => ({ ...v, title: e.target.value }))

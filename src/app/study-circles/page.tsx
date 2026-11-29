@@ -51,10 +51,10 @@ const studyCircles = [
   },
   {
     id: "sirah-nabi",
-    title: "Sirah Nabi (SAW)",
+    title: "Sirah Nabi ﷺ",
     instructor: "Ustadha Aisha Khan",
-    description: "Perjalanan melalui kehidupan Nabi Muhammad (SAW) dan dapatkan pelajaran abadi untuk hari ini.",
-    schedule: "Minggu, 14:00 WIB",
+    description: "Perjalanan melalui kehidupan Nabi Muhammad ﷺ dan dapatkan pelajaran abadi untuk hari ini.",
+    schedule: "Ahad, 14:00 WIB",
     level: "Semua Level",
     isPremium: false
   },

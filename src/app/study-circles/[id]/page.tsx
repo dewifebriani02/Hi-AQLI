@@ -149,12 +149,12 @@ const STATIC_CIRCLES: Record<string, StaticCircleInfo> = {
   },
   'sirah-nabi': {
     id: 'sirah-nabi',
-    title: 'Sirah Nabi (SAW)',
+    title: 'Sirah Nabi ﷺ',
     program_type: 'hi_ngaji',
     instructor: 'Ustadha Aisha Khan',
     description:
       'Menelusuri perjalanan hidup Rasulullah ﷺ dari fase Makkah hingga Madinah untuk meneladani akhlak dan keteguhan beliau.',
-    schedule: 'Minggu, 14:00 WIB',
+    schedule: 'Ahad, 14:00 WIB',
     level: 'Semua Level',
     duration_weeks: 12,
     is_premium: false,

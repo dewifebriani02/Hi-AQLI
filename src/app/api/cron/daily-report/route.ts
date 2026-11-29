@@ -105,7 +105,7 @@ export async function GET(req: NextRequest) {
       const inactive = stats.filter((s: any) => s.count === 0).map((s: any) => s.name);
 
       // 7. Compose Message
-      const dateStr = today.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const dateStr = today.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/\bMinggu\b/g, 'Ahad');
 
       let message = `🌟 *LAPORAN HARIAN ${group.name.toUpperCase()}* 🌟\n`;
       message += `📅 ${dateStr}\n`;

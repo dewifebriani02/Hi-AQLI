@@ -54,6 +54,6 @@
 
 ## 5. Religious Compliance (Manhaj Sunnah)
 - **Dzikir/Doa Standards**:
-    - Use **Jazakumullah Khairan** (as per hadith), avoid adding "Katsiran".
+    - Use **Jazakumullah Khairan** (as per hadith).
     - Focus on authentic references from the Qur'an and Sunnah with the understanding of the Salafus Shalih.
 - **Visuals**: Maintain 'Adab' in all imagery; avoid animate beings (taswir) in core UI icons where possible, using geometric or calligraphic alternatives.

@@ -92,7 +92,7 @@ const INITIAL_FORM = {
   quota: 20,
 };
 
-const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Ahad"];
 
 const PROGRAM_LABELS: Record<string, { label: string; color: string }> = {
   hi_ngaji: { label: "Hi Ngaji", color: "bg-indigo-100 text-indigo-800" },
