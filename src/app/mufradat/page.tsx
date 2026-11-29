@@ -136,16 +136,6 @@ function MufradatPageContent() {
   );
   const [pageVerseCounts, setPageVerseCounts] = useState<Record<number, number>>({});
 
-  // FETCH BADGES
-  const badgesOptions = useMemo(
-    () => ({
-      filters: [{ column: 'user_id', operator: '==', value: user?.id }],
-    }),
-    [user?.id]
-  );
-
-  const { data: userBadges } = useCollection(user ? 'user_badges' : null, badgesOptions);
-
   // FETCH ACTIVE / UPCOMING MABAR SESSIONS
   const mabarSessionsOptions = useMemo(
     () => ({
@@ -578,57 +568,6 @@ function MufradatPageContent() {
           {fullSalutation}, dan pantau papan juara grup.
         </p>
       </div>
-
-      {/* ACHIEVEMENT BADGES SECTION */}
-      {user && (userBadges || []).length > 0 && (
-        <div className="flex flex-col gap-3 animate-in fade-in slide-in-from-left-4 duration-500">
-          <div className="flex items-center justify-between px-1">
-            <div className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-emerald-600" />
-              <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-500">
-                Lencana Terkumpul
-              </h2>
-            </div>
-            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-              {(userBadges || []).length} PENGHARGAAN
-            </span>
-          </div>
-          <div className="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar">
-            {userBadges?.map((b) => {
-              let icon = <Star className="w-4 h-4" />;
-              let label = b.badge_type;
-              let color = 'bg-amber-100 text-amber-700 border-amber-200';
-
-              if (b.badge_type === 'streak_7') {
-                icon = <Flame className="w-4 h-4 fill-current" />;
-                label = 'Konsisten 7 Hari';
-                color = 'bg-orange-100 text-orange-700 border-orange-200';
-              } else if (b.badge_type === 'subuh_warrior') {
-                icon = <Coffee className="w-4 h-4" />;
-                label = 'Bintang Subuh';
-                color = 'bg-blue-100 text-blue-700 border-blue-200';
-              } else if (b.badge_type === 'hafidzah_100') {
-                icon = <GraduationCap className="w-4 h-4" />;
-                label = 'Ahli Mufradat';
-                color = 'bg-emerald-100 text-emerald-700 border-emerald-200';
-              }
-
-              return (
-                <div
-                  key={b.id}
-                  className={cn(
-                    'flex items-center gap-2 px-3 py-2 rounded-xl border-2 shrink-0 transition-all hover:scale-105 shadow-sm',
-                    color
-                  )}
-                >
-                  {icon}
-                  <span className="text-[11px] font-black uppercase tracking-tight">{label}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       {/* MABAR PROMO CARD — Only shown if there is an active or upcoming scheduled Mabar session */}
       {hasUpcomingOrActiveMabar && (

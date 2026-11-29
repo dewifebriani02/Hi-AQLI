@@ -49,7 +49,9 @@ import {
   User as UserIcon,
   Heart,
   Check,
-  Loader2
+  Loader2,
+  Coffee,
+  GraduationCap,
 } from 'lucide-react';
 import Link from "next/link";
 import { useUser, db, authFetch } from "@/db";
@@ -218,6 +220,18 @@ export default function DashboardPage() {
   } : undefined), [user?.id]);
 
   const { data: ngajiRegs } = useCollection("halaqah_registrations", ngajiRegOptions);
+
+  const badgesOptions = useMemo(
+    () =>
+      user?.id
+        ? {
+            filters: [{ column: 'user_id', operator: '==', value: user.id }],
+          }
+        : undefined,
+    [user?.id]
+  );
+
+  const { data: userBadges } = useCollection(user ? 'user_badges' : null, badgesOptions);
 
   // Independent counts
   const mutabaahActivitiesCount = 28;
@@ -862,6 +876,57 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* LENCANA TERKUMPUL (PUSAT LENCANA DASHBOARD) */}
+      {user && (userBadges || []).length > 0 && (
+        <div className="flex flex-col gap-2.5 px-1 animate-in fade-in slide-in-from-left-4 duration-500">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Award className="w-4 h-4 text-[#800000]" />
+              <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-600">
+                Lencana Terkumpul
+              </h2>
+            </div>
+            <span className="text-[10px] font-black text-[#800000] bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+              {(userBadges || []).length} PENGHARGAAN
+            </span>
+          </div>
+          <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+            {userBadges?.map((b: any) => {
+              let icon = <Star className="w-4 h-4" />;
+              let label = b.badge_type;
+              let color = 'bg-amber-100 text-amber-800 border-amber-200';
+
+              if (b.badge_type === 'streak_7') {
+                icon = <Flame className="w-4 h-4 fill-current" />;
+                label = 'Konsisten 7 Hari';
+                color = 'bg-orange-100 text-orange-700 border-orange-200';
+              } else if (b.badge_type === 'subuh_warrior') {
+                icon = <Coffee className="w-4 h-4" />;
+                label = 'Bintang Subuh';
+                color = 'bg-blue-100 text-blue-700 border-blue-200';
+              } else if (b.badge_type === 'hafidzah_100') {
+                icon = <GraduationCap className="w-4 h-4" />;
+                label = 'Ahli Mufradat';
+                color = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+              }
+
+              return (
+                <div
+                  key={b.id}
+                  className={cn(
+                    'flex items-center gap-2 px-3 py-2 rounded-xl border-2 shrink-0 transition-all hover:scale-105 shadow-sm',
+                    color
+                  )}
+                >
+                  {icon}
+                  <span className="text-[11px] font-black uppercase tracking-tight">{label}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* 1. POSTER PROMO AUTO-SLIDER: HI MUFRADAT <-> HI TIKRAR 40X (MAROON & GOLD THEME) */}
       {(!user || !isRegistered) && (
