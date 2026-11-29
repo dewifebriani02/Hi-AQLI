@@ -14,9 +14,6 @@ import { generateTikrarStepSchedule, normalizeTargetRange, TIKRAR_STEPS } from '
 import { buildTikrarSummary } from '@/lib/tikrar-server';
 import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
 
-const NO_REPLY_FOOTER =
-  '\n\n━━━━━━━━━━━━━━━━━━━━\n📌 _Pesan ini dikirim secara otomatis oleh sistem HI AQLI. Mohon untuk tidak membalas pesan ini._';
-
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 let durationConstraintMigrated = false;
 
@@ -203,8 +200,7 @@ export async function POST(req: NextRequest) {
           `⏳ *Periode:* ${formatDateID(startDate)} s.d. ${formatDateID(endDateKey)}\n\n` +
           `Mari awali langkah pertama menghafal di *Halaman ${startPage}* hari ini:\n` +
           `🔗 https://hiaqli.pro/tikrar\n\n` +
-          `Semoga Allah senantiasa memudahkan, mengokohkan hafalan, dan memberkahi setiap ayat yang ${callName} lantunkan. Aamiin ya Rabbal 'alamin 🤲✨` +
-          NO_REPLY_FOOTER;
+          `Semoga Allah senantiasa memudahkan, mengokohkan hafalan, dan memberkahi setiap ayat yang ${callName} lantunkan. Aamiin ya Rabbal 'alamin 🤲✨`;
 
         const sendRes = await whatsappService.sendTextMessage(phone, waMessage);
         whatsappSent = sendRes.success;

@@ -53,6 +53,7 @@ import { getMufradatStatus } from '@/lib/mufradat-access';
 import { checkIsStudent } from '@/lib/access-control';
 import { MufradatOnboarding } from '@/components/mufradat/onboarding-modal';
 import { MufradatSchedule } from '@/components/mufradat/mufradat-schedule';
+import { WaReminderBar } from '@/components/common/wa-reminder-bar';
 
 function MufradatPageContent() {
   const { user, isUserLoading } = useUser();
@@ -561,6 +562,7 @@ function MufradatPageContent() {
           <span className="text-xs font-bold uppercase tracking-widest text-primary">
             Hi Mufradat • Hafalan Kosakata Per Surat &amp; Juz
           </span>
+          {user && <WaReminderBar program="mufradat" iconOnly className="ml-auto" />}
         </div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">Metode Mufradat</h1>
         <p className="text-muted-foreground text-sm">

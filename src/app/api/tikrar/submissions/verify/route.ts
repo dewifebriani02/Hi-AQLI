@@ -14,9 +14,6 @@ import {
 } from '@/lib/tikrar-schedule-generator';
 import { TIKRAR_POINTS } from '@/lib/tikrar-steps';
 
-const NO_REPLY_FOOTER =
-  '\n\n━━━━━━━━━━━━━━━━━━━━\n📌 _Pesan ini dikirim secara otomatis oleh sistem HI AQLI. Mohon untuk tidak membalas pesan ini._';
-
 function formatRangeHuman(range: string): string {
   if (range === 'blok_1_4') return '1 Halaman Penuh (Blok A–D)';
   if (range === 'blok_3_4') return '1/2 Halaman Kedua (Blok C & D)';
@@ -256,8 +253,7 @@ export async function POST(req: NextRequest) {
             `.\n\n` +
             `Hafalan ini kini tercatat *sudah diuji* di Itqan 30 Juz. Tetap istiqamah murajaah ya.` +
             (feedback ? `\n\n📝 *Catatan Musyrifah:* _"${feedback}"_` : '') +
-            `\n\nBuka aplikasi HI Tikrar:\n🔗 https://hiaqli.pro/tikrar` +
-            NO_REPLY_FOOTER;
+            `\n\nBuka aplikasi HI Tikrar:\n🔗 https://hiaqli.pro/tikrar`;
         } else {
           waMsg =
             `Assalamu'alaikum warahmatullah wabarakatuh, ${salutation} ${learnerName} 💐\n\n` +
@@ -265,8 +261,7 @@ export async function POST(req: NextRequest) {
             (feedback
               ? `📝 *Catatan Evaluasi Musyrifah:* _"${feedback}"_\n\n`
               : `Yuk luangkan waktu untuk memantapkan kembali tajwid & kelancaran hafalan pada bagian ini sebelum mengajukan tasmi' ulang.\n\n`) +
-            `Tetap semangat dan istiqamah dalam menjaga kalam Allah! Buka aplikasi HI Tikrar:\n🔗 https://hiaqli.pro/tikrar` +
-            NO_REPLY_FOOTER;
+            `Tetap semangat dan istiqamah dalam menjaga kalam Allah! Buka aplikasi HI Tikrar:\n🔗 https://hiaqli.pro/tikrar`;
         }
 
         const sendRes = await whatsappService.sendTextMessage(phone, waMsg);

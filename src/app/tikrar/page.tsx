@@ -24,6 +24,7 @@ import { useTikrarSummary } from '@/hooks/use-tikrar-summary';
 import { getJuzForPage } from '@/lib/tikrar-schedule-generator';
 import { cn } from '@/lib/utils';
 import { Loader2, Lock } from 'lucide-react';
+import { WaReminderBar } from '@/components/common/wa-reminder-bar';
 
 export default function TikrarPage() {
   const { user } = useUser();
@@ -93,6 +94,7 @@ export default function TikrarPage() {
           <span className="text-xs font-bold uppercase tracking-widest text-primary">
             Hi Tikrar • Pusat Itqan HI AQLI
           </span>
+          {user && <WaReminderBar program="tikrar" iconOnly className="ml-auto" />}
         </div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">Metode Tikrar</h1>
         <p className="text-muted-foreground text-sm">

@@ -10,9 +10,6 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-const NO_REPLY_FOOTER =
-  '\n\n━━━━━━━━━━━━━━━━━━━━\n📌 _Pesan ini dikirim secara otomatis oleh sistem HI AQLI. Mohon untuk tidak membalas pesan ini._';
-
 export type ProgramReminderKey =
   | 'global'
   | 'mufradat'
@@ -208,8 +205,7 @@ export async function POST(req: NextRequest) {
           `\n_"Amalan yang paling dicintai oleh Allah adalah amalan yang kontinu (istiqomah) walaupun sedikit."_ (HR. Bukhari & Muslim)\n\n` +
           `Mari mulai isi ceklis amalan hari ini:\n` +
           `🔗 https://hiaqli.pro/mutabaah\n\n` +
-          `_Pengingat WhatsApp Hi Mutaba'ah saat ini AKTIF. ${callName} dapat menonaktifkannya kapan saja di tab Target & Pengingat Hi Mutaba'ah._` +
-          NO_REPLY_FOOTER;
+          `_Pengingat WhatsApp Hi Mutaba'ah saat ini AKTIF. ${callName} dapat menonaktifkannya kapan saja di tab Target & Pengingat Hi Mutaba'ah._`;
 
         try {
           const sendRes = await whatsappService.sendTextMessage(phone, waText);
@@ -311,8 +307,7 @@ export async function POST(req: NextRequest) {
           `\n_"Hisablah (evaluasilah) diri kalian sebelum kalian dihisab, dan timbanglah amal kalian sebelum ditimbang."_ (Umar bin Khattab radhiyallahu 'anhu)\n\n` +
           `Mari lakukan evaluasi diri malam ini:\n` +
           `🔗 https://hiaqli.pro/muhasabah\n\n` +
-          `_Pengingat WhatsApp Hi Muhasabah saat ini AKTIF. ${callName} dapat menonaktifkannya kapan saja di tab Target & Pengingat Hi Muhasabah._` +
-          NO_REPLY_FOOTER;
+          `_Pengingat WhatsApp Hi Muhasabah saat ini AKTIF. ${callName} dapat menonaktifkannya kapan saja di tab Target & Pengingat Hi Muhasabah._`;
 
         try {
           const sendRes = await whatsappService.sendTextMessage(phone, waText);
@@ -392,8 +387,7 @@ export async function POST(req: NextRequest) {
           (remaining > 0
             ? `Masih ada *${remaining} amalan lagi* untuk mencapai target istiqomah hari ini. Yuk sempurnakan dan ceklis amalan sebelum beristirahat!`
             : `MasyaAllah Tabarakallah! Target harian Mutaba'ah ${callName} hari ini sudah tercapai! 🎉`) +
-          `\n\n🔗 *Buka Ceklis Hi Mutaba'ah:*\nhttps://hiaqli.pro/mutabaah` +
-          NO_REPLY_FOOTER;
+          `\n\n🔗 *Buka Ceklis Hi Mutaba'ah:*\nhttps://hiaqli.pro/mutabaah`;
       } else {
         const target = currentMeta.muhasabah_target || {
           daily_target_points: 11,
@@ -409,8 +403,7 @@ export async function POST(req: NextRequest) {
           `• Target Evaluasi: *${target.daily_target_points}/14 Poin (${target.preset_label})*\n` +
           `• Fokus Penjagaan: *${target.personal_guard_focus}*\n` +
           `• Tercatat Hari Ini: *${completedCount}/14 Poin*\n\n` +
-          `🔗 *Isi Evaluasi Hi Muhasabah Malam Ini:*\nhttps://hiaqli.pro/muhasabah` +
-          NO_REPLY_FOOTER;
+          `🔗 *Isi Evaluasi Hi Muhasabah Malam Ini:*\nhttps://hiaqli.pro/muhasabah`;
       }
 
       const sendRes = await whatsappService.sendTextMessage(phone, waText);

@@ -6,9 +6,6 @@ import { TIKRAR_WA_SALUTATION } from '@/lib/tikrar-schedule-generator';
 
 export const dynamic = 'force-dynamic';
 
-const NO_REPLY_FOOTER =
-  '\n\n━━━━━━━━━━━━━━━━━━━━\n📌 _Pesan ini dikirim secara otomatis oleh sistem HI AQLI. Mohon untuk tidak membalas pesan ini._';
-
 /**
  * Cron endpoint: Sends daily WhatsApp reminders for Hi Mutaba'ah and Hi Muhasabah
  * to users who have configured a target and have NOT disabled WhatsApp reminders.
@@ -99,8 +96,7 @@ export async function GET(req: NextRequest) {
             `Hari ini tercatat *${completedCount} dari target ${targetCount} amalan yaumiyah* (${meta.mutabaah_target.preset_label || 'Target Harian'}).\n` +
             `Yuk sempurnakan *${remaining} amalan lagi* hari ini dan catat di ceklis Mutaba'ah!\n\n` +
             `🔗 https://hiaqli.pro/mutabaah\n\n` +
-            `_Untuk menonaktifkan pengingat ini, buka tab Target & Pengingat di halaman Hi Mutaba'ah._` +
-            NO_REPLY_FOOTER;
+            `_Untuk menonaktifkan pengingat ini, buka tab Target & Pengingat di halaman Hi Mutaba'ah._`;
 
           const sendRes = await whatsappService.sendTextMessage(phone, message);
           await pool
@@ -159,8 +155,7 @@ export async function GET(req: NextRequest) {
             `• Fokus Penjagaan: *${meta.muhasabah_target.personal_guard_focus || 'Menjaga lisan & hati'}*\n` +
             `• Tercatat Hari Ini: *${completedPoints}/14 Poin*\n\n` +
             `🔗 https://hiaqli.pro/muhasabah\n\n` +
-            `_Untuk menonaktifkan pengingat ini, buka tab Target & Pengingat di halaman Hi Muhasabah._` +
-            NO_REPLY_FOOTER;
+            `_Untuk menonaktifkan pengingat ini, buka tab Target & Pengingat di halaman Hi Muhasabah._`;
 
           const sendRes = await whatsappService.sendTextMessage(phone, message);
           await pool

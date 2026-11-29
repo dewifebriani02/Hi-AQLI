@@ -17,11 +17,26 @@ export type ProgramReminderKey =
   | 'tilawah'
   | 'ngaji';
 
+const DEFAULT_PROGRAM_LABELS: Record<ProgramReminderKey, string> = {
+  global: 'Semua Program',
+  mufradat: 'Hi Mufradat',
+  tikrar: 'Hi Tikrar',
+  mutabaah: "Hi Mutaba'ah",
+  muhasabah: 'Hi Muhasabah',
+  sehat: 'Hi Sehat',
+  tilawah: 'Hi Tilawah',
+  ngaji: 'Hi Ngaji',
+};
+
 interface WaReminderBarProps {
   program: ProgramReminderKey;
-  programLabel: string;
+  programLabel?: string;
+  /** Optional heading override for the bar/compact layouts */
+  title?: string;
   description?: string;
   compact?: boolean;
+  /** Render only a small bell toggle button (no text) */
+  iconOnly?: boolean;
   className?: string;
   /** Optional controlled state callback when toggled */
   onToggleChange?: (enabled: boolean) => void;
@@ -29,12 +44,15 @@ interface WaReminderBarProps {
 
 export function WaReminderBar({
   program,
-  programLabel,
+  programLabel: programLabelProp,
+  title,
   description,
   compact = false,
+  iconOnly = false,
   className,
   onToggleChange,
 }: WaReminderBarProps) {
+  const programLabel = programLabelProp || DEFAULT_PROGRAM_LABELS[program];
   const { toast } = useToast();
   const [enabled, setEnabled] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(true);
@@ -106,6 +124,41 @@ export function WaReminderBar({
     }
   };
 
+  if (iconOnly) {
+    const busy = loading || saving;
+    const label = enabled
+      ? `Pengingat WhatsApp ${programLabel} aktif — ketuk untuk menonaktifkan`
+      : `Pengingat WhatsApp ${programLabel} nonaktif — ketuk untuk mengaktifkan`;
+    return (
+      <button
+        type="button"
+        onClick={() => handleToggle(!enabled)}
+        disabled={busy}
+        title={!hasWhatsapp ? `${label}. Nomor WhatsApp belum tercatat di Profil.` : label}
+        aria-label={label}
+        aria-pressed={enabled}
+        className={cn(
+          'relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors disabled:opacity-60',
+          enabled
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+            : 'border-slate-200 bg-slate-50 text-slate-400 hover:bg-slate-100',
+          className
+        )}
+      >
+        {busy ? (
+          <Loader2 className="h-4 w-4 animate-spin" />
+        ) : enabled ? (
+          <Bell className="h-4 w-4" />
+        ) : (
+          <BellOff className="h-4 w-4" />
+        )}
+        {!hasWhatsapp && !busy && (
+          <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white" />
+        )}
+      </button>
+    );
+  }
+
   if (compact) {
     return (
       <div
@@ -129,7 +182,7 @@ export function WaReminderBar({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-xs font-black tracking-tight">
-                Pengingat WhatsApp {programLabel}
+                {title || `Pengingat WhatsApp ${programLabel}`}
               </span>
               <Badge
                 variant="outline"
@@ -185,7 +238,7 @@ export function WaReminderBar({
           <div className="space-y-0.5">
             <div className="flex items-center gap-2 flex-wrap">
               <h4 className="text-sm font-black text-slate-900">
-                Notifikasi & Pengingat WhatsApp ({programLabel})
+                {title || `Notifikasi & Pengingat WhatsApp (${programLabel})`}
               </h4>
               <Badge
                 className={cn(

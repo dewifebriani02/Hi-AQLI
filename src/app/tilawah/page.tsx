@@ -81,20 +81,13 @@ function TilawahPageContent() {
           <span className="text-xs font-bold uppercase tracking-widest text-primary">
             Hi Tilawah • Tadabbur &amp; Mushaf Al-Qur&apos;an
           </span>
+          {user && <WaReminderBar program="tilawah" iconOnly className="ml-auto" />}
         </div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">Al-Qur&apos;anul Karim</h1>
         <p className="text-muted-foreground text-sm">
           Baca, simak murottal qari, dan tadabburi ayat-ayat suci Al-Qur&apos;an {fullSalutation} dengan tajwid warna serta terjemah per kata.
         </p>
       </div>
-
-      {user && (
-        <WaReminderBar
-          program="tilawah"
-          title="Pengingat Harian Hi Tilawah via WhatsApp"
-          description="Kirim pengingat tilawah Al-Qur'an harian ke WhatsApp Ukhti (bisa dinonaktifkan kapan saja)"
-        />
-      )}
 
       {/* Dialog Pilih Qari Terpusat */}
       <Dialog open={showReciterDialog} onOpenChange={setShowReciterDialog}>

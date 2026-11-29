@@ -29,7 +29,6 @@ import {
 } from '@/lib/tikrar-schedule-generator';
 import { generateTikrarStepSchedule, STEPS_PER_PAGE, TIKRAR_STEPS } from '@/lib/tikrar-steps';
 import type { TikrarSummary } from '@/lib/tikrar-server';
-import { WaReminderBar } from '@/components/common/wa-reminder-bar';
 import { Switch } from '@/components/ui/switch';
 import {
   ArrowRight,
@@ -342,13 +341,6 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
 
   return (
     <div className="space-y-8 pb-20">
-      {user && (
-        <WaReminderBar
-          program="tikrar"
-          title="Pengingat Harian Hi Tikrar via WhatsApp"
-          description="Kirim pengingat jadwal hafalan harian & konfirmasi target ke WhatsApp Ukhti (bisa dinonaktifkan kapan saja)"
-        />
-      )}
       <Dialog open={showIstiqomah} onOpenChange={setShowIstiqomah}>
         <DialogContent className="max-w-md w-[calc(100%-2rem)] max-h-[88dvh] flex flex-col p-0 overflow-hidden rounded-2xl">
           <DialogHeader className="p-5 pb-3 shrink-0 border-b border-stone-100">

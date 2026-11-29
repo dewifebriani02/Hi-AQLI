@@ -162,22 +162,13 @@ export default function NgajiPage() {
         <div className="flex items-center gap-2 text-[#800000] mb-1">
           <BookOpen className="w-5 h-5" />
           <span className="text-xs font-bold uppercase tracking-widest text-[#800000]">Hi Ngaji • Pendaftaran Kelas</span>
+          {user && <WaReminderBar program="ngaji" iconOnly className="ml-auto" />}
         </div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">Materi &amp; Pendaftaran</h1>
         <p className="text-muted-foreground text-sm">
           Pilih program sesuai level {salutation}. Seluruh kelas Hi Ngaji gratis 100% dan langsung aktif setelah mendaftar.
         </p>
       </div>
-
-      {user && (
-        <div className="px-1">
-          <WaReminderBar
-            program="ngaji"
-            title="Pengingat Kelas & Materi Hi Ngaji via WhatsApp"
-            description="Kirim pengingat jadwal kelas, materi baru & ujian Hi Ngaji ke WhatsApp Ukhti (bisa dinonaktifkan kapan saja)"
-          />
-        </div>
-      )}
 
       {/* Asisten Tilawah AI - TERKUNCI (Masih Pengembangan) - DI ATAS CARI PROGRAM */}
       <div className="px-1">

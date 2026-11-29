@@ -535,6 +535,13 @@ export default function MuhasabahPage() {
           </p>
         </div>
         <div className="flex items-center gap-2 self-start sm:self-end shrink-0">
+          {user && (
+            <WaReminderBar
+              program="muhasabah"
+              iconOnly
+              onToggleChange={(val) => setWaReminderEnabled(val)}
+            />
+          )}
           {savedTarget && (
             <Badge
               variant="outline"
@@ -549,16 +556,6 @@ export default function MuhasabahPage() {
           </Badge>
         </div>
       </div>
-
-      {/* Quick WA Reminder Toggle Bar */}
-      {user && (
-        <WaReminderBar
-          program="muhasabah"
-          programLabel="Hi Muhasabah"
-          compact
-          onToggleChange={(val) => setWaReminderEnabled(val)}
-        />
-      )}
 
       {/* Guest Preview Banner */}
       {!user && (

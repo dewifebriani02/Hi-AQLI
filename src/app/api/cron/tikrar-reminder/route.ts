@@ -21,9 +21,6 @@ import {
 
 export type TikrarReminderMode = 'morning' | 'evening' | 'friday_weekly' | 'sunday_closing';
 
-const NO_REPLY_FOOTER =
-  '\n\n━━━━━━━━━━━━━━━━━━━━\n📌 _Pesan ini dikirim secara otomatis oleh sistem HI AQLI. Mohon untuk tidak membalas pesan ini._';
-
 function extractCronSecret(req: NextRequest): string | null {
   const authHeader = req.headers.get('authorization');
   if (authHeader && authHeader.startsWith('Bearer ')) {
@@ -274,8 +271,7 @@ async function runTikrarReminderJob(opts: {
         `Setiap ketukan hitungan repetisi otomatis tersimpan ke sistem serta memperbarui keaktifan dan heatmap halaqah ${callName}.\n\n` +
         `Mari luangkan waktu sejenak membuka mushaf dan aplikasi Tikrar pagi ini:\n` +
         `🔗 https://hiaqli.pro/tikrar\n\n` +
-        `Semoga Allah senantiasa memudahkan, mengokohkan hafalan, dan memberkahi setiap ayat yang ${callName} lantunkan hari ini. Aamiin ya Rabbal 'alamin 🤲✨` +
-        NO_REPLY_FOOTER;
+        `Semoga Allah senantiasa memudahkan, mengokohkan hafalan, dan memberkahi setiap ayat yang ${callName} lantunkan hari ini. Aamiin ya Rabbal 'alamin 🤲✨`;
     } else if (mode === 'sunday_closing' || mode === 'friday_weekly') {
       const isComplete = metrics.weeklyActiveDays >= targetDaysPerWeek;
       const deficit = Math.max(0, targetDaysPerWeek - metrics.weeklyActiveDays);
@@ -288,8 +284,7 @@ async function runTikrarReminderJob(opts: {
           `🔥 *Keistiqamahan (Streak):* ${metrics.streak} hari berturut-turut\n\n` +
           `${doaBarakah} atas keistiqamahan ${callName} dalam membersamai Al-Qur'an sepanjang pekan ini. Selamat beristirahat malam ini, dan bismillah esok hari kita sambut pekan baru dengan semangat yang lebih segar! ✨\n\n` +
           `Pantau rekapitulasi & heatmap halaqah ${callName}:\n` +
-          `🔗 https://hiaqli.pro/tikrar` +
-          NO_REPLY_FOOTER;
+          `🔗 https://hiaqli.pro/tikrar`;
       } else {
         message =
           `Assalamu'alaikum warahmatullah wabarakatuh, ${salutation} ${displayName} 💐\n\n` +
@@ -298,8 +293,7 @@ async function runTikrarReminderJob(opts: {
           `${doaJazak} atas setiap ikhtiar, waktu, dan lantunan tilawah yang telah ${callName} perjuangkan pekan ini. Jangan berkecil hati, jadikan evaluasi ini sebagai pemicu semangat baru untuk lebih konsisten dan istiqamah di pekan depan, insya Allah.\n\n` +
           `Bismillah, mari perbaharui tekad dan bersiap kembali mulai esok hari (Senin):\n` +
           `🔗 https://hiaqli.pro/tikrar\n\n` +
-          `Semoga Allah senantiasa meneguhkan niat dan memudahkan langkah ${callName} dalam menjaga kalam-Nya 🤲🌸` +
-          NO_REPLY_FOOTER;
+          `Semoga Allah senantiasa meneguhkan niat dan memudahkan langkah ${callName} dalam menjaga kalam-Nya 🤲🌸`;
       }
     } else if (mode === 'evening') {
       if (loggedToday) continue;
@@ -317,8 +311,7 @@ async function runTikrarReminderJob(opts: {
         `🔥 *Keistiqamahan (Streak):* ${metrics.streak} hari berturut-turut\n\n` +
         `Mari luangkan waktu sejenak (15–20 menit) sebelum hari berganti untuk menjaga hafalan tetap mutqin dan menjaga kesinambungan keaktifan ${callName}:\n` +
         `🔗 https://hiaqli.pro/tikrar\n\n` +
-        `_(Cukup tekan tombol hitungan di aplikasi web, progres repetisi otomatis tersimpan)_ 🤲✨` +
-        NO_REPLY_FOOTER;
+        `_(Cukup tekan tombol hitungan di aplikasi web, progres repetisi otomatis tersimpan)_ 🤲✨`;
     }
 
     if (!message) continue;

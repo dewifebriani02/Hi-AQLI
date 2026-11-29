@@ -53,7 +53,6 @@ import {
   MufradatScheduleDay,
 } from '@/lib/mufradat-schedule-generator';
 import { useRouter } from 'next/navigation';
-import { WaReminderBar } from '@/components/common/wa-reminder-bar';
 
 interface MufradatScheduleProps {
   userData: any;
@@ -229,14 +228,6 @@ export function MufradatSchedule({
 
   return (
     <div className="space-y-6 pb-20">
-      {/* WA Reminder Toggle Bar for Hi Mufradat (Bisa Dinonaktifkan oleh User kapan saja) */}
-      <WaReminderBar
-        program="mufradat"
-        programLabel="Hi Mufradat"
-        compact
-        onToggleChange={(val) => setWaReminderEnabled(val)}
-      />
-
       {/* DIALOG ISTIQOMAH LEBIH UTAMA (IDENTIK DENGAN HI TIKRAR) */}
       <Dialog open={showChangeConfirmDialog} onOpenChange={setShowChangeConfirmDialog}>
         <DialogContent className="max-w-md w-[calc(100%-2rem)] max-h-[88dvh] flex flex-col p-0 overflow-hidden rounded-2xl">

@@ -543,18 +543,13 @@ export default function HiSehatPage() {
             Panduan dan evaluasi harian pola tidur, nutrisi sepertiga lambung, serta kebugaran jasmani sesuai tuntunan Sunnah &amp; medis.
           </p>
         </div>
-        <Badge className="bg-primary text-white px-3.5 py-1.5 rounded-xl text-xs font-bold self-start sm:self-end shrink-0">
-          {user ? `${dailyProgressPercent}% Tuntas Hari Ini` : 'Mode Preview'}
-        </Badge>
+        <div className="flex items-center gap-2 self-start sm:self-end shrink-0">
+          {user && <WaReminderBar program="sehat" iconOnly />}
+          <Badge className="bg-primary text-white px-3.5 py-1.5 rounded-xl text-xs font-bold">
+            {user ? `${dailyProgressPercent}% Tuntas Hari Ini` : 'Mode Preview'}
+          </Badge>
+        </div>
       </div>
-
-      {user && (
-        <WaReminderBar
-          program="sehat"
-          title="Pengingat Harian Hi Sehat via WhatsApp"
-          description="Kirim pengingat harian pola hidup sehat Nabawi & Thibbun Nabawi ke WhatsApp Ukhti (bisa dinonaktifkan kapan saja)"
-        />
-      )}
 
       {/* Guest Preview Banner */}
       {!user && (

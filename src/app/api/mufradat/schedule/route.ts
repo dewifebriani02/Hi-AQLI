@@ -15,9 +15,6 @@ import {
 } from '@/lib/mufradat-schedule-generator';
 import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
 
-const NO_REPLY_FOOTER =
-  '\n\n━━━━━━━━━━━━━━━━━━━━\n📌 _Pesan ini dikirim secara otomatis oleh sistem HI AQLI. Mohon untuk tidak membalas pesan ini._';
-
 let schemaMigrated = false;
 
 async function ensureMufradatTargetsTable() {
@@ -374,8 +371,7 @@ export async function POST(req: NextRequest) {
           (activeGroup?.name ? `👥 *Grup Monitoring:* ${activeGroup.name}\n` : '') +
           `\nMari mulai belajar kosakata per ayat dan selesaikan kuis halaman pertama (${startPage}) hari ini:\n` +
           `🔗 https://hiaqli.pro/mufradat/page/${startPage}\n\n` +
-          `Semoga Allah senantiasa memudahkan langkah ${callName} dalam memahami dan menghafal kalam-Nya. Aamiin ya Rabbal 'alamin 🤲✨` +
-          NO_REPLY_FOOTER;
+          `Semoga Allah senantiasa memudahkan langkah ${callName} dalam memahami dan menghafal kalam-Nya. Aamiin ya Rabbal 'alamin 🤲✨`;
 
         const sendRes = await whatsappService.sendTextMessage(phone, waMessage);
         whatsappSent = sendRes.success;
