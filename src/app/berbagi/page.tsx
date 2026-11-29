@@ -328,61 +328,65 @@ export default function BerbagiPage() {
 
       {/* Ringkasan Dana Hi Berbagi */}
       <div className="px-1">
-        <Card className="border-none shadow-xl bg-gradient-to-br from-[#800000] to-[#5a0000] text-white overflow-hidden rounded-[2rem] relative">
-          <div className="absolute right-[-24px] top-[-24px] opacity-10 pointer-events-none">
-            <HeartHandshake className="w-40 h-40" />
-          </div>
-          <CardContent className="p-5 sm:p-8 space-y-5 relative z-10">
-            <div className="flex items-center gap-2">
-              <Badge className="bg-[#D4AF37] text-[#5a0000] border-none font-black text-[9px] px-2 py-0.5 uppercase tracking-widest">Ringkasan Dana</Badge>
-              <span className="text-[10px] font-bold text-white/70 uppercase tracking-widest">Transparan &amp; Amanah</span>
+        <Card className="border border-stone-200 shadow-md rounded-2xl overflow-hidden bg-white">
+          <CardContent className="p-4 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <div className="p-1.5 rounded-lg bg-primary/10">
+                  <HeartHandshake className="w-4 h-4 text-primary" />
+                </div>
+                <span className="text-xs font-black uppercase tracking-widest text-primary">Ringkasan Dana</span>
+              </div>
+              <Badge className="bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[9px] uppercase tracking-widest hover:bg-amber-50">
+                Transparan &amp; Amanah
+              </Badge>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="bg-white/10 rounded-2xl p-4 border border-white/15">
-                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-white/75">
-                  <Wallet className="w-3.5 h-3.5 text-[#D4AF37]" /> Dana Terkumpul
+              <div className="rounded-2xl bg-primary/5 border border-primary/10 p-4 space-y-1">
+                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-stone-500">
+                  <Wallet className="w-3.5 h-3.5 text-primary" /> Dana Terkumpul
                 </div>
-                <p className="text-2xl sm:text-3xl font-black text-[#D4AF37] mt-1 break-words">
+                <p className="text-2xl sm:text-3xl font-black text-primary break-words">
                   Rp {totalCollected.toLocaleString('id-ID')}
                 </p>
                 {mufradatContribution > 0 && (
-                  <p className="text-[10px] font-medium text-white/65 mt-1">
+                  <p className="text-[11px] font-medium text-stone-500">
                     Termasuk Rp {mufradatContribution.toLocaleString('id-ID')} kontribusi Hi Mufradat
                   </p>
                 )}
               </div>
-              <div className="bg-white/10 rounded-2xl p-4 border border-white/15">
-                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-white/75">
-                  <Send className="w-3.5 h-3.5 text-[#D4AF37]" /> Dana Tersalurkan
+              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1">
+                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-stone-500">
+                  <Send className="w-3.5 h-3.5 text-amber-600" /> Dana Tersalurkan
                 </div>
-                <p className="text-2xl sm:text-3xl font-black text-white mt-1 break-words">
+                <p className="text-2xl sm:text-3xl font-black text-amber-700 break-words">
                   Rp {totalDisbursed.toLocaleString('id-ID')}
                 </p>
-                <p className="text-[10px] font-medium text-white/65 mt-1">
+                <p className="text-[11px] font-medium text-stone-500">
                   Sisa belum tersalurkan Rp {remainingBalance.toLocaleString('id-ID')}
                 </p>
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <div className="flex justify-between text-[10px] font-bold text-white/75 uppercase tracking-widest">
+              <div className="flex justify-between text-[10px] font-bold uppercase tracking-widest text-stone-500">
                 <span>Persentase Tersalurkan</span>
-                <span className="text-[#D4AF37]">{Math.round(disbursedPercent)}%</span>
+                <span className="text-amber-700">{Math.round(disbursedPercent)}%</span>
               </div>
-              <Progress value={disbursedPercent} className="h-1.5 bg-white/15 [&>div]:bg-[#D4AF37]" />
+              <Progress value={disbursedPercent} className="h-2 bg-stone-100 [&>div]:bg-amber-500" />
             </div>
 
-            <div className="grid grid-cols-3 gap-2 pt-1">
+            <div className="grid grid-cols-3 gap-2">
               {[
                 { label: "Donatur", value: Number(totalDonors).toLocaleString('id-ID'), icon: Users },
                 { label: "Kampanye Aktif", value: (enrichedCampaigns?.length || 0).toString(), icon: Target },
                 { label: "Pemanfaat", value: Number(totalBeneficiaries).toLocaleString('id-ID'), icon: Zap },
               ].map((stat) => (
-                <div key={stat.label} className="flex flex-col items-center text-center gap-0.5 rounded-xl bg-white/5 py-2.5">
-                  <stat.icon className="w-4 h-4 text-[#D4AF37]" />
-                  <span className="text-sm font-black">{stat.value}</span>
-                  <span className="text-[8px] font-bold text-white/65 uppercase tracking-widest">{stat.label}</span>
+                <div key={stat.label} className="flex flex-col items-center text-center gap-0.5 rounded-xl bg-stone-50 border border-stone-100 py-2.5">
+                  <stat.icon className="w-4 h-4 text-amber-600" />
+                  <span className="text-base font-black text-primary">{stat.value}</span>
+                  <span className="text-[8px] font-bold text-stone-500 uppercase tracking-widest">{stat.label}</span>
                 </div>
               ))}
             </div>
