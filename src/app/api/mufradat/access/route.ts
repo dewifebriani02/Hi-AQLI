@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
-import { ensureMufradatAccessColumn } from '@/lib/mufradat-server';
+import { ensureMufradatAccessTable } from '@/lib/mufradat-server';
 
 /** Catat waktu peserta membuka Hi Mufradat (paling sering 1x per 5 menit per peserta) */
 export async function POST(req: NextRequest) {
@@ -10,11 +10,11 @@ export async function POST(req: NextRequest) {
     if (!ctx.userId) {
       return NextResponse.json({ error: { message: 'Silakan login terlebih dahulu.' } }, { status: 401 });
     }
-    await ensureMufradatAccessColumn();
+    await ensureMufradatAccessTable();
     await pool.query(
-      `UPDATE public.users SET mufradat_last_access_at = now()
-       WHERE id = $1
-         AND (mufradat_last_access_at IS NULL OR mufradat_last_access_at < now() - INTERVAL '5 minutes')`,
+      `INSERT INTO public.mufradat_user_access (user_id, last_access_at) VALUES ($1, now())
+       ON CONFLICT (user_id) DO UPDATE SET last_access_at = now()
+       WHERE public.mufradat_user_access.last_access_at < now() - INTERVAL '5 minutes'`,
       [ctx.userId]
     );
     return NextResponse.json({ data: { ok: true }, error: null });

@@ -3,11 +3,20 @@ import { pool } from '@/lib/db';
 
 type Db = PoolClient | typeof pool;
 
-let accessColumnEnsured = false;
+let accessTableEnsured = false;
 
-/** Kolom `users.mufradat_last_access_at`: waktu terakhir peserta membuka halaman Hi Mufradat */
-export async function ensureMufradatAccessColumn(db: Db = pool): Promise<void> {
-  if (accessColumnEnsured) return;
-  await db.query(`ALTER TABLE public.users ADD COLUMN IF NOT EXISTS mufradat_last_access_at TIMESTAMPTZ`);
-  accessColumnEnsured = true;
+/**
+ * Tabel `mufradat_user_access`: waktu terakhir peserta membuka halaman Hi Mufradat.
+ * Disimpan di tabel milik aplikasi (bukan kolom di `users`) karena user database aplikasi
+ * bukan pemilik tabel `users`, sehingga tidak boleh ALTER TABLE di sana.
+ */
+export async function ensureMufradatAccessTable(db: Db = pool): Promise<void> {
+  if (accessTableEnsured) return;
+  await db.query(
+    `CREATE TABLE IF NOT EXISTS public.mufradat_user_access (
+       user_id UUID PRIMARY KEY,
+       last_access_at TIMESTAMPTZ NOT NULL DEFAULT now()
+     )`
+  );
+  accessTableEnsured = true;
 }

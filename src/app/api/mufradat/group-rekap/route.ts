@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
-import { ensureMufradatAccessColumn } from '@/lib/mufradat-server';
+import { ensureMufradatAccessTable } from '@/lib/mufradat-server';
 import { addCalendarDays, getDayOfWeekFromKey, toDateKeyWIB } from '@/lib/tikrar-schedule-generator';
 
 /**
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     if (!ctx.userId) {
       return NextResponse.json({ error: { message: 'Silakan login terlebih dahulu.' } }, { status: 401 });
     }
-    await ensureMufradatAccessColumn();
+    await ensureMufradatAccessTable();
 
     const { rows: meRows } = await pool.query(
       `SELECT u.mufradat_group_id, g.name AS group_name
@@ -35,11 +35,12 @@ export async function GET(req: NextRequest) {
 
     const { rows } = await pool.query(
       `WITH m AS (
-         SELECT id, full_name, username, metadata->>'avatar_url' AS avatar_url,
-                COALESCE(mufradat_weekly_points, 0) AS weekly_points,
-                mufradat_last_access_at, last_mufradat_quiz_at
-         FROM public.users
-         WHERE mufradat_group_id = $1 AND NOT COALESCE(is_blacklisted, false)
+         SELECT u.id, u.full_name, u.username, u.metadata->>'avatar_url' AS avatar_url,
+                COALESCE(u.mufradat_weekly_points, 0) AS weekly_points,
+                ua.last_access_at, u.last_mufradat_quiz_at
+         FROM public.users u
+         LEFT JOIN public.mufradat_user_access ua ON ua.user_id = u.id
+         WHERE u.mufradat_group_id = $1 AND NOT COALESCE(u.is_blacklisted, false)
        ),
        a AS (
          SELECT q.user_id,
@@ -60,7 +61,7 @@ export async function GET(req: NextRequest) {
               COALESCE(a.attempts, 0)::int AS attempts,
               COALESCE(a.total_verses, 0)::int AS total_verses, COALESCE(a.weekly_verses, 0)::int AS weekly_verses,
               COALESCE(a.total_pages, 0)::int AS total_pages, COALESCE(a.weekly_pages, 0)::int AS weekly_pages,
-              m.mufradat_last_access_at AS last_access_at,
+              m.last_access_at,
               GREATEST(m.last_mufradat_quiz_at, lq.at) AS last_quiz_at
        FROM m
        LEFT JOIN a ON a.user_id = m.id
