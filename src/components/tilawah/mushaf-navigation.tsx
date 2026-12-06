@@ -384,7 +384,7 @@ export function MushafNavigation({
         if (item.juz === num) score = 100;
         else if (String(item.juz).startsWith(strippedNum)) score = 70;
         else if (String(item.juz).includes(strippedNum)) score = 40;
-        else if (num >= item.startPage && num <= item.endPage) score = 30;
+        else if (num > 30 && num >= item.startPage && num <= item.endPage) score = 30;
       } else if (compact) {
         if (item.searchCompact.includes(compact)) score = 60;
       }
@@ -1126,7 +1126,7 @@ export function MushafNavigation({
                             )}
                           </div>
                           <p className="text-[10px] text-muted-foreground">
-                            Surat {rec.surah.id} • {rec.surah.verses_count} Ayat • Juz {rec.juz}
+                            Surat {rec.surah.id} • {rec.surah.translated_name} ({rec.surah.verses_count} Ayat)
                           </p>
                         </div>
                         <span className="inline-flex items-center gap-1 text-[10px] font-black text-white bg-primary px-2 py-1 rounded-lg shrink-0">
