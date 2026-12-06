@@ -21,7 +21,6 @@ import {
   Settings2,
   Check,
   Search,
-  Navigation,
 } from "lucide-react";
 import {
   Tooltip,
@@ -43,6 +42,7 @@ import { getDirectAyahAudioUrl, RECITERS } from "@/lib/quran-reciters";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
 import { SURAH_START_PAGES, getJuzForPage, getPagesForJuz } from "@/lib/quran-mapping";
 import { renderTajwidWord, TajwidLegendBar } from "@/lib/tajwid-warna";
+import { MushafNavigation } from "@/components/tilawah/mushaf-navigation";
 
 interface Word {
   id?: number;
@@ -230,15 +230,12 @@ export function MushafPage({
   const [showTranslation, setShowTranslation] = useState(true);
   const { fontSize } = useFontSize();
 
-  // State Popover Murottal & Pengaturan & Lompat ke Ayat
+  // State Popover Murottal & Pengaturan
   const [murottalPopoverOpen, setMurottalPopoverOpen] = useState(false);
   const [settingsPopoverOpen, setSettingsPopoverOpen] = useState(false);
-  const [goToAyahPopoverOpen, setGoToAyahPopoverOpen] = useState(false);
   const [reciterSearch, setReciterSearch] = useState("");
 
   // State Lompat ke Surat & Ayat
-  const [targetSurahId, setTargetSurahId] = useState<number>(1);
-  const [targetAyahNum, setTargetAyahNum] = useState<number>(1);
   const [jumpingAyah, setJumpingAyah] = useState(false);
   const [highlightedVerseKey, setHighlightedVerseKey] = useState<string | null>(null);
   const pendingScrollVerseRef = useRef<string | null>(null);
@@ -274,7 +271,6 @@ export function MushafPage({
     if (savedPage >= 1 && savedPage <= 604) {
       setPage(savedPage);
       setJuz(getJuzForPage(savedPage) || 1);
-      setTargetSurahId(getSurahIdForPage(savedPage));
     }
     const savedTajwid = localStorage.getItem("aqli_tilawah_tajwid");
     if (savedTajwid !== null) {
@@ -287,18 +283,6 @@ export function MushafPage({
     const savedReciter = Number(localStorage.getItem("aqli_reciter_id"));
     if (savedReciter) setLocalReciterId(savedReciter);
   }, []);
-
-  // Sinkronkan default surat/ayat pada form "Ke Ayat" saat halaman berubah
-  useEffect(() => {
-    if (verses.length > 0) {
-      const [s, a] = verses[0].verse_key.split(":");
-      setTargetSurahId(Number(s) || 1);
-      setTargetAyahNum(Number(a) || 1);
-    } else {
-      setTargetSurahId(getSurahIdForPage(page));
-      setTargetAyahNum(1);
-    }
-  }, [verses, page]);
 
   // Jika ada ayat target setelah berpindah halaman, sorot & scroll ke ayat tersebut
   useEffect(() => {
@@ -554,15 +538,12 @@ export function MushafPage({
    * - Jika ayat berada di halaman saat ini, langsung sorot & scroll ke ayat tersebut.
    * - Jika ayat berada di halaman lain, ambil page_number dari API Quran.com lalu buka halaman tersebut.
    */
-  const handleGoToSurahAyah = async (surahIdArg?: number, ayahNumArg?: number) => {
-    const sId = surahIdArg ?? targetSurahId;
-    const aNum = ayahNumArg ?? targetAyahNum;
+  const handleGoToSurahAyah = async (sId: number, aNum: number) => {
     const verseKey = `${sId}:${aNum}`;
 
     // Cek apakah ayat sudah ada di halaman yang sedang tampil
     const existsOnCurrentPage = verses.some((v) => v.verse_key === verseKey);
     if (existsOnCurrentPage) {
-      setGoToAyahPopoverOpen(false);
       setHighlightedVerseKey(verseKey);
       setTimeout(() => {
         const el = document.querySelector(`[data-verse-key="${verseKey}"]`);
@@ -586,31 +567,21 @@ export function MushafPage({
       pendingScrollVerseRef.current = verseKey;
       setPage(targetPage);
       setJuz(getJuzForPage(targetPage) || 1);
-      setGoToAyahPopoverOpen(false);
     } catch {
       const fallbackPage = SURAH_START_PAGES[sId] || 1;
       pendingScrollVerseRef.current = verseKey;
       setPage(fallbackPage);
       setJuz(getJuzForPage(fallbackPage) || 1);
-      setGoToAyahPopoverOpen(false);
     } finally {
       setJumpingAyah(false);
     }
   };
 
-  const juzPages = useMemo(() => getPagesForJuz(juz), [juz]);
-  const startPage = juzPages[0] || 1;
-  const endPage = juzPages[juzPages.length - 1] || 604;
   const surahName = useMemo(() => getSurahNameForPage(page), [page]);
   const pageSurahRangeLabel = useMemo(() => getPageSurahRangeLabel(verses), [verses]);
   const activeReciterName = useMemo(
     () => RECITERS.find((r) => r.id === selectedReciterId)?.name || "Mishary Rashid",
     [selectedReciterId]
-  );
-
-  const selectedTargetSurah = useMemo(
-    () => QURAN_CHAPTERS.find((c) => c.id === targetSurahId) || QURAN_CHAPTERS[0],
-    [targetSurahId]
   );
 
   const filteredReciters = useMemo(() => {
@@ -650,182 +621,21 @@ export function MushafPage({
       {/* Toolbar Tunggal Terpadu */}
       <div className="flex flex-col gap-2.5 bg-white p-2.5 sm:p-3.5 rounded-2xl border shadow-sm sm:sticky sm:top-20 z-20 backdrop-blur-md border-primary/10">
         {/* Baris 1: Navigasi Juz • Halaman & Surat • Tombol Go ke Ayat */}
-        <div className="flex items-center gap-1.5 sm:gap-2 w-full flex-nowrap min-w-0">
-          <select
-            aria-label="Pilih Juz"
-            value={juz}
-            disabled={loading}
-            onChange={(e) => {
-              const j = Number(e.target.value);
-              setJuz(j);
-              const pages = getPagesForJuz(j);
-              if (pages.length > 0) setPage(pages[0]);
-            }}
-            className="h-9 sm:h-10 rounded-xl border-2 border-primary/20 bg-white px-2 text-xs sm:text-sm font-black text-primary shrink-0 w-[76px] sm:w-auto"
-          >
-            {Array.from({ length: 30 }, (_, i) => (
-              <option key={i + 1} value={i + 1}>
-                Juz {i + 1}
-              </option>
-            ))}
-          </select>
-
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={loading || page <= 1}
-            className="rounded-xl h-9 w-8 sm:h-10 sm:w-10 shrink-0 border-primary/20 hover:bg-primary/5"
-          >
-            <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
-          </Button>
-
-          <select
-            aria-label="Pilih Halaman Mushaf"
-            value={page}
-            disabled={loading}
-            onChange={(e) => setPage(Number(e.target.value))}
-            className="h-9 sm:h-10 rounded-xl border-2 border-primary/20 bg-stone-50 px-2 text-xs sm:text-sm font-black text-primary flex-1 min-w-0 truncate"
-          >
-            {Array.from({ length: endPage - startPage + 1 }, (_, idx) => {
-              const pNum = startPage + idx;
-              return (
-                <option key={pNum} value={pNum}>
-                  Hal. {pNum} • {getSurahNameForPage(pNum)}
-                </option>
-              );
-            })}
-          </select>
-
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setPage((p) => Math.min(604, p + 1))}
-            disabled={loading || page >= 604}
-            className="rounded-xl h-9 w-8 sm:h-10 sm:w-10 shrink-0 border-primary/20 hover:bg-primary/5"
-          >
-            <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
-          </Button>
-
-          {/* Tombol Go ke Surat & Ayat di Samping Halaman & Surat */}
-          <Popover open={goToAyahPopoverOpen} onOpenChange={setGoToAyahPopoverOpen}>
-            <PopoverTrigger asChild>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={loading}
-                className="rounded-xl h-9 sm:h-10 px-2.5 sm:px-3 shrink-0 border-2 border-primary/20 bg-white text-primary hover:bg-primary/5 font-black text-xs gap-1"
-                title="Lompat ke Surat & Ayat"
-              >
-                <Navigation className="w-3.5 h-3.5 shrink-0" />
-                <span>Ayat</span>
-                <ChevronDown className="w-3 h-3 opacity-70 shrink-0" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent
-              align="end"
-              className="w-80 p-3.5 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-3"
-            >
-              <div className="space-y-0.5">
-                <h4 className="text-xs font-black uppercase tracking-wider text-primary">
-                  Menuju Surat &amp; Ayat
-                </h4>
-                <p className="text-[11px] text-muted-foreground">
-                  Pilih surat dan nomor ayat untuk langsung membuka halamannya.
-                </p>
-              </div>
-
-              {/* Ayat-ayat di Halaman Ini (Quick Jump) */}
-              {verses.length > 0 && (
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-stone-500">
-                    Ayat di Halaman {page} Ini
-                  </span>
-                  <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto pr-1">
-                    {verses.map((v) => {
-                      const [s, a] = v.verse_key.split(":");
-                      const isHigh = highlightedVerseKey === v.verse_key;
-                      return (
-                        <button
-                          key={`quick-${v.verse_key}`}
-                          type="button"
-                          onClick={() => handleGoToSurahAyah(Number(s), Number(a))}
-                          className={cn(
-                            "px-2 py-1 rounded-lg text-[11px] font-bold border transition-colors",
-                            isHigh
-                              ? "bg-primary text-white border-primary"
-                              : "bg-stone-50 text-stone-700 border-stone-200 hover:border-primary/40 hover:text-primary"
-                          )}
-                        >
-                          {v.verse_key}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Pemilih Surat & Nomor Ayat */}
-              <div className="grid grid-cols-1 gap-2 pt-1 border-t border-stone-100">
-                <div className="space-y-1">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-500">
-                    Pilih Surat
-                  </label>
-                  <select
-                    value={targetSurahId}
-                    onChange={(e) => {
-                      setTargetSurahId(Number(e.target.value));
-                      setTargetAyahNum(1);
-                    }}
-                    className="w-full h-9 rounded-xl border border-primary/20 bg-stone-50 px-2.5 text-xs font-bold text-stone-800"
-                  >
-                    {QURAN_CHAPTERS.map((ch) => (
-                      <option key={ch.id} value={ch.id}>
-                        {ch.id}. {ch.name_simple} ({ch.verses_count} Ayat)
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-500">
-                    Pilih Ayat (1 – {selectedTargetSurah.verses_count})
-                  </label>
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={targetAyahNum}
-                      onChange={(e) => setTargetAyahNum(Number(e.target.value))}
-                      className="flex-1 h-9 rounded-xl border border-primary/20 bg-stone-50 px-2.5 text-xs font-bold text-stone-800"
-                    >
-                      {Array.from(
-                        { length: selectedTargetSurah.verses_count },
-                        (_, i) => i + 1
-                      ).map((num) => (
-                        <option key={num} value={num}>
-                          Ayat {num}
-                        </option>
-                      ))}
-                    </select>
-
-                    <Button
-                      type="button"
-                      size="sm"
-                      disabled={jumpingAyah}
-                      onClick={() => handleGoToSurahAyah()}
-                      className="h-9 px-4 rounded-xl bg-primary text-white font-black text-xs hover:bg-primary/90 shrink-0"
-                    >
-                      {jumpingAyah ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      ) : (
-                        "Buka Ayat"
-                      )}
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </PopoverContent>
-          </Popover>
-        </div>
+        <MushafNavigation
+          juz={juz}
+          page={page}
+          loading={loading}
+          verses={verses}
+          highlightedVerseKey={highlightedVerseKey}
+          jumpingAyah={jumpingAyah}
+          onSelectJuz={(j) => {
+            setJuz(j);
+            const pages = getPagesForJuz(j);
+            if (pages.length > 0) setPage(pages[0]);
+          }}
+          onSelectPage={(p) => setPage(p)}
+          onSelectSurahAyah={handleGoToSurahAyah}
+        />
 
         {/* Baris 2: Mode Tampilan • Zoom Halaman • Murottal (dengan Pilihan Qari) • Pengaturan */}
         <div className="flex items-center justify-between gap-1.5 pt-0.5 flex-wrap sm:flex-nowrap">
