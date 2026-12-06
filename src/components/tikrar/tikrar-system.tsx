@@ -2459,7 +2459,8 @@ export function TikrarSystem({
             </Button>
           )}
 
-          <div className="flex items-center justify-between sm:justify-end gap-1 sm:gap-1.5 w-full sm:w-auto flex-nowrap">
+          {/* Ponsel: grid 2 kolom agar tombol Reset tidak terpotong; layar lebar: satu baris */}
+          <div className="grid grid-cols-2 gap-1.5 w-full sm:flex sm:items-center sm:justify-end sm:w-auto sm:flex-nowrap">
             {!isTilawahMode && (
               <Button
                 type="button"
@@ -2528,7 +2529,7 @@ export function TikrarSystem({
                   variant="outline"
                   size="sm"
                   disabled={isResetting}
-                  className="h-9 px-2 sm:px-2.5 text-[11px] sm:text-xs font-bold border-rose-200 text-rose-700 hover:bg-rose-50 hover:text-rose-800 rounded-xl shrink-0 whitespace-nowrap"
+                  className="h-9 w-full sm:w-auto px-2 sm:px-2.5 text-[11px] sm:text-xs font-bold border-rose-200 text-rose-700 hover:bg-rose-50 hover:text-rose-800 rounded-xl shrink-0 whitespace-nowrap"
                   title="Pilihan Reset Counter"
                 >
                   {isResetting ? (
