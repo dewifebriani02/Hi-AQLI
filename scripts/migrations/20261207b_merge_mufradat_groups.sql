@@ -40,8 +40,9 @@ BEGIN
     IF to_regclass('public.' || t) IS NOT NULL THEN
       EXECUTE format(
         'INSERT INTO public.mufradat_group_merge_backup_20261207 (table_name, row_id, old_group_id)
-         SELECT %L, x.id::text, x.group_id FROM public.%I x JOIN _merge m ON x.group_id = m.old_id', t, t);
-      EXECUTE format('UPDATE public.%I x SET group_id = m.new_id FROM _merge m WHERE x.group_id = m.old_id', t);
+         SELECT %L, x.id::text, x.group_id::text::uuid FROM public.%I x JOIN _merge m ON x.group_id::text = m.old_id::text', t, t);
+      -- group_id bisa bertipe uuid atau text tergantung tabel: bandingkan sebagai teks
+      EXECUTE format('UPDATE public.%I x SET group_id = m.new_id FROM _merge m WHERE x.group_id::text = m.old_id::text', t);
     END IF;
   END LOOP;
 END $$;
