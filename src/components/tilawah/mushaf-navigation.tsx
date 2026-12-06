@@ -290,13 +290,23 @@ function matchSurahs(query: string): SurahSearchMeta[] {
   return scored.map((s) => s.meta);
 }
 
+export interface JuzSurahChip {
+  surahId: number;
+  name: string;
+  firstAyah: number;
+  lastAyah: number;
+}
+
 interface MushafNavigationProps {
   juz: number;
   page: number;
   loading: boolean;
   verses: Array<{ verse_key: string }>;
   highlightedVerseKey: string | null;
-  jumpingAyah: boolean;
+  jumpingAyah?: boolean;
+  contextMode?: "mushaf" | "surah" | "juz";
+  defaultSurahId?: number;
+  juzSurahChips?: JuzSurahChip[];
   onSelectJuz: (juz: number) => void;
   onSelectPage: (page: number) => void;
   onSelectSurahAyah: (surahId: number, ayahNum: number) => Promise<void> | void;
@@ -308,7 +318,10 @@ export function MushafNavigation({
   loading,
   verses,
   highlightedVerseKey,
-  jumpingAyah,
+  jumpingAyah = false,
+  contextMode = "mushaf",
+  defaultSurahId,
+  juzSurahChips,
   onSelectJuz,
   onSelectPage,
   onSelectSurahAyah,
@@ -325,7 +338,7 @@ export function MushafNavigation({
 
   // Ayat popover states
   const [ayahSmartQuery, setAyahSmartQuery] = useState("");
-  const [selectedSurahId, setSelectedSurahId] = useState<number>(1);
+  const [selectedSurahId, setSelectedSurahId] = useState<number>(defaultSurahId || 1);
   const [pickingSurah, setPickingSurah] = useState(false);
   const [surahFilterQuery, setSurahFilterQuery] = useState("");
   const [ayahNumInput, setAyahNumInput] = useState("");
@@ -339,16 +352,18 @@ export function MushafNavigation({
     [selectedSurahId]
   );
 
-  // Sync default surah & page range when current page changes
+  // Sync default surah & page range when current page/surah changes
   useEffect(() => {
     setPageRangeId(getRangeIdForPage(page));
-    if (verses.length > 0) {
+    if (defaultSurahId) {
+      setSelectedSurahId(defaultSurahId);
+    } else if (verses.length > 0) {
       const [s] = verses[0].verse_key.split(":");
       if (Number(s)) setSelectedSurahId(Number(s));
     } else if (currentPageMeta?.primarySurah) {
       setSelectedSurahId(currentPageMeta.primarySurah.id);
     }
-  }, [page, verses, currentPageMeta]);
+  }, [page, verses, currentPageMeta, defaultSurahId]);
 
   // Auto-scroll active item into view when Juz or Halaman popover opens
   useEffect(() => {
@@ -561,17 +576,42 @@ export function MushafNavigation({
       return { items: items.slice(0, 12), hint };
     }
 
-    // Case B: Pure number (e.g. "104" or "36") -> Recommend Ayah of current surah AND Surah #N
+    // Case B: Pure number (e.g. "104" or "36") -> Recommend Ayah in current Juz/Surah AND Surah #N
     if (/^\d+$/.test(raw)) {
       const num = Number(raw);
       const curMeta =
         SURAH_SEARCH_META.find((m) => m.chapter.id === selectedSurah.id) ||
         SURAH_SEARCH_META[0];
+      const addedVerseKeys = new Set<string>();
 
-      if (num >= 1 && num <= selectedSurah.verses_count) {
+      if (contextMode === "juz" && verses.length > 0) {
+        for (const v of verses) {
+          const [sStr, aStr] = v.verse_key.split(":");
+          if (Number(aStr) === num) {
+            const sId = Number(sStr);
+            const sm = SURAH_SEARCH_META[sId - 1];
+            if (sm && !addedVerseKeys.has(v.verse_key)) {
+              addedVerseKeys.add(v.verse_key);
+              items.push({
+                kind: "verse",
+                key: `juz-exact-${v.verse_key}`,
+                surah: sm.chapter,
+                ayah: num,
+                startPage: sm.startPage,
+                juz: sm.juz,
+                badge: "Di Juz Ini",
+              });
+            }
+          }
+        }
+      }
+
+      const curVerseKey = `${selectedSurah.id}:${num}`;
+      if (num >= 1 && num <= selectedSurah.verses_count && !addedVerseKeys.has(curVerseKey)) {
+        addedVerseKeys.add(curVerseKey);
         items.push({
           kind: "verse",
-          key: `cur-exact-${selectedSurah.id}:${num}`,
+          key: `cur-exact-${curVerseKey}`,
           surah: selectedSurah,
           ayah: num,
           startPage: curMeta.startPage,
@@ -626,7 +666,7 @@ export function MushafNavigation({
     });
 
     return { items, hint };
-  }, [ayahSmartQuery, selectedSurah]);
+  }, [ayahSmartQuery, selectedSurah, contextMode, verses]);
 
   // Filtered surah list for "Ganti Surat" inline picker
   const filteredSurahsForPicker = useMemo(
@@ -813,17 +853,19 @@ export function MushafNavigation({
         </PopoverContent>
       </Popover>
 
-      {/* Prev Page */}
-      <Button
-        variant="outline"
-        size="icon"
-        onClick={() => onSelectPage(Math.max(1, page - 1))}
-        disabled={loading || page <= 1}
-        aria-label="Halaman Sebelumnya"
-        className="rounded-xl h-9 w-8 sm:h-10 sm:w-10 shrink-0 border-primary/20 hover:bg-primary/5"
-      >
-        <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
-      </Button>
+      {/* Prev Page (khusus mode Mushaf) */}
+      {contextMode === "mushaf" && (
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={() => onSelectPage(Math.max(1, page - 1))}
+          disabled={loading || page <= 1}
+          aria-label="Halaman Sebelumnya"
+          className="rounded-xl h-9 w-8 sm:h-10 sm:w-10 shrink-0 border-primary/20 hover:bg-primary/5"
+        >
+          <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
+        </Button>
+      )}
 
       {/* 2. PILIH HALAMAN (Searchable Popover Bebas 1-604 Tanpa Dibatasi Juz) */}
       <Popover
@@ -843,10 +885,15 @@ export function MushafNavigation({
             type="button"
             aria-label="Pilih Halaman Mushaf"
             disabled={loading}
-            className="h-9 sm:h-10 rounded-xl border-2 border-primary/20 bg-stone-50 hover:bg-primary/5 px-2 sm:px-2.5 text-xs sm:text-sm font-black text-primary flex-1 min-w-0 inline-flex items-center justify-between gap-1 transition-colors disabled:opacity-50"
+            className={cn(
+              "h-9 sm:h-10 rounded-xl border-2 border-primary/20 bg-stone-50 hover:bg-primary/5 px-2 sm:px-2.5 text-xs sm:text-sm font-black text-primary inline-flex items-center justify-between gap-1 transition-colors disabled:opacity-50",
+              contextMode === "mushaf" ? "flex-1 min-w-0" : "shrink-0"
+            )}
           >
-            <span className="truncate">
-              Hal. {page} • {currentPageMeta.primarySurah.name_simple}
+            <span className="truncate whitespace-nowrap">
+              {contextMode === "mushaf"
+                ? `Hal. ${page} • ${currentPageMeta.primarySurah.name_simple}`
+                : `Hal. ${page}`}
             </span>
             <ChevronDown className="w-3.5 h-3.5 opacity-70 shrink-0" />
           </button>
@@ -990,17 +1037,19 @@ export function MushafNavigation({
         </PopoverContent>
       </Popover>
 
-      {/* Next Page */}
-      <Button
-        variant="outline"
-        size="icon"
-        onClick={() => onSelectPage(Math.min(604, page + 1))}
-        disabled={loading || page >= 604}
-        aria-label="Halaman Berikutnya"
-        className="rounded-xl h-9 w-8 sm:h-10 sm:w-10 shrink-0 border-primary/20 hover:bg-primary/5"
-      >
-        <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
-      </Button>
+      {/* Next Page (khusus mode Mushaf) */}
+      {contextMode === "mushaf" && (
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={() => onSelectPage(Math.min(604, page + 1))}
+          disabled={loading || page >= 604}
+          aria-label="Halaman Berikutnya"
+          className="rounded-xl h-9 w-8 sm:h-10 sm:w-10 shrink-0 border-primary/20 hover:bg-primary/5"
+        >
+          <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
+        </Button>
+      )}
 
       {/* 3. PILIH AYAT (Smart Search Surat & Ayat + Step-by-step tanpa <select>) */}
       <Popover
@@ -1022,11 +1071,21 @@ export function MushafNavigation({
             type="button"
             variant="outline"
             disabled={loading}
-            className="rounded-xl h-9 sm:h-10 px-2.5 sm:px-3 shrink-0 border-2 border-primary/20 bg-white text-primary hover:bg-primary/5 font-black text-xs gap-1"
+            aria-label="Cari Surat dan Ayat"
+            className={cn(
+              "rounded-xl h-9 sm:h-10 px-2.5 sm:px-3 border-2 border-primary/20 bg-white text-primary hover:bg-primary/5 font-black text-xs gap-1.5",
+              contextMode === "mushaf"
+                ? "shrink-0"
+                : "flex-1 min-w-0 justify-between bg-primary/5 border-primary/25"
+            )}
             title="Lompat ke Surat & Ayat"
           >
-            <Navigation className="w-3.5 h-3.5 shrink-0" />
-            <span>Ayat</span>
+            <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
+              <Navigation className="w-3.5 h-3.5 shrink-0 text-amber-600" />
+              <span className="truncate">
+                {contextMode === "mushaf" ? "Ayat" : "Cari Surat & Ayat"}
+              </span>
+            </span>
             <ChevronDown className="w-3 h-3 opacity-70 shrink-0" />
           </Button>
         </PopoverTrigger>
@@ -1195,8 +1254,8 @@ export function MushafNavigation({
             </div>
           ) : (
             <>
-              {/* Ayat-ayat di Halaman Ini (Quick Jump) */}
-              {verses.length > 0 && !pickingSurah && (
+              {/* Quick Jump: Ayat di Halaman Ini (Mushaf) atau Surat di Juz Ini (Detail Juz) */}
+              {contextMode === "mushaf" && verses.length > 0 && !pickingSurah && (
                 <div className="space-y-1.5">
                   <span className="text-[10px] font-black uppercase tracking-wider text-stone-500">
                     Ayat di Halaman {page} Ini
@@ -1221,6 +1280,29 @@ export function MushafNavigation({
                         </button>
                       );
                     })}
+                  </div>
+                </div>
+              )}
+
+              {contextMode === "juz" && juzSurahChips && juzSurahChips.length > 0 && !pickingSurah && (
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-stone-500">
+                    Surat di Juz {juz} Ini
+                  </span>
+                  <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto pr-1">
+                    {juzSurahChips.map((chip) => (
+                      <button
+                        key={`juz-surah-${chip.surahId}`}
+                        type="button"
+                        onClick={() => chooseSurahAyah(chip.surahId, chip.firstAyah)}
+                        className="px-2 py-1 rounded-lg text-[11px] font-bold border bg-stone-50 text-stone-700 border-stone-200 hover:border-primary/40 hover:bg-primary/5 hover:text-primary transition-colors"
+                      >
+                        {chip.surahId}. {chip.name}{" "}
+                        <span className="text-[9px] text-muted-foreground font-semibold">
+                          ({chip.firstAyah}–{chip.lastAyah})
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}

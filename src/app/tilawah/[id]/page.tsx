@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
+import { SURAH_START_PAGES, getJuzForPage } from "@/lib/quran-mapping";
 import { RECITERS, getDirectAyahAudioUrl } from "@/lib/quran-reciters";
 import {
   Tooltip,
@@ -40,6 +41,7 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { renderTajwidWord, TajwidLegendBar } from "@/lib/tajwid-warna";
+import { MushafNavigation } from "@/components/tilawah/mushaf-navigation";
 
 interface Word {
   id: number;
@@ -71,7 +73,11 @@ interface SurahInfo {
 
 export default function SurahDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const id = params.id as string;
+  const surahId = Number(id) || 1;
+  const surahStartPage = SURAH_START_PAGES[surahId] || 1;
+  const surahJuz = getJuzForPage(surahStartPage) || 1;
   const { toast } = useToast();
 
   const [surah, setSurah] = useState<SurahInfo | null>(() => {
@@ -94,6 +100,9 @@ export default function SurahDetailPage() {
   const [pinnedWord, setPinnedWord] = useState<string | null>(null);
   const hideWordTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [highlightedVerseKey, setHighlightedVerseKey] = useState<string | null>(null);
+  const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const [loadingAudioKey, setLoadingAudioKey] = useState<string | null>(null);
   const [selectedReciterId, setSelectedReciterId] = useState<number>(7);
@@ -101,6 +110,14 @@ export default function SurahDetailPage() {
   const [searchReciter, setSearchReciter] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const verseRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const triggerHighlight = (verseKey: string) => {
+    setHighlightedVerseKey(verseKey);
+    if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+    highlightTimerRef.current = setTimeout(() => {
+      setHighlightedVerseKey((cur) => (cur === verseKey ? null : cur));
+    }, 5000);
+  };
 
   useEffect(() => {
     const savedReciter = localStorage.getItem("aqli_reciter_id");
@@ -122,6 +139,7 @@ export default function SurahDetailPage() {
       if (!id) return;
       const localSurah = QURAN_CHAPTERS.find((c) => c.id === Number(id));
       if (localSurah) setSurah(localSurah);
+      setVisibleLimit(30);
 
       try {
         setLoading(true);
@@ -136,18 +154,25 @@ export default function SurahDetailPage() {
           const searchParams = new URLSearchParams(window.location.search);
           const verseToScroll = searchParams.get("verse");
           if (verseToScroll) {
+            const targetAyah = verseToScroll.includes(":")
+              ? verseToScroll.split(":")[1]
+              : verseToScroll;
             const vIndex = verseData.verses.findIndex(
-              (v: any) => v.verse_number.toString() === verseToScroll
+              (v: Verse) => v.verse_number.toString() === targetAyah
             );
-            if (vIndex !== -1 && vIndex >= 30) {
-              setVisibleLimit(vIndex + 10);
-            }
-            setTimeout(() => {
-              const element = verseRefs.current[verseToScroll];
-              if (element) {
-                element.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (vIndex !== -1) {
+              if (vIndex >= 30) {
+                setVisibleLimit(vIndex + 15);
               }
-            }, 400);
+              const matchedVerse = verseData.verses[vIndex];
+              triggerHighlight(matchedVerse.verse_key);
+              setTimeout(() => {
+                const element = verseRefs.current[targetAyah];
+                if (element) {
+                  element.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+              }, 350);
+            }
           }
         }
       } catch (err) {
@@ -169,8 +194,30 @@ export default function SurahDetailPage() {
   useEffect(() => {
     return () => {
       if (hideWordTimerRef.current) clearTimeout(hideWordTimerRef.current);
+      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
     };
   }, []);
+
+  const handleSelectSurahAyah = (targetSurahId: number, ayahNum: number) => {
+    if (targetSurahId === surahId) {
+      const vIndex = verses.findIndex((v) => v.verse_number === ayahNum);
+      if (vIndex !== -1) {
+        const targetVerse = verses[vIndex];
+        if (vIndex >= visibleLimit) {
+          setVisibleLimit(vIndex + 15);
+        }
+        triggerHighlight(targetVerse.verse_key);
+        setTimeout(() => {
+          const el = verseRefs.current[String(ayahNum)];
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 120);
+        return;
+      }
+    }
+    router.push(`/tilawah/${targetSurahId}?verse=${ayahNum}`);
+  };
 
   const showWord = (wid: string) => {
     if (hideWordTimerRef.current) clearTimeout(hideWordTimerRef.current);
@@ -360,6 +407,22 @@ export default function SurahDetailPage() {
         </Dialog>
       </div>
 
+      {/* Navigasi Cepat: Juz, Halaman (1-604), Surat & Ayat */}
+      <div className="bg-white p-2.5 sm:p-3 rounded-2xl border shadow-sm sm:sticky sm:top-20 z-20 backdrop-blur-md border-primary/10">
+        <MushafNavigation
+          contextMode="surah"
+          juz={surahJuz}
+          page={surahStartPage}
+          defaultSurahId={surahId}
+          loading={loading}
+          verses={verses}
+          highlightedVerseKey={highlightedVerseKey}
+          onSelectJuz={(j) => router.push(`/tilawah/juz/${j}`)}
+          onSelectPage={(p) => router.push(`/tilawah?tab=mushaf&page=${p}`)}
+          onSelectSurahAyah={handleSelectSurahAyah}
+        />
+      </div>
+
       {/* Mushaf Card — Selaras dengan TilawahMushafCard di Hi Tikrar */}
       <TooltipProvider delayDuration={0}>
         <Card className="border-2 border-primary/15 bg-white shadow-md overflow-hidden rounded-2xl">
@@ -456,6 +519,7 @@ export default function SurahDetailPage() {
               <div className="space-y-3">
                 {verses.slice(0, visibleLimit).map((v) => {
                   const isCur = v.verse_key === playingKey;
+                  const isHighlighted = v.verse_key === highlightedVerseKey;
                   const isLoadingCur = v.verse_key === loadingAudioKey;
                   const ayahNo = v.verse_number;
                   const transText =
@@ -468,8 +532,8 @@ export default function SurahDetailPage() {
                       }}
                       className={cn(
                         "rounded-2xl border p-3.5 sm:p-4 transition-colors space-y-2.5",
-                        isCur
-                          ? "bg-amber-50/90 border-amber-400 shadow-sm"
+                        isCur || isHighlighted
+                          ? "bg-amber-50/90 border-amber-400 ring-2 ring-amber-300/70 shadow-sm"
                           : "bg-[#FAF7F5]/60 border-stone-200/80"
                       )}
                     >

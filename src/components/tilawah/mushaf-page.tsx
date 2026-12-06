@@ -209,11 +209,13 @@ const MUSHAF_CANVAS_WIDTH = 640;
 export function MushafPage({
   isStudent = false,
   selectedReciterId: externalReciterId = null,
+  initialPage = null,
   onSelectReciter,
   onOpenReciterDialog,
 }: {
   isStudent?: boolean;
   selectedReciterId?: number | null;
+  initialPage?: number | null;
   onSelectReciter?: (reciterId: number) => void;
   onOpenReciterDialog?: () => void;
 }) {
@@ -267,10 +269,19 @@ export function MushafPage({
   const [canvasBaseHeight, setCanvasBaseHeight] = useState<number>(860);
 
   useEffect(() => {
-    const savedPage = Number(localStorage.getItem("aqli_tilawah_last_page"));
-    if (savedPage >= 1 && savedPage <= 604) {
-      setPage(savedPage);
-      setJuz(getJuzForPage(savedPage) || 1);
+    const urlPage =
+      typeof window !== "undefined"
+        ? Number(new URLSearchParams(window.location.search).get("page"))
+        : 0;
+    const targetInitialPage =
+      initialPage && initialPage >= 1 && initialPage <= 604
+        ? initialPage
+        : urlPage >= 1 && urlPage <= 604
+        ? urlPage
+        : Number(localStorage.getItem("aqli_tilawah_last_page"));
+    if (targetInitialPage >= 1 && targetInitialPage <= 604) {
+      setPage(targetInitialPage);
+      setJuz(getJuzForPage(targetInitialPage) || 1);
     }
     const savedTajwid = localStorage.getItem("aqli_tilawah_tajwid");
     if (savedTajwid !== null) {
@@ -283,6 +294,13 @@ export function MushafPage({
     const savedReciter = Number(localStorage.getItem("aqli_reciter_id"));
     if (savedReciter) setLocalReciterId(savedReciter);
   }, []);
+
+  useEffect(() => {
+    if (initialPage && initialPage >= 1 && initialPage <= 604) {
+      setPage(initialPage);
+      setJuz(getJuzForPage(initialPage) || 1);
+    }
+  }, [initialPage]);
 
   // Jika ada ayat target setelah berpindah halaman, sorot & scroll ke ayat tersebut
   useEffect(() => {

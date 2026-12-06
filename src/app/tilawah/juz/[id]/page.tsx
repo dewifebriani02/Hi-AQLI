@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
+import { JUZ_PAGE_MAPPING } from "@/lib/quran-mapping";
 import { RECITERS, getDirectAyahAudioUrl } from "@/lib/quran-reciters";
 import {
   Tooltip,
@@ -41,6 +42,10 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { renderTajwidWord, TajwidLegendBar } from "@/lib/tajwid-warna";
+import {
+  MushafNavigation,
+  type JuzSurahChip,
+} from "@/components/tilawah/mushaf-navigation";
 
 interface Word {
   id: number;
@@ -64,7 +69,10 @@ interface Verse {
 
 export default function TilawahJuzDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const id = params.id as string;
+  const juzId = Number(id) || 1;
+  const juzStartPage = JUZ_PAGE_MAPPING[juzId]?.startPage || 1;
   const { toast } = useToast();
 
   const [verses, setVerses] = useState<Verse[]>([]);
@@ -80,6 +88,9 @@ export default function TilawahJuzDetailPage() {
   const [pinnedWord, setPinnedWord] = useState<string | null>(null);
   const hideWordTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [highlightedVerseKey, setHighlightedVerseKey] = useState<string | null>(null);
+  const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const [loadingAudioKey, setLoadingAudioKey] = useState<string | null>(null);
   const [selectedReciterId, setSelectedReciterId] = useState<number>(7);
@@ -87,6 +98,14 @@ export default function TilawahJuzDetailPage() {
   const [searchReciter, setSearchReciter] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const verseRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const triggerHighlight = (verseKey: string) => {
+    setHighlightedVerseKey(verseKey);
+    if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+    highlightTimerRef.current = setTimeout(() => {
+      setHighlightedVerseKey((cur) => (cur === verseKey ? null : cur));
+    }, 5000);
+  };
 
   useEffect(() => {
     const savedReciter = localStorage.getItem("aqli_reciter_id");
@@ -106,6 +125,7 @@ export default function TilawahJuzDetailPage() {
   useEffect(() => {
     async function fetchData() {
       if (!id) return;
+      setVisibleLimit(30);
       try {
         setLoading(true);
         const res = await fetch(
@@ -114,6 +134,29 @@ export default function TilawahJuzDetailPage() {
         const data = await res.json();
         if (data && data.verses) {
           setVerses(data.verses);
+
+          const searchParams = new URLSearchParams(window.location.search);
+          const verseToScroll = searchParams.get("verse");
+          if (verseToScroll) {
+            const vIndex = data.verses.findIndex((v: Verse) =>
+              verseToScroll.includes(":")
+                ? v.verse_key === verseToScroll
+                : v.verse_number.toString() === verseToScroll
+            );
+            if (vIndex !== -1) {
+              if (vIndex >= 30) {
+                setVisibleLimit(vIndex + 15);
+              }
+              const matchedVerse = data.verses[vIndex];
+              triggerHighlight(matchedVerse.verse_key);
+              setTimeout(() => {
+                const el = verseRefs.current[matchedVerse.verse_key];
+                if (el) {
+                  el.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+              }, 350);
+            }
+          }
         }
       } catch (err) {
         console.error("Quran API Fetch Error:", err);
@@ -134,8 +177,50 @@ export default function TilawahJuzDetailPage() {
   useEffect(() => {
     return () => {
       if (hideWordTimerRef.current) clearTimeout(hideWordTimerRef.current);
+      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
     };
   }, []);
+
+  const juzSurahChips = useMemo<JuzSurahChip[]>(() => {
+    const map = new Map<number, JuzSurahChip>();
+    for (const v of verses) {
+      const [sStr] = v.verse_key.split(":");
+      const sId = Number(sStr);
+      if (!sId) continue;
+      const existing = map.get(sId);
+      if (!existing) {
+        const ch = QURAN_CHAPTERS.find((c) => c.id === sId);
+        map.set(sId, {
+          surahId: sId,
+          name: ch?.name_simple || `Surat ${sId}`,
+          firstAyah: v.verse_number,
+          lastAyah: v.verse_number,
+        });
+      } else {
+        existing.lastAyah = v.verse_number;
+      }
+    }
+    return Array.from(map.values());
+  }, [verses]);
+
+  const handleSelectSurahAyah = (targetSurahId: number, ayahNum: number) => {
+    const verseKey = `${targetSurahId}:${ayahNum}`;
+    const vIndex = verses.findIndex((v) => v.verse_key === verseKey);
+    if (vIndex !== -1) {
+      if (vIndex >= visibleLimit) {
+        setVisibleLimit(vIndex + 15);
+      }
+      triggerHighlight(verseKey);
+      setTimeout(() => {
+        const el = verseRefs.current[verseKey];
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 120);
+      return;
+    }
+    router.push(`/tilawah/${targetSurahId}?verse=${ayahNum}`);
+  };
 
   const showWord = (wid: string) => {
     if (hideWordTimerRef.current) clearTimeout(hideWordTimerRef.current);
@@ -320,6 +405,28 @@ export default function TilawahJuzDetailPage() {
         </Dialog>
       </div>
 
+      {/* Navigasi Cepat: Juz, Halaman (1-604), Surat & Ayat */}
+      <div className="bg-white p-2.5 sm:p-3 rounded-2xl border shadow-sm sm:sticky sm:top-20 z-20 backdrop-blur-md border-primary/10">
+        <MushafNavigation
+          contextMode="juz"
+          juz={juzId}
+          page={juzStartPage}
+          juzSurahChips={juzSurahChips}
+          loading={loading}
+          verses={verses}
+          highlightedVerseKey={highlightedVerseKey}
+          onSelectJuz={(j) => {
+            if (j === juzId) {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+              router.push(`/tilawah/juz/${j}`);
+            }
+          }}
+          onSelectPage={(p) => router.push(`/tilawah?tab=mushaf&page=${p}`)}
+          onSelectSurahAyah={handleSelectSurahAyah}
+        />
+      </div>
+
       {/* Mushaf Card — Selaras dengan TilawahMushafCard di Hi Tikrar */}
       <TooltipProvider delayDuration={0}>
         <Card className="border-2 border-primary/15 bg-white shadow-md overflow-hidden rounded-2xl">
@@ -426,6 +533,7 @@ export default function TilawahJuzDetailPage() {
                     : null;
 
                   const isCur = v.verse_key === playingKey;
+                  const isHighlighted = v.verse_key === highlightedVerseKey;
                   const isLoadingCur = v.verse_key === loadingAudioKey;
                   const ayahNo = v.verse_number;
                   const transText =
@@ -462,8 +570,8 @@ export default function TilawahJuzDetailPage() {
                       <div
                         className={cn(
                           "rounded-2xl border p-3.5 sm:p-4 transition-colors space-y-2.5",
-                          isCur
-                            ? "bg-amber-50/90 border-amber-400 shadow-sm"
+                          isCur || isHighlighted
+                            ? "bg-amber-50/90 border-amber-400 ring-2 ring-amber-300/70 shadow-sm"
                             : "bg-[#FAF7F5]/60 border-stone-200/80"
                         )}
                       >

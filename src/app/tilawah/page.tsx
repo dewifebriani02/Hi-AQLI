@@ -187,6 +187,7 @@ function TilawahPageContent() {
           <MushafPage
             isStudent={isStudent}
             selectedReciterId={selectedReciterId}
+            initialPage={Number(searchParams.get("page")) || null}
             onSelectReciter={selectReciter}
             onOpenReciterDialog={() => setShowReciterDialog(true)}
           />
