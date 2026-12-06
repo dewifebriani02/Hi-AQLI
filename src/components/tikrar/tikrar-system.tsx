@@ -114,6 +114,7 @@ import {
   getStepMinCount,
   estimateClicksForNextSteps,
   getBlockListenCount,
+  normalizeStepDoneDates,
   getMetaThreshold,
   isBlockListenDone,
   generateTikrarStepSchedule,
@@ -631,6 +632,13 @@ export function TikrarSystem({
     () => (summary?.recentQuizzes || []).find((q) => q.page === page) || null,
     [summary?.recentQuizzes, page]
   );
+  // Tanggal lulus ujian halaman ini (ujian lulus pertama), untuk label "Tuntas" langkah Ujian
+  const quizPassedDateOnPage = useMemo(() => {
+    const passed = (summary?.recentQuizzes || []).filter((q) => q.page === page && q.passed);
+    if (passed.length === 0) return null;
+    const first = passed.reduce((a, b) => (a.createdAt < b.createdAt ? a : b));
+    return toDateKeyWIB(first.createdAt);
+  }, [summary?.recentQuizzes, page]);
 
   const passedExamPages = useMemo(() => {
     const set = new Set<number>();
@@ -959,6 +967,8 @@ export function TikrarSystem({
   const pendingUndoKeysRef = useRef<Set<string>>(new Set());
   // Klik hari ini dari respons simpan terakhir (lebih baru daripada ringkasan sampai ringkasan dimuat ulang)
   const [liveTodayClicks, setLiveTodayClicks] = useState<number | null>(null);
+  // Tanggal tuntas sebenarnya per langkah pada halaman aktif (dari database)
+  const [stepDoneDates, setStepDoneDates] = useState<Record<string, string>>({});
   useEffect(() => setLiveTodayClicks(null), [summary]);
   const lastStepsTodayRef = useRef<number>(-1);
 
@@ -1032,6 +1042,7 @@ export function TikrarSystem({
           if (res.ok) {
             const json = await res.json();
             const dbProg = json.data;
+            if (!isCancelled) setStepDoneDates(normalizeStepDoneDates(dbProg?.step_done_dates));
             if (dbProg) {
               hasDbProgress = true;
               nextPrepListen = Number(dbProg.prep_listen_count) || 0;
@@ -1170,6 +1181,7 @@ export function TikrarSystem({
   useEffect(() => {
     isHydratedRef.current = false;
     dirtyPageRef.current = null;
+    setStepDoneDates({});
   }, [page]);
 
   useEffect(() => {
@@ -1232,6 +1244,10 @@ export function TikrarSystem({
               });
             }
           } else if (res.ok) {
+            const savedProg = json.data?.progress;
+            if (savedProg && Number(savedProg.page_number) === page) {
+              setStepDoneDates(normalizeStepDoneDates(savedProg.step_done_dates));
+            }
             const awarded = Number(json.data?.pointsAwarded) || 0;
             const act = json.data?.activity;
             if (act?.justMetTarget) {
@@ -2009,6 +2025,7 @@ export function TikrarSystem({
       isOverdue,
       done,
       date: stepDate,
+      doneDate: done ? (step.kind === 'quiz' ? quizPassedDateOnPage : stepDoneDates[key] || null) : null,
       todayKey,
     };
   };
@@ -5307,17 +5324,20 @@ interface StepInfo {
   isTarget: boolean;
   isOverdue?: boolean;
   done: boolean;
+  /** Tanggal jadwal langkah */
   date: string | null;
+  /** Tanggal tuntas sebenarnya (counter mencapai target / lulus ujian); null bila tidak tercatat */
+  doneDate?: string | null;
   todayKey: string;
 }
 
-/** Bintang "target hari ini" + keterangan tanggal jadwal langkah */
+/** Bintang "target hari ini" + tanggal tuntas sebenarnya, atau tanggal jadwal bila belum tuntas */
 function StepTag({ info, className }: { info?: StepInfo | null; className?: string }) {
   if (!info) return null;
   const pretty = info.date ? formatDateID(info.date, { withDay: true, shortYear: true }) : null;
-  const todayPretty = info.todayKey ? formatDateID(info.todayKey, { withDay: true, shortYear: true }) : null;
   const isOverdue = info.isOverdue ?? (!info.done && !!info.date && info.date < info.todayKey);
-  const dateLabel = pretty || todayPretty;
+  // Label "Tuntas" memakai tanggal counter benar-benar tuntas, bukan tanggal jadwal
+  const dateLabel = info.doneDate ? formatDateID(info.doneDate, { withDay: true, shortYear: true }) : null;
   return (
     <div className={cn('flex flex-wrap items-center gap-1', className)}>
       {info.isTarget && !isOverdue && (

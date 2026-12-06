@@ -216,6 +216,44 @@ export function stepValue(step: TikrarStepDef, prog: TikrarProgressLike | null |
   return 0;
 }
 
+/** Tanggal tuntas sebenarnya per langkah: kunci langkah (mis. "1.a", "meta.1_2") → YYYY-MM-DD (WIB) */
+export type StepDoneDates = Record<string, string>;
+
+const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function normalizeStepDoneDates(raw: unknown): StepDoneDates {
+  const out: StepDoneDates = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof v === 'string' && DATE_KEY_RE.test(v)) out[k] = v;
+  }
+  return out;
+}
+
+/**
+ * Perbarui tanggal tuntas langkah (selain ujian) dari progres sebelum → sesudah:
+ * - langkah yang baru melewati targetnya dicatat `todayKey`;
+ * - tanggal yang sudah ada dipertahankan selama langkah masih tuntas;
+ * - langkah yang turun di bawah target (dikurangi / di-reset) dihapus tanggalnya;
+ * - langkah yang sudah tuntas sebelum pencatatan ada (data lama) dibiarkan tanpa tanggal.
+ */
+export function updateStepDoneDates(
+  prevDates: unknown,
+  prevProg: TikrarProgressLike | null | undefined,
+  nextProg: TikrarProgressLike | null | undefined,
+  todayKey: string
+): StepDoneDates {
+  const prev = normalizeStepDoneDates(prevDates);
+  const out: StepDoneDates = {};
+  for (const step of TIKRAR_STEPS) {
+    if (step.kind === 'quiz') continue;
+    if (stepValue(step, nextProg) < step.target) continue;
+    if (prev[step.key]) out[step.key] = prev[step.key];
+    else if (stepValue(step, prevProg) < step.target) out[step.key] = todayKey;
+  }
+  return out;
+}
+
 /** Hitungan simak audio satu blok (0..5) */
 export function getBlockListenCount(prog: TikrarProgressLike | null | undefined, block: 1 | 2 | 3 | 4): number {
   return Number(prog?.blocks?.[block]?.listen?.count) || 0;

@@ -8,9 +8,11 @@ import {
   countTotalClicks,
   getStepMinCount,
   PASS_THRESHOLD,
+  updateStepDoneDates,
 } from '@/lib/tikrar-steps';
 import {
   computeTotalCompletedSteps,
+  ensureTikrarStepDatesColumn,
   isPagePracticeAllowed,
   loadActiveTarget,
   loadClearedPages,
@@ -91,10 +93,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    await ensureTikrarStepDatesColumn(client);
     await client.query('BEGIN');
 
     const { rows: existingProgressRows } = await client.query(
-      `SELECT prep_listen_count, prep_translation_done, blocks, meta_counts, tuntas_blocks, total_progress
+      `SELECT prep_listen_count, prep_translation_done, blocks, meta_counts, tuntas_blocks, total_progress, step_done_dates
        FROM public.tikrar_user_progress
        WHERE user_id = $1 AND page_number = $2
        FOR UPDATE`,
@@ -190,14 +193,21 @@ export async function POST(req: NextRequest) {
     }
 
     const finalTotalProgress = Math.round(computeTikrarPageTotalProgress(finalBlocks, finalMetaCounts));
+    // Tanggal tuntas sebenarnya: dicatat saat counter melewati target, dihapus bila turun lagi
+    const finalStepDoneDates = updateStepDoneDates(
+      existingRow?.step_done_dates,
+      existingRow,
+      { prep_listen_count: finalPrepListen, blocks: finalBlocks, meta_counts: finalMetaCounts },
+      toDateKeyWIB()
+    );
 
     // 1. Simpan progres counter ke database (public.tikrar_user_progress)
     const { rows: progressRows } = await client.query(
       `INSERT INTO public.tikrar_user_progress (
          user_id, page_number, juz, prep_listen_count, prep_translation_done,
-         blocks, meta_counts, tuntas_blocks, total_progress, updated_at
+         blocks, meta_counts, tuntas_blocks, total_progress, step_done_dates, updated_at
        )
-       VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7::jsonb, $8::jsonb, $9, now())
+       VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7::jsonb, $8::jsonb, $9, $10::jsonb, now())
        ON CONFLICT (user_id, page_number)
        DO UPDATE SET
          juz = EXCLUDED.juz,
@@ -207,6 +217,7 @@ export async function POST(req: NextRequest) {
          meta_counts = EXCLUDED.meta_counts,
          tuntas_blocks = EXCLUDED.tuntas_blocks,
          total_progress = EXCLUDED.total_progress,
+         step_done_dates = EXCLUDED.step_done_dates,
          updated_at = now()
        RETURNING *`,
       [
@@ -219,6 +230,7 @@ export async function POST(req: NextRequest) {
         JSON.stringify(finalMetaCounts),
         JSON.stringify(tuntasBlocks),
         finalTotalProgress,
+        JSON.stringify(finalStepDoneDates),
       ]
     );
 

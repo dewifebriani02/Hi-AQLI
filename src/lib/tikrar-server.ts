@@ -14,6 +14,8 @@ import {
   generateTikrarStepSchedule,
   getQuotaForDate,
   MEMORIZED_STEP_COUNT,
+  normalizeStepDoneDates,
+  updateStepDoneDates,
   QUIZ_QUESTION_COUNT,
   STEPS_PER_PAGE,
   TIKRAR_POINTS,
@@ -24,6 +26,36 @@ import {
 type Db = PoolClient | typeof pool;
 
 let paceColumnEnsured = false;
+let stepDatesColumnEnsured = false;
+
+/** Kolom `step_done_dates` (tanggal tuntas sebenarnya per langkah) pada tikrar_user_progress */
+export async function ensureTikrarStepDatesColumn(db: Db): Promise<void> {
+  if (stepDatesColumnEnsured) return;
+  await db.query(
+    `ALTER TABLE public.tikrar_user_progress ADD COLUMN IF NOT EXISTS step_done_dates JSONB NOT NULL DEFAULT '{}'::jsonb`
+  );
+  stepDatesColumnEnsured = true;
+}
+
+/** Hapus tanggal tuntas langkah yang sudah tidak tuntas lagi (setelah reset counter) */
+export async function pruneStepDoneDates(db: Db, userId: string): Promise<void> {
+  await ensureTikrarStepDatesColumn(db);
+  const { rows } = await db.query(
+    `SELECT page_number, prep_listen_count, blocks, meta_counts, step_done_dates
+     FROM public.tikrar_user_progress WHERE user_id = $1 AND step_done_dates <> '{}'::jsonb`,
+    [userId]
+  );
+  for (const r of rows) {
+    const before = normalizeStepDoneDates(r.step_done_dates);
+    const after = updateStepDoneDates(before, r, r, toDateKeyWIB());
+    if (Object.keys(after).length !== Object.keys(before).length) {
+      await db.query(
+        `UPDATE public.tikrar_user_progress SET step_done_dates = $3::jsonb WHERE user_id = $1 AND page_number = $2`,
+        [userId, r.page_number, JSON.stringify(after)]
+      );
+    }
+  }
+}
 
 /** Kolom `pace_code` (pilihan akad per halaman). Akad lama bernilai NULL dan dipetakan dari duration_months. */
 export async function ensureTikrarPaceColumn(db: Db): Promise<void> {

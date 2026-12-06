@@ -13,6 +13,7 @@ import {
   computeTotalCompletedSteps,
   loadActiveTarget,
   loadClearedPages,
+  pruneStepDoneDates,
 } from '@/lib/tikrar-server';
 
 type ResetScope = 'juz' | 'page' | 'block' | 'counter';
@@ -91,6 +92,7 @@ async function clearDailyLogsAndScheduleForBlocks(
 }
 
 async function syncTodayActivityOnReset(client: any, userId: string) {
+  await pruneStepDoneDates(client, userId);
   const target = await loadActiveTarget(client, userId);
   if (!target) return;
   const { cleared } = await loadClearedPages(client, userId);
