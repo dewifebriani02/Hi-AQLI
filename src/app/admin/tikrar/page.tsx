@@ -213,10 +213,9 @@ export default function AdminTikrarPage() {
       .map((u: any) => {
         const activeJuz = Number(u.paidJuz ?? u.paid_juz) || 0;
         const st = subStats.get(u.id) || { passed: 0, pending: 0, revision: 0 };
-        const isParticipant =
-          (Boolean(u.is_tikrar_paid) && Boolean(u.tikrar_halaqah_id)) ||
-          Boolean(u.is_tikrar_paid) ||
-          st.passed + st.pending + st.revision > 0;
+        // Peserta Tikrar = terdaftar di halaqah Tikrar atau pernah setoran. `is_tikrar_paid` tidak dipakai karena
+        // sejak semua program gratis setiap akun (termasuk peserta Hi Mufradat) otomatis bernilai true.
+        const isParticipant = Boolean(u.tikrar_halaqah_id) || st.passed + st.pending + st.revision > 0;
 
         return {
           ...u,
@@ -500,7 +499,7 @@ export default function AdminTikrarPage() {
 
   const handleToggleTikrarPaid = async (participant: any) => {
     setUpdatingId(participant.id);
-    const nextVal = !participant.is_tikrar_paid;
+    const nextVal = !participant.isParticipant;
     const updatePayload: any = { is_tikrar_paid: nextVal };
     if (nextVal) {
       if (!participant.tikrar_halaqah_id) {

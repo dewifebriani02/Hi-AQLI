@@ -50,7 +50,9 @@ export async function GET(req: NextRequest) {
     const toKey = `${month}-${String(daysInMonth).padStart(2, '0')}`;
     const streakFromKey = addCalendarDays(todayKey, -400);
 
-    // Anggota: siapa pun yang pernah memakai Tikrar (target, aktivitas, laporan lama, progres, setoran), ditambah diri sendiri
+    // Anggota: siapa pun yang pernah memakai Tikrar (target, aktivitas, laporan lama, progres, setoran) atau terdaftar
+    // di halaqah Tikrar, ditambah diri sendiri. `is_tikrar_paid` TIDAK dipakai: sejak semua program gratis, setiap akun
+    // (termasuk peserta Hi Mufradat) otomatis bernilai true.
     const { rows: members } = await pool.query(
       `SELECT u.id, COALESCE(NULLIF(u.full_name, ''), u.username, 'Thalibah HI AQLI') AS name,
               u.points, u.tikrar_halaqah_id,
@@ -59,7 +61,6 @@ export async function GET(req: NextRequest) {
        LEFT JOIN public.tikrar_targets t ON t.user_id = u.id AND t.is_active
        WHERE (u.id = $1
               OR t.id IS NOT NULL
-              OR u.is_tikrar_paid
               OR u.tikrar_halaqah_id IS NOT NULL
               OR EXISTS (SELECT 1 FROM public.tikrar_daily_activity a WHERE a.user_id = u.id)
               OR EXISTS (SELECT 1 FROM public.tikrar_daily_logs l WHERE l.user_id = u.id)
