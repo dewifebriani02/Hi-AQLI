@@ -25,6 +25,7 @@ import {
   Sparkles,
   Target,
   Users,
+  Clock,
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { JuzList } from '@/components/tilawah/juz-list';
@@ -54,6 +55,31 @@ import { checkIsStudent } from '@/lib/access-control';
 import { MufradatOnboarding } from '@/components/mufradat/onboarding-modal';
 import { MufradatSchedule } from '@/components/mufradat/mufradat-schedule';
 import { WaReminderBar } from '@/components/common/wa-reminder-bar';
+
+/** Format waktu WIB, mis. "Hari ini • 10.57 WIB", "Kemarin • 20.15 WIB", "Sen, 30 Nov 26 • 08.02 WIB" */
+function formatLastAccessWIB(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '-';
+  const dateKey = (x: Date) =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(x);
+  const time = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }).format(d);
+  const today = dateKey(new Date());
+  const yesterday = dateKey(new Date(Date.now() - 86400000));
+  const key = dateKey(d);
+  const day =
+    key === today
+      ? 'Hari ini'
+      : key === yesterday
+      ? 'Kemarin'
+      : new Intl.DateTimeFormat('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          year: '2-digit',
+        }).format(d);
+  return `${day} • ${time} WIB`;
+}
 
 function MufradatPageContent() {
   const { user, isUserLoading } = useUser();
@@ -165,19 +191,37 @@ function MufradatPageContent() {
   const isRankTab = activeTab === 'ranking';
   const group_id = userData?.mufradat_group_id;
 
-  // GROUP LEADERBOARD DATA (Lazy load only when on rank tab)
-  const groupUsersOptions = useMemo(
-    () => ({
-      filters: [{ column: 'mufradat_group_id', operator: '==', value: group_id }],
-      limit: 50,
-    }),
-    [group_id]
-  );
+  // REKAP & GRUP: semua anggota grup (sampai batas grup WhatsApp), statistik dihitung di server
+  const [groupRekap, setGroupRekap] = useState<{
+    groupName: string | null;
+    members: {
+      id: string;
+      name: string;
+      avatarUrl: string | null;
+      weeklyPoints: number;
+      attempts: number;
+      totalVerses: number;
+      weeklyVerses: number;
+      totalPages: number;
+      weeklyPages: number;
+      lastAccessAt: string | null;
+      lastQuizAt: string | null;
+    }[];
+  } | null>(null);
 
-  const { data: allGroupUsers } = useCollection(
-    isRankTab && group_id ? 'users' : null,
-    groupUsersOptions
-  );
+  useEffect(() => {
+    if (!isRankTab || !group_id || !user?.id) return;
+    let cancelled = false;
+    authFetch('/api/mufradat/group-rekap', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((json) => {
+        if (!cancelled && json?.data) setGroupRekap(json.data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isRankTab, group_id, user?.id]);
 
   const startOfWeek = useMemo(() => {
     const now = new Date();
@@ -283,23 +327,6 @@ function MufradatPageContent() {
     };
   }, [progress, startOfWeek, pageVerseCounts]);
 
-  const groupAttemptsOptions = useMemo(
-    () => ({
-      filters: [
-        { column: 'group_id', operator: '==', value: group_id },
-        { column: 'is_passed', operator: '==', value: true },
-      ],
-      orderBy: { column: 'created_at', ascending: false },
-      limit: 4000,
-    }),
-    [group_id]
-  );
-
-  const { data: allGroupAttempts } = useCollection(
-    isRankTab && group_id ? 'quiz_attempts' : null,
-    groupAttemptsOptions
-  );
-
   const reactionsOptions = useMemo(
     () => ({
       filters: [{ column: 'group_id', operator: '==', value: group_id }],
@@ -313,45 +340,7 @@ function MufradatPageContent() {
   );
 
   const groupRankings = useMemo(() => {
-    if (!allGroupUsers || !isRankTab || !allGroupAttempts) return [];
-
-    const attemptsByUserId = new Map<
-      string,
-      {
-        verses: Set<string>;
-        pages: Set<number>;
-        count: number;
-        weeklyVerses: Set<string>;
-        weeklyPages: Set<number>;
-      }
-    >();
-
-    allGroupAttempts.forEach((a) => {
-      if (!attemptsByUserId.has(a.user_id)) {
-        attemptsByUserId.set(a.user_id, {
-          verses: new Set(),
-          pages: new Set(),
-          count: 0,
-          weeklyVerses: new Set(),
-          weeklyPages: new Set(),
-        });
-      }
-      const stats = attemptsByUserId.get(a.user_id)!;
-      stats.count++;
-
-      const isWeekly = a.created_at >= startOfWeek;
-
-      if (a.quiz_id?.startsWith('mufradat_page_')) {
-        if (a.page_id) {
-          stats.pages.add(Number(a.page_id));
-          if (isWeekly) stats.weeklyPages.add(Number(a.page_id));
-        }
-      } else {
-        const verseKey = `${a.surah_id}:${a.verse_id}`;
-        stats.verses.add(verseKey);
-        if (isWeekly) stats.weeklyVerses.add(verseKey);
-      }
-    });
+    if (!groupRekap || !isRankTab) return [];
 
     const reactionsByUserId = new Map<
       string,
@@ -368,30 +357,28 @@ function MufradatPageContent() {
       else if (r.reaction_type === 'hebat') counts.hebat++;
     });
 
-    return allGroupUsers
-      .map((u) => {
-        const stats = attemptsByUserId.get(u.id);
-        const rx = reactionsByUserId.get(u.id) || { mabruk: 0, semangat: 0, hebat: 0, total: 0 };
-
-        return {
-          ...u,
-          points: u.mufradat_weekly_points || 0,
-          verseCount: stats?.weeklyVerses.size || 0,
-          pageCount: stats?.weeklyPages.size || 0,
-          totalVerseCount: stats?.verses.size || 0,
-          totalPageCount: stats?.pages.size || 0,
-          activityCount: stats?.count || 0,
-          reactionSummary: rx,
-        };
-      })
-      .sort((a: any, b: any) => {
+    return groupRekap.members
+      .map((m) => ({
+        id: m.id,
+        full_name: m.name,
+        avatar_url: m.avatarUrl,
+        points: m.weeklyPoints,
+        verseCount: m.weeklyVerses,
+        pageCount: m.weeklyPages,
+        totalVerseCount: m.totalVerses,
+        totalPageCount: m.totalPages,
+        activityCount: m.attempts,
+        lastAccessAt: m.lastAccessAt,
+        lastQuizAt: m.lastQuizAt,
+        reactionSummary: reactionsByUserId.get(m.id) || { mabruk: 0, semangat: 0, hebat: 0, total: 0 },
+      }))
+      .sort((a, b) => {
         if (rankMode === 'halaman') {
           return b.pageCount - a.pageCount || b.points - a.points;
         }
         return b.verseCount - a.verseCount || b.points - a.points;
-      })
-      .slice(0, 20);
-  }, [allGroupUsers, allGroupAttempts, allReactions, isRankTab, rankMode, startOfWeek]);
+      });
+  }, [groupRekap, allReactions, isRankTab, rankMode]);
 
   const sendReaction = async (toUserId: string, type: string) => {
     if (!user) return;
@@ -817,6 +804,11 @@ function MufradatPageContent() {
                   </CardTitle>
                   <CardDescription className="text-white/80 text-xs mt-0.5">
                     🏆 Peringkat aktivitas hafalan kosakata grup (Reset setiap hari Senin)
+                    {groupRekap && (
+                      <span className="block mt-1 font-bold text-white/90">
+                        {groupRekap.members.length} peserta{groupRekap.groupName ? ` • ${groupRekap.groupName}` : ''} (maks. 1.024 sesuai batas grup WhatsApp)
+                      </span>
+                    )}
                   </CardDescription>
                 </div>
                 <div className="flex items-center bg-white/10 p-1 rounded-xl border border-white/20 self-start sm:self-center">
@@ -949,6 +941,14 @@ function MufradatPageContent() {
                               </span>
                             </div>
                           </div>
+                          <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-stone-500">
+                            <Clock className="w-3 h-3 shrink-0" />
+                            {u.lastAccessAt
+                              ? `Akses terakhir: ${formatLastAccessWIB(u.lastAccessAt)}`
+                              : u.lastQuizAt
+                              ? `Kuis terakhir: ${formatLastAccessWIB(u.lastQuizAt)} (akses belum tercatat)`
+                              : 'Belum pernah akses Hi Mufradat'}
+                          </p>
                         </div>
                       </div>
 

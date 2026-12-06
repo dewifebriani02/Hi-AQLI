@@ -1,7 +1,8 @@
 import crypto from 'crypto';
 import type { PoolClient } from 'pg';
 
-export const MUFRADAT_GROUP_CAPACITY = 50;
+/** Batas anggota satu grup Hi Mufradat = batas maksimal anggota grup WhatsApp */
+export const MUFRADAT_GROUP_CAPACITY = 1024;
 export const ALL_JUZ_NUMBERS = Array.from({ length: 30 }, (_, i) => i + 1);
 
 export interface AssignedGroupInfo {
@@ -60,7 +61,7 @@ export async function getCoreHalaqahIds(client: PoolClient): Promise<string[]> {
 
 /**
  * Activates a single non-blacklisted user for all free Hi AQLI programs:
- * - Hi Mufradat active + assigned group (<= 50 capacity) + all 30 juz
+ * - Hi Mufradat active + assigned group (<= MUFRADAT_GROUP_CAPACITY, batas grup WhatsApp) + all 30 juz
  * - Hi Tikrar active (`is_tikrar_paid = true`, `"paidJuz" = COALESCE("paidJuz", 30)`)
  * - Core `followed_halaqahs` merged
  * - Optional promotion of pending initial registrations
@@ -145,7 +146,7 @@ export async function activateUserPrograms(
 /**
  * Bulk-activates all non-blacklisted users inside an active transaction:
  * - Syncs existing mufradat_groups.member_count from actual users
- * - Assigns ungrouped non-blacklisted users to open groups (<= 50 capacity) or new groups
+ * - Assigns ungrouped non-blacklisted users to open groups (<= MUFRADAT_GROUP_CAPACITY, batas grup WhatsApp) or new groups
  * - Activates mufradat_status, mufradat_accessible_juz (1..30), is_tikrar_paid, "paidJuz", followed_halaqahs
  * - Promotes any pending initial registrations to 'verified'
  * - Re-syncs mufradat_groups.member_count accurately
