@@ -1,9 +1,9 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Play, Pause, Loader2, Lock, ArrowRight, Star, GraduationCap, Check, Grid3X3, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronLeft, Loader2, Lock, ArrowRight, Star, GraduationCap, Check, Grid3X3, ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
 import { getMufradatStatus } from "@/lib/mufradat-access";
@@ -54,10 +54,6 @@ export default function MufradatJuzDetailPage() {
   const [isIndexOpen, setIsIndexOpen] = useState(false);
 
   const [activeWordKey, setActiveWordKey] = useState<string | null>(null);
-  const [playingKey, setPlayingKey] = useState<string | null>(null);
-  const [loadingAudioKey, setLoadingAudioKey] = useState<string | null>(null);
-  const [selectedReciterId, setSelectedReciterId] = useState<number | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Fetch progress for this Juz
   const { data: userProgress, isLoading: isUserProgressLoading } = useCollection(user ? "quiz_attempts" : null, {
@@ -182,9 +178,6 @@ export default function MufradatJuzDetailPage() {
   }, [id, isUserLoading, isUserDataLoading, isVerifiedStudent, access.isBlocked, access.status, router]);
 
   useEffect(() => {
-    const savedReciter = localStorage.getItem('aqli_reciter_id');
-    if (savedReciter) setSelectedReciterId(parseInt(savedReciter));
-
     async function fetchVerses() {
       if (!id) return;
       try {
@@ -226,53 +219,6 @@ export default function MufradatJuzDetailPage() {
     }
   }, [loading, isUserProgressLoading, verses, passedVerses]);
 
-  const toggleAudio = async (verseKey: string) => {
-    if (!selectedReciterId) {
-      toast({ title: "Pilih Qari", description: "Silakan pilih Qari di Mode Mushaf terlebih dahulu." });
-      return;
-    }
-
-    if (playingKey === verseKey) {
-      audioRef.current?.pause();
-      setPlayingKey(null);
-      return;
-    }
-
-    setLoadingAudioKey(verseKey);
-
-    try {
-      const res = await fetch(`https://api.quran.com/api/v4/recitations/${selectedReciterId}/by_ayah/${verseKey}`);
-      const data = await res.json();
-      const audioUrl = data.audio_files[0]?.url;
-
-      let fullUrl = audioUrl;
-      if (audioUrl.startsWith('//')) fullUrl = `https:${audioUrl}`;
-      else if (!audioUrl.startsWith('http')) fullUrl = `https://audio.qurancdn.com/${audioUrl}`;
-
-      if (audioRef.current) audioRef.current.pause();
-
-      const audio = new Audio(fullUrl);
-      audioRef.current = audio;
-
-      audio.onplay = () => {
-        setPlayingKey(verseKey);
-        setLoadingAudioKey(null);
-      };
-
-      audio.onended = () => {
-        setPlayingKey(null);
-        const currentIndex = verses.findIndex(v => v.verse_key === verseKey);
-        if (currentIndex !== -1 && currentIndex < verses.length - 1) {
-          setTimeout(() => toggleAudio(verses[currentIndex + 1].verse_key), 300);
-        }
-      };
-
-      await audio.play();
-    } catch (err) {
-      setLoadingAudioKey(null);
-      toast({ variant: "destructive", title: "Audio Error" });
-    }
-  };
 
   if (loading || isUserLoading || isRegLoading || isUserDataLoading || isUserProgressLoading || isRedemptionsLoading) {
     return (
@@ -420,9 +366,6 @@ export default function MufradatJuzDetailPage() {
                             )}
                           </Link>
                         )}
-                      </Button>
-                      <Button variant="ghost" size="icon" onClick={() => toggleAudio(verse.verse_key)} disabled={!isUnlocked} className="text-[#800000]">
-                        {loadingAudioKey === verse.verse_key ? <Loader2 className="animate-spin h-4 w-4" /> : playingKey === verse.verse_key ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4" />}
                       </Button>
                     </div>
                   </div>
