@@ -343,8 +343,13 @@ export function MushafNavigation({
   const [surahFilterQuery, setSurahFilterQuery] = useState("");
   const [ayahNumInput, setAyahNumInput] = useState("");
 
+  const navContainerRef = useRef<HTMLDivElement | null>(null);
+  const juzListRef = useRef<HTMLDivElement | null>(null);
+  const pageListRef = useRef<HTMLDivElement | null>(null);
   const activePageBtnRef = useRef<HTMLButtonElement | null>(null);
   const activeJuzBtnRef = useRef<HTMLButtonElement | null>(null);
+  const [popoverMaxHeight, setPopoverMaxHeight] = useState<number | undefined>(undefined);
+  const anyPopoverOpen = juzOpen || pageOpen || ayahOpen;
 
   const currentPageMeta = ALL_PAGES_META[page - 1] || ALL_PAGES_META[0];
   const selectedSurah = useMemo(
@@ -365,20 +370,96 @@ export function MushafNavigation({
     }
   }, [page, verses, currentPageMeta, defaultSurahId]);
 
-  // Auto-scroll active item into view when Juz or Halaman popover opens
+  // Ensure the navigation bar sits cleanly below the sticky top header before
+  // opening a popover on mobile / compact viewports so the popover always opens
+  // downward with comfortable space above the virtual keyboard.
+  const ensureNavPositionForPopover = () => {
+    if (typeof window === "undefined") return;
+    const el = navContainerRef.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    const isMobile = window.innerWidth < 768;
+    const headerOffset = window.innerWidth >= 640 ? 92 : 76;
+    const vvHeight = window.visualViewport?.height || window.innerHeight;
+    const spaceBelow = vvHeight - rect.bottom;
+    const needsScroll = isMobile
+      ? rect.top > headerOffset + 20
+      : spaceBelow < 360 && rect.top > headerOffset + 20;
+
+    if (needsScroll) {
+      const targetScrollY = Math.max(0, window.scrollY + rect.top - headerOffset);
+      window.scrollTo({ top: targetScrollY, behavior: "instant" as ScrollBehavior });
+    }
+  };
+
+  // Track visualViewport (including mobile on-screen keyboard) while a popover is open
+  // so popover height never overflows above the top edge or behind the keyboard.
+  useEffect(() => {
+    if (!anyPopoverOpen || typeof window === "undefined") {
+      setPopoverMaxHeight(undefined);
+      return;
+    }
+
+    const updateMaxHeight = () => {
+      const el = navContainerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vv = window.visualViewport;
+      const visibleTop = vv ? vv.offsetTop : 0;
+      const visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      const topSafe = visibleTop + (window.innerWidth >= 640 ? 84 : 72);
+      const spaceBelow = visibleBottom - rect.bottom - 14;
+      const spaceAbove = rect.top - topSafe - 8;
+      const chosenSpace = spaceBelow >= 160 ? spaceBelow : Math.max(spaceBelow, spaceAbove);
+      if (chosenSpace > 140) {
+        setPopoverMaxHeight(Math.max(180, Math.min(460, Math.floor(chosenSpace))));
+      }
+    };
+
+    updateMaxHeight();
+    const vv = window.visualViewport;
+    window.addEventListener("resize", updateMaxHeight);
+    window.addEventListener("scroll", updateMaxHeight, { passive: true });
+    vv?.addEventListener("resize", updateMaxHeight);
+    vv?.addEventListener("scroll", updateMaxHeight);
+
+    return () => {
+      window.removeEventListener("resize", updateMaxHeight);
+      window.removeEventListener("scroll", updateMaxHeight);
+      vv?.removeEventListener("resize", updateMaxHeight);
+      vv?.removeEventListener("scroll", updateMaxHeight);
+    };
+  }, [anyPopoverOpen]);
+
+  // Auto-scroll ONLY the inner list container (never the outer page) to active Juz/Page
   useEffect(() => {
     if (juzOpen && !juzQuery) {
-      setTimeout(() => {
-        activeJuzBtnRef.current?.scrollIntoView({ block: "nearest" });
+      const timer = setTimeout(() => {
+        const list = juzListRef.current;
+        const btn = activeJuzBtnRef.current;
+        if (list && btn) {
+          const listRect = list.getBoundingClientRect();
+          const btnRect = btn.getBoundingClientRect();
+          list.scrollTop += btnRect.top - listRect.top - (listRect.height / 2 - btnRect.height / 2);
+        }
       }, 40);
+      return () => clearTimeout(timer);
     }
   }, [juzOpen, juzQuery]);
 
   useEffect(() => {
     if (pageOpen && !pageQuery) {
-      setTimeout(() => {
-        activePageBtnRef.current?.scrollIntoView({ block: "nearest" });
+      const timer = setTimeout(() => {
+        const list = pageListRef.current;
+        const btn = activePageBtnRef.current;
+        if (list && btn) {
+          const listRect = list.getBoundingClientRect();
+          const btnRect = btn.getBoundingClientRect();
+          list.scrollTop += btnRect.top - listRect.top - (listRect.height / 2 - btnRect.height / 2);
+        }
       }, 40);
+      return () => clearTimeout(timer);
     }
   }, [pageOpen, pageQuery, pageRangeId]);
 
@@ -718,18 +799,27 @@ export function MushafNavigation({
     setAyahOpen(false);
   };
 
+  const popoverCollisionPadding = { top: 72, bottom: 12, left: 12, right: 12 };
+  const popoverDynamicStyle = popoverMaxHeight
+    ? ({ "--nav-popover-max-h": `${popoverMaxHeight}px` } as React.CSSProperties)
+    : undefined;
+
   return (
-    <div className="flex items-center gap-1.5 sm:gap-2 w-full flex-nowrap min-w-0">
+    <div
+      ref={navContainerRef}
+      className="flex items-center gap-1.5 sm:gap-2 w-full flex-nowrap min-w-0"
+    >
       {/* 1. PILIH JUZ (Searchable Popover 1-30) */}
       <Popover
         open={juzOpen}
         onOpenChange={(open) => {
-          setJuzOpen(open);
           if (open) {
+            ensureNavPositionForPopover();
             setPageOpen(false);
             setAyahOpen(false);
             setJuzQuery("");
           }
+          setJuzOpen(open);
         }}
       >
         <PopoverTrigger asChild>
@@ -744,11 +834,14 @@ export function MushafNavigation({
           </button>
         </PopoverTrigger>
         <PopoverContent
+          side="bottom"
+          sideOffset={6}
           align="start"
-          collisionPadding={12}
-          className="w-[min(calc(100vw-24px),20rem)] p-3 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-2.5"
+          collisionPadding={popoverCollisionPadding}
+          style={popoverDynamicStyle}
+          className="w-[min(calc(100vw-24px),20rem)] max-h-[min(calc(var(--radix-popover-content-available-height)-8px),var(--nav-popover-max-h,460px),460px)] p-3 rounded-2xl border-2 border-primary/15 bg-white shadow-xl flex flex-col gap-2.5 overflow-hidden"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2 shrink-0">
             <div>
               <h4 className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-amber-600" />
@@ -763,7 +856,7 @@ export function MushafNavigation({
             </span>
           </div>
 
-          <div className="relative">
+          <div className="relative shrink-0">
             <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -791,7 +884,7 @@ export function MushafNavigation({
             )}
           </div>
 
-          <div className="max-h-60 overflow-y-auto space-y-1 pr-0.5">
+          <div ref={juzListRef} className="flex-1 min-h-0 max-h-64 overflow-y-auto space-y-1 pr-0.5">
             {filteredJuz.length === 0 ? (
               <div className="py-6 text-center text-xs text-muted-foreground">
                 Juz tidak ditemukan. Coba ketik angka 1–30.
@@ -871,13 +964,14 @@ export function MushafNavigation({
       <Popover
         open={pageOpen}
         onOpenChange={(open) => {
-          setPageOpen(open);
           if (open) {
+            ensureNavPositionForPopover();
             setJuzOpen(false);
             setAyahOpen(false);
             setPageQuery("");
             setPageRangeId(getRangeIdForPage(page));
           }
+          setPageOpen(open);
         }}
       >
         <PopoverTrigger asChild>
@@ -899,11 +993,14 @@ export function MushafNavigation({
           </button>
         </PopoverTrigger>
         <PopoverContent
+          side="bottom"
+          sideOffset={6}
           align="center"
-          collisionPadding={12}
-          className="w-[min(calc(100vw-24px),21rem)] p-3 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-2.5"
+          collisionPadding={popoverCollisionPadding}
+          style={popoverDynamicStyle}
+          className="w-[min(calc(100vw-24px),21rem)] max-h-[min(calc(var(--radix-popover-content-available-height)-8px),var(--nav-popover-max-h,460px),460px)] p-3 rounded-2xl border-2 border-primary/15 bg-white shadow-xl flex flex-col gap-2.5 overflow-hidden"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2 shrink-0">
             <div>
               <h4 className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-amber-600" />
@@ -918,7 +1015,7 @@ export function MushafNavigation({
             </span>
           </div>
 
-          <div className="relative">
+          <div className="relative shrink-0">
             <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -948,7 +1045,7 @@ export function MushafNavigation({
 
           {/* Filter rentang 1-604 saat kolom pencarian kosong */}
           {!pageQuery.trim() && (
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-3 gap-1 shrink-0">
               {PAGE_RANGES.map((r) => {
                 const isSelected = pageRangeId === r.id;
                 return (
@@ -970,7 +1067,7 @@ export function MushafNavigation({
             </div>
           )}
 
-          <div className="max-h-56 overflow-y-auto space-y-1 pr-0.5">
+          <div ref={pageListRef} className="flex-1 min-h-0 max-h-60 overflow-y-auto space-y-1 pr-0.5">
             {filteredPages.length === 0 ? (
               <div className="py-6 text-center text-xs text-muted-foreground">
                 Halaman tidak ditemukan. Ketik angka 1–604 atau nama surat.
@@ -1055,8 +1152,8 @@ export function MushafNavigation({
       <Popover
         open={ayahOpen}
         onOpenChange={(open) => {
-          setAyahOpen(open);
           if (open) {
+            ensureNavPositionForPopover();
             setJuzOpen(false);
             setPageOpen(false);
             setAyahSmartQuery("");
@@ -1064,6 +1161,7 @@ export function MushafNavigation({
             setPickingSurah(false);
             setSurahFilterQuery("");
           }
+          setAyahOpen(open);
         }}
       >
         <PopoverTrigger asChild>
@@ -1090,11 +1188,14 @@ export function MushafNavigation({
           </Button>
         </PopoverTrigger>
         <PopoverContent
+          side="bottom"
+          sideOffset={6}
           align="end"
-          collisionPadding={12}
-          className="w-[min(calc(100vw-24px),21.5rem)] p-3.5 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-3"
+          collisionPadding={popoverCollisionPadding}
+          style={popoverDynamicStyle}
+          className="w-[min(calc(100vw-24px),21.5rem)] max-h-[min(calc(var(--radix-popover-content-available-height)-8px),var(--nav-popover-max-h,460px),460px)] p-3.5 rounded-2xl border-2 border-primary/15 bg-white shadow-xl flex flex-col gap-2.5 overflow-hidden"
         >
-          <div className="space-y-0.5">
+          <div className="space-y-0.5 shrink-0">
             <h4 className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
               <Navigation className="w-3.5 h-3.5 text-amber-600" />
               Cari Surat &amp; Ayat
@@ -1105,7 +1206,7 @@ export function MushafNavigation({
           </div>
 
           {/* Input Pencarian Cerdas Surat & Ayat */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -1146,7 +1247,7 @@ export function MushafNavigation({
 
           {/* Hasil Rekomendasi Pencarian Cerdas */}
           {ayahSmartQuery.trim() ? (
-            <div className="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">
+            <div className="flex-1 min-h-0 max-h-64 space-y-1.5 overflow-y-auto pr-0.5">
               {smartAyahResults.hint && (
                 <p className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5">
                   {smartAyahResults.hint}
@@ -1253,7 +1354,7 @@ export function MushafNavigation({
               )}
             </div>
           ) : (
-            <>
+            <div className="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-0.5">
               {/* Quick Jump: Ayat di Halaman Ini (Mushaf) atau Surat di Juz Ini (Detail Juz) */}
               {contextMode === "mushaf" && verses.length > 0 && !pickingSurah && (
                 <div className="space-y-1.5">
@@ -1482,7 +1583,7 @@ export function MushafNavigation({
                   </div>
                 )}
               </div>
-            </>
+            </div>
           )}
         </PopoverContent>
       </Popover>
