@@ -168,7 +168,7 @@ export default function MatanDashboard() {
 
         <Card className="border-slate-200/80 shadow-sm rounded-2xl bg-white">
           <CardContent className="p-3.5 sm:p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -376,7 +376,7 @@ export default function MatanDashboard() {
                       className={cn(
                         "p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all",
                         isCompleted
-                          ? "border-emerald-200 bg-emerald-50/40"
+                          ? "border-amber-200 bg-amber-50/40"
                           : isUnlocked
                             ? "border-slate-200 bg-white hover:border-primary/30"
                             : "border-slate-100 bg-slate-50/70 opacity-65"
@@ -387,7 +387,7 @@ export default function MatanDashboard() {
                           className={cn(
                             "w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 mt-0.5",
                             isCompleted
-                              ? "bg-emerald-600 text-white"
+                              ? "bg-primary text-white"
                               : isUnlocked
                                 ? "bg-primary text-white"
                                 : "bg-slate-200 text-slate-500"
@@ -401,7 +401,7 @@ export default function MatanDashboard() {
                               Bab {chapter.chapter_number || idx + 1}
                             </span>
                             {isCompleted && (
-                              <Badge className="bg-emerald-600 text-white text-[9px] px-2 py-0">
+                              <Badge className="bg-amber-600 text-white text-[9px] px-2 py-0">
                                 Tuntas
                               </Badge>
                             )}
@@ -420,7 +420,7 @@ export default function MatanDashboard() {
                             className={cn(
                               "rounded-xl text-xs font-bold h-9 px-4",
                               isCompleted
-                                ? "border-emerald-300 text-emerald-800 hover:bg-emerald-50"
+                                ? "border-primary/30 text-primary hover:bg-primary/5"
                                 : "bg-primary hover:bg-primary/90 text-white"
                             )}
                           >

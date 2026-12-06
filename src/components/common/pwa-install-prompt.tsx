@@ -56,8 +56,8 @@ export function PWAInstallPrompt({ deferredPrompt, onInstall, isOpen, onClose }:
           </button>
 
           <div className="flex flex-col items-center text-center space-y-4">
-            <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center animate-bounce">
-              <Smartphone className="w-8 h-8 text-emerald-600" />
+            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center animate-bounce">
+              <Smartphone className="w-8 h-8 text-primary" />
             </div>
             
             <div className="space-y-1">
@@ -75,22 +75,22 @@ export function PWAInstallPrompt({ deferredPrompt, onInstall, isOpen, onClose }:
               {platform === 'ios' ? (
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 bg-white rounded-full shadow-sm flex items-center justify-center flex-shrink-0 text-[10px] font-black text-emerald-600 border border-emerald-100">1</div>
+                    <div className="w-6 h-6 bg-white rounded-full shadow-sm flex items-center justify-center flex-shrink-0 text-[10px] font-black text-primary border border-primary/20">1</div>
                     <p className="text-xs font-bold text-slate-700 leading-relaxed">
                       Klik ikon <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 mx-1"><Share className="w-3 h-3" /> Bagikan (Share)</span> di bagian bawah browser Safari.
                     </p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 bg-white rounded-full shadow-sm flex items-center justify-center flex-shrink-0 text-[10px] font-black text-emerald-600 border border-emerald-100">2</div>
+                    <div className="w-6 h-6 bg-white rounded-full shadow-sm flex items-center justify-center flex-shrink-0 text-[10px] font-black text-primary border border-primary/20">2</div>
                     <p className="text-xs font-bold text-slate-700 leading-relaxed">
-                      Gulir ke bawah dan pilih <span className="font-black text-emerald-700 inline-flex items-center gap-1"><PlusSquare className="w-3.5 h-3.5" /> Tambah ke Layar Utama</span> (Add to Home Screen).
+                      Gulir ke bawah dan pilih <span className="font-black text-primary inline-flex items-center gap-1"><PlusSquare className="w-3.5 h-3.5" /> Tambah ke Layar Utama</span> (Add to Home Screen).
                     </p>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-3">
                   <p className="text-xs font-bold text-slate-700 leading-relaxed">
-                    Klik tombol di bawah ini, lalu pilih <span className="text-emerald-700 font-black">"Install"</span> atau <span className="text-emerald-700 font-black">"Tambah"</span> saat konfirmasi muncul.
+                    Klik tombol di bawah ini, lalu pilih <span className="text-primary font-black">"Install"</span> atau <span className="text-primary font-black">"Tambah"</span> saat konfirmasi muncul.
                   </p>
                   <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl flex gap-2.5 items-start">
                     <Shield className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
@@ -107,7 +107,7 @@ export function PWAInstallPrompt({ deferredPrompt, onInstall, isOpen, onClose }:
               {platform !== 'ios' && deferredPrompt && (
                 <Button 
                   onClick={handleInstallClick}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black h-14 rounded-2xl shadow-lg shadow-emerald-200 uppercase tracking-wider text-xs gap-2"
+                  className="w-full bg-primary hover:bg-primary/90 text-white font-black h-14 rounded-2xl shadow-lg shadow-primary/20 uppercase tracking-wider text-xs gap-2"
                 >
                   <Download className="w-5 h-5" /> PASANG SEKARANG
                 </Button>
@@ -124,7 +124,7 @@ export function PWAInstallPrompt({ deferredPrompt, onInstall, isOpen, onClose }:
           </div>
         </div>
         
-        <div className="bg-emerald-600 p-3 flex items-center justify-center gap-2">
+        <div className="bg-primary p-3 flex items-center justify-center gap-2">
            <CheckCircle2 className="w-3.5 h-3.5 text-white/80" />
            <span className="text-[9px] font-black text-white uppercase tracking-widest">Aman & Mudah untuk Seluruh Thalibah</span>
         </div>

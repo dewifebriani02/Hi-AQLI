@@ -16,7 +16,7 @@ const PROGRAMS = [
     description: "Program hafalan minimal 1 halaman/pekan (lebih banyak lebih baik!) dengan quiz interaktif.",
     longDescription: "Target hafalan terukur (Min. 1 hal/pekan) dengan sistem juz dan evaluasi berkala. Gratis, akses langsung aktif setelah daftar.",
     icon: GraduationCap,
-    color: "from-emerald-500 to-teal-600",
+    color: "from-[#800000] to-[#a01515]",
     price: "Gratis",
     features: ["Min. 1 Halaman/Pekan", "Quiz Interaktif", "Monitoring Group", "Musyrifah Pendamping", "Semua Juz Terbuka"],
     href: "/study-circles/registration?id=mufradat-premium",
@@ -28,7 +28,7 @@ const PROGRAMS = [
     description: "Metode muroja'ah 40x repetisi untuk itqan hafalan Al-Qur'an.",
     longDescription: "Sistem repetisi terjadwal dengan target harian jelas. Gratis, akses langsung aktif setelah daftar.",
     icon: BookOpen,
-    color: "from-blue-500 to-indigo-600",
+    color: "from-amber-600 to-[#D4AF37]",
     price: "Gratis",
     features: ["40x Repetisi/Hari", "Tracking Progress", "Laporan Kinerja", "Semua Juz Terbuka"],
     href: "/study-circles/registration?id=tikrar-premium",
@@ -40,7 +40,7 @@ const PROGRAMS = [
     description: "Kelas belajar membaca Al-Qur'an (Tahsin/Tajwid) dari dasar hingga mahir.",
     longDescription: "Belajar tartil bersama muallimah berpengalaman secara 100% gratis.",
     icon: Library,
-    color: "from-purple-500 to-violet-600",
+    color: "from-[#6b0000] to-amber-700",
     price: "Gratis",
     features: ["Metode Tartil", "Muallimah Berpengalaman", "Kelas Reguler & Intensif", "Sertifikat"],
     href: "/study-circles/registration?program=hi_ngaji",
@@ -54,10 +54,10 @@ export default function ProgramsPage() {
   const fullSalutation = userData?.salutation || "Ukhti";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-100 rounded-3xl pb-24">
+    <div className="min-h-screen bg-gradient-to-br from-stone-50 via-amber-50/30 to-stone-100 rounded-3xl pb-24">
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 text-center">
-        <Badge className="mb-4 bg-emerald-100 text-emerald-700 border-emerald-200">
+        <Badge className="mb-4 bg-amber-50 text-amber-800 border-amber-200">
           <Users className="w-3 h-3 mr-1" /> Ekosistem Pembelajaran Al-Qur'an
         </Badge>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 mb-4 sm:mb-6">
@@ -107,7 +107,7 @@ export default function ProgramsPage() {
                   <ul className="space-y-2">
                     {program.features.map((feature, idx) => (
                       <li key={idx} className="flex items-center gap-2 text-sm text-slate-700">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />
                         {feature}
                       </li>
                     ))}
@@ -137,33 +137,33 @@ export default function ProgramsPage() {
 
       {/* Other Programs Preview */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl p-8 sm:p-12 text-white">
+        <div className="bg-white border border-stone-200 shadow-sm rounded-3xl p-8 sm:p-12">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">
+            <h2 className="text-2xl sm:text-3xl font-black mb-4 text-primary">
               Program Lainnya Tersedia
             </h2>
-            <p className="text-slate-300 mb-8">
+            <p className="text-stone-600 mb-8">
               Hi AQLI juga menyediakan program pendukung untuk memaksimalkan perjalanan menghafal Al-Qur'an {fullSalutation}.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-              <div className="bg-white/10 backdrop-blur rounded-xl p-4 text-center">
-                <ScrollText className="w-8 h-8 mx-auto mb-2 text-emerald-400" />
-                <p className="text-sm font-bold">Hi Tilawah</p>
+              <div className="bg-primary/5 border border-primary/10 rounded-xl p-4 text-center">
+                <ScrollText className="w-8 h-8 mx-auto mb-2 text-primary" />
+                <p className="text-sm font-bold text-stone-800">Hi Tilawah</p>
               </div>
-              <div className="bg-white/10 backdrop-blur rounded-xl p-4 text-center">
-                <HeartHandshake className="w-8 h-8 mx-auto mb-2 text-rose-400" />
-                <p className="text-sm font-bold">Hi Berbagi</p>
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
+                <HeartHandshake className="w-8 h-8 mx-auto mb-2 text-amber-600" />
+                <p className="text-sm font-bold text-stone-800">Hi Berbagi</p>
               </div>
-              <div className="bg-white/10 backdrop-blur rounded-xl p-4 text-center">
-                <Search className="w-8 h-8 mx-auto mb-2 text-amber-400" />
-                <p className="text-sm font-bold">Hi Mutaba'ah</p>
+              <div className="bg-primary/5 border border-primary/10 rounded-xl p-4 text-center">
+                <Search className="w-8 h-8 mx-auto mb-2 text-primary" />
+                <p className="text-sm font-bold text-stone-800">Hi Mutaba'ah</p>
               </div>
-              <div className="bg-white/10 backdrop-blur rounded-xl p-4 text-center">
-                <CheckCircle2 className="w-8 h-8 mx-auto mb-2 text-blue-400" />
-                <p className="text-sm font-bold">Hi Muhasabah</p>
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
+                <CheckCircle2 className="w-8 h-8 mx-auto mb-2 text-amber-600" />
+                <p className="text-sm font-bold text-stone-800">Hi Muhasabah</p>
               </div>
             </div>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-stone-500">
               Program-program ini tersedia gratis di dashboard setelah {fullSalutation} terdaftar.
             </p>
           </div>

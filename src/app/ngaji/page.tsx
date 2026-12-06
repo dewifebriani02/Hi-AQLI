@@ -101,7 +101,7 @@ export default function NgajiPage() {
                     ) : isFull ? (
                       <Badge variant="outline" className="text-destructive border-destructive text-[7px] h-4 px-1.5 font-black uppercase">PENUH</Badge>
                     ) : (
-                      <Badge className="bg-emerald-100 text-emerald-700 border-none text-[7px] h-4 px-1.5 font-black uppercase">GRATIS</Badge>
+                      <Badge className="bg-amber-100 text-amber-900 border-none text-[7px] h-4 px-1.5 font-black uppercase">GRATIS</Badge>
                     )}
                   </div>
                   <div className="flex flex-col gap-0.5 mt-1">
@@ -145,8 +145,8 @@ export default function NgajiPage() {
 
             <div className="flex items-center justify-between mt-1">
               <div className="flex gap-2">
-                {circle.has_exam || circle.hasExam ? <Badge variant="outline" className="text-[8px] border-emerald-200 text-emerald-700 bg-emerald-50 h-4 flex items-center gap-1"><GraduationCap className="w-2 h-2" /> UJIAN</Badge> : null}
-                {circle.has_certificate || circle.hasCertificate ? <Badge variant="outline" className="text-[8px] border-blue-200 text-blue-700 bg-blue-50 h-4 flex items-center gap-1"><Award className="w-2 h-2" /> SERTIFIKAT</Badge> : null}
+                {circle.has_exam || circle.hasExam ? <Badge variant="outline" className="text-[8px] border-primary/20 text-primary bg-primary/5 h-4 flex items-center gap-1"><GraduationCap className="w-2 h-2" /> UJIAN</Badge> : null}
+                {circle.has_certificate || circle.hasCertificate ? <Badge variant="outline" className="text-[8px] border-amber-300 text-amber-800 bg-amber-50 h-4 flex items-center gap-1"><Award className="w-2 h-2" /> SERTIFIKAT</Badge> : null}
               </div>
 
             </div>

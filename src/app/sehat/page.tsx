@@ -587,30 +587,32 @@ export default function HiSehatPage() {
           <div className="w-full space-y-6">
             
             {/* Progress Card */}
-            <Card className="border-none shadow-xl bg-white overflow-hidden relative border-b-4 border-emerald-500">
+            <Card className="border border-stone-200 shadow-md bg-white overflow-hidden relative border-b-4 border-b-primary rounded-2xl">
               <CardContent className="p-6">
                 <div className="flex justify-between items-end mb-4">
                   <div className="space-y-1">
-                    <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Target Hidup Sehat</p>
+                    <p className="text-[10px] font-black text-primary uppercase tracking-widest">Target Hidup Sehat</p>
                     <h2 className="text-3xl font-black text-slate-900 leading-none">
                       {dailyProgressCount} <span className="text-sm font-bold text-muted-foreground">/ {dailyChecklistItems.length} Poin Harian</span>
                     </h2>
                   </div>
                   <div className="text-right">
-                    <p className="text-2xl font-black text-emerald-600">{dailyProgressPercent}%</p>
+                    <p className="text-2xl font-black text-primary">{dailyProgressPercent}%</p>
                     <p className="text-[9px] font-bold text-muted-foreground uppercase">Tingkat Kepatuhan</p>
                   </div>
                 </div>
-                <Progress value={dailyProgressPercent} className="h-3 bg-emerald-50 rounded-full [&>div]:bg-gradient-to-r [&>div]:from-[#800000] [&>div]:to-emerald-500" />
+                <Progress value={dailyProgressPercent} className="h-3 bg-amber-50 rounded-full [&>div]:bg-gradient-to-r [&>div]:from-primary [&>div]:to-[#D4AF37]" />
               </CardContent>
             </Card>
 
             {/* Piring Makan Sepertiga Lambung (Interactive UI Component) */}
-            <Card className="border-none shadow-lg bg-white overflow-hidden">
+            <Card className="border border-stone-200 shadow-sm bg-white overflow-hidden rounded-2xl">
               <CardContent className="p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <Utensils className="w-5 h-5 text-emerald-600" />
-                  <h3 className="text-xs font-black uppercase text-slate-800 tracking-wider">
+                  <div className="p-1.5 rounded-lg bg-primary/10">
+                    <Utensils className="w-4 h-4 text-primary" />
+                  </div>
+                  <h3 className="text-xs font-black uppercase text-primary tracking-wider">
                     Piring Makan Sunnah-Medis (Aturan Sepertiga Lambung)
                   </h3>
                 </div>
@@ -626,7 +628,7 @@ export default function HiSehatPage() {
                       {/* Section 1: Makanan (1/3) */}
                       <path
                         d="M 50 50 L 50 10 A 40 40 0 0 1 84.6 70 Z"
-                        fill={activePlateSection === 'makanan' ? '#10b981' : '#a7f3d0'}
+                        fill={activePlateSection === 'makanan' ? '#800000' : '#f3d2d2'}
                         stroke="#ffffff"
                         strokeWidth="1.5"
                         className="cursor-pointer transition-all duration-300 hover:opacity-90"
@@ -635,7 +637,7 @@ export default function HiSehatPage() {
                       {/* Section 2: Minuman (1/3) */}
                       <path
                         d="M 50 50 L 84.6 70 A 40 40 0 0 1 15.4 70 Z"
-                        fill={activePlateSection === 'minuman' ? '#0ea5e9' : '#bae6fd'}
+                        fill={activePlateSection === 'minuman' ? '#d97706' : '#fde68a'}
                         stroke="#ffffff"
                         strokeWidth="1.5"
                         className="cursor-pointer transition-all duration-300 hover:opacity-90"
@@ -644,7 +646,7 @@ export default function HiSehatPage() {
                       {/* Section 3: Udara / Kosong (1/3) */}
                       <path
                         d="M 50 50 L 15.4 70 A 40 40 0 0 1 50 10 Z"
-                        fill={activePlateSection === 'udara' ? '#f59e0b' : '#fef3c7'}
+                        fill={activePlateSection === 'udara' ? '#78716c' : '#e7e5e4'}
                         stroke="#ffffff"
                         strokeWidth="1.5"
                         className="cursor-pointer transition-all duration-300 hover:opacity-90"
@@ -656,31 +658,31 @@ export default function HiSehatPage() {
                     </svg>
 
                     {/* Quick Labels inside SVG circles */}
-                    <div className="absolute top-8 right-8 text-[9px] font-black text-emerald-800 bg-white/90 px-1.5 py-0.5 rounded-full border border-emerald-200">1/3 Makanan</div>
-                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-black text-sky-800 bg-white/90 px-1.5 py-0.5 rounded-full border border-sky-200">1/3 Minuman</div>
-                    <div className="absolute top-8 left-6 text-[9px] font-black text-amber-800 bg-white/90 px-1.5 py-0.5 rounded-full border border-amber-200">1/3 Kosong</div>
+                    <div className="absolute top-8 right-8 text-[9px] font-black text-primary bg-white/95 px-1.5 py-0.5 rounded-full border border-primary/20">1/3 Makanan</div>
+                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-black text-amber-800 bg-white/95 px-1.5 py-0.5 rounded-full border border-amber-300">1/3 Minuman</div>
+                    <div className="absolute top-8 left-6 text-[9px] font-black text-stone-700 bg-white/95 px-1.5 py-0.5 rounded-full border border-stone-300">1/3 Kosong</div>
                   </div>
 
                   {/* Interactive Details Panel */}
                   <div className="flex-1 w-full">
                     {activePlateSection === null && (
-                      <div className="h-full flex flex-col items-center justify-center text-center p-4 bg-slate-50 rounded-2xl border border-dashed border-slate-200 min-h-[140px]">
-                        <Info className="w-8 h-8 text-emerald-600 mb-2 animate-bounce" />
-                        <p className="text-xs font-bold text-slate-600">Klik bagian piring untuk melihat detail nutrisi medis Ukhti.</p>
+                      <div className="h-full flex flex-col items-center justify-center text-center p-4 bg-stone-50 rounded-2xl border border-dashed border-stone-200 min-h-[140px]">
+                        <Info className="w-8 h-8 text-primary mb-2 animate-bounce" />
+                        <p className="text-xs font-bold text-stone-600">Klik bagian piring untuk melihat detail nutrisi medis Ukhti.</p>
                       </div>
                     )}
 
                     {activePlateSection === 'makanan' && (
-                      <div className="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100 space-y-2 animate-in fade-in duration-300">
-                        <div className="flex items-center gap-2 text-emerald-700">
+                      <div className="bg-primary/5 p-4 rounded-2xl border border-primary/15 space-y-2 animate-in fade-in duration-300">
+                        <div className="flex items-center gap-2 text-primary">
                           <Utensils className="w-4 h-4" />
                           <span className="text-xs font-black uppercase tracking-wider">1/3 Makanan (Diet Rendah Purin & Kolesterol)</span>
                         </div>
                         <p className="text-xs text-slate-700 leading-relaxed">
                           Nabi sangat jarang mengonsumsi daging merah berlemak tinggi. Utamakan konsumsi sayur-sayuran rendah purin, biji-bijian, protein nabati, dan karbohidrat kompleks.
                         </p>
-                        <div className="bg-white/80 p-2.5 rounded-xl border border-emerald-100 text-[10px] space-y-1">
-                          <p className="font-bold text-emerald-800">✅ REKOMENDASI:</p>
+                        <div className="bg-white/90 p-2.5 rounded-xl border border-primary/10 text-[10px] space-y-1">
+                          <p className="font-bold text-primary">✅ REKOMENDASI:</p>
                           <p className="text-slate-600">• Kurma ganjil di pagi hari (3 butir) untuk kalium.</p>
                           <p className="text-slate-600">• Edamame rebus, minyak zaitun hangat pada makanan.</p>
                           <p className="font-bold text-rose-700 mt-1">❌ HINDARI JEROAN & GORENGAN:</p>
@@ -690,16 +692,16 @@ export default function HiSehatPage() {
                     )}
 
                     {activePlateSection === 'minuman' && (
-                      <div className="bg-sky-50/50 p-4 rounded-2xl border border-sky-100 space-y-2 animate-in fade-in duration-300">
-                        <div className="flex items-center gap-2 text-sky-700">
-                          <Droplets className="w-4 h-4" />
+                      <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-2 animate-in fade-in duration-300">
+                        <div className="flex items-center gap-2 text-amber-800">
+                          <Droplets className="w-4 h-4 text-amber-600" />
                           <span className="text-xs font-black uppercase tracking-wider">1/3 Minuman (Air Putih Hangat / Madu)</span>
                         </div>
                         <p className="text-xs text-slate-700 leading-relaxed">
                           Penting untuk hidrasi tubuh yang cukup. Air hangat melarutkan kristal asam urat yang menumpuk di persendian dan meluruhkannya melalui air seni.
                         </p>
-                        <div className="bg-white/80 p-2.5 rounded-xl border border-sky-100 text-[10px] space-y-1">
-                          <p className="font-bold text-sky-800">✅ ATURAN MINUM:</p>
+                        <div className="bg-white/90 p-2.5 rounded-xl border border-amber-200/70 text-[10px] space-y-1">
+                          <p className="font-bold text-amber-800">✅ ATURAN MINUM:</p>
                           <p className="text-slate-600">• Minum minimal 2 liter air putih hangat setiap hari secara bertahap.</p>
                           <p className="text-slate-600">• Sangat membantu menjaga volume darah agar tensi tidak terlalu drop (mengatasi darah rendah).</p>
                           <p className="text-slate-600">• Air hangat juga menenangkan sfingter kerongkongan untuk meredakan GERD.</p>
@@ -708,16 +710,16 @@ export default function HiSehatPage() {
                     )}
 
                     {activePlateSection === 'udara' && (
-                      <div className="bg-amber-50/50 p-4 rounded-2xl border border-amber-100 space-y-2 animate-in fade-in duration-300">
-                        <div className="flex items-center gap-2 text-amber-700">
-                          <Wind className="w-4 h-4" />
+                      <div className="bg-stone-50 p-4 rounded-2xl border border-stone-200 space-y-2 animate-in fade-in duration-300">
+                        <div className="flex items-center gap-2 text-stone-700">
+                          <Wind className="w-4 h-4 text-primary" />
                           <span className="text-xs font-black uppercase tracking-wider">1/3 Udara (Kosongkan Sebelum Kenyang)</span>
                         </div>
                         <p className="text-xs text-slate-700 leading-relaxed">
                           Mengosongkan sepertiga lambung memberikan ruang bagi gas lambung untuk berproses. Ini adalah perlindungan utama dari refluks asam lambung akut.
                         </p>
-                        <div className="bg-white/80 p-2.5 rounded-xl border border-amber-100 text-[10px] space-y-1">
-                          <p className="font-bold text-amber-800">💡 DISIPLIN SUNNAH:</p>
+                        <div className="bg-white/90 p-2.5 rounded-xl border border-stone-200 text-[10px] space-y-1">
+                          <p className="font-bold text-primary">💡 DISIPLIN SUNNAH:</p>
                           <p className="text-slate-600">• Makanlah hanya saat mulai lapar dan berhentilah makan sebelum kenyang.</p>
                           <p className="text-slate-600">• Mengunyah perlahan (30-40 kali) membantu sinyal kenyang alami mencapai otak sebelum lambung terlanjur penuh.</p>
                           <p className="text-slate-600">• Mencegah tekanan mekanik naik ke arah dada yang memperparah sesak napas GERD.</p>
@@ -734,14 +736,14 @@ export default function HiSehatPage() {
               {/* Daily Checklist */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 px-1">
-                  <h3 className="text-[11px] font-black text-emerald-800 uppercase tracking-[0.2em]">1. Ceklist Harian (Siklus Sirkadian & Diet)</h3>
-                  <div className="h-[1px] flex-1 bg-emerald-100" />
+                  <h3 className="text-[11px] font-black text-primary uppercase tracking-[0.2em]">1. Ceklist Harian (Siklus Sirkadian & Diet)</h3>
+                  <div className="h-[1px] flex-1 bg-primary/15" />
                 </div>
 
                 {/* Sub-categories of Daily */}
                 {Array.from(new Set(dailyChecklistItems.map(m => m.subCategory))).map(subCat => (
                   <div key={subCat} className="space-y-2">
-                    <h4 className="text-[9px] font-black text-emerald-600/80 uppercase tracking-widest pl-1">{subCat}</h4>
+                    <h4 className="text-[9px] font-black text-amber-700 uppercase tracking-widest pl-1">{subCat}</h4>
                     <div className="grid grid-cols-1 gap-2.5">
                       {dailyChecklistItems.filter(m => m.subCategory === subCat).map(item => {
                         const isDone = user
@@ -753,17 +755,17 @@ export default function HiSehatPage() {
                             key={item.id}
                             className={cn(
                               "border-none shadow-sm transition-all cursor-pointer active:scale-[0.98] group overflow-hidden relative",
-                              isDone ? "bg-emerald-50/40" : "bg-white hover:bg-white/80"
+                              isDone ? "bg-primary/5 border border-primary/15" : "bg-white border border-stone-200/80 hover:border-primary/25"
                             )}
                             onClick={() => toggleChecklist(item.id)}
                           >
-                            {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-600" />}
+                            {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />}
                             <CardContent className="p-4 flex items-start gap-4">
                               <div className={cn(
                                 "w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-sm shrink-0 border-2 mt-0.5",
                                 isDone 
-                                  ? "bg-emerald-600 border-emerald-600 text-white scale-105" 
-                                  : "bg-emerald-50/30 border-emerald-100 text-emerald-200 group-hover:border-emerald-300"
+                                  ? "bg-primary border-primary text-white scale-105" 
+                                  : "bg-stone-50 border-stone-200 text-stone-300 group-hover:border-primary/40"
                               )}>
                                 {isDone ? (
                                   <CheckCircle2 className="w-5 h-5 fill-current text-white" />
@@ -773,7 +775,7 @@ export default function HiSehatPage() {
                               </div>
 
                               <div className="flex-1 min-w-0">
-                                <p className={cn("text-xs font-black transition-all", isDone ? "text-emerald-900" : "text-slate-900")}>
+                                <p className={cn("text-xs font-black transition-all", isDone ? "text-primary" : "text-slate-900")}>
                                   {item.label}
                                 </p>
                                 <p className="text-[10px] text-slate-500 font-medium leading-tight mt-0.5">{item.sub}</p>
@@ -786,8 +788,8 @@ export default function HiSehatPage() {
                                     </p>
                                   </div>
                                   <div className="flex items-start gap-1.5 border-t border-slate-200/60 pt-1">
-                                    <Scale className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
-                                    <p className="text-[8px] text-emerald-800/90 font-bold leading-normal uppercase">
+                                    <Scale className="w-3 h-3 text-amber-600 shrink-0 mt-0.5" />
+                                    <p className="text-[8px] text-amber-900/90 font-bold leading-normal uppercase">
                                       MEDIS: {item.medis}
                                     </p>
                                   </div>
@@ -805,8 +807,8 @@ export default function HiSehatPage() {
               {/* Weekly Checklist */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 px-1">
-                  <h3 className="text-[11px] font-black text-emerald-800 uppercase tracking-[0.2em]">2. Ceklist Mingguan</h3>
-                  <div className="h-[1px] flex-1 bg-emerald-100" />
+                  <h3 className="text-[11px] font-black text-primary uppercase tracking-[0.2em]">2. Ceklist Mingguan</h3>
+                  <div className="h-[1px] flex-1 bg-primary/15" />
                 </div>
 
                 <div className="grid grid-cols-1 gap-2.5">
@@ -820,17 +822,17 @@ export default function HiSehatPage() {
                         key={item.id}
                         className={cn(
                           "border-none shadow-sm transition-all cursor-pointer active:scale-[0.98] group overflow-hidden relative",
-                          isDone ? "bg-emerald-50/40" : "bg-white hover:bg-white/80"
+                          isDone ? "bg-primary/5 border border-primary/15" : "bg-white border border-stone-200/80 hover:border-primary/25"
                         )}
                         onClick={() => toggleChecklist(item.id)}
                       >
-                        {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-600" />}
+                        {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />}
                         <CardContent className="p-4 flex items-start gap-4">
                           <div className={cn(
                             "w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-sm shrink-0 border-2 mt-0.5",
                             isDone 
-                              ? "bg-emerald-600 border-emerald-600 text-white scale-105" 
-                              : "bg-emerald-50/30 border-emerald-100 text-emerald-200 group-hover:border-emerald-300"
+                              ? "bg-primary border-primary text-white scale-105" 
+                              : "bg-stone-50 border-stone-200 text-stone-300 group-hover:border-primary/40"
                           )}>
                             {isDone ? (
                               <CheckCircle2 className="w-5 h-5 fill-current text-white" />
@@ -840,7 +842,7 @@ export default function HiSehatPage() {
                           </div>
 
                           <div className="flex-1 min-w-0">
-                            <p className={cn("text-xs font-black transition-all", isDone ? "text-emerald-900" : "text-slate-900")}>
+                            <p className={cn("text-xs font-black transition-all", isDone ? "text-primary" : "text-slate-900")}>
                               {item.label}
                             </p>
                             <p className="text-[10px] text-slate-500 font-medium leading-tight mt-0.5">{item.sub}</p>
@@ -853,8 +855,8 @@ export default function HiSehatPage() {
                                 </p>
                               </div>
                               <div className="flex items-start gap-1.5 border-t border-slate-200/60 pt-1">
-                                <Scale className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
-                                <p className="text-[8px] text-emerald-800/90 font-bold leading-normal uppercase">
+                                <Scale className="w-3 h-3 text-amber-600 shrink-0 mt-0.5" />
+                                <p className="text-[8px] text-amber-900/90 font-bold leading-normal uppercase">
                                   MEDIS: {item.medis}
                                 </p>
                               </div>
@@ -870,8 +872,8 @@ export default function HiSehatPage() {
               {/* Monthly Checklist */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 px-1">
-                  <h3 className="text-[11px] font-black text-emerald-800 uppercase tracking-[0.2em]">3. Ceklist Bulanan</h3>
-                  <div className="h-[1px] flex-1 bg-emerald-100" />
+                  <h3 className="text-[11px] font-black text-primary uppercase tracking-[0.2em]">3. Ceklist Bulanan</h3>
+                  <div className="h-[1px] flex-1 bg-primary/15" />
                 </div>
 
                 <div className="grid grid-cols-1 gap-2.5">
@@ -885,17 +887,17 @@ export default function HiSehatPage() {
                         key={item.id}
                         className={cn(
                           "border-none shadow-sm transition-all cursor-pointer active:scale-[0.98] group overflow-hidden relative",
-                          isDone ? "bg-emerald-50/40" : "bg-white hover:bg-white/80"
+                          isDone ? "bg-primary/5 border border-primary/15" : "bg-white border border-stone-200/80 hover:border-primary/25"
                         )}
                         onClick={() => toggleChecklist(item.id)}
                       >
-                        {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-600" />}
+                        {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />}
                         <CardContent className="p-4 flex items-start gap-4">
                           <div className={cn(
                             "w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-sm shrink-0 border-2 mt-0.5",
                             isDone 
-                              ? "bg-emerald-600 border-emerald-600 text-white scale-105" 
-                              : "bg-emerald-50/30 border-emerald-100 text-emerald-200 group-hover:border-emerald-300"
+                              ? "bg-primary border-primary text-white scale-105" 
+                              : "bg-stone-50 border-stone-200 text-stone-300 group-hover:border-primary/40"
                           )}>
                             {isDone ? (
                               <CheckCircle2 className="w-5 h-5 fill-current text-white" />
@@ -905,7 +907,7 @@ export default function HiSehatPage() {
                           </div>
 
                           <div className="flex-1 min-w-0">
-                            <p className={cn("text-xs font-black transition-all", isDone ? "text-emerald-900" : "text-slate-900")}>
+                            <p className={cn("text-xs font-black transition-all", isDone ? "text-primary" : "text-slate-900")}>
                               {item.label}
                             </p>
                             <p className="text-[10px] text-slate-500 font-medium leading-tight mt-0.5">{item.sub}</p>
@@ -918,8 +920,8 @@ export default function HiSehatPage() {
                                 </p>
                               </div>
                               <div className="flex items-start gap-1.5 border-t border-slate-200/60 pt-1">
-                                <Scale className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
-                                <p className="text-[8px] text-emerald-800/90 font-bold leading-normal uppercase">
+                                <Scale className="w-3 h-3 text-amber-600 shrink-0 mt-0.5" />
+                                <p className="text-[8px] text-amber-900/90 font-bold leading-normal uppercase">
                                   MEDIS: {item.medis}
                                 </p>
                               </div>
@@ -934,11 +936,11 @@ export default function HiSehatPage() {
             </div>
 
             {/* Nutrisi Qolbu & Sehat Box */}
-            <Card className="border-none shadow-sm bg-white overflow-hidden relative border-t-4 border-emerald-600 mt-4">
+            <Card className="border border-stone-200 shadow-sm bg-white overflow-hidden relative border-t-4 border-t-primary mt-4 rounded-2xl">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="bg-emerald-50 p-2 rounded-xl">
-                    <Heart className="w-4 h-4 text-emerald-600 fill-current" />
+                  <div className="bg-primary/10 p-2 rounded-xl">
+                    <Heart className="w-4 h-4 text-primary fill-current" />
                   </div>
                   <div>
                     <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-800">Nutrisi Qolbu & Sehat</h4>
@@ -946,21 +948,21 @@ export default function HiSehatPage() {
                   </div>
                 </div>
 
-                <div className="bg-emerald-50/30 p-5 rounded-2xl border border-emerald-100 flex gap-4">
-                  <Sparkles className="w-5 h-5 text-amber-500 fill-amber-500 shrink-0 mt-1 animate-pulse" />
+                <div className="bg-amber-50/50 p-5 rounded-2xl border border-amber-200/80 flex gap-4">
+                  <Sparkles className="w-5 h-5 text-amber-600 fill-amber-500 shrink-0 mt-1" />
                   <div className="space-y-3 flex-1">
-                    <Badge variant="outline" className="text-[7px] h-3.5 px-1 font-black uppercase border-emerald-200 text-emerald-600 bg-emerald-50/50">
+                    <Badge variant="outline" className="text-[7px] h-3.5 px-1.5 font-black uppercase border-amber-300 text-amber-800 bg-amber-50">
                       {currentQuote.type === 'ayat' ? 'Al-Qur\'an' : 'Hadits Shahih'}
                     </Badge>
                     <p className="text-xs font-bold italic leading-relaxed text-slate-700">
                       "{currentQuote.text}"
                     </p>
                     <div className="flex items-center justify-between pt-2">
-                       <p className="text-[9px] font-black uppercase tracking-widest text-emerald-700">{currentQuote.source}</p>
+                       <p className="text-[9px] font-black uppercase tracking-widest text-primary">{currentQuote.source}</p>
                        <Button 
                          variant="ghost" 
                          size="sm" 
-                         className="h-6 text-[9px] font-black uppercase text-emerald-700 hover:bg-emerald-50"
+                         className="h-6 text-[9px] font-black uppercase text-primary hover:bg-primary/10"
                          onClick={handleNextQuote}
                        >
                          Hikmah Selanjutnya
@@ -982,66 +984,70 @@ export default function HiSehatPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               
               {/* Streak Card */}
-              <Card className="bg-gradient-to-br from-[#800000] to-emerald-800 border-none shadow-lg p-6 text-white relative overflow-hidden h-full flex flex-col justify-between">
+              <Card className="bg-white border border-stone-200 shadow-sm rounded-2xl p-6 relative overflow-hidden h-full flex flex-col justify-between">
                 <div className="relative z-10">
-                  <div className="flex items-center gap-2 mb-2 opacity-95">
-                    <Flame className="w-4 h-4 text-amber-400 fill-current animate-pulse" />
-                    <span className="text-[10px] font-black uppercase tracking-widest">Istiqomah Hidup Sehat</span>
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="p-1.5 rounded-lg bg-primary/10">
+                      <Flame className="w-4 h-4 text-primary fill-current" />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-primary">Istiqomah Hidup Sehat</span>
                   </div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-5xl font-black">{monitoringStats.currentStreak}</span>
-                    <span className="text-sm font-bold opacity-80 uppercase tracking-tighter">Hari Beruntun</span>
+                  <div className="rounded-2xl bg-primary/5 border border-primary/10 p-4 flex items-baseline gap-2">
+                    <span className="text-4xl font-black text-primary">{monitoringStats.currentStreak}</span>
+                    <span className="text-xs font-bold text-stone-600 uppercase tracking-tight">Hari Beruntun</span>
                   </div>
                 </div>
-                <div className="relative z-10 mt-6">
-                  <p className="text-[10px] font-medium leading-relaxed opacity-95">
+                <div className="relative z-10 mt-4">
+                  <p className="text-[11px] font-medium leading-relaxed text-stone-600">
                     Masya Allah! Terus pertahankan pola sehat ala Sunnah Nabi. 
                     {monitoringStats.currentStreak > 3 ? ' Tubuh kuat mempermudah Ukhti beribadah dengan khusyuk!' : ' Ayo mulai disiplin sehat dari hari ini.'}
                   </p>
                 </div>
-                {/* Background design */}
-                <HeartPulse className="absolute -right-6 -bottom-6 w-32 h-32 opacity-10 rotate-12" />
               </Card>
 
               {/* Total Points Card */}
-              <Card className="bg-gradient-to-r from-emerald-600 to-teal-800 p-6 rounded-3xl text-white shadow-xl relative overflow-hidden flex flex-col justify-between">
+              <Card className="bg-white border border-stone-200 shadow-sm rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between">
                 <div className="relative z-10">
-                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-100/90 mb-1">Total HI Poin Sehat</p>
-                   <h3 className="text-3xl font-black">
-                     {(user ? dbLogs : guestHistoricalLogs)?.filter((l: any) => l.completed && l.activity_id.startsWith('sehat_')).length * 5 || 0}
-                     <span className="text-sm font-bold opacity-80 ml-2">POIN</span>
-                   </h3>
+                   <div className="flex items-center gap-2 mb-3">
+                     <div className="p-1.5 rounded-lg bg-amber-50 border border-amber-200">
+                       <Zap className="w-4 h-4 text-amber-600 fill-current" />
+                     </div>
+                     <p className="text-[10px] font-black uppercase tracking-widest text-amber-800">Total HI Poin Sehat</p>
+                   </div>
+                   <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-baseline gap-2">
+                     <h3 className="text-4xl font-black text-amber-700">
+                       {(user ? dbLogs : guestHistoricalLogs)?.filter((l: any) => l.completed && l.activity_id.startsWith('sehat_')).length * 5 || 0}
+                     </h3>
+                     <span className="text-xs font-bold text-stone-600 uppercase">POIN</span>
+                   </div>
                 </div>
-                <div className="relative z-10 mt-6 flex justify-between items-center">
-                  <p className="text-[9px] font-bold text-emerald-200">5 POIN per Checklist yang diselesaikan</p>
-                  <div className="bg-white/20 p-2.5 rounded-2xl">
-                    <Zap className="w-6 h-6 text-amber-200 fill-current" />
-                  </div>
+                <div className="relative z-10 mt-4 flex justify-between items-center">
+                  <p className="text-[11px] font-medium text-stone-500">5 POIN per Checklist yang diselesaikan</p>
                 </div>
               </Card>
             </div>
 
             {/* Kalender Konsistensi (Heatmap) */}
-            <Card className="border-none shadow-sm p-6 bg-white overflow-hidden">
+            <Card className="border border-stone-200 shadow-sm rounded-2xl p-6 bg-white overflow-hidden">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 bg-emerald-50 rounded-lg">
-                    <Calendar className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="p-1.5 bg-primary/10 rounded-lg">
+                    <Calendar className="w-3.5 h-3.5 text-primary" />
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Kalender Hi Sehat (30 Hari Terakhir)</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-stone-500">Kalender Hi Sehat (30 Hari Terakhir)</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                   <span className="text-[8px] font-bold text-slate-400">Jarang</span>
+                   <span className="text-[8px] font-bold text-stone-400">Jarang</span>
                    {[0,1,2,3,4].map(l => (
                      <div key={l} className={cn(
                        "w-2.5 h-2.5 rounded-sm",
-                       l === 0 ? "bg-slate-100" : 
-                       l === 1 ? "bg-emerald-100" :
-                       l === 2 ? "bg-emerald-300" :
-                       l === 3 ? "bg-emerald-500" : "bg-emerald-700"
+                       l === 0 ? "bg-stone-100" : 
+                       l === 1 ? "bg-amber-100" :
+                       l === 2 ? "bg-amber-300" :
+                       l === 3 ? "bg-primary/60" : "bg-primary"
                      )} />
                    ))}
-                   <span className="text-[8px] font-bold text-slate-400">Istiqomah</span>
+                   <span className="text-[8px] font-bold text-stone-400">Istiqomah</span>
                 </div>
               </div>
               
@@ -1051,10 +1057,10 @@ export default function HiSehatPage() {
                     key={i} 
                     className={cn(
                       "w-[calc(100%/10-6px)] aspect-square rounded-sm transition-all duration-500",
-                      day.level === 0 ? "bg-slate-100" : 
-                      day.level === 1 ? "bg-emerald-100" :
-                      day.level === 2 ? "bg-emerald-300" :
-                      day.level === 3 ? "bg-emerald-500" : "bg-emerald-700"
+                      day.level === 0 ? "bg-stone-100" : 
+                      day.level === 1 ? "bg-amber-100" :
+                      day.level === 2 ? "bg-amber-300" :
+                      day.level === 3 ? "bg-primary/60" : "bg-primary"
                     )}
                     title={`${day.date}: ${day.count} kebiasaan sehat`}
                   />
@@ -1063,16 +1069,16 @@ export default function HiSehatPage() {
             </Card>
 
             {/* Daily Trend Chart (Simple Recharts Bar replacement for light weight React) */}
-            <Card className="border-none shadow-sm p-6 overflow-hidden">
-               <h3 className="text-[10px] font-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-                 <BarChart3 className="w-4 h-4 text-emerald-600" /> Tren Kepatuhan Sehat 7 Hari
+            <Card className="border border-stone-200 shadow-sm rounded-2xl p-6 overflow-hidden bg-white">
+               <h3 className="text-[10px] font-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2 text-primary">
+                 <BarChart3 className="w-4 h-4 text-primary" /> Tren Kepatuhan Sehat 7 Hari
                </h3>
                <div className="flex items-end justify-between h-32 gap-2">
                  {monitoringStats.dailyTrend.map((day, i) => (
                    <div key={i} className="flex-1 flex flex-col items-center gap-2 group">
-                     <div className="w-full bg-slate-50 rounded-t-lg relative h-full flex items-end">
+                     <div className="w-full bg-stone-50 rounded-t-lg relative h-full flex items-end">
                        <div 
-                        className="w-full bg-gradient-to-t from-[#800000] to-emerald-500 rounded-t-lg transition-all duration-500 group-hover:opacity-80" 
+                        className="w-full bg-gradient-to-t from-primary to-amber-500 rounded-t-lg transition-all duration-500 group-hover:opacity-80" 
                         style={{ height: `${day.percent}%` }}
                        >
                          <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-[8px] font-black opacity-0 group-hover:opacity-100 transition-opacity">

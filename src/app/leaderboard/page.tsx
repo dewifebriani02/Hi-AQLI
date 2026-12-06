@@ -285,20 +285,20 @@ export default function LeaderboardPage() {
       )}
       {/* Guest Nudge Footer */}
       {!user && (
-        <Card className="border-2 border-emerald-400 bg-emerald-600 text-white shadow-lg sticky bottom-24 z-20 mx-1 border-b-4 rounded-2xl animate-in slide-in-from-bottom-10 duration-700">
-          <CardContent className="p-4 flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-white text-emerald-600 flex items-center justify-center">
-                <Trophy className="w-6 h-6 fill-emerald-600" />
+        <Card className="border-2 border-amber-300 bg-amber-50 text-stone-900 shadow-lg sticky bottom-24 z-20 mx-1 rounded-2xl animate-in slide-in-from-bottom-10 duration-700">
+          <CardContent className="p-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shrink-0">
+                <Trophy className="w-5 h-5 text-[#D4AF37] fill-[#D4AF37]" />
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-black uppercase text-white tracking-tight">Ingin Ada di Sini?</span>
-                <span className="text-[9px] text-emerald-100 font-bold uppercase">
-                  Daftar sekarang & mulai kumpulkan poin Itqan!
+                <span className="text-sm font-black uppercase text-primary tracking-tight">Ingin Ada di Sini?</span>
+                <span className="text-[9px] text-amber-900 font-bold uppercase">
+                  Daftar sekarang &amp; mulai kumpulkan poin Itqan!
                 </span>
               </div>
             </div>
-            <Button asChild size="sm" className="bg-white text-emerald-600 hover:bg-emerald-50 font-black rounded-xl px-6 uppercase text-[10px] tracking-widest shadow-lg">
+            <Button asChild size="sm" className="bg-primary text-white hover:bg-primary/90 font-black rounded-xl px-5 uppercase text-[10px] tracking-widest shadow-md shrink-0">
               <Link href="/register">IKUT LOMBA</Link>
             </Button>
           </CardContent>

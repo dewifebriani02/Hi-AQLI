@@ -762,7 +762,7 @@ export default function MuhasabahPage() {
                           className={cn(
                             "text-[10px] font-black uppercase",
                             waReminderEnabled
-                              ? "border-emerald-300 bg-emerald-100/60 text-emerald-800"
+                              ? "border-amber-300 bg-amber-100/70 text-amber-900"
                               : "border-slate-300 bg-slate-100 text-slate-600"
                           )}
                         >
@@ -978,13 +978,13 @@ export default function MuhasabahPage() {
                 </div>
 
                 {/* 6. Pengingat WhatsApp Evaluasi Malam (Bisa Dinonaktifkan oleh User) */}
-                <div className="rounded-2xl border-2 border-emerald-200/80 bg-emerald-50/40 p-5 space-y-4">
+                <div className="rounded-2xl border-2 border-amber-200/80 bg-amber-50/50 p-5 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-start gap-3">
                       <div
                         className={cn(
                           "p-2.5 rounded-xl shrink-0",
-                          waReminderEnabled ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-500"
+                          waReminderEnabled ? "bg-primary text-white" : "bg-slate-200 text-slate-500"
                         )}
                       >
                         {waReminderEnabled ? <Bell className="w-5 h-5" /> : <BellOff className="w-5 h-5" />}
@@ -998,7 +998,7 @@ export default function MuhasabahPage() {
                             className={cn(
                               "text-[10px] font-black uppercase border-none",
                               waReminderEnabled
-                                ? "bg-emerald-600 text-white"
+                                ? "bg-primary text-white"
                                 : "bg-slate-300 text-slate-700"
                             )}
                           >
@@ -1025,15 +1025,15 @@ export default function MuhasabahPage() {
                   </div>
 
                   {waReminderEnabled && (
-                    <div className="pt-2 border-t border-emerald-200/60 max-w-xs space-y-1.5">
-                      <label className="text-[11px] font-black text-emerald-950 uppercase block">
+                    <div className="pt-2 border-t border-amber-200/70 max-w-xs space-y-1.5">
+                      <label className="text-[11px] font-black text-stone-800 uppercase block">
                         Jam Pengingat Muhasabah Malam (Sebelum Tidur)
                       </label>
                       <Input
                         type="time"
                         value={eveningReminderTime}
                         onChange={(e) => setEveningReminderTime(e.target.value)}
-                        className="bg-white border-emerald-200 rounded-xl font-bold text-sm"
+                        className="bg-white border-amber-200 rounded-xl font-bold text-sm"
                       />
                     </div>
                   )}
@@ -1134,8 +1134,8 @@ export default function MuhasabahPage() {
             <Card className="border-none shadow-sm p-6 bg-white overflow-hidden">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 bg-blue-50 rounded-lg">
-                    <Calendar className="w-3.5 h-3.5 text-blue-600" />
+                  <div className="p-1.5 bg-amber-50 rounded-lg">
+                    <Calendar className="w-3.5 h-3.5 text-amber-700" />
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Kalender Muhasabah (30 Hari)</span>
                 </div>

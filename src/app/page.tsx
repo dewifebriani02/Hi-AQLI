@@ -746,7 +746,7 @@ export default function DashboardPage() {
                       <div className="pt-4 px-1">
                         <Button
                           onClick={handleAutoDetect}
-                          className="w-full h-14 bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black rounded-2xl shadow-lg gap-3 uppercase tracking-widest text-xs"
+                          className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black rounded-2xl shadow-lg gap-3 uppercase tracking-widest text-xs"
                         >
                           <Bot className="w-5 h-5 animate-bounce" />
                           Deteksi Lokasi Otomatis
@@ -795,23 +795,23 @@ export default function DashboardPage() {
         <div className="mx-1 mb-4 animate-in fade-in slide-in-from-top-4 duration-700">
            <button 
              onClick={() => window.dispatchEvent(new CustomEvent('open-pwa-install'))}
-             className="w-full relative group overflow-hidden rounded-3xl bg-white border-2 border-slate-100 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl shadow-slate-100/50 hover:border-emerald-200 transition-all active:scale-[0.98]"
+             className="w-full relative group overflow-hidden rounded-3xl bg-white border-2 border-stone-200/80 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md hover:border-primary/30 transition-all active:scale-[0.98]"
            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 blur-3xl -mr-16 -mt-16 rounded-full" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 blur-3xl -mr-16 -mt-16 rounded-full" />
               <div className="flex items-center gap-5 relative z-10">
-                 <div className="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 shadow-inner group-hover:rotate-12 transition-transform">
+                 <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary shadow-inner group-hover:rotate-12 transition-transform">
                     <Download className="w-7 h-7" />
                  </div>
                  <div className="text-left">
                     <div className="flex items-center gap-2 mb-1">
-                       <Badge className="bg-emerald-500 text-white text-[8px] font-black tracking-widest uppercase py-0.5 h-4">RECOMMENDED</Badge>
-                       <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Install App</span>
+                       <Badge className="bg-amber-600 text-white text-[8px] font-black tracking-widest uppercase py-0.5 h-4">RECOMMENDED</Badge>
+                       <span className="text-[9px] font-black text-stone-400 uppercase tracking-widest">Install App</span>
                     </div>
                     <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight leading-none">Pasang Aplikasi Hi AQLI</h3>
                     <p className="text-[10px] sm:text-xs text-slate-500 font-bold mt-1.5 opacity-80">Akses lebih cepat & stabil langsung dari layar utama HP {fullSalutation}.</p>
                  </div>
               </div>
-              <div className="flex items-center gap-2 bg-emerald-600 text-white font-black px-6 py-3 rounded-2xl text-[10px] shadow-lg group-hover:scale-105 transition-all self-stretch sm:self-auto justify-center uppercase tracking-widest">
+              <div className="flex items-center gap-2 bg-primary text-white font-black px-6 py-3 rounded-2xl text-[10px] shadow-lg group-hover:scale-105 transition-all self-stretch sm:self-auto justify-center uppercase tracking-widest">
                  PASANG SEKARANG <ArrowRight className="w-4 h-4 ml-1" />
               </div>
            </button>

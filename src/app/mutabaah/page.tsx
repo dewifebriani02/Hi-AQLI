@@ -707,7 +707,7 @@ export default function MutabaahPage() {
           {savedTarget && (
             <Badge
               variant="outline"
-              className="border-emerald-300 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
+              className="border-amber-300 bg-amber-50 text-amber-900 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
               onClick={() => setActiveTab('target')}
             >
               Target: {progressCount}/{savedTarget.daily_target_count} Amalan ({targetAchievementPercent}%)
@@ -815,7 +815,7 @@ export default function MutabaahPage() {
                               Total Sunnah: {activeActivities.length} Amalan
                             </Badge>
                           )}
-                          <Badge variant="outline" className="text-[8px] font-black border-emerald-200 text-emerald-700 bg-emerald-50 px-1.5 py-0.5 uppercase">
+                          <Badge variant="outline" className="text-[8px] font-black border-amber-300 text-amber-800 bg-amber-50 px-1.5 py-0.5 uppercase">
                             {userWeeklyStats.weeklyPages} Hal Mufradat Pekan Ini
                           </Badge>
                         </div>
@@ -875,18 +875,18 @@ export default function MutabaahPage() {
                             key={activity.id}
                             className={cn(
                               "border-none shadow-sm transition-all cursor-pointer active:scale-[0.98] group overflow-hidden relative",
-                              isDone ? "bg-emerald-50/30" : "bg-white hover:shadow-md"
+                              isDone ? "bg-primary/5 border border-primary/15" : "bg-white border border-stone-200/80 hover:border-primary/25 hover:shadow-md"
                             )}
                             onClick={() => toggleMutabaah(activity.id)}
                           >
-                            {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500" />}
+                            {isDone && <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />}
                             <CardContent className="p-4 flex items-center justify-between gap-4">
                               <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
                                 <div className={cn(
                                   "w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-sm shrink-0 border-2",
                                   isDone 
-                                    ? "bg-emerald-500 border-emerald-500 text-white scale-105" 
-                                    : "bg-slate-50 border-slate-100 text-slate-300 group-hover:border-emerald-200"
+                                    ? "bg-primary border-primary text-white scale-105" 
+                                    : "bg-stone-50 border-stone-200 text-stone-300 group-hover:border-primary/35"
                                 )}>
                                   {isDone ? (
                                     <CheckSquare className="w-5 h-5" />
@@ -897,10 +897,10 @@ export default function MutabaahPage() {
 
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-2">
-                                    <div className={cn("p-1 rounded-md shrink-0", isDone ? "bg-emerald-100/50 text-emerald-600" : "bg-slate-100 text-slate-400")}>
+                                    <div className={cn("p-1 rounded-md shrink-0", isDone ? "bg-primary/10 text-primary" : "bg-stone-100 text-stone-400")}>
                                        <IconComponent className="w-3 h-3" />
                                     </div>
-                                    <p className={cn("text-sm font-black transition-all truncate", isDone ? "text-emerald-900" : "text-black")}>
+                                    <p className={cn("text-sm font-black transition-all truncate", isDone ? "text-primary" : "text-black")}>
                                       {activity.label}
                                     </p>
                                   </div>
@@ -909,7 +909,7 @@ export default function MutabaahPage() {
                                       {activity.dalil}
                                     </p>
                                     {isDone && (
-                                      <Badge variant="outline" className="text-[7px] h-3 px-1 border-emerald-200 text-emerald-600 bg-emerald-50 shrink-0">
+                                      <Badge variant="outline" className="text-[7px] h-3 px-1 border-amber-300 text-amber-800 bg-amber-50 shrink-0">
                                         ALHAMDULILLAH
                                       </Badge>
                                     )}
@@ -933,8 +933,8 @@ export default function MutabaahPage() {
                                           key={i} 
                                           className={cn(
                                             "w-2 h-2 rounded-full flex items-center justify-center text-[5px] font-black transition-all", 
-                                            wasDone ? "bg-emerald-500 text-white scale-110 shadow-sm" : "bg-slate-100 text-slate-400",
-                                            isToday && !wasDone && "border border-emerald-300 animate-pulse"
+                                            wasDone ? "bg-primary text-white scale-110 shadow-sm" : "bg-stone-100 text-stone-400",
+                                            isToday && !wasDone && "border border-amber-400 animate-pulse"
                                           )} 
                                           title={date}
                                         >
@@ -961,12 +961,12 @@ export default function MutabaahPage() {
           <div className="w-full space-y-6">
             {/* Active Target Banner if already configured */}
             {savedTarget && (
-              <Card className="border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/40 shadow-sm overflow-hidden">
+              <Card className="border-2 border-amber-200 bg-gradient-to-br from-amber-50/80 via-white to-primary/5 shadow-sm overflow-hidden">
                 <CardContent className="p-5 sm:p-6 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <Badge className="bg-emerald-600 text-white text-[10px] font-black uppercase">
+                        <Badge className="bg-primary text-white text-[10px] font-black uppercase">
                           Target Aktif
                         </Badge>
                         <Badge
@@ -974,7 +974,7 @@ export default function MutabaahPage() {
                           className={cn(
                             "text-[10px] font-black uppercase",
                             waReminderEnabled
-                              ? "border-emerald-300 bg-emerald-100/60 text-emerald-800"
+                              ? "border-amber-300 bg-amber-100/70 text-amber-900"
                               : "border-slate-300 bg-slate-100 text-slate-600"
                           )}
                         >
@@ -995,7 +995,7 @@ export default function MutabaahPage() {
                         size="sm"
                         disabled={sendingTestWa}
                         onClick={handleSendTestReminder}
-                        className="rounded-xl border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800 font-bold text-xs gap-1.5 shrink-0"
+                        className="rounded-xl border-primary/30 bg-white hover:bg-primary/5 text-primary font-bold text-xs gap-1.5 shrink-0"
                       >
                         {sendingTestWa ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1159,13 +1159,13 @@ export default function MutabaahPage() {
                 </div>
 
                 {/* 5. Pengaturan Pengingat WhatsApp (Bisa Dinonaktifkan oleh User) */}
-                <div className="rounded-2xl border-2 border-emerald-200/80 bg-emerald-50/40 p-5 space-y-4">
+                <div className="rounded-2xl border-2 border-amber-200/80 bg-amber-50/50 p-5 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-start gap-3">
                       <div
                         className={cn(
                           "p-2.5 rounded-xl shrink-0",
-                          waReminderEnabled ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-500"
+                          waReminderEnabled ? "bg-primary text-white" : "bg-slate-200 text-slate-500"
                         )}
                       >
                         {waReminderEnabled ? <Bell className="w-5 h-5" /> : <BellOff className="w-5 h-5" />}
@@ -1179,7 +1179,7 @@ export default function MutabaahPage() {
                             className={cn(
                               "text-[10px] font-black uppercase border-none",
                               waReminderEnabled
-                                ? "bg-emerald-600 text-white"
+                                ? "bg-primary text-white"
                                 : "bg-slate-300 text-slate-700"
                             )}
                           >
@@ -1206,27 +1206,27 @@ export default function MutabaahPage() {
                   </div>
 
                   {waReminderEnabled && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-emerald-200/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-amber-200/70">
                       <div className="space-y-1.5">
-                        <label className="text-[11px] font-black text-emerald-950 uppercase">
+                        <label className="text-[11px] font-black text-stone-800 uppercase">
                           Waktu Pengingat Pagi (Dzikir Pagi &amp; Dhuha)
                         </label>
                         <Input
                           type="time"
                           value={morningReminderTime}
                           onChange={(e) => setMorningReminderTime(e.target.value)}
-                          className="bg-white border-emerald-200 rounded-xl font-bold text-sm"
+                          className="bg-white border-amber-200 rounded-xl font-bold text-sm"
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-[11px] font-black text-emerald-950 uppercase">
+                        <label className="text-[11px] font-black text-stone-800 uppercase">
                           Waktu Pengingat Malam (Rekap Sebelum Tidur)
                         </label>
                         <Input
                           type="time"
                           value={eveningReminderTime}
                           onChange={(e) => setEveningReminderTime(e.target.value)}
-                          className="bg-white border-emerald-200 rounded-xl font-bold text-sm"
+                          className="bg-white border-amber-200 rounded-xl font-bold text-sm"
                         />
                       </div>
                     </div>
@@ -1298,8 +1298,8 @@ export default function MutabaahPage() {
               <Card className="border-none shadow-sm p-6 bg-white flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center gap-2 mb-4">
-                    <div className="p-1.5 bg-emerald-50 rounded-lg">
-                      <TargetIcon className="w-3.5 h-3.5 text-emerald-600" />
+                    <div className="p-1.5 bg-primary/10 rounded-lg">
+                      <TargetIcon className="w-3.5 h-3.5 text-primary" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Target Hari Ini</span>
                   </div>
@@ -1311,12 +1311,12 @@ export default function MutabaahPage() {
                   </div>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div 
-                      className="bg-emerald-500 h-full transition-all duration-1000" 
+                      className="bg-gradient-to-r from-primary to-amber-500 h-full transition-all duration-1000" 
                       style={{ width: `${savedTarget ? targetAchievementPercent : progressPercent}%` }}
                     />
                   </div>
                 </div>
-                <p className="text-[10px] font-bold text-emerald-600 mt-4 uppercase tracking-wide">
+                <p className="text-[10px] font-bold text-primary mt-4 uppercase tracking-wide">
                   {(savedTarget ? targetAchievementPercent : progressPercent) >= 100
                     ? '🎉 Sempurna! Target harian tuntas.'
                     : 'Semangat! Selesaikan amalan lainnya.'}
@@ -1328,8 +1328,8 @@ export default function MutabaahPage() {
             <Card className="border-none shadow-sm p-6 bg-white overflow-hidden">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 bg-blue-50 rounded-lg">
-                    <Calendar className="w-3.5 h-3.5 text-blue-600" />
+                  <div className="p-1.5 bg-amber-50 rounded-lg">
+                    <Calendar className="w-3.5 h-3.5 text-amber-700" />
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Kalender Kebaikan (30 Hari)</span>
                 </div>
@@ -1338,10 +1338,10 @@ export default function MutabaahPage() {
                    {[0,1,2,3,4].map(l => (
                      <div key={l} className={cn(
                        "w-2.5 h-2.5 rounded-sm",
-                       l === 0 ? "bg-slate-100" : 
-                       l === 1 ? "bg-emerald-100" :
-                       l === 2 ? "bg-emerald-300" :
-                       l === 3 ? "bg-emerald-500" : "bg-emerald-700"
+                       l === 0 ? "bg-stone-100" : 
+                       l === 1 ? "bg-amber-100" :
+                       l === 2 ? "bg-amber-300" :
+                       l === 3 ? "bg-primary/60" : "bg-primary"
                      )} />
                    ))}
                    <span className="text-[8px] font-bold text-slate-400">Istiqomah</span>
@@ -1354,10 +1354,10 @@ export default function MutabaahPage() {
                     key={i} 
                     className={cn(
                       "w-[calc(100%/10-6px)] aspect-square rounded-sm transition-all duration-500",
-                      day.level === 0 ? "bg-slate-100" : 
-                      day.level === 1 ? "bg-emerald-100" :
-                      day.level === 2 ? "bg-emerald-300" :
-                      day.level === 3 ? "bg-emerald-500" : "bg-emerald-700"
+                      day.level === 0 ? "bg-stone-100" : 
+                      day.level === 1 ? "bg-amber-100" :
+                      day.level === 2 ? "bg-amber-300" :
+                      day.level === 3 ? "bg-primary/60" : "bg-primary"
                     )}
                     title={`${day.date}: ${day.count} amalan`}
                   />
@@ -1405,23 +1405,23 @@ export default function MutabaahPage() {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-100 flex gap-4">
-                    <Sparkles className="w-5 h-5 text-emerald-600 shrink-0 mt-1" />
+                  <div className="bg-amber-50/50 p-5 rounded-2xl border border-amber-200/80 flex gap-4">
+                    <Sparkles className="w-5 h-5 text-amber-600 shrink-0 mt-1" />
                     <div className="space-y-3">
                       <div className="flex items-center gap-2">
-                        <Badge variant="outline" className="text-[7px] h-3.5 px-1 font-black uppercase border-emerald-200 text-emerald-600 bg-emerald-50/50">
+                        <Badge variant="outline" className="text-[7px] h-3.5 px-1.5 font-black uppercase border-amber-300 text-amber-800 bg-amber-50">
                           {quote.type === 'ayat' ? 'Al-Qur\'an' : 'Hadits Shahih'}
                         </Badge>
                       </div>
-                      <p className="text-sm font-medium italic leading-relaxed text-emerald-900">
+                      <p className="text-sm font-medium italic leading-relaxed text-stone-800">
                         &ldquo;{quote.text}&rdquo;
                       </p>
                       <div className="flex items-center justify-between">
-                         <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700">{quote.source}</p>
+                         <p className="text-[10px] font-black uppercase tracking-widest text-primary">{quote.source}</p>
                          <Button 
                            variant="ghost" 
                            size="sm" 
-                           className="h-6 text-[9px] font-black uppercase text-emerald-600 hover:bg-emerald-100"
+                           className="h-6 text-[9px] font-black uppercase text-primary hover:bg-primary/10"
                            onClick={() => setQuote(getRandomQuote())}
                          >
                            Hikmah Selanjutnya

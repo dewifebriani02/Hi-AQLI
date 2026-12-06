@@ -110,7 +110,7 @@ export default function StudyCirclesPage() {
         <Card
           className={cn(
             "p-4 hover:bg-accent/50 transition-all cursor-pointer group border-none shadow-sm",
-            isActive ? "bg-emerald-50 border-l-4 border-emerald-600" :
+            isActive ? "bg-primary/5 border-l-4 border-primary" :
               isPending ? "bg-amber-50 border-l-4 border-amber-500" :
                 circle.isPremium ? "bg-[#800000]/5 border-l-4 border-[#800000]" : "bg-card/50"
           )}
@@ -119,7 +119,7 @@ export default function StudyCirclesPage() {
             <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
               <div className={cn(
                 "flex items-center justify-center w-12 h-12 rounded-xl font-bold shrink-0 group-hover:text-white transition-colors",
-                isActive ? "bg-emerald-600 text-white" :
+                isActive ? "bg-primary text-white" :
                   isPending ? "bg-amber-500 text-white" :
                     circle.isPremium ? "bg-[#800000] text-white" : "bg-[#800000]/10 text-[#800000]"
               )}>
@@ -129,9 +129,9 @@ export default function StudyCirclesPage() {
               </div>
               <div className="flex flex-col gap-0.5 flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className={cn("font-bold text-base leading-tight", isActive && "text-emerald-900", isPending && "text-amber-900")}>{circle.title}</h4>
+                  <h4 className={cn("font-bold text-base leading-tight", isActive && "text-primary", isPending && "text-amber-900")}>{circle.title}</h4>
                   {user && (isActive ? (
-                    <Badge className="bg-emerald-600 text-white border-none text-[7px] h-4 px-1.5 font-black uppercase tracking-widest">AKTIF</Badge>
+                    <Badge className="bg-primary text-white border-none text-[7px] h-4 px-1.5 font-black uppercase tracking-widest">AKTIF</Badge>
                   ) : isPending ? (
                     <Badge className="bg-amber-500 text-white border-none text-[7px] h-4 px-1.5 font-black uppercase tracking-widest">VERIFIKASI ADMIN</Badge>
                   ) : (
@@ -144,7 +144,7 @@ export default function StudyCirclesPage() {
                 </div>
                 <div className="flex items-center gap-3 mt-1.5 text-[10px] text-muted-foreground font-medium">
                   {isActive ? (
-                    <span className="text-emerald-600 font-black uppercase tracking-widest flex items-center gap-1">
+                    <span className="text-primary font-black uppercase tracking-widest flex items-center gap-1">
                       <PlayCircle className="w-3 h-3" /> MASUK KELAS
                     </span>
                   ) : isPending ? (
@@ -167,7 +167,7 @@ export default function StudyCirclesPage() {
             </div>
             <ChevronRight className={cn(
               "w-5 h-5 shrink-0 transition-colors",
-              isActive ? "text-emerald-400" : "text-muted-foreground/30 group-hover:text-[#800000]"
+              isActive ? "text-primary/70" : "text-muted-foreground/30 group-hover:text-[#800000]"
             )} />
           </div>
         </Card>

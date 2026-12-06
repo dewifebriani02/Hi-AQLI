@@ -236,7 +236,7 @@ function IrabIndexContent() {
                       ? "cursor-pointer"
                       : "opacity-45 grayscale pointer-events-none select-none border border-slate-200",
                     isCompleted
-                      ? "bg-emerald-50/80 border-l-4 border-emerald-500 hover:bg-emerald-100/80"
+                      ? "bg-amber-50/60 border-l-4 border-primary hover:bg-amber-50"
                       : "bg-white hover:bg-accent hover:text-accent-foreground"
                   )}
                 >
@@ -246,7 +246,7 @@ function IrabIndexContent() {
                     </div>
                   )}
                   {isCompleted && (
-                    <div className="absolute top-0 right-0 p-1 bg-emerald-500 text-white rounded-bl-lg shadow-sm">
+                    <div className="absolute top-0 right-0 p-1 bg-primary text-white rounded-bl-lg shadow-sm">
                       <CheckCircle2 className="w-3 h-3" />
                     </div>
                   )}
@@ -257,7 +257,7 @@ function IrabIndexContent() {
                         className={cn(
                           "flex items-center justify-center w-10 h-10 rounded-lg font-bold text-sm transition-all rotate-45 shrink-0",
                           isCompleted
-                            ? "bg-emerald-500 text-white"
+                            ? "bg-primary text-white"
                             : !isAvailable
                             ? "bg-slate-200 text-slate-400"
                             : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
@@ -269,7 +269,7 @@ function IrabIndexContent() {
                         <h2
                           className={cn(
                             "font-bold text-base truncate",
-                            isCompleted && "text-emerald-900"
+                            isCompleted && "text-primary"
                           )}
                         >
                           {surah.name_simple}
@@ -278,7 +278,7 @@ function IrabIndexContent() {
                           className={cn(
                             "text-xs text-muted-foreground truncate",
                             isCompleted
-                              ? "text-emerald-700/70"
+                              ? "text-amber-800/80"
                               : "group-hover:text-accent-foreground/80"
                           )}
                         >
@@ -291,13 +291,13 @@ function IrabIndexContent() {
                       <div
                         className={cn(
                           "text-xl font-arabic leading-none",
-                          isCompleted ? "text-emerald-800" : "mb-1"
+                          isCompleted ? "text-primary" : "mb-1"
                         )}
                       >
                         {surah.name_arabic}
                       </div>
                       {isCompleted ? (
-                        <div className="flex items-center gap-1 bg-emerald-200/50 px-1.5 py-0.5 rounded text-[8px] font-black text-emerald-800 uppercase tracking-tighter">
+                        <div className="flex items-center gap-1 bg-amber-100 px-1.5 py-0.5 rounded text-[8px] font-black text-amber-900 uppercase tracking-tighter">
                           <Star className="w-2 h-2 fill-current" /> Lulus
                         </div>
                       ) : (

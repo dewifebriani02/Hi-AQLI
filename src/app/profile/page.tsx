@@ -481,8 +481,8 @@ export default function ProfilePage() {
                   <div className="text-2xl font-bold font-headline">{(points || 0).toLocaleString('id-ID')}</div>
                   <p className="text-[10px] font-bold text-[#800000] uppercase tracking-widest">Total Poin</p>
                 </Card>
-                <Card className="border-none bg-emerald-50 text-center p-6">
-                  <Medal className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                <Card className="border border-amber-200 bg-amber-50 text-center p-6">
+                  <Medal className="w-8 h-8 text-amber-600 mx-auto mb-2" />
                   <div className="text-2xl font-bold font-headline">{rank}</div>
                   <p className="text-[10px] font-bold text-[#800000] uppercase tracking-widest">Peringkat Global</p>
                 </Card>
@@ -512,21 +512,21 @@ export default function ProfilePage() {
               <div className="grid gap-3">
                 {isPaid && (
                   <Link href="/tikrar">
-                    <Card className="border-blue-200 bg-blue-50/20 shadow-none hover:bg-blue-50 transition-all cursor-pointer group">
+                    <Card className="border-primary/20 bg-primary/5 shadow-none hover:bg-primary/10 transition-all cursor-pointer group">
                       <CardContent className="p-4 flex items-center justify-between gap-4">
                         <div className="flex items-center gap-4 flex-1">
-                          <div className="p-2.5 rounded-xl bg-blue-600 text-white shadow-md">
+                          <div className="p-2.5 rounded-xl bg-primary text-white shadow-md">
                             <Zap className="w-5 h-5 fill-current" />
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2">
-                              <h4 className="text-sm font-bold text-blue-900">Tikrar Daily Juz {paidJuz}</h4>
-                              <Badge className="bg-blue-600 text-[8px] h-4 px-1">PREMIUM</Badge>
+                              <h4 className="text-sm font-bold text-primary">Tikrar Daily Juz {paidJuz}</h4>
+                              <Badge className="bg-amber-600 text-white text-[8px] h-4 px-1.5 border-none">AKTIF</Badge>
                             </div>
-                            <p className="text-[10px] text-blue-700 font-medium">Metode 40x Repetisi</p>
+                            <p className="text-[10px] text-stone-600 font-medium">Metode 40x Repetisi</p>
                           </div>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600" />
+                        <ChevronRight className="w-4 h-4 text-primary/60 group-hover:text-primary" />
                       </CardContent>
                     </Card>
                   </Link>
