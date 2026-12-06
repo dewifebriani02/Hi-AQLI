@@ -802,7 +802,7 @@ export function TikrarDailyReport({
   }, [isGuestMockup, recommendedPage, userSubmissions]);
 
   const displayStepsToday = isGuestMockup ? 6 : summary?.today.stepsToday || 0;
-  const displayDailyQuota = isGuestMockup ? 6 : summary?.today.dailyQuota || 1;
+  const displayDailyQuota = isGuestMockup ? 6 : summary?.today.dailyQuota ?? 1;
   const displayTargetMet = isGuestMockup ? true : Boolean(summary?.today.targetMet);
   const displayTodayClicks = isGuestMockup ? 82 : summary?.today.clicks || 0;
   const displayStreak = isGuestMockup ? 5 : summary?.streak ?? 0;

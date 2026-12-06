@@ -18,8 +18,14 @@ import {
   isPageSubmissionCleared,
   parseDateKeyUTC,
   formatDateKeyUTC,
+  getDayOfWeekFromKey,
+  getDaysPerPage,
+  getTikrarPaceOption,
+  resolveTikrarPaceCode,
+  splitStepsAcrossDays,
   toDateKeyWIB,
   type SubmissionGateRecord,
+  type TikrarPaceCode,
 } from '@/lib/tikrar-schedule-generator';
 
 export const PASS_THRESHOLD = 40;
@@ -340,24 +346,37 @@ export interface TikrarTargetParams {
   startPage: number;
   endPage: number;
   startDate: string; // YYYY-MM-DD
-  durationMonths: number;
+  /** Kode pilihan akad (w1–w4 / d1–d8). Kosong = akad lama, dipetakan dari durationMonths */
+  paceCode?: TikrarPaceCode | string | null;
+  durationMonths?: number | null;
   activeDaysPerWeek: number;
 }
 
 export interface TikrarScheduleDay {
   date: string;
   dayIndex: number; // 1-based hari aktif
+  /** Pekan kalender (Senin–Ahad), 1 = pekan hari aktif pertama */
   weekNumber: number;
   /** Langkah global [fromStep, toStep) yang dijadwalkan pada hari ini */
   fromStep: number;
   toStep: number;
+  /** Halaman yang sedang dicicil pada hari ini */
+  page: number;
+  /** Hari aktif tanpa langkah baru (porsi halaman sudah habis): khusus murajaah */
+  isMurajaah: boolean;
   items: { page: number; stepIndex: number; label: string; shortLabel: string }[];
 }
 
 export interface TikrarStepSchedule {
+  paceCode: TikrarPaceCode;
   totalSteps: number;
   activeDays: number;
+  /** Kuota langkah terbesar per hari (porsi khas). Kuota tiap tanggal: `getQuotaForDate` */
   dailyQuota: number;
+  dailyQuotaMin: number;
+  daysPerPage: number;
+  /** Pembagian 23 langkah ke hari-hari dalam satu halaman, mis. [5,5,5,4,4] */
+  stepsPerDayPattern: number[];
   endDate: string;
   estimatedFinishDate: string;
   days: TikrarScheduleDay[];
@@ -376,83 +395,100 @@ export function addMonthsToDateKey(dateKey: string, months: number): string {
   return formatDateKeyUTC(d);
 }
 
-/** Hari aktif dalam periode [startDate, startDate + durasi) */
-export function listActiveDaysInPeriod(startDate: string, durationMonths: number, activeDaysPerWeek: number): string[] {
-  const endExclusive = addMonthsToDateKey(dateKeyOf(startDate), Math.max(1, Math.min(24, Math.floor(durationMonths) || 2)));
-  const days: string[] = [];
-  let cursor = startDate;
-  for (let guard = 0; guard < 1500 && cursor < endExclusive; guard++) {
-    if (isActiveStudyDay(cursor, activeDaysPerWeek)) days.push(cursor);
-    cursor = addCalendarDays(cursor, 1);
-  }
-  return days;
+/** Senin pada pekan `dateKey` */
+function mondayOf(dateKey: string): string {
+  const dow = getDayOfWeekFromKey(dateKey); // 0=Ahad
+  return addCalendarDays(dateKey, dow === 0 ? -6 : 1 - dow);
 }
 
-function dateKeyOf(s: string) {
-  return s;
+function daysBetween(fromKey: string, toKey: string): number {
+  return Math.round((parseDateKeyUTC(toKey).getTime() - parseDateKeyUTC(fromKey).getTime()) / 86400000);
 }
 
-export function getDailyQuotaForPace(durationMonths: number): number {
-  const m = Math.max(1, Math.min(24, Math.floor(durationMonths) || 2));
-  if (m === 1) return STEPS_PER_PAGE; // 1 halaman (23 langkah) / hari aktif -> 1 hari aktif/hal (~20 hari aktif)
-  if (m === 2) return 12;             // ~1/2 halaman (12 langkah) / hari aktif -> 2 hari aktif/hal (~39 hari aktif)
-  if (m === 3) return 8;              // ~1/3 halaman (8 langkah) / hari aktif -> 3 hari aktif/hal (~58 hari aktif)
-  if (m === 4) return 6;              // ~1/4 halaman (6 langkah) / hari aktif -> 4 hari aktif/hal (~77 hari aktif)
-  if (m === 5) return 5;              // 1 halaman / pekan (5 langkah) / hari aktif -> 5 hari aktif/hal (~92 hari aktif)
-  if (m <= 7) return 4;               // 1 blok TM (4 langkah) / hari aktif -> 6 hari aktif/hal (~115 hari aktif / 6 bln)
-  if (m <= 9) return 3;               // 3 langkah / hari aktif -> 8 hari aktif/hal (~154 hari aktif / 8 bln)
-  if (m < 18) return 2;               // 2 langkah / hari aktif -> 10-11 hari aktif (~2 pekan)/hal (~230 hari aktif / 10 bln)
-  return 1;                           // 1 langkah / hari aktif -> 23 hari aktif (~1 bulan)/hal (460 hari aktif / 23 bln)
-}
-
+/**
+ * Jadwal berpatokan halaman: 23 langkah tiap halaman dibagi habis ke `daysPerPage` hari aktif,
+ * halaman berikutnya selalu mulai di hari baru (tidak ada dua halaman dalam satu hari).
+ * Mode pekan: hari pertama selalu Senin (bila tanggal mulai bukan Senin, mulai Senin depan),
+ * sehingga tiap halaman tepat menempati 1–4 pekan kalender.
+ */
 export function generateTikrarStepSchedule(params: TikrarTargetParams): TikrarStepSchedule {
   const { startPage, endPage } = normalizeTargetRange(params.juz, params.startPage, params.endPage);
   const activeDaysPerWeek = Math.max(1, Math.min(7, Math.floor(params.activeDaysPerWeek) || 5));
-  const startDate = toDateKeyWIB(params.startDate || new Date());
-  const totalSteps = (endPage - startPage + 1) * STEPS_PER_PAGE;
-  const dailyQuota = getDailyQuotaForPace(params.durationMonths);
+  const paceCode = resolveTikrarPaceCode(params.paceCode, params.durationMonths);
+  const pace = getTikrarPaceOption(paceCode);
+  const daysPerPage = getDaysPerPage(paceCode, activeDaysPerWeek);
+  const pattern = splitStepsAcrossDays(STEPS_PER_PAGE, daysPerPage);
+  const totalPages = endPage - startPage + 1;
+  const totalSteps = totalPages * STEPS_PER_PAGE;
+
+  let cursorDate = toDateKeyWIB(params.startDate || new Date());
+  if (pace.mode === 'week' && getDayOfWeekFromKey(cursorDate) !== 1) {
+    cursorDate = addCalendarDays(mondayOf(cursorDate), 7);
+  }
 
   const days: TikrarScheduleDay[] = [];
-  let cursorDate = startDate;
+  let firstMonday = '';
   let cursor = 0;
-  let dayIdx = 0;
-
-  for (let guard = 0; guard < 5000 && cursor < totalSteps; guard++) {
-    if (isActiveStudyDay(cursorDate, activeDaysPerWeek)) {
-      dayIdx += 1;
+  for (let pageIdx = 0; pageIdx < totalPages; pageIdx++) {
+    const page = startPage + pageIdx;
+    for (let slot = 0; slot < daysPerPage; slot++) {
+      for (let guard = 0; guard < 14 && !isActiveStudyDay(cursorDate, activeDaysPerWeek); guard++) {
+        cursorDate = addCalendarDays(cursorDate, 1);
+      }
+      if (!firstMonday) firstMonday = mondayOf(cursorDate);
       const fromStep = cursor;
-      const toStep = Math.min(totalSteps, cursor + dailyQuota);
+      const toStep = cursor + pattern[slot];
       const items = [];
       for (let g = fromStep; g < toStep; g++) {
-        const { page, step } = getStepByGlobalIndex(startPage, g);
-        items.push({ page, stepIndex: step.index, label: step.label, shortLabel: step.shortLabel });
+        const { page: p, step } = getStepByGlobalIndex(startPage, g);
+        items.push({ page: p, stepIndex: step.index, label: step.label, shortLabel: step.shortLabel });
       }
       days.push({
         date: cursorDate,
-        dayIndex: dayIdx,
-        weekNumber: Math.floor((dayIdx - 1) / activeDaysPerWeek) + 1,
+        dayIndex: days.length + 1,
+        weekNumber: Math.floor(daysBetween(firstMonday, cursorDate) / 7) + 1,
         fromStep,
         toStep,
+        page,
+        isMurajaah: items.length === 0,
         items,
       });
       cursor = toStep;
-    }
-    if (cursor < totalSteps) {
       cursorDate = addCalendarDays(cursorDate, 1);
     }
   }
 
-  const estimatedFinishDate = days[days.length - 1]?.date || startDate;
-  const endDate = estimatedFinishDate;
+  const estimatedFinishDate = days[days.length - 1]?.date || cursorDate;
+  const nonZero = pattern.filter((n) => n > 0);
 
   return {
+    paceCode,
     totalSteps,
     activeDays: days.length,
-    dailyQuota,
-    endDate,
+    dailyQuota: Math.max(...pattern),
+    dailyQuotaMin: Math.min(...nonZero),
+    daysPerPage,
+    stepsPerDayPattern: pattern,
+    endDate: estimatedFinishDate,
     estimatedFinishDate,
     days,
   };
+}
+
+/**
+ * Kuota langkah untuk satu tanggal: jumlah langkah terjadwal pada hari itu (0 = hari murajaah,
+ * cukup aktif berlatih). Tanggal di luar jadwal memakai porsi khas `dailyQuota`.
+ */
+export function getQuotaForDate(schedule: TikrarStepSchedule, dateKey: string): number {
+  const day = schedule.days.find((d) => d.date === dateKey);
+  return day ? day.toStep - day.fromStep : schedule.dailyQuota;
+}
+
+/** Label porsi langkah harian, mis. "4–5" atau "23" */
+export function formatQuotaRange(schedule: Pick<TikrarStepSchedule, 'dailyQuota' | 'dailyQuotaMin'>): string {
+  return schedule.dailyQuotaMin === schedule.dailyQuota
+    ? `${schedule.dailyQuota}`
+    : `${schedule.dailyQuotaMin}–${schedule.dailyQuota}`;
 }
 
 /** Langkah global yang seharusnya sudah tercapai pada akhir `dateKey` */

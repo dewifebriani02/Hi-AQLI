@@ -20,14 +20,21 @@ import { authFetch } from '@/db/client';
 import { cn } from '@/lib/utils';
 import {
   DAY_NAMES_ID,
+  DEFAULT_TIKRAR_PACE_CODE,
+  estimatePaceDuration,
   formatDateID,
-  formatEstimatedTimePerPage,
+  formatMonthsID,
+  formatPacePerPage,
   getDayOfWeekFromKey,
   getJuzPageRange,
+  getTikrarPaceOption,
+  resolveTikrarPaceCode,
   TIKRAR_PACE_OPTIONS,
   toDateKeyWIB,
+  type TikrarPaceCode,
+  type TikrarPaceMode,
 } from '@/lib/tikrar-schedule-generator';
-import { generateTikrarStepSchedule, STEPS_PER_PAGE, TIKRAR_STEPS } from '@/lib/tikrar-steps';
+import { formatQuotaRange, generateTikrarStepSchedule, STEPS_PER_PAGE, TIKRAR_STEPS } from '@/lib/tikrar-steps';
 import type { TikrarSummary } from '@/lib/tikrar-server';
 import { Switch } from '@/components/ui/switch';
 import {
@@ -43,7 +50,6 @@ import {
   Layers,
   Loader2,
   Pencil,
-  Scale,
   Sparkles,
   Target,
 } from 'lucide-react';
@@ -122,39 +128,31 @@ const PAGE_STAGE_BREAKDOWN = [
   },
 ] as const;
 
-/** Bangun simulasi pembagian hari aktif untuk menyelesaikan 1 Halaman Penuh (23 Langkah) sesuai kuota langkah harian */
-function buildSinglePageDaySimulation(dailyQuota: number) {
-  const quota = Math.max(1, Math.min(STEPS_PER_PAGE, Math.floor(dailyQuota || 1)));
-  const simDays: {
-    dayNo: number;
-    fromStepNo: number;
-    toStepNo: number;
-    stepsCount: number;
-    cumSteps: number;
-    minClicks: number;
-    steps: (typeof TIKRAR_STEPS)[number][];
-  }[] = [];
+const WEEKDAY_NAMES_FROM_MONDAY = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Ahad'] as const;
 
+/** Simulasi pembagian 23 langkah satu halaman ke hari-hari aktifnya sesuai pola akad (mis. 5,5,5,4,4) */
+function buildSinglePageDaySimulation(pattern: number[], mode: TikrarPaceMode, activeDaysPerWeek: number) {
+  const adw = Math.max(1, Math.min(7, activeDaysPerWeek || 5));
   let cursor = 0;
-  let dayNo = 0;
-  while (cursor < STEPS_PER_PAGE) {
-    dayNo += 1;
+  return pattern.map((count, i) => {
     const fromIdx = cursor;
-    const toIdx = Math.min(STEPS_PER_PAGE, cursor + quota);
+    const toIdx = Math.min(STEPS_PER_PAGE, cursor + count);
     const slice = TIKRAR_STEPS.slice(fromIdx, toIdx);
-    const minClicks = slice.reduce((acc, s) => acc + (s.kind === 'quiz' ? 0 : s.target), 0);
-    simDays.push({
-      dayNo,
+    cursor = toIdx;
+    return {
+      dayNo: i + 1,
+      dayLabel:
+        mode === 'week'
+          ? `Pekan ${Math.floor(i / adw) + 1} • ${WEEKDAY_NAMES_FROM_MONDAY[i % adw]}`
+          : `Hari Aktif Ke-${i + 1}`,
       fromStepNo: fromIdx + 1,
       toStepNo: toIdx,
       stepsCount: slice.length,
       cumSteps: toIdx,
-      minClicks,
+      minClicks: slice.reduce((acc, st) => acc + (st.kind === 'quiz' ? 0 : st.target), 0),
       steps: slice,
-    });
-    cursor = toIdx;
-  }
-  return simDays;
+    };
+  });
 }
 
 export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }: TikrarScheduleProps) {
@@ -174,7 +172,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
   const juzRange = useMemo(() => getJuzPageRange(selectedJuz), [selectedJuz]);
   const [startPage, setStartPage] = useState<number>(juzRange.startPage);
   const [endPage, setEndPage] = useState<number>(juzRange.endPage);
-  const [durationMonths, setDurationMonths] = useState<number>(2);
+  const [paceCode, setPaceCode] = useState<TikrarPaceCode>(DEFAULT_TIKRAR_PACE_CODE);
   const [activeDaysPerWeek, setActiveDaysPerWeek] = useState<number>(5);
   const [startDateKey, setStartDateKey] = useState<string>(todayKey);
   const [selectedHalaqahId, setSelectedHalaqahId] = useState<string>('');
@@ -185,7 +183,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
   const [showIstiqomah, setShowIstiqomah] = useState(false);
   const recentChanges = summary?.targetChangesLast30Days || 0;
   const [markPriorPagesDone, setMarkPriorPagesDone] = useState(true);
-  const [expandedPaceMap, setExpandedPaceMap] = useState<Record<number, boolean>>({});
+  const [expandedPaceMap, setExpandedPaceMap] = useState<Record<string, boolean>>({});
   const [showFull23StepsReference, setShowFull23StepsReference] = useState(false);
   const [waReminderEnabled, setWaReminderEnabled] = useState(true);
 
@@ -212,7 +210,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
       setSelectedJuz(target.juz);
       setStartPage(target.startPage);
       setEndPage(target.endPage);
-      setDurationMonths(Math.max(1, Math.min(24, target.durationMonths)));
+      setPaceCode(resolveTikrarPaceCode(target.paceCode, target.durationMonths));
       setActiveDaysPerWeek(target.activeDaysPerWeek);
       setStartDateKey(target.startDate);
       if (target.halaqahId) setSelectedHalaqahId(target.halaqahId);
@@ -235,10 +233,10 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
         startPage,
         endPage,
         startDate: startDateKey,
-        durationMonths,
+        paceCode,
         activeDaysPerWeek,
       }),
-    [selectedJuz, startPage, endPage, startDateKey, durationMonths, activeDaysPerWeek]
+    [selectedJuz, startPage, endPage, startDateKey, paceCode, activeDaysPerWeek]
   );
 
   const activeSchedule = useMemo(() => {
@@ -248,6 +246,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
       startPage: target.startPage,
       endPage: target.endPage,
       startDate: target.startDate,
+      paceCode: target.paceCode,
       durationMonths: target.durationMonths,
       activeDaysPerWeek: target.activeDaysPerWeek,
     });
@@ -290,7 +289,8 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
           juz: selectedJuz,
           start_page: startPage,
           end_page: endPage,
-          duration_months: durationMonths,
+          pace_code: paceCode,
+          duration_months: getTikrarPaceOption(paceCode).durationMonths,
           active_days_per_week: activeDaysPerWeek,
           start_date: startDateKey,
           halaqah_id: selectedHalaqahId || null,
@@ -300,11 +300,10 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error?.message || 'Gagal menyimpan target.');
-      const targetPaceSaved = TIKRAR_PACE_OPTIONS.find((p) => p.durationMonths === durationMonths) || paceMeta;
       const waNote = json.data?.whatsappSent ? ' Notifikasi jadwal telah dikirim ke WhatsApp Ukhti.' : '';
       toast({
         title: 'Target & Jadwal Tersimpan',
-        description: `Juz ${selectedJuz} • Hal. ${startPage}–${endPage} • ${targetPaceSaved.juzPaceLabel} (${targetPaceSaved.dailyPortionLabel}).${waNote} Membuka Mushaf Hal. ${startPage}...`,
+        description: `Juz ${selectedJuz} • Hal. ${startPage}–${endPage} • ${paceMeta.label} (${paceMeta.portionLabel}).${waNote} Membuka Mushaf Hal. ${startPage}...`,
       });
       setIsEditing(false);
       onScheduleSaved?.({ page: json.data?.summary?.target?.unlockedPage || startPage, juz: selectedJuz });
@@ -315,31 +314,30 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
     }
   };
 
-  const paceMeta = TIKRAR_PACE_OPTIONS.find((p) => p.durationMonths === durationMonths) || TIKRAR_PACE_OPTIONS[1];
-  const targetPace = useMemo(() => {
-    if (!target) return null;
-    return (
-      TIKRAR_PACE_OPTIONS.find((p) => p.durationMonths === target.durationMonths) ||
-      TIKRAR_PACE_OPTIONS[1]
-    );
-  }, [target]);
+  const paceMeta = getTikrarPaceOption(paceCode);
+  const paceMode: TikrarPaceMode = paceMeta.mode;
+  const targetPace = useMemo(
+    () => (target ? getTikrarPaceOption(resolveTikrarPaceCode(target.paceCode, target.durationMonths)) : null),
+    [target]
+  );
   const totalPagesSelected = endPage - startPage + 1;
-  const previewPerPageLabel = useMemo(
-    () => formatEstimatedTimePerPage(preview.dailyQuota, activeDaysPerWeek, STEPS_PER_PAGE),
-    [preview.dailyQuota, activeDaysPerWeek]
-  );
-  const targetPerPageLabel = useMemo(
-    () =>
-      target
-        ? formatEstimatedTimePerPage(target.dailyQuota, target.activeDaysPerWeek, STEPS_PER_PAGE)
-        : previewPerPageLabel,
-    [target, previewPerPageLabel]
-  );
-  const togglePaceDetail = (months: number) => {
+  const previewPerPageLabel = formatPacePerPage(paceCode, activeDaysPerWeek);
+  const previewEstimate = estimatePaceDuration(paceCode, totalPagesSelected, activeDaysPerWeek);
+  const targetPerPageLabel = target && targetPace
+    ? formatPacePerPage(targetPace.code, target.activeDaysPerWeek)
+    : previewPerPageLabel;
+  const targetEstimate = target && targetPace
+    ? estimatePaceDuration(targetPace.code, target.endPage - target.startPage + 1, target.activeDaysPerWeek)
+    : null;
+  const togglePaceDetail = (code: string) => {
     setExpandedPaceMap((prev) => ({
       ...prev,
-      [months]: !prev[months],
+      [code]: !prev[code],
     }));
+  };
+  const switchPaceMode = (mode: TikrarPaceMode) => {
+    if (mode === paceMode) return;
+    setPaceCode(mode === 'week' ? 'w1' : DEFAULT_TIKRAR_PACE_CODE);
   };
 
   return (
@@ -413,7 +411,8 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                   Juz {target.juz} • Hal. {target.startPage}–{target.endPage}
                 </CardTitle>
                 <CardDescription className="text-white/80 text-xs mt-0.5">
-                  Target: {targetPace?.juzPaceLabel || `1 Juz per ${target.durationMonths} Bulan`} ({targetPace?.monthlyPagesLabel}) • Estimasi: {targetPerPageLabel} • {target.activeDaysPerWeek} hari aktif/pekan • Periode {formatDate(target.startDate, false, true)} – {formatDate(target.endDate, true, true)}
+                  Akad: {targetPace?.label} • {targetPerPageLabel}
+                  {targetEstimate ? ` • ${target.endPage - target.startPage + 1} hal ≈ ${formatMonthsID(targetEstimate.months)} bulan` : ''} • {target.activeDaysPerWeek} hari aktif/pekan • Periode {formatDate(activeSchedule.days[0]?.date || target.startDate, false, true)} – {formatDate(target.endDate, true, true)}
                 </CardDescription>
               </div>
               <div className="flex flex-col items-start sm:items-end gap-1">
@@ -440,14 +439,18 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
               <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
                 <p className="text-[10px] font-black uppercase text-stone-500">Target Hari Ini</p>
                 <p className="text-sm font-black text-stone-900">
-                  {summary?.today.stepsToday || 0} / {target.dailyQuota} Langkah
+                  {target.quotaToday === 0
+                    ? 'Hari Murajaah'
+                    : `${summary?.today.stepsToday || 0} / ${target.quotaToday} Langkah`}
                 </p>
                 <p className="text-[11px] text-stone-600 font-bold">
-                  Porsi: {targetPace?.dailyPortionLabel || `${target.dailyQuota} langkah`}
+                  Porsi: {targetPace?.portionLabel} ({formatQuotaRange(target)} langkah/hari)
                 </p>
-                <p className="text-[10px] text-primary font-extrabold">
-                  ⚖️ Koefisien: {formatCoef(target.dailyQuota)} Hal/hari ({target.dailyQuota}/{STEPS_PER_PAGE} langkah)
-                </p>
+                {target.quotaToday > 0 && (
+                  <p className="text-[10px] text-primary font-extrabold">
+                    ⚖️ Koefisien: {formatCoef(target.quotaToday)} Hal hari ini ({target.quotaToday}/{STEPS_PER_PAGE} langkah)
+                  </p>
+                )}
                 <p className="text-[10px] text-stone-600 font-bold">
                   📄 {targetPerPageLabel}
                 </p>
@@ -501,9 +504,13 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                   </h4>
                   <p className="text-xs text-stone-600">
                     {target.todaySchedule
-                      ? `Jadwal hari ini: ${target.todaySchedule.items
-                          .map((i) => `Hal. ${i.page} ${i.shortLabel}`)
-                          .join(', ')}`
+                      ? target.todaySchedule.isMurajaah
+                        ? `Hari ini murajaah Hal. ${target.todaySchedule.page} — porsi langkah halaman ini sudah habis.`
+                        : `Jadwal hari ini: ${target.todaySchedule.items
+                            .map((i) => `Hal. ${i.page} ${i.shortLabel}`)
+                            .join(', ')}`
+                      : target.nextSchedule && target.completedSteps === 0 && target.nextSchedule.date > todayKey
+                      ? `Halaman ${target.nextSchedule.page} dijadwalkan mulai ${formatDate(target.nextSchedule.date, false, true)}. Boleh mencicil lebih awal.`
                       : 'Hari ini tidak terjadwal — boleh murajaah atau mencicil langkah berikutnya.'}
                   </p>
                 </div>
@@ -675,38 +682,74 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
             </div>
 
             <div className="space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div className="flex flex-col gap-1">
                 <label className="text-xs font-black uppercase tracking-wider text-stone-700">
-                  7. Pilihan Target Bulan (1 Juz per N Bulan) &amp; Estimasi Waktu per Halaman
+                  7. Pilihan Akad (Patokan per Halaman)
                 </label>
                 <span className="text-[11px] text-stone-500 font-medium">
-                  Pilih paket target hafalan. Klik &ldquo;Lihat Rincian&rdquo; bila ingin melihat detail tahapan &amp; koefisien.
+                  Satu halaman tidak pernah dicampur dengan halaman lain dalam satu hari. Klik &ldquo;Lihat Rincian&rdquo; bila ingin melihat pembagian langkahnya.
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {TIKRAR_PACE_OPTIONS.map((opt) => {
+
+              <div role="radiogroup" aria-label="Cara menentukan target" className="grid grid-cols-2 gap-2">
+                {([
+                  { mode: 'week' as const, title: 'Per Pekan', sub: '1 halaman dalam 1–4 pekan' },
+                  { mode: 'day' as const, title: 'Per Hari', sub: '1, 1/2, 1/4, 1/8 halaman / hari' },
+                ]).map((m) => {
+                  const active = paceMode === m.mode;
+                  return (
+                    <button
+                      key={m.mode}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => switchPaceMode(m.mode)}
+                      className={cn(
+                        'rounded-xl border-2 px-3 py-2 text-left transition-colors',
+                        active
+                          ? 'border-primary bg-primary text-white'
+                          : 'border-stone-200 bg-white text-stone-700 hover:border-primary/40'
+                      )}
+                    >
+                      <span className="block text-sm font-black">{m.title}</span>
+                      <span className={cn('block text-[11px] font-semibold', active ? 'text-white/80' : 'text-stone-500')}>
+                        {m.sub}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {TIKRAR_PACE_OPTIONS.filter((opt) => opt.mode === paceMode).map((opt) => {
                   const sched = generateTikrarStepSchedule({
                     juz: selectedJuz,
                     startPage,
                     endPage,
                     startDate: startDateKey,
-                    durationMonths: opt.durationMonths,
+                    paceCode: opt.code,
                     activeDaysPerWeek,
                   });
-                  const isSel = durationMonths === opt.durationMonths;
-                  const isExpanded = Boolean(expandedPaceMap[opt.durationMonths]);
-                  const perPageEst = formatEstimatedTimePerPage(sched.dailyQuota, activeDaysPerWeek, STEPS_PER_PAGE);
-                  const cardSimDays = isExpanded ? buildSinglePageDaySimulation(sched.dailyQuota) : [];
+                  const est = estimatePaceDuration(opt.code, totalPagesSelected, activeDaysPerWeek);
+                  const juzEst = estimatePaceDuration(opt.code, juzRange.totalPages, activeDaysPerWeek);
+                  const isSel = paceCode === opt.code;
+                  const isExpanded = Boolean(expandedPaceMap[opt.code]);
+                  const perPageEst = formatPacePerPage(opt.code, activeDaysPerWeek);
+                  const murajaahDays = sched.stepsPerDayPattern.filter((n) => n === 0).length;
+                  const cardSimDays = isExpanded
+                    ? buildSinglePageDaySimulation(sched.stepsPerDayPattern, opt.mode, activeDaysPerWeek)
+                    : [];
                   return (
                     <div
-                      key={opt.durationMonths}
-                      onClick={() => setDurationMonths(opt.durationMonths)}
+                      key={opt.code}
+                      onClick={() => setPaceCode(opt.code)}
                       role="button"
                       tabIndex={0}
+                      aria-pressed={isSel}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setDurationMonths(opt.durationMonths);
+                          setPaceCode(opt.code);
                         }
                       }}
                       className={cn(
@@ -714,57 +757,58 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                         isSel
                           ? 'border-primary bg-primary/5 shadow-md ring-2 ring-primary/25'
                           : 'border-stone-200 hover:border-stone-300 bg-white',
-                        isExpanded && 'sm:col-span-2 lg:col-span-3'
+                        isExpanded && 'sm:col-span-2'
                       )}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                        <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <Badge
-                              className={cn(
-                                'text-[10px] font-black border-none px-2 py-0.5',
-                                opt.isRecommended
-                                  ? 'bg-primary text-[#D4AF37]'
-                                  : isSel
-                                  ? 'bg-primary text-white'
-                                  : 'bg-stone-100 text-stone-600'
-                              )}
-                            >
-                              {opt.badge}
-                            </Badge>
-                            <span className="text-[11px] font-bold text-stone-500">
-                              {opt.monthlyPagesLabel}
-                            </span>
-                            {isSel && (
-                              <Badge className="bg-emerald-600 text-white border-none text-[10px] font-black px-2 py-0.5">
-                                ✓ Akad Dipilih
-                              </Badge>
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <Badge
+                            className={cn(
+                              'text-[10px] font-black border-none px-2 py-0.5',
+                              opt.isRecommended
+                                ? 'bg-primary text-[#D4AF37]'
+                                : isSel
+                                ? 'bg-primary text-white'
+                                : 'bg-stone-100 text-stone-600'
                             )}
-                          </div>
-                          <p className="text-base font-black text-stone-900 pt-0.5">
-                            {opt.juzPaceLabel}
-                          </p>
-                          <p className="text-xs font-bold text-primary">
-                            {opt.dailyPortionLabel}
-                          </p>
+                          >
+                            {opt.badge}
+                          </Badge>
+                          {isSel && (
+                            <Badge className="bg-emerald-600 text-white border-none text-[10px] font-black px-2 py-0.5">
+                              ✓ Akad Dipilih
+                            </Badge>
+                          )}
                         </div>
+                        <p className="text-base font-black text-stone-900 pt-0.5">{opt.label}</p>
+                        <p className="text-xs font-bold text-primary">
+                          {formatQuotaRange(sched)} langkah / hari aktif • {perPageEst}
+                        </p>
+                      </div>
 
-                        <div className="flex flex-col sm:items-end gap-1 shrink-0">
-                          <div className="rounded-lg bg-primary/10 border border-primary/20 px-2.5 py-1 text-[11px] font-extrabold text-primary">
-                            📄 Estimasi: {perPageEst}
-                          </div>
-                          <div className="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-[11px] font-extrabold text-amber-900">
-                            ⚖️ Koefisien: {formatCoef(sched.dailyQuota)} Hal/hari ({sched.dailyQuota}/{STEPS_PER_PAGE} langkah • {formatPct(sched.dailyQuota)})
-                          </div>
-                        </div>
+                      <div className="rounded-xl bg-primary/10 border border-primary/20 px-3 py-2 space-y-0.5">
+                        <p className="text-[11px] font-bold text-stone-600">Estimasi selesai</p>
+                        <p className="text-sm font-black text-primary">
+                          1 Juz ({juzRange.totalPages} hal) ≈ {formatMonthsID(juzEst.months)} bulan
+                        </p>
+                        {totalPagesSelected !== juzRange.totalPages && (
+                          <p className="text-[11px] font-bold text-stone-700">
+                            Target Ukhti ({totalPagesSelected} hal) ≈ {formatMonthsID(est.months)} bulan
+                          </p>
+                        )}
                       </div>
 
                       <div className="pt-2 border-t border-stone-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-600">
                         <p className="font-semibold text-stone-700">⏱️ {opt.estimatedTimePerDay}</p>
                         <p className="font-bold text-stone-700">
-                          {sched.activeDays} hari aktif • {sched.dailyQuota} langkah/hari
+                          {sched.activeDays} hari aktif • s.d. {formatDate(sched.endDate, true)}
                         </p>
                       </div>
+                      {murajaahDays > 0 && (
+                        <p className="text-[11px] font-semibold text-amber-800">
+                          {murajaahDays} hari aktif terakhir tiap halaman tanpa langkah baru: dipakai murajaah.
+                        </p>
+                      )}
 
                       {/* Tombol Expand / Sembunyikan Rincian Detail per Pilihan */}
                       <button
@@ -772,7 +816,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                         aria-expanded={isExpanded}
                         onClick={(e) => {
                           e.stopPropagation();
-                          togglePaceDetail(opt.durationMonths);
+                          togglePaceDetail(opt.code);
                         }}
                         className={cn(
                           'w-full py-1.5 px-2.5 rounded-xl border text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors',
@@ -800,78 +844,18 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                           className="mt-2 pt-3 border-t-2 border-primary/20 space-y-3.5 text-xs"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          {/* Header Akad */}
-                          <div className="rounded-xl bg-white border border-primary/25 p-3 sm:p-3.5 space-y-2 shadow-xs">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <div className="flex items-center gap-2">
-                                <Scale className="w-4 h-4 text-primary shrink-0" />
-                                <h4 className="font-black text-xs sm:text-sm text-primary uppercase tracking-wide">
-                                  Rincian Akad Awal: Tahapan, Jumlah Langkah &amp; Koefisien Halaman
-                                </h4>
-                              </div>
-                              <Badge className="bg-primary/10 text-primary border border-primary/20 text-[10px] font-black">
-                                1 Halaman Utuh = {STEPS_PER_PAGE} Langkah = 1,00 Halaman
-                              </Badge>
-                            </div>
-                            <p className="text-[11px] sm:text-xs text-stone-600 leading-relaxed">
-                              Dalam metode Hi AQLI Tikrar, <strong>1 halaman mushaf (15 baris)</strong> terdiri dari{' '}
-                              <strong>4 Blok (TM 1 s.d. TM 4)</strong> yang dijabarkan menjadi{' '}
-                              <strong>{STEPS_PER_PAGE} langkah baku</strong> (koefisien <strong>1,00 halaman</strong>). Dengan
-                              memilih paket <strong>{opt.juzPaceLabel}</strong>, berikut komitmen (akad) porsi harian Ukhti:
-                            </p>
-
-                            {/* 4 Kotak Ringkasan Koefisien & Langkah */}
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                              <div className="rounded-xl bg-[#fdfbf7] border border-stone-200 p-2.5 space-y-0.5">
-                                <p className="text-[10px] font-black uppercase text-stone-500">Target Langkah / Hari</p>
-                                <p className="text-sm font-black text-primary">
-                                  {sched.dailyQuota} / {STEPS_PER_PAGE} Langkah
-                                </p>
-                                <p className="text-[10px] text-stone-600 font-semibold">
-                                  Wajib tuntas tiap hari aktif
-                                </p>
-                              </div>
-                              <div className="rounded-xl bg-[#fdfbf7] border border-stone-200 p-2.5 space-y-0.5">
-                                <p className="text-[10px] font-black uppercase text-stone-500">Koefisien Halaman / Hari</p>
-                                <p className="text-sm font-black text-amber-900">
-                                  {formatCoef(sched.dailyQuota)} Halaman
-                                </p>
-                                <p className="text-[10px] text-stone-600 font-semibold">
-                                  Setara {formatPct(sched.dailyQuota)} dari 1 halaman
-                                </p>
-                              </div>
-                              <div className="rounded-xl bg-[#fdfbf7] border border-stone-200 p-2.5 space-y-0.5">
-                                <p className="text-[10px] font-black uppercase text-stone-500">Tuntas 1 Halaman</p>
-                                <p className="text-sm font-black text-stone-900">
-                                  {cardSimDays.length} Hari Aktif
-                                </p>
-                                <p className="text-[10px] text-stone-600 font-semibold">
-                                  {perPageEst}
-                                </p>
-                              </div>
-                              <div className="rounded-xl bg-[#fdfbf7] border border-stone-200 p-2.5 space-y-0.5">
-                                <p className="text-[10px] font-black uppercase text-stone-500">Total Target ({totalPagesSelected} Hal)</p>
-                                <p className="text-sm font-black text-emerald-800">
-                                  {sched.totalSteps} Langkah
-                                </p>
-                                <p className="text-[10px] text-stone-600 font-semibold">
-                                  Koefisien {totalPagesSelected},00 Hal • {sched.activeDays} hari aktif
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Bagian A: Simulasi Porsi Harian untuk Menyelesaikan 1 Halaman Penuh (23 Langkah) */}
+                          {/* Bagian A: Pembagian 23 langkah satu halaman ke hari-hari aktifnya */}
                           <div className="rounded-xl bg-white border border-stone-200 p-3 sm:p-3.5 space-y-2.5">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                               <div className="flex items-center gap-1.5">
                                 <Layers className="w-4 h-4 text-primary shrink-0" />
                                 <h5 className="font-black text-xs text-stone-900 uppercase tracking-wide">
-                                  A. Simulasi Tahapan Harian untuk Menuntaskan 1 Halaman ({STEPS_PER_PAGE} Langkah = 1,00 Hal)
+                                  A. Pembagian 1 Halaman ({STEPS_PER_PAGE} Langkah) per Hari
                                 </h5>
                               </div>
                               <span className="text-[10px] font-bold text-stone-500">
-                                Contoh pada Hal. {startPage} ({cardSimDays.length} hari aktif per halaman)
+                                Contoh Hal. {startPage} • {cardSimDays.length} hari aktif per halaman
+                                {opt.mode === 'week' ? ' • halaman berikutnya mulai Senin' : ''}
                               </span>
                             </div>
 
@@ -879,54 +863,62 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                               {cardSimDays.map((d) => (
                                 <div
                                   key={d.dayNo}
-                                  className="rounded-xl border border-stone-200 bg-[#fdfbf7] p-2.5 space-y-1.5 flex flex-col justify-between"
+                                  className={cn(
+                                    'rounded-xl border p-2.5 space-y-1.5 flex flex-col justify-between',
+                                    d.stepsCount === 0 ? 'border-amber-200 bg-amber-50/60' : 'border-stone-200 bg-[#fdfbf7]'
+                                  )}
                                 >
                                   <div className="flex items-center justify-between gap-1.5 border-b border-stone-200/70 pb-1.5">
-                                    <div className="flex items-center gap-1.5">
-                                      <span className="px-2 py-0.5 rounded-md bg-primary text-white font-black text-[10px]">
-                                        Hari Aktif Ke-{d.dayNo}
+                                    <span className="px-2 py-0.5 rounded-md bg-primary text-white font-black text-[10px]">
+                                      {d.dayLabel}
+                                    </span>
+                                    <span className="text-[10px] font-extrabold text-stone-700">
+                                      {d.stepsCount === 0
+                                        ? 'Murajaah'
+                                        : `Langkah ${d.fromStepNo === d.toStepNo ? d.fromStepNo : `${d.fromStepNo}–${d.toStepNo}`} (${d.stepsCount})`}
+                                    </span>
+                                  </div>
+
+                                  {d.stepsCount === 0 ? (
+                                    <p className="text-[11px] text-amber-900 font-semibold">
+                                      Tidak ada langkah baru. Ulangi hafalan Hal. {startPage}.
+                                    </p>
+                                  ) : (
+                                    <div className="flex flex-wrap gap-1 py-0.5">
+                                      {d.steps.map((st) => (
+                                        <span
+                                          key={st.key}
+                                          className={cn(
+                                            'px-2 py-0.5 rounded-md text-[10px] font-bold border',
+                                            st.kind === 'quiz'
+                                              ? 'bg-amber-50 border-amber-300 text-amber-950'
+                                              : st.kind === 'meta'
+                                              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                                              : st.kind === 'prep' || st.kind === 'listen'
+                                              ? 'bg-sky-50 border-sky-200 text-sky-900'
+                                              : 'bg-white border-stone-200 text-stone-800'
+                                          )}
+                                        >
+                                          {st.index + 1}. {st.shortLabel}{' '}
+                                          {st.kind === 'quiz' ? '(60 soal)' : `(${st.target}x)`}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+
+                                  {d.stepsCount > 0 && (
+                                    <div className="flex items-center justify-between text-[10px] text-stone-500 pt-1 border-t border-stone-100">
+                                      <span>
+                                        Min. klik: <strong className="text-stone-800">{d.minClicks}</strong>
                                       </span>
-                                      <span className="text-[10px] font-extrabold text-stone-700">
-                                        Langkah {d.fromStepNo === d.toStepNo ? d.fromStepNo : `${d.fromStepNo}–${d.toStepNo}`} ({d.stepsCount} langkah)
+                                      <span>
+                                        Kumulatif:{' '}
+                                        <strong className="text-primary">
+                                          {d.cumSteps}/{STEPS_PER_PAGE} ({formatPct(d.cumSteps)})
+                                        </strong>
                                       </span>
                                     </div>
-                                    <span className="text-[10px] font-black text-amber-900 bg-amber-100/80 border border-amber-300/70 px-1.5 py-0.5 rounded-md shrink-0">
-                                      +{formatCoef(d.stepsCount)} Hal ({formatPct(d.stepsCount)})
-                                    </span>
-                                  </div>
-
-                                  <div className="flex flex-wrap gap-1 py-0.5">
-                                    {d.steps.map((st) => (
-                                      <span
-                                        key={st.key}
-                                        className={cn(
-                                          'px-2 py-0.5 rounded-md text-[10px] font-bold border',
-                                          st.kind === 'quiz'
-                                            ? 'bg-amber-50 border-amber-300 text-amber-950'
-                                            : st.kind === 'meta'
-                                            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                                            : st.kind === 'prep' || st.kind === 'listen'
-                                            ? 'bg-sky-50 border-sky-200 text-sky-900'
-                                            : 'bg-white border-stone-200 text-stone-800'
-                                        )}
-                                      >
-                                        {st.index + 1}. {st.shortLabel}{' '}
-                                        {st.kind === 'quiz' ? '(60 soal)' : `(${st.target}x)`}
-                                      </span>
-                                    ))}
-                                  </div>
-
-                                  <div className="flex items-center justify-between text-[10px] text-stone-500 pt-1 border-t border-stone-100">
-                                    <span>
-                                      Min. klik counter: <strong className="text-stone-800">{d.minClicks} klik</strong>
-                                    </span>
-                                    <span>
-                                      Kumulatif:{' '}
-                                      <strong className="text-primary">
-                                        {d.cumSteps}/{STEPS_PER_PAGE} langkah ({formatCoef(d.cumSteps)} Hal • {formatPct(d.cumSteps)})
-                                      </strong>
-                                    </span>
-                                  </div>
+                                  )}
                                 </div>
                               ))}
                             </div>
@@ -1090,7 +1082,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
             <div className="bg-[#fdfbf7] border border-primary/20 rounded-xl p-4 text-xs text-stone-700 leading-relaxed space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-black text-sm text-primary">
-                  Ringkasan Akad &amp; Target: {paceMeta.juzPaceLabel} ({paceMeta.monthlyPagesLabel})
+                  Ringkasan Akad: {paceMeta.label}
                 </span>
                 {paceMeta.isRecommended && (
                   <Badge className="bg-primary text-[#D4AF37] border-none text-[10px] font-black">
@@ -1099,26 +1091,22 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                 )}
               </div>
               <p className="text-stone-700">
-                Estimasi waktu per halaman:{" "}
-                <strong className="text-primary">{previewPerPageLabel}</strong>. Total{" "}
-                <strong>{totalPagesSelected} halaman</strong> ({preview.totalSteps} langkah = koefisien{" "}
-                <strong>{totalPagesSelected},00 halaman</strong>) diselesaikan dalam waktu{" "}
-                <strong>{preview.activeDays} hari aktif belajar</strong>{" "}
+                {paceMeta.portionLabel} ({previewPerPageLabel}), porsi{" "}
+                <span className="text-primary font-bold">{formatQuotaRange(preview)} dari {STEPS_PER_PAGE} langkah per hari aktif</span>.
+                Total <strong>{totalPagesSelected} halaman</strong> ({preview.totalSteps} langkah) selesai dalam{" "}
+                <strong>{preview.activeDays} hari aktif</strong>{" "}
                 <span className="text-stone-500 font-medium">
-                  ({Math.ceil(preview.activeDays / activeDaysPerWeek)} pekan / ~
-                  {(preview.activeDays / (activeDaysPerWeek * 4)).toFixed(1)} bulan)
+                  (≈ {formatMonthsID(previewEstimate.weeks)} pekan / ≈ {formatMonthsID(previewEstimate.months)} bulan)
                 </span>
-                . Porsi harian: <strong className="text-stone-900">{paceMeta.dailyPortionLabel}</strong> — wajib menuntaskan{" "}
-                <span className="text-primary font-bold">{preview.dailyQuota} dari {STEPS_PER_PAGE} langkah/hari</span> (koefisien{" "}
-                <strong className="text-amber-900">
-                  {formatCoef(preview.dailyQuota)} halaman/hari
-                </strong>{" "}
-                atau <strong>{formatPct(preview.dailyQuota)} halaman</strong>).
+                .
               </p>
               <p className="text-[11px] text-stone-500">
-                📅 Periode estimasi: <strong>{formatDate(startDateKey, false, true)}</strong> s.d.{" "}
-                <strong>{formatDate(preview.endDate, true, true)}</strong> dengan komitmen{" "}
+                📅 Periode: <strong>{formatDate(preview.days[0]?.date || startDateKey, false, true)}</strong> s.d.{" "}
+                <strong>{formatDate(preview.endDate, true, true)}</strong> dengan{" "}
                 <strong>{activeDaysPerWeek} hari aktif per pekan</strong>.
+                {paceMode === 'week' && preview.days[0] && preview.days[0].date !== startDateKey
+                  ? ' Halaman pertama dimulai Senin depan karena akad per pekan selalu dimulai hari Senin.'
+                  : ''}
               </p>
             </div>
 
@@ -1217,6 +1205,11 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                             </p>
                           </div>
                           <div className="flex flex-wrap gap-1">
+                            {d.isMurajaah && (
+                              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold border bg-amber-50 border-amber-200 text-amber-900">
+                                Hal. {d.page} • Murajaah (tanpa langkah baru)
+                              </span>
+                            )}
                             {d.items.map((it, idx) => {
                               const g = d.fromStep + idx;
                               const itemDone = !showForm && completedGlobal > g;

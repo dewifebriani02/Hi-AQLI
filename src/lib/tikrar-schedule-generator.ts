@@ -38,169 +38,210 @@ export const TIKRAR_GRADE_LABELS: Record<string, string> = {
   perlu_perbaikan: 'Perlu Perbaikan Tajwid/Kelancaran',
 };
 
-export type TikrarPaceDuration = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 23 | number;
+/**
+ * Pilihan akad Tikrar berpatokan HALAMAN:
+ * - mode `week`: 1 halaman dibagi habis dalam N pekan (hari aktif pekan itu), halaman berikutnya selalu mulai Senin.
+ * - mode `day`: porsi tetap per hari aktif (1, 1/2, 1/4, 1/8 halaman); halaman berikutnya mulai di hari aktif berikutnya.
+ * Satu hari tidak pernah berisi dua halaman berbeda.
+ */
+export type TikrarPaceCode = 'w1' | 'w2' | 'w3' | 'w4' | 'd1' | 'd2' | 'd4' | 'd8';
+export type TikrarPaceMode = 'week' | 'day';
 
 export interface TikrarPaceOption {
-  durationMonths: number;
-  juzPaceLabel: string;
-  name: string;
+  code: TikrarPaceCode;
+  mode: TikrarPaceMode;
+  /** mode week: jumlah pekan per halaman • mode day: jumlah hari aktif per halaman */
+  unitsPerPage: number;
+  /** Judul pilihan, mis. "1 Halaman / 2 Pekan" atau "1/4 Halaman / Hari" */
+  label: string;
+  /** Porsi harian ringkas, mis. "1/4 halaman per hari aktif" */
+  portionLabel: string;
   badge: string;
-  targetLabel: string;
-  monthlyPagesLabel: string;
-  dailyPortionLabel: string;
-  estimatedTimePerPage: string;
-  estimatedTimePerDay: string;
   description: string;
+  estimatedTimePerDay: string;
+  /** Perkiraan bulan per 1 juz (20 hal, 5 hari aktif) — disimpan ke kolom lama `duration_months` */
+  durationMonths: number;
   tikrarLevel: number;
   isRecommended?: boolean;
 }
 
 export const TIKRAR_PACE_OPTIONS: readonly TikrarPaceOption[] = [
   {
-    durationMonths: 1,
-    juzPaceLabel: '1 Juz per 1 Bulan',
-    name: '20 Halaman / Bulan',
-    badge: 'Intensif Mutqin',
-    targetLabel: '1 Halaman (TM 1–4) / Hari Aktif',
-    monthlyPagesLabel: '20 Hal / Bulan',
-    dailyPortionLabel: '1 Halaman (TM 1–4) / hari',
-    estimatedTimePerPage: '1 Hari Aktif / Halaman',
+    code: 'w1',
+    mode: 'week',
+    unitsPerPage: 1,
+    label: '1 Halaman / Pekan',
+    portionLabel: '1 halaman dibagi habis dalam 1 pekan',
+    badge: 'Per Pekan',
+    description: 'Satu halaman dicicil sepanjang hari aktif satu pekan. Halaman berikutnya mulai Senin.',
+    estimatedTimePerDay: '~15–25 mnt/hari',
+    durationMonths: 5,
+    tikrarLevel: 5,
+  },
+  {
+    code: 'w2',
+    mode: 'week',
+    unitsPerPage: 2,
+    label: '1 Halaman / 2 Pekan',
+    portionLabel: '1 halaman dibagi habis dalam 2 pekan',
+    badge: 'Per 2 Pekan',
+    description: 'Satu halaman dicicil selama dua pekan. Halaman berikutnya mulai Senin pekan ketiga.',
+    estimatedTimePerDay: '~8–12 mnt/hari',
+    durationMonths: 9,
+    tikrarLevel: 10,
+  },
+  {
+    code: 'w3',
+    mode: 'week',
+    unitsPerPage: 3,
+    label: '1 Halaman / 3 Pekan',
+    portionLabel: '1 halaman dibagi habis dalam 3 pekan',
+    badge: 'Per 3 Pekan',
+    description: 'Porsi ringan: satu halaman dicicil selama tiga pekan.',
+    estimatedTimePerDay: '~5–8 mnt/hari',
+    durationMonths: 14,
+    tikrarLevel: 15,
+  },
+  {
+    code: 'w4',
+    mode: 'week',
+    unitsPerPage: 4,
+    label: '1 Halaman / 4 Pekan',
+    portionLabel: '1 halaman dibagi habis dalam 4 pekan',
+    badge: 'Per 4 Pekan',
+    description: 'Porsi paling ringan: satu halaman per bulan (4 pekan).',
+    estimatedTimePerDay: '~3–5 mnt/hari',
+    durationMonths: 18,
+    tikrarLevel: 23,
+  },
+  {
+    code: 'd1',
+    mode: 'day',
+    unitsPerPage: 1,
+    label: '1 Halaman / Hari',
+    portionLabel: '1 halaman per hari aktif',
+    badge: 'Intensif',
+    description: 'Satu halaman penuh (23 langkah) tuntas setiap hari aktif.',
     estimatedTimePerDay: '~1,5–2,5 jam/hari',
-    description: 'Fokus intensif mutqin cepat. Target 1 Juz tuntas dalam 1 bulan (~20–23 hari aktif).',
+    durationMonths: 1,
     tikrarLevel: 1,
   },
   {
-    durationMonths: 2,
-    juzPaceLabel: '1 Juz per 2 Bulan',
-    name: '10 Halaman / Bulan',
+    code: 'd2',
+    mode: 'day',
+    unitsPerPage: 2,
+    label: '1/2 Halaman / Hari',
+    portionLabel: '1/2 halaman per hari aktif',
     badge: '⭐ Rekomendasi',
-    targetLabel: '1/2 Halaman (TM 1 & 2) / Hari Aktif',
-    monthlyPagesLabel: '10 Hal / Bulan',
-    dailyPortionLabel: '1/2 Halaman (TM 1 & 2) / hari',
-    estimatedTimePerPage: '2 Hari Aktif / Halaman',
+    description: 'Paling seimbang: satu halaman tuntas dalam 2 hari aktif.',
     estimatedTimePerDay: '~45–60 mnt/hari',
-    description: 'Paling seimbang & mutqin. Target 1 Juz tuntas dalam 2 bulan (~39–42 hari aktif).',
+    durationMonths: 2,
     tikrarLevel: 2,
     isRecommended: true,
   },
   {
-    durationMonths: 3,
-    juzPaceLabel: '1 Juz per 3 Bulan',
-    name: '7 Halaman / Bulan',
-    badge: 'Santai Terukur',
-    targetLabel: '~1/3 Halaman (8 Langkah) / Hari Aktif',
-    monthlyPagesLabel: '~7 Hal / Bulan',
-    dailyPortionLabel: '~1/3 Halaman (~1,4 TM) / hari',
-    estimatedTimePerPage: '3 Hari Aktif / Halaman',
-    estimatedTimePerDay: '~30–45 mnt/hari',
-    description: 'Ritme santai berkesinambungan. Target 1 Juz tuntas dalam 3 bulan (~58 hari aktif).',
-    tikrarLevel: 3,
-  },
-  {
-    durationMonths: 4,
-    juzPaceLabel: '1 Juz per 4 Bulan',
-    name: '5 Halaman / Bulan',
-    badge: 'Santai Pemula',
-    targetLabel: '1/4 Halaman (6 Langkah) / Hari Aktif',
-    monthlyPagesLabel: '5 Hal / Bulan',
-    dailyPortionLabel: '1/4 Halaman (TM 1+) / hari',
-    estimatedTimePerPage: '4 Hari Aktif / Halaman',
+    code: 'd4',
+    mode: 'day',
+    unitsPerPage: 4,
+    label: '1/4 Halaman / Hari',
+    portionLabel: '1/4 halaman per hari aktif',
+    badge: 'Santai',
+    description: 'Satu halaman tuntas dalam 4 hari aktif.',
     estimatedTimePerDay: '~20–30 mnt/hari',
-    description: 'Sangat ringan & bertahap. Cocok untuk ibu rumah tangga & pekerja yang sibuk.',
+    durationMonths: 4,
     tikrarLevel: 4,
   },
   {
-    durationMonths: 5,
-    juzPaceLabel: '1 Juz per 5 Bulan',
-    name: '4 Halaman / Bulan',
-    badge: '1 Hal / Pekan',
-    targetLabel: '1 Halaman / Pekan (5 Langkah / Hari)',
-    monthlyPagesLabel: '4 Hal / Bulan',
-    dailyPortionLabel: '1 Halaman / Pekan (5 langkah/hari)',
-    estimatedTimePerPage: '5 Hari Aktif (1 Pekan) / Halaman',
-    estimatedTimePerDay: '~15–25 mnt/hari',
-    description: 'Target 1 halaman tuntas setiap pekan (5 hari aktif). 1 Juz selesai dalam ~5 bulan.',
-    tikrarLevel: 5,
-  },
-  {
-    durationMonths: 6,
-    juzPaceLabel: '1 Juz per 6 Bulan',
-    name: '3–4 Halaman / Bulan',
-    badge: 'Bertahap Ringan',
-    targetLabel: '1 Blok TM (4 Langkah) / Hari Aktif',
-    monthlyPagesLabel: '~3,5 Hal / Bulan',
-    dailyPortionLabel: '1 Blok TM (4 langkah) / hari',
-    estimatedTimePerPage: '6 Hari Aktif (~1,2 Pekan) / Halaman',
-    estimatedTimePerDay: '~15–20 mnt/hari',
-    description: 'Fokus 1 blok TM penuh per hari aktif. 1 Juz selesai dalam ~6 bulan (115 hari aktif).',
-    tikrarLevel: 6,
-  },
-  {
-    durationMonths: 8,
-    juzPaceLabel: '1 Juz per 8 Bulan',
-    name: '2,5 Halaman / Bulan',
-    badge: 'Ritme Lambat',
-    targetLabel: '3 Langkah / Hari Aktif',
-    monthlyPagesLabel: '2,5 Hal / Bulan',
-    dailyPortionLabel: '3 Langkah / hari aktif',
-    estimatedTimePerPage: '8 Hari Aktif (~1,5 Pekan) / Halaman',
+    code: 'd8',
+    mode: 'day',
+    unitsPerPage: 8,
+    label: '1/8 Halaman / Hari',
+    portionLabel: '1/8 halaman per hari aktif',
+    badge: 'Ringan',
+    description: 'Satu halaman tuntas dalam 8 hari aktif.',
     estimatedTimePerDay: '~10–15 mnt/hari',
-    description: 'Cukup 3 langkah per hari aktif. 1 halaman selesai dalam ~8 hari aktif (~1,5 pekan).',
+    durationMonths: 7,
     tikrarLevel: 8,
-  },
-  {
-    durationMonths: 10,
-    juzPaceLabel: '1 Juz per 10 Bulan',
-    name: '2 Halaman / Bulan',
-    badge: '1 Hal / 2 Pekan',
-    targetLabel: '1 Halaman / 2 Pekan (2 Langkah / Hari)',
-    monthlyPagesLabel: '2 Hal / Bulan',
-    dailyPortionLabel: '1 Halaman / 2 Pekan (2 langkah/hari)',
-    estimatedTimePerPage: '2 Pekan (10–11 Hari Aktif) / Halaman',
-    estimatedTimePerDay: '~8–12 mnt/hari',
-    description: 'Cocok untuk thalibah yang sanggup 1 halaman per 2 pekan (~2 halaman/bulan).',
-    tikrarLevel: 10,
-  },
-  {
-    durationMonths: 23,
-    juzPaceLabel: '1 Juz per 23 Bulan',
-    name: '~1 Halaman / Bulan',
-    badge: '1 Langkah / Hari',
-    targetLabel: '1 Langkah / Hari Aktif',
-    monthlyPagesLabel: '~1 Hal / Bulan',
-    dailyPortionLabel: '1 Langkah saja / hari aktif',
-    estimatedTimePerPage: '23 Hari Aktif (4 Pekan 3 Hari) / Halaman',
-    estimatedTimePerDay: '~3–5 mnt/hari',
-    description: 'Porsi paling ringan: cukup 1 langkah per hari aktif (23 hari aktif / halaman).',
-    tikrarLevel: 23,
   },
 ];
 
-/** Hitung teks estimasi waktu per halaman secara dinamis menurut kuota langkah harian & hari aktif/pekan */
-export function formatEstimatedTimePerPage(
-  dailyQuota: number,
-  activeDaysPerWeek = 5,
-  stepsPerPage = 23
-): string {
-  const quota = Math.max(1, Math.floor(dailyQuota || 1));
+export const DEFAULT_TIKRAR_PACE_CODE: TikrarPaceCode = 'd2';
+
+const AVG_DAYS_PER_MONTH = 30.44;
+
+export function isTikrarPaceCode(value: unknown): value is TikrarPaceCode {
+  return typeof value === 'string' && TIKRAR_PACE_OPTIONS.some((p) => p.code === value);
+}
+
+export function getTikrarPaceOption(code: TikrarPaceCode | string | null | undefined): TikrarPaceOption {
+  return (
+    TIKRAR_PACE_OPTIONS.find((p) => p.code === code) ||
+    TIKRAR_PACE_OPTIONS.find((p) => p.code === DEFAULT_TIKRAR_PACE_CODE)!
+  );
+}
+
+/** Jumlah hari aktif yang dipakai untuk menuntaskan 1 halaman */
+export function getDaysPerPage(code: TikrarPaceCode, activeDaysPerWeek: number): number {
+  const opt = getTikrarPaceOption(code);
   const adw = Math.max(1, Math.min(7, Math.floor(activeDaysPerWeek || 5)));
-  const activeDaysPerPage = Math.ceil(stepsPerPage / quota);
-  // Untuk 2 langkah/hari pada 5 hari aktif/pekan (23 langkah = 11.5 hari aktif ~ 2 pekan)
-  if (quota === 2 && adw === 5) {
-    return '2 Pekan (10–11 Hari Aktif) / Halaman';
+  return opt.mode === 'week' ? opt.unitsPerPage * adw : opt.unitsPerPage;
+}
+
+/** Estimasi pekan & bulan untuk sejumlah halaman */
+export function estimatePaceDuration(
+  code: TikrarPaceCode,
+  pages: number,
+  activeDaysPerWeek: number
+): { weeks: number; months: number; activeDays: number } {
+  const opt = getTikrarPaceOption(code);
+  const adw = Math.max(1, Math.min(7, Math.floor(activeDaysPerWeek || 5)));
+  const n = Math.max(1, Math.floor(pages || 1));
+  const weeks = opt.mode === 'week' ? n * opt.unitsPerPage : (n * opt.unitsPerPage) / adw;
+  return { weeks, months: (weeks * 7) / AVG_DAYS_PER_MONTH, activeDays: n * getDaysPerPage(code, adw) };
+}
+
+/**
+ * Akad lama (1 Juz per N bulan) dipetakan ke pilihan baru dengan estimasi bulan per juz terdekat
+ * (1 juz = 20 halaman, 5 hari aktif per pekan).
+ */
+export function mapLegacyDurationToPaceCode(durationMonths: number): TikrarPaceCode {
+  const m = Number(durationMonths);
+  if (!Number.isFinite(m) || m <= 0) return DEFAULT_TIKRAR_PACE_CODE;
+  let best = TIKRAR_PACE_OPTIONS[0];
+  let bestDiff = Infinity;
+  for (const opt of TIKRAR_PACE_OPTIONS) {
+    const diff = Math.abs(estimatePaceDuration(opt.code, 20, 5).months - m);
+    if (diff < bestDiff) {
+      best = opt;
+      bestDiff = diff;
+    }
   }
-  if (activeDaysPerPage === 1) {
-    return '1 Hari Aktif / Halaman';
-  }
-  if (activeDaysPerPage < adw) {
-    return `${activeDaysPerPage} Hari Aktif / Halaman`;
-  }
-  const fullWeeks = Math.floor(activeDaysPerPage / adw);
-  const remDays = activeDaysPerPage % adw;
-  if (remDays === 0) {
-    return `${fullWeeks} Pekan (${activeDaysPerPage} Hari Aktif) / Halaman`;
-  }
-  return `${activeDaysPerPage} Hari Aktif (${fullWeeks} Pekan ${remDays} Hari) / Halaman`;
+  return best.code;
+}
+
+export function resolveTikrarPaceCode(paceCode: unknown, durationMonths?: number | null): TikrarPaceCode {
+  if (isTikrarPaceCode(paceCode)) return paceCode;
+  return mapLegacyDurationToPaceCode(Number(durationMonths));
+}
+
+/** Bagi `total` langkah ke `parts` hari; hari awal mendapat sisa lebih dulu (mis. 23/5 → 5,5,5,4,4) */
+export function splitStepsAcrossDays(total: number, parts: number): number[] {
+  const n = Math.max(1, Math.floor(parts));
+  const base = Math.floor(total / n);
+  const extra = total % n;
+  return Array.from({ length: n }, (_, i) => base + (i < extra ? 1 : 0));
+}
+
+export function formatMonthsID(months: number): string {
+  return months.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+}
+
+/** Teks estimasi waktu per halaman, mis. "1 Pekan (5 Hari Aktif) / Halaman" */
+export function formatPacePerPage(code: TikrarPaceCode, activeDaysPerWeek: number): string {
+  const opt = getTikrarPaceOption(code);
+  const days = getDaysPerPage(code, activeDaysPerWeek);
+  if (opt.mode === 'week') return `${opt.unitsPerPage} Pekan (${days} Hari Aktif) / Halaman`;
+  return days === 1 ? '1 Hari Aktif / Halaman' : `${days} Hari Aktif / Halaman`;
 }
 
 export function getJuzPageRange(juzInput: number): {

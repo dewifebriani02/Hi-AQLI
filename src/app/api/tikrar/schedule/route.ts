@@ -3,15 +3,18 @@ import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
 import {
+  estimatePaceDuration,
   formatDateID,
+  formatMonthsID,
   getJuzPageRange,
-  TIKRAR_PACE_OPTIONS,
+  getTikrarPaceOption,
+  resolveTikrarPaceCode,
   TIKRAR_WA_DOA_BARAKAH,
   TIKRAR_WA_SALUTATION,
   toDateKeyWIB,
 } from '@/lib/tikrar-schedule-generator';
-import { generateTikrarStepSchedule, normalizeTargetRange, TIKRAR_STEPS } from '@/lib/tikrar-steps';
-import { buildTikrarSummary } from '@/lib/tikrar-server';
+import { formatQuotaRange, generateTikrarStepSchedule, normalizeTargetRange, TIKRAR_STEPS } from '@/lib/tikrar-steps';
+import { buildTikrarSummary, ensureTikrarPaceColumn } from '@/lib/tikrar-server';
 import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -51,7 +54,10 @@ export async function POST(req: NextRequest) {
       Number(body.start_page ?? body.start_from_page),
       Number(body.end_page)
     );
-    const durationMonths = Math.max(1, Math.min(24, Math.floor(Number(body.duration_months) || 2)));
+    // Pilihan akad per halaman (w1–w4 / d1–d8); klien lama yang hanya mengirim duration_months dipetakan ke pilihan terdekat
+    const paceCode = resolveTikrarPaceCode(body.pace_code, Number(body.duration_months) || 2);
+    const paceMeta = getTikrarPaceOption(paceCode);
+    const durationMonths = paceMeta.durationMonths;
     const activeDaysPerWeek = Math.max(1, Math.min(7, Math.floor(Number(body.active_days_per_week) || 5)));
     const startDate = toDateKeyWIB(body.start_date || new Date());
     const rawHalaqahId = typeof body.halaqah_id === 'string' ? body.halaqah_id.trim() : '';
@@ -66,8 +72,9 @@ export async function POST(req: NextRequest) {
         .catch(() => {});
       durationConstraintMigrated = true;
     }
+    await ensureTikrarPaceColumn(client);
 
-    const schedule = generateTikrarStepSchedule({ juz, startPage, endPage, startDate, durationMonths, activeDaysPerWeek });
+    const schedule = generateTikrarStepSchedule({ juz, startPage, endPage, startDate, paceCode, activeDaysPerWeek });
 
     await client.query('BEGIN');
 
@@ -77,13 +84,11 @@ export async function POST(req: NextRequest) {
     );
     const { rows: targetRows } = await client.query(
       `INSERT INTO public.tikrar_targets (
-         user_id, halaqah_id, juz, start_page, end_page, start_date, duration_months, active_days_per_week, daily_step_quota
-       ) VALUES ($1, $2, $3, $4, $5, $6::date, $7, $8, $9)
+         user_id, halaqah_id, juz, start_page, end_page, start_date, duration_months, pace_code, active_days_per_week, daily_step_quota
+       ) VALUES ($1, $2, $3, $4, $5, $6::date, $7, $8, $9, $10)
        RETURNING id`,
-      [ctx.userId, halaqahId, juz, startPage, endPage, startDate, durationMonths, activeDaysPerWeek, schedule.dailyQuota]
+      [ctx.userId, halaqahId, juz, startPage, endPage, startDate, durationMonths, paceCode, activeDaysPerWeek, schedule.dailyQuota]
     );
-
-    const paceMeta = TIKRAR_PACE_OPTIONS.find((p) => p.durationMonths === durationMonths) || TIKRAR_PACE_OPTIONS[1];
     const { rows: currentUserRows } = await client.query(
       `SELECT id, full_name, username, salutation, whatsapp, phone, followed_halaqahs, wa_blocked_at, wa_opt_out, metadata
        FROM public.users WHERE id = $1 LIMIT 1`,
@@ -189,16 +194,18 @@ export async function POST(req: NextRequest) {
         const callName = `${salutation} ${String(displayName).trim().split(/\s+/)[0]}`;
         const totalPages = Math.max(1, endPage - startPage + 1);
         const endDateKey = fresh?.target?.endDate || schedule.endDate || startDate;
+        const firstDateKey = schedule.days[0]?.date || startDate;
+        const est = estimatePaceDuration(paceCode, totalPages, activeDaysPerWeek);
 
         const waMessage =
           `Assalamu'alaikum warahmatullah wabarakatuh, ${salutation} ${displayName} 🌸\n\n` +
           `Alhamdulillah, ${TIKRAR_WA_DOA_BARAKAH}! Target & Jadwal *Hi Tikrar* ${callName} telah berhasil disimpan dan diaktifkan:\n\n` +
           `📖 *Target Juz:* Juz ${juz} (Hal. ${startPage}–${endPage} • ${totalPages} Halaman)\n` +
-          `🎯 *Paket Target:* ${paceMeta.juzPaceLabel} (${paceMeta.dailyPortionLabel})\n` +
-          `🔢 *Kuota Harian:* ${schedule.dailyQuota} Langkah / Hari Aktif\n` +
+          `🎯 *Akad:* ${paceMeta.label} (${paceMeta.portionLabel})\n` +
+          `🔢 *Porsi Harian:* ${formatQuotaRange(schedule)} Langkah / Hari Aktif\n` +
           `🗓️ *Hari Aktif:* ${activeDaysPerWeek} Hari / Pekan\n` +
-          `⏳ *Periode:* ${formatDateID(startDate)} s.d. ${formatDateID(endDateKey)}\n\n` +
-          `Mari awali langkah pertama menghafal di *Halaman ${startPage}* hari ini:\n` +
+          `⏳ *Periode:* ${formatDateID(firstDateKey)} s.d. ${formatDateID(endDateKey)} (≈ ${formatMonthsID(est.months)} bulan)\n\n` +
+          `Mari awali langkah pertama menghafal di *Halaman ${startPage}* pada ${formatDateID(firstDateKey)}:\n` +
           `🔗 https://hiaqli.pro/tikrar\n\n` +
           `Semoga Allah senantiasa memudahkan, mengokohkan hafalan, dan memberkahi setiap ayat yang ${callName} lantunkan. Aamiin ya Rabbal 'alamin 🤲✨`;
 
@@ -221,6 +228,7 @@ export async function POST(req: NextRequest) {
                 startPage,
                 endPage,
                 durationMonths,
+                paceCode,
                 activeDaysPerWeek,
                 dailyQuota: schedule.dailyQuota,
                 provider: sendRes.provider,

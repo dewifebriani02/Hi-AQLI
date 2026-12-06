@@ -7,8 +7,10 @@ import {
   computeUnlockedPage,
   estimateClicksForNextSteps,
   generateTikrarStepSchedule,
+  getQuotaForDate,
   type HeatmapLevel,
 } from '@/lib/tikrar-steps';
+import { ensureTikrarPaceColumn } from '@/lib/tikrar-server';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -68,6 +70,7 @@ export async function GET(req: NextRequest) {
       [ctx.userId, halaqahId]
     );
     const ids = members.map((m) => m.id);
+    await ensureTikrarPaceColumn(pool);
 
     const [{ rows: actRows }, { rows: subRows }, { rows: logRows }, { rows: targetRows }, { rows: progRows }, { rows: clearedRows }] = await Promise.all([
       pool.query(
@@ -96,7 +99,7 @@ export async function GET(req: NextRequest) {
       // Untuk menghitung progres klik hari ini menuju target harian
       pool.query(
         `SELECT user_id, juz, start_page, end_page, to_char(start_date, 'YYYY-MM-DD') AS start_date,
-                duration_months, active_days_per_week
+                duration_months, pace_code, active_days_per_week
          FROM public.tikrar_targets WHERE user_id = ANY($1::uuid[]) AND is_active`,
         [ids]
       ),
@@ -131,14 +134,16 @@ export async function GET(req: NextRequest) {
       const clicks = todayAct?.clicks || 0;
       const stepsToday = todayAct?.steps || 0;
       if (!t) return { hasTarget: false, clicks, stepsToday, dailyQuota: 0, clicksTarget: 0, met: false };
-      const dailyQuota = generateTikrarStepSchedule({
+      const schedule = generateTikrarStepSchedule({
         juz: Number(t.juz),
         startPage: Number(t.start_page),
         endPage: Number(t.end_page),
         startDate: t.start_date,
+        paceCode: t.pace_code,
         durationMonths: Number(t.duration_months),
         activeDaysPerWeek: Number(t.active_days_per_week),
-      }).dailyQuota;
+      });
+      const dailyQuota = getQuotaForDate(schedule, todayKey);
       const met = Boolean(todayAct?.met);
       const cleared = clearedByUser.get(userId) || new Set<number>();
       const fromPage = computeUnlockedPage(Number(t.start_page), Number(t.end_page), cleared);

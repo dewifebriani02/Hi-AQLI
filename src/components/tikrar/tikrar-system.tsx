@@ -101,7 +101,8 @@ import {
   formatDateID,
   parseDateKeyUTC,
   TIKRAR_GRADE_LABELS,
-  TIKRAR_PACE_OPTIONS,
+  getTikrarPaceOption,
+  resolveTikrarPaceCode,
   toDateKeyWIB,
 } from '@/lib/tikrar-schedule-generator';
 import {
@@ -1294,10 +1295,10 @@ export function TikrarSystem({
   const targetDaysPerWeek = activeTarget?.activeDaysPerWeek || Number(userData?.tikrar_active_days_per_week) || 5;
   const durationMonths = activeTarget?.durationMonths || Number(userData?.tikrar_target_duration_months) || 2;
   const activePace = useMemo(
-    () => TIKRAR_PACE_OPTIONS.find((p) => p.durationMonths === durationMonths) || TIKRAR_PACE_OPTIONS[0],
-    [durationMonths]
+    () => getTikrarPaceOption(resolveTikrarPaceCode(activeTarget?.paceCode, durationMonths)),
+    [activeTarget?.paceCode, durationMonths]
   );
-  const targetLabelPerDay = `Target: ${activePace.monthlyPagesLabel} (${activePace.dailyPortionLabel})`;
+  const targetLabelPerDay = `Target: ${activePace.label} (${activePace.portionLabel})`;
 
   const scheduledBlockSetOnPage = useMemo(() => {
     const s = new Set<number>();
@@ -1893,6 +1894,7 @@ export function TikrarSystem({
       startPage: activeTarget.startPage,
       endPage: activeTarget.endPage,
       startDate: activeTarget.startDate,
+      paceCode: activeTarget.paceCode,
       durationMonths: activeTarget.durationMonths,
       activeDaysPerWeek: activeTarget.activeDaysPerWeek,
     });
@@ -2219,7 +2221,7 @@ export function TikrarSystem({
                 </span>
                 <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
                   <span className="text-xs sm:text-sm font-black text-[#D4AF37] truncate">
-                    {summary?.today.stepsToday || 0}/{summary?.today.dailyQuota || activeTarget?.dailyQuota || 1} Lgkh
+                    {summary?.today.stepsToday || 0}/{summary?.today.dailyQuota ?? activeTarget?.dailyQuota ?? 1} Lgkh
                     {summary?.today.targetMet ? ' ✓' : ''}
                   </span>
                   <span className="inline-flex items-center gap-0.5 text-[11px] sm:text-xs font-extrabold text-orange-300 shrink-0">
@@ -2913,12 +2915,17 @@ export function TikrarSystem({
               <p className="text-sm font-black text-emerald-800">
                 ✓ Target hari ini tercapai ({summary.today.stepsToday}/{summary.today.dailyQuota} langkah • {todayClicks} klik)
               </p>
+            ) : todayScheduleDay?.date === todayKey && todayScheduleDay.isMurajaah ? (
+              <p className="text-sm font-black text-stone-800">
+                Hari murajaah Halaman {todayScheduleDay.page}: porsi langkah halaman ini sudah habis. Ulangi hafalan,
+                halaman berikutnya mulai Senin.
+              </p>
             ) : todayTargets.length === 0 ? (
               <p className="text-sm font-black text-stone-800">Semua langkah target sudah tuntas. Masya Allah!</p>
             ) : (
               <>
                 <p className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
-                  <Star className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" /> Target hari ini ({activePace.dailyPortionLabel}) •{' '}
+                  <Star className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" /> Target hari ini ({activePace.portionLabel}) •{' '}
                   {summary.today.stepsToday}/{summary.today.dailyQuota} langkah tuntas
                 </p>
                 <div className="space-y-1 max-w-md">

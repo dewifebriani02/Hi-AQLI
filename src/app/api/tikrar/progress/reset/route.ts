@@ -6,6 +6,7 @@ import {
   computeTikrarPageTotalProgress,
   createEmptyTikrarBlocks,
   createEmptyTikrarMetaCounts,
+  getQuotaForDate,
   PASS_THRESHOLD,
 } from '@/lib/tikrar-steps';
 import {
@@ -95,7 +96,7 @@ async function syncTodayActivityOnReset(client: any, userId: string) {
   const { cleared } = await loadClearedPages(client, userId);
   const stepsNow = await computeTotalCompletedSteps(client, userId, cleared, undefined, target);
   const todayKey = toDateKeyWIB();
-  const dailyQuota = target.schedule.dailyQuota || 1;
+  const dailyQuota = getQuotaForDate(target.schedule, todayKey);
   const { rows: actRows } = await client.query(
     `SELECT id, clicks, steps_start, steps_now, target_met
      FROM public.tikrar_daily_activity

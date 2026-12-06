@@ -1,12 +1,18 @@
 import type { PoolClient } from 'pg';
 import { pool } from '@/lib/db';
-import { addCalendarDays, getJuzForPage, toDateKeyWIB } from '@/lib/tikrar-schedule-generator';
+import {
+  addCalendarDays,
+  getJuzForPage,
+  toDateKeyWIB,
+  type TikrarPaceCode,
+} from '@/lib/tikrar-schedule-generator';
 import {
   buildClearedPageSet,
   computeTargetStreak,
   computeUnlockedPage,
   countCompletedSteps,
   generateTikrarStepSchedule,
+  getQuotaForDate,
   MEMORIZED_STEP_COUNT,
   QUIZ_QUESTION_COUNT,
   STEPS_PER_PAGE,
@@ -15,6 +21,15 @@ import {
 } from '@/lib/tikrar-steps';
 
 type Db = PoolClient | typeof pool;
+
+let paceColumnEnsured = false;
+
+/** Kolom `pace_code` (pilihan akad per halaman). Akad lama bernilai NULL dan dipetakan dari duration_months. */
+export async function ensureTikrarPaceColumn(db: Db): Promise<void> {
+  if (paceColumnEnsured) return;
+  await db.query(`ALTER TABLE public.tikrar_targets ADD COLUMN IF NOT EXISTS pace_code TEXT`);
+  paceColumnEnsured = true;
+}
 
 function parseQuizBreakdown(questionTypes: any) {
   if (!questionTypes || typeof questionTypes !== 'object') {
@@ -46,6 +61,7 @@ export interface ActiveTikrarTarget {
   endPage: number;
   startDate: string;
   durationMonths: number;
+  paceCode: TikrarPaceCode;
   activeDaysPerWeek: number;
   halaqahId: string | null;
   createdAt: string;
@@ -54,9 +70,10 @@ export interface ActiveTikrarTarget {
 }
 
 export async function loadActiveTarget(db: Db, userId: string): Promise<ActiveTikrarTarget | null> {
+  await ensureTikrarPaceColumn(db);
   const { rows } = await db.query(
     `SELECT id, juz, start_page, end_page, to_char(start_date, 'YYYY-MM-DD') AS start_date,
-            duration_months, active_days_per_week, halaqah_id, created_at, is_legacy
+            duration_months, pace_code, active_days_per_week, halaqah_id, created_at, is_legacy
      FROM public.tikrar_targets
      WHERE user_id = $1 AND is_active
      LIMIT 1`,
@@ -70,15 +87,18 @@ export async function loadActiveTarget(db: Db, userId: string): Promise<ActiveTi
     endPage: Number(r.end_page),
     startDate: r.start_date,
     durationMonths: Number(r.duration_months),
+    paceCode: r.pace_code as string | null,
     activeDaysPerWeek: Number(r.active_days_per_week),
   };
+  const schedule = generateTikrarStepSchedule(params);
   return {
     id: r.id,
     ...params,
+    paceCode: schedule.paceCode,
     halaqahId: r.halaqah_id || null,
     createdAt: new Date(r.created_at).toISOString(),
     isLegacy: Boolean(r.is_legacy),
-    schedule: generateTikrarStepSchedule(params),
+    schedule,
   };
 }
 
@@ -215,7 +235,7 @@ export async function recordTikrarActivity(
   clicks: number;
 }> {
   const todayKey = toDateKeyWIB();
-  const dailyQuota = input.target?.schedule.dailyQuota || 1;
+  const dailyQuota = input.target ? getQuotaForDate(input.target.schedule, todayKey) : 1;
   const clicksDelta = Math.max(0, Math.floor(input.clicksDelta));
   const stepsDelta = Math.max(0, input.stepsAfter - input.stepsBefore);
   const stepsAdvanced = stepsDelta > 0;
@@ -341,6 +361,7 @@ export async function buildTikrarSummary(userId: string) {
   const activeDays = target?.activeDaysPerWeek || 5;
   const streak = computeTargetStreak(metDates, activeDays, todayKey);
   const today = activityRows.find((a) => a.date === todayKey) || null;
+  const todayQuota = target ? getQuotaForDate(target.schedule, todayKey) : 1;
 
   let targetInfo = null;
   if (target) {
@@ -364,10 +385,14 @@ export async function buildTikrarSummary(userId: string) {
       startDate: target.startDate,
       endDate: target.schedule.endDate,
       durationMonths: target.durationMonths,
+      paceCode: target.paceCode,
       activeDaysPerWeek: target.activeDaysPerWeek,
       halaqahId: target.halaqahId,
       createdAt: target.createdAt,
       dailyQuota: target.schedule.dailyQuota,
+      dailyQuotaMin: target.schedule.dailyQuotaMin,
+      daysPerPage: target.schedule.daysPerPage,
+      quotaToday: getQuotaForDate(target.schedule, todayKey),
       totalSteps: target.schedule.totalSteps,
       completedSteps: completedInTarget,
       expectedStepsToday: expected,
@@ -450,10 +475,10 @@ export async function buildTikrarSummary(userId: string) {
       ? {
           clicks: Number(today.clicks) || 0,
           stepsToday: Math.max(0, Number(today.steps_now) - Number(today.steps_start)),
-          dailyQuota: Number(today.daily_quota) || target?.schedule.dailyQuota || 1,
+          dailyQuota: Number.isFinite(Number(today.daily_quota)) ? Number(today.daily_quota) : todayQuota,
           targetMet: Boolean(today.target_met),
         }
-      : { clicks: 0, stepsToday: 0, dailyQuota: target?.schedule.dailyQuota || 1, targetMet: false },
+      : { clicks: 0, stepsToday: 0, dailyQuota: todayQuota, targetMet: false },
     activity: activityRows.slice(0, 60).map((a) => ({
       date: a.date,
       clicks: Number(a.clicks) || 0,
