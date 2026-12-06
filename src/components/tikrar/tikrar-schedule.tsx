@@ -185,6 +185,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
   const [showIstiqomah, setShowIstiqomah] = useState(false);
   const recentChanges = summary?.targetChangesLast30Days || 0;
   const [markPriorPagesDone, setMarkPriorPagesDone] = useState(true);
+  const [expandedPaceMap, setExpandedPaceMap] = useState<Record<number, boolean>>({});
   const [showFull23StepsReference, setShowFull23StepsReference] = useState(false);
   const [waReminderEnabled, setWaReminderEnabled] = useState(true);
 
@@ -334,10 +335,12 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
         : previewPerPageLabel,
     [target, previewPerPageLabel]
   );
-  const singlePageSimDays = useMemo(
-    () => buildSinglePageDaySimulation(preview.dailyQuota),
-    [preview.dailyQuota]
-  );
+  const togglePaceDetail = (months: number) => {
+    setExpandedPaceMap((prev) => ({
+      ...prev,
+      [months]: !prev[months],
+    }));
+  };
 
   return (
     <div className="space-y-8 pb-20">
@@ -677,7 +680,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                   7. Pilihan Target Bulan (1 Juz per N Bulan) &amp; Estimasi Waktu per Halaman
                 </label>
                 <span className="text-[11px] text-stone-500 font-medium">
-                  Klik pilihan untuk melihat rincian tahapan, jumlah langkah &amp; koefisien halaman (akad awal)
+                  Pilih paket target hafalan. Klik &ldquo;Lihat Rincian&rdquo; bila ingin melihat detail tahapan &amp; koefisien.
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -691,8 +694,9 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                     activeDaysPerWeek,
                   });
                   const isSel = durationMonths === opt.durationMonths;
+                  const isExpanded = Boolean(expandedPaceMap[opt.durationMonths]);
                   const perPageEst = formatEstimatedTimePerPage(sched.dailyQuota, activeDaysPerWeek, STEPS_PER_PAGE);
-                  const cardSimDays = isSel ? singlePageSimDays : [];
+                  const cardSimDays = isExpanded ? buildSinglePageDaySimulation(sched.dailyQuota) : [];
                   return (
                     <div
                       key={opt.durationMonths}
@@ -708,8 +712,9 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                       className={cn(
                         'relative text-left rounded-2xl border-2 p-3.5 transition-all flex flex-col justify-between gap-2.5 cursor-pointer select-none',
                         isSel
-                          ? 'border-primary bg-primary/5 shadow-md ring-2 ring-primary/25 sm:col-span-2 lg:col-span-3'
-                          : 'border-stone-200 hover:border-stone-300 bg-white'
+                          ? 'border-primary bg-primary/5 shadow-md ring-2 ring-primary/25'
+                          : 'border-stone-200 hover:border-stone-300 bg-white',
+                        isExpanded && 'sm:col-span-2 lg:col-span-3'
                       )}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
@@ -761,8 +766,36 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                         </p>
                       </div>
 
-                      {/* PENJABARAN DETAIL AKAD KETIKA KARTU DIKLIK / DIPILIH */}
-                      {isSel && (
+                      {/* Tombol Expand / Sembunyikan Rincian Detail per Pilihan */}
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          togglePaceDetail(opt.durationMonths);
+                        }}
+                        className={cn(
+                          'w-full py-1.5 px-2.5 rounded-xl border text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors',
+                          isExpanded
+                            ? 'bg-primary/10 border-primary/30 text-primary hover:bg-primary/15'
+                            : 'bg-stone-50/90 border-stone-200 text-stone-600 hover:bg-stone-100 hover:text-primary hover:border-primary/25'
+                        )}
+                      >
+                        {isExpanded ? (
+                          <>
+                            Sembunyikan Rincian
+                            <ChevronUp className="w-3.5 h-3.5 shrink-0" />
+                          </>
+                        ) : (
+                          <>
+                            Lihat Rincian
+                            <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+                          </>
+                        )}
+                      </button>
+
+                      {/* PENJABARAN DETAIL AKAD HANYA TAMPIL SAAT TOMBOL EXPAND DIKLIK */}
+                      {isExpanded && (
                         <div
                           className="mt-2 pt-3 border-t-2 border-primary/20 space-y-3.5 text-xs"
                           onClick={(e) => e.stopPropagation()}
