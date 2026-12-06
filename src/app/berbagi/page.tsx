@@ -63,6 +63,16 @@ type Donation = {
   created_at: string;
 };
 
+type Disbursement = {
+  id: string;
+  campaign_id?: string | null;
+  campaign_title?: string | null;
+  amount: number;
+  disbursed_at: string;
+  note?: string | null;
+  created_at?: string;
+};
+
 const paymentMethods = [
   { id: 'transfer', label: 'Transfer Bank (BSI)', icon: Landmark, detail: 'Bank Syariah Indonesia (Detail rekening muncul di tahap berikutnya)' },
 ];
@@ -117,18 +127,33 @@ export default function BerbagiPage() {
   }, [mufradatPayouts]);
 
   // Penyaluran dana per kampanye (dicatat admin)
-  const { data: disbursementsRaw } = useCollection("campaign_disbursements");
+  const disbursementOptions = useMemo(() => ({
+    orderBy: { column: 'disbursed_at', ascending: false }
+  }), []);
+  const { data: disbursementsRaw, isLoading: isDisbursementsLoading } = useCollection("campaign_disbursements", disbursementOptions);
+  const disbursements = useMemo(() => {
+    const list = ((disbursementsRaw || []) as Disbursement[]).slice();
+    list.sort((a, b) => {
+      const da = new Date(a.disbursed_at || a.created_at || 0).getTime();
+      const db = new Date(b.disbursed_at || b.created_at || 0).getTime();
+      if (db !== da) return db - da;
+      return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
+    });
+    return list;
+  }, [disbursementsRaw]);
+  const [showAllDisbursements, setShowAllDisbursements] = useState(false);
+
   const disbursedByCampaign = useMemo(() => {
     const totals: Record<string, number> = {};
-    (disbursementsRaw || []).forEach((d: any) => {
+    disbursements.forEach((d) => {
       if (!d.campaign_id) return;
       totals[d.campaign_id] = (totals[d.campaign_id] || 0) + (Number(d.amount) || 0);
     });
     return totals;
-  }, [disbursementsRaw]);
+  }, [disbursements]);
   const totalDisbursed = useMemo(
-    () => (disbursementsRaw || []).reduce((acc: number, d: any) => acc + (Number(d.amount) || 0), 0),
-    [disbursementsRaw]
+    () => disbursements.reduce((acc, d) => acc + (Number(d.amount) || 0), 0),
+    [disbursements]
   );
 
   // Aggregation Logic
@@ -363,9 +388,19 @@ export default function BerbagiPage() {
                 <p className="text-2xl sm:text-3xl font-black text-amber-700 break-words">
                   Rp {totalDisbursed.toLocaleString('id-ID')}
                 </p>
-                <p className="text-[11px] font-medium text-stone-500">
-                  Sisa belum tersalurkan Rp {remainingBalance.toLocaleString('id-ID')}
-                </p>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <p className="text-[11px] font-medium text-stone-500">
+                    Sisa belum tersalurkan Rp {remainingBalance.toLocaleString('id-ID')}
+                  </p>
+                  {disbursements.length > 0 && (
+                    <a
+                      href="#riwayat-penyaluran"
+                      className="text-[10px] font-black uppercase tracking-wider text-amber-800 hover:text-primary underline underline-offset-2"
+                    >
+                      Lihat rincian ({disbursements.length})
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -693,6 +728,107 @@ export default function BerbagiPage() {
           </Card>
         </div>
       )}
+
+      {/* Riwayat Penyaluran Dana Section */}
+      <div id="riwayat-penyaluran" className="mt-12 space-y-6 px-1 scroll-mt-24">
+        <div className="flex items-center justify-between gap-2 border-b-2 border-dashed pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-amber-50 border border-amber-200 rounded-lg">
+              <Send className="w-5 h-5 text-amber-700" />
+            </div>
+            <div>
+              <h2 className="text-xl font-black font-headline text-[#800000] uppercase tracking-tight">Riwayat Penyaluran Dana</h2>
+              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none">Laporan Transparansi Penyaluran Hi Berbagi</p>
+            </div>
+          </div>
+          <Badge className="bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[9px] uppercase tracking-tighter hover:bg-amber-50 shrink-0">
+            {disbursements.length} Penyaluran
+          </Badge>
+        </div>
+
+        <div className="space-y-3">
+          {isDisbursementsLoading ? (
+            <div className="py-10 flex flex-col items-center gap-2">
+              <Loader2 className="animate-spin h-6 w-6 text-muted-foreground opacity-30" />
+              <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Memuat Riwayat Penyaluran...</span>
+            </div>
+          ) : disbursements.length === 0 ? (
+            <div className="py-10 px-4 text-center border-2 border-dashed border-stone-200 rounded-3xl bg-stone-50/50">
+              <Send className="w-7 h-7 text-amber-500/50 mx-auto mb-2" />
+              <p className="text-xs font-bold text-stone-600">Belum ada riwayat penyaluran yang dicatat.</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                Setiap dana yang disalurkan oleh tim Hi AQLI akan tampil secara transparan di sini beserta tanggal, nominal, dan keterangannya.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(showAllDisbursements ? disbursements : disbursements.slice(0, 6)).map((item) => {
+                  const formattedDate = item.disbursed_at
+                    ? new Date(item.disbursed_at).toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })
+                    : '-';
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex flex-col gap-2.5 p-4 bg-white rounded-2xl border border-amber-200/80 hover:border-primary/30 transition-all shadow-sm"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                          <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 mt-0.5">
+                            <Send className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-black text-primary uppercase leading-snug">
+                              {item.campaign_title || "Penyaluran Hi Berbagi"}
+                            </p>
+                            <span className="text-[10px] font-bold text-stone-500 flex items-center gap-1 mt-0.5">
+                              <Calendar className="w-3 h-3 text-amber-600 shrink-0" />
+                              {formattedDate}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="text-sm font-black text-amber-700 block">
+                            Rp {Number(item.amount || 0).toLocaleString('id-ID')}
+                          </span>
+                          <Badge className="bg-amber-50 text-amber-800 border border-amber-200 text-[8px] font-black uppercase px-1.5 py-0 h-4 hover:bg-amber-50">
+                            Tersalurkan
+                          </Badge>
+                        </div>
+                      </div>
+                      {item.note && (
+                        <p className="text-xs text-stone-600 leading-relaxed bg-stone-50 border border-stone-100 rounded-xl px-3 py-2">
+                          {item.note}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {disbursements.length > 6 && (
+                <div className="flex justify-center pt-1">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowAllDisbursements((v) => !v)}
+                    className="rounded-xl border-primary/25 text-primary hover:bg-primary/5 font-bold text-xs"
+                  >
+                    {showAllDisbursements
+                      ? "Tampilkan Lebih Sedikit"
+                      : `Lihat Semua Riwayat Penyaluran (${disbursements.length})`}
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
 
       {/* Donasi Terbaru Section */}
       <div className="mt-12 space-y-6 px-1">
