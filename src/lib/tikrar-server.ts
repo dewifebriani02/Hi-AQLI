@@ -17,6 +17,7 @@ import {
   QUIZ_QUESTION_COUNT,
   STEPS_PER_PAGE,
   TIKRAR_POINTS,
+  TIKRAR_STEPS,
   type TikrarStepSchedule,
 } from '@/lib/tikrar-steps';
 
@@ -100,6 +101,40 @@ export async function loadActiveTarget(db: Db, userId: string): Promise<ActiveTi
     isLegacy: Boolean(r.is_legacy),
     schedule,
   };
+}
+
+/**
+ * Tulis ulang tanggal blok (tikrar_user_schedules) dari jadwal per langkah: satu baris per blok,
+ * bertanggal hari langkah "Gabung TM n" blok itu. Baris yang sudah `completed` tidak diubah.
+ * Dipakai saat menyimpan target dan saat menyelaraskan ulang akad lama. Mengembalikan jumlah baris blok.
+ */
+export async function replacePendingBlockSchedules(
+  client: PoolClient,
+  userId: string,
+  halaqahId: string | null,
+  juz: number,
+  schedule: TikrarStepSchedule
+): Promise<number> {
+  await client.query(`DELETE FROM public.tikrar_user_schedules WHERE user_id = $1 AND status <> 'completed'`, [userId]);
+  let written = 0;
+  for (const day of schedule.days) {
+    for (const item of day.items) {
+      const block = TIKRAR_STEPS[item.stepIndex].completesBlock;
+      if (!block) continue;
+      await client.query(
+        `INSERT INTO public.tikrar_user_schedules (user_id, halaqah_id, juz, page_number, block_number, scheduled_date, status, updated_at)
+         VALUES ($1, $2, $3, $4, $5, $6::date, 'pending', now())
+         ON CONFLICT (user_id, juz, page_number, block_number) DO UPDATE SET
+           scheduled_date = CASE WHEN public.tikrar_user_schedules.status = 'completed'
+                                 THEN public.tikrar_user_schedules.scheduled_date ELSE EXCLUDED.scheduled_date END,
+           halaqah_id = COALESCE(EXCLUDED.halaqah_id, public.tikrar_user_schedules.halaqah_id),
+           updated_at = now()`,
+        [userId, halaqahId, juz, item.page, block, day.date]
+      );
+      written += 1;
+    }
+  }
+  return written;
 }
 
 /** Halaman yang lulus ujian 60 soal, ditambah halaman lama yang sudah lulus tasmi'/ujian lisan */

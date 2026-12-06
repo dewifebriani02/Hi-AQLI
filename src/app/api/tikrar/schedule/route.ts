@@ -13,8 +13,8 @@ import {
   TIKRAR_WA_SALUTATION,
   toDateKeyWIB,
 } from '@/lib/tikrar-schedule-generator';
-import { formatQuotaRange, generateTikrarStepSchedule, normalizeTargetRange, TIKRAR_STEPS } from '@/lib/tikrar-steps';
-import { buildTikrarSummary, ensureTikrarPaceColumn } from '@/lib/tikrar-server';
+import { formatQuotaRange, generateTikrarStepSchedule, normalizeTargetRange } from '@/lib/tikrar-steps';
+import { buildTikrarSummary, ensureTikrarPaceColumn, replacePendingBlockSchedules } from '@/lib/tikrar-server';
 import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -158,26 +158,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    await client.query(
-      `DELETE FROM public.tikrar_user_schedules WHERE user_id = $1 AND status <> 'completed'`,
-      [ctx.userId]
-    );
-    for (const day of schedule.days) {
-      for (const item of day.items) {
-        const block = TIKRAR_STEPS[item.stepIndex].completesBlock;
-        if (!block) continue;
-        await client.query(
-          `INSERT INTO public.tikrar_user_schedules (user_id, halaqah_id, juz, page_number, block_number, scheduled_date, status, updated_at)
-           VALUES ($1, $2, $3, $4, $5, $6::date, 'pending', now())
-           ON CONFLICT (user_id, juz, page_number, block_number) DO UPDATE SET
-             scheduled_date = CASE WHEN public.tikrar_user_schedules.status = 'completed'
-                                   THEN public.tikrar_user_schedules.scheduled_date ELSE EXCLUDED.scheduled_date END,
-             halaqah_id = COALESCE(EXCLUDED.halaqah_id, public.tikrar_user_schedules.halaqah_id),
-             updated_at = now()`,
-          [ctx.userId, halaqahId, juz, item.page, block, day.date]
-        );
-      }
-    }
+    await replacePendingBlockSchedules(client, ctx.userId, halaqahId, juz, schedule);
 
     await client.query('COMMIT');
 
