@@ -160,7 +160,7 @@ export function TanbihatLesson({
   const arabicDisplaySize = Math.max(24, Math.min(44, fontSize + 4));
 
   return (
-    <div className="max-w-3xl mx-auto px-2 sm:px-4 pt-3 pb-28 space-y-5">
+    <div className="max-w-3xl mx-auto px-3.5 sm:px-4 pt-3 pb-28 space-y-5">
       {/* Top Bar */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <Button
@@ -207,28 +207,27 @@ export function TanbihatLesson({
         </div>
       </div>
 
-      {/* Book Title Banner */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#800000] via-[#6b0000] to-[#4d0000] text-white p-4 sm:p-5 shadow-md relative overflow-hidden">
+      {/* Book Title Banner — Judul Arab di Atas, Judul Indonesia di Bawah */}
+      <div className="rounded-2xl bg-gradient-to-br from-[#800000] via-[#6b0000] to-[#4d0000] text-white p-4 sm:p-6 shadow-md relative overflow-hidden text-center">
         <div className="absolute -right-6 -bottom-8 opacity-[0.07] pointer-events-none">
           <BookOpen className="w-40 h-40 rotate-12" />
         </div>
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#F3D98B]">
-              <Sparkles className="w-3 h-3" /> Kitab Tanbīhāt fil Adā’ • Modul {meeting}
-            </div>
-            <h1 className="text-base sm:text-xl font-black font-headline tracking-tight leading-snug">
-              {meetingTitle || 'Kaidah Penyempurnaan Pelaksanaan Tilawah'}
-            </h1>
+        <div className="relative z-10 flex flex-col items-center gap-2 max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#F3D98B]">
+            <Sparkles className="w-3 h-3" /> Kitab Tanbīhāt fil Adā’ • Modul {meeting}
           </div>
           {arabicTitle && (
             <p
               dir="rtl"
-              className="font-arabic text-xl sm:text-2xl text-[#F7E3A1] leading-relaxed shrink-0 self-end sm:self-center"
+              className="font-arabic text-2xl sm:text-3xl text-[#F7E3A1] leading-relaxed w-full text-center"
             >
               {arabicTitle}
             </p>
           )}
+          <div className="h-px w-16 bg-[#D4AF37]/45" />
+          <h1 className="text-base sm:text-xl font-black font-headline tracking-tight leading-snug">
+            {meetingTitle || 'Kaidah Penyempurnaan Pelaksanaan Tilawah'}
+          </h1>
         </div>
       </div>
 

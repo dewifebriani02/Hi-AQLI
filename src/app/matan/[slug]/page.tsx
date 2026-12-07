@@ -56,6 +56,14 @@ export default function MatanChapterMap() {
     slug === 'ajurumiyah'
       ? 'Matan Al-Ajurumiyah'
       : currentMatan?.title || (slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : 'Matan');
+  const matanArabicTitle =
+    slug === 'ajurumiyah'
+      ? 'مَتْنُ الْآجُرُّومِيَّةِ'
+      : slug === 'tuhfatul-athfal'
+        ? 'مَتْنُ تُحْفَةِ الْأَطْفَالِ'
+        : slug === 'jazariyah'
+          ? 'الْمُقَدِّمَةُ الْجَزَرِيَّةُ'
+          : '';
   const displayChapters = chapters?.length ? chapters : AJURUMIYAH_CHAPTERS;
 
   const completedFlags = useMemo(() => {
@@ -85,12 +93,17 @@ export default function MatanChapterMap() {
               Hi Matan • Kurikulum Kitab
             </span>
           </div>
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="space-y-2">
             <Button asChild variant="outline" size="sm" className="h-8 px-3 rounded-xl text-xs font-bold bg-white">
               <Link href="/matan">
                 <ChevronLeft className="w-4 h-4 mr-1" /> Kembali
               </Link>
             </Button>
+            {matanArabicTitle && (
+              <p dir="rtl" className="font-arabic text-2xl sm:text-3xl text-[#800000] leading-[1.8] text-left">
+                {matanArabicTitle}
+              </p>
+            )}
             <h1 className="text-2xl sm:text-3xl font-black font-headline tracking-tight text-slate-900">
               {matanTitle}
             </h1>

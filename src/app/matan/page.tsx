@@ -574,19 +574,20 @@ export default function MatanDashboard() {
                         )}
                       </div>
 
-                      {/* Kotak Judul Kitab — Kaligrafi Arab Penuh di Atas, Judul & Penulis Utuh di Bawah */}
-                      <div className="rounded-xl bg-gradient-to-b from-[#FCF9F1] to-[#FAF4E4]/90 border border-[#D4AF37]/40 px-3.5 py-3 space-y-2">
+                      {/* Kotak Judul Kitab — Judul Arab di Atas, Judul Indonesia & Penulis di Bawah */}
+                      <div className="rounded-xl bg-gradient-to-b from-[#FCF9F1] to-[#FAF4E4]/90 border border-[#D4AF37]/40 px-4 py-3.5 text-center space-y-2">
                         <p
                           dir="rtl"
-                          className="font-arabic text-xl sm:text-2xl text-[#800000] leading-relaxed text-right w-full"
+                          className="font-arabic text-2xl sm:text-[26px] text-[#800000] leading-[1.85] text-center w-full"
                         >
                           {book.arabicTitle}
                         </p>
-                        <div className="border-t border-[#D4AF37]/25 pt-2">
+                        <div className="h-px w-14 mx-auto bg-[#D4AF37]/45" />
+                        <div className="pt-0.5 space-y-0.5">
                           <h2 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
                             {book.title}
                           </h2>
-                          <p className="text-[11px] font-semibold text-amber-950/75 leading-snug mt-0.5">
+                          <p className="text-[11px] font-semibold text-amber-950/75 leading-snug">
                             {book.author}
                           </p>
                         </div>
@@ -679,13 +680,14 @@ export default function MatanDashboard() {
                         </span>
                       </div>
 
-                      <div className="rounded-xl bg-white/80 border border-slate-200/70 px-3.5 py-2.5 space-y-1.5">
-                        <p dir="rtl" className="font-arabic text-lg sm:text-xl text-slate-600 text-right w-full leading-relaxed">
+                      <div className="rounded-xl bg-white/85 border border-slate-200/70 px-4 py-3 text-center space-y-1.5">
+                        <p dir="rtl" className="font-arabic text-xl sm:text-2xl text-slate-600 text-center w-full leading-[1.8]">
                           {book.arabicTitle}
                         </p>
-                        <div className="border-t border-slate-100 pt-1.5">
+                        <div className="h-px w-12 mx-auto bg-slate-200" />
+                        <div className="pt-0.5">
                           <h4 className="text-sm sm:text-base font-bold text-slate-800 leading-snug">{book.title}</h4>
-                          <p className="text-[11px] font-medium text-slate-500">{book.author}</p>
+                          <p className="text-[11px] font-medium text-slate-500 mt-0.5">{book.author}</p>
                         </div>
                       </div>
 
@@ -746,14 +748,15 @@ export default function MatanDashboard() {
                             </span>
                           </div>
 
-                          <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-3.5 py-2.5 space-y-1.5">
+                          <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-4 py-3 text-center space-y-1.5">
                             <p
                               dir="rtl"
-                              className="font-arabic text-xl text-[#800000] leading-relaxed text-right w-full"
+                              className="font-arabic text-2xl text-[#800000] leading-[1.8] text-center w-full"
                             >
                               {book.arabicTitle}
                             </p>
-                            <div className="border-t border-[#D4AF37]/20 pt-1.5">
+                            <div className="h-px w-12 mx-auto bg-[#D4AF37]/40" />
+                            <div className="pt-0.5">
                               <h3 className="text-base font-black text-slate-900 group-hover:text-[#800000] transition-colors leading-snug">
                                 {book.title}
                               </h3>
@@ -793,13 +796,14 @@ export default function MatanDashboard() {
                           </span>
                         </div>
 
-                        <div className="rounded-xl bg-white/80 border border-slate-200/70 px-3.5 py-2.5 space-y-1">
-                          <p dir="rtl" className="font-arabic text-lg text-slate-500 text-right w-full leading-relaxed">
+                        <div className="rounded-xl bg-white/85 border border-slate-200/70 px-4 py-3 text-center space-y-1.5">
+                          <p dir="rtl" className="font-arabic text-xl text-slate-500 text-center w-full leading-[1.8]">
                             {book.arabicTitle}
                           </p>
-                          <div className="border-t border-slate-100 pt-1">
+                          <div className="h-px w-12 mx-auto bg-slate-200" />
+                          <div className="pt-0.5">
                             <h3 className="text-sm sm:text-base font-bold text-slate-800">{book.title}</h3>
-                            <p className="text-[11px] text-slate-500">{book.author}</p>
+                            <p className="text-[11px] text-slate-500 mt-0.5">{book.author}</p>
                           </div>
                         </div>
                       </div>
@@ -839,15 +843,16 @@ export default function MatanDashboard() {
               <Card className="border-slate-200/85 rounded-2xl bg-white shadow-sm overflow-hidden">
                 <div className="h-1.5 bg-gradient-to-r from-[#800000] via-[#D4AF37] to-[#800000]" />
                 <CardContent className="p-4 sm:p-5 space-y-4">
-                  <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-4 py-3 space-y-1.5">
-                    <p dir="rtl" className="font-arabic text-xl sm:text-2xl text-[#800000] text-right leading-relaxed">
+                  <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-4 py-4 text-center space-y-2">
+                    <p dir="rtl" className="font-arabic text-2xl sm:text-[26px] text-[#800000] text-center leading-[1.85]">
                       مَتْنُ الْآجُرُّومِيَّةِ
                     </p>
-                    <div className="border-t border-[#D4AF37]/25 pt-1.5">
+                    <div className="h-px w-14 mx-auto bg-[#D4AF37]/45" />
+                    <div className="pt-0.5 space-y-1">
                       <h3 className="text-base sm:text-lg font-black text-slate-900">
                         Peta Materi 7 Bab • Matan Al-Ajurumiyah
                       </h3>
-                      <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      <p className="text-xs text-slate-600 leading-relaxed max-w-xl mx-auto">
                         Setiap bab memuat bait Arab berharakat, penjelasan syarah, contoh ayat, dan kuis pemahaman (lulus minimal 80%).
                       </p>
                     </div>
@@ -965,23 +970,24 @@ export default function MatanDashboard() {
               <Card className="border-slate-200/85 rounded-2xl bg-white shadow-sm overflow-hidden">
                 <div className="h-1.5 bg-gradient-to-r from-[#800000] via-[#D4AF37] to-[#800000]" />
                 <CardContent className="p-4 sm:p-5 space-y-4">
-                  <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-4 py-3 space-y-2.5">
-                    <p dir="rtl" className="font-arabic text-xl sm:text-2xl text-[#800000] text-right leading-relaxed">
+                  <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-4 py-4 text-center space-y-2.5">
+                    <p dir="rtl" className="font-arabic text-2xl sm:text-[26px] text-[#800000] text-center leading-[1.85]">
                       مَنْظُومَةُ تَنْبِيهَاتٍ فِي الْأَدَاءِ
                     </p>
-                    <div className="border-t border-[#D4AF37]/25 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <h3 className="text-base sm:text-lg font-black text-slate-900">
-                          Peta Materi Modul 1 • Kitab Tanbīhāt fil Adā’
-                        </h3>
-                        <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                          60 lembaran syarah dan 60 soal evaluasi yang terbagi ke dalam 6 Bab pembahasan:
-                        </p>
-                      </div>
+                    <div className="h-px w-14 mx-auto bg-[#D4AF37]/45" />
+                    <div className="pt-0.5 space-y-1">
+                      <h3 className="text-base sm:text-lg font-black text-slate-900">
+                        Peta Materi Modul 1 • Kitab Tanbīhāt fil Adā’
+                      </h3>
+                      <p className="text-xs text-slate-600 leading-relaxed max-w-xl mx-auto">
+                        60 lembaran syarah dan 60 soal evaluasi yang terbagi ke dalam 6 Bab pembahasan:
+                      </p>
+                    </div>
+                    <div className="pt-1">
                       <Button
                         asChild
                         size="sm"
-                        className="bg-[#800000] hover:bg-[#660000] text-white rounded-xl text-xs font-black h-9 px-4 shrink-0 w-full sm:w-auto"
+                        className="bg-[#800000] hover:bg-[#660000] text-white rounded-xl text-xs font-black h-9 px-5 w-full sm:w-auto"
                       >
                         <Link href="/matan/tanbihat/1">
                           <Play className="w-3.5 h-3.5 mr-1.5 fill-current" />

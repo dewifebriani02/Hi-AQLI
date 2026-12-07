@@ -144,13 +144,15 @@ export default function TanbihatBookPage() {
               <Sparkles className="w-3.5 h-3.5" /> Metode Lembar Syarah → Evaluasi Bergantian
             </div>
 
-            <p dir="rtl" className="font-arabic text-2xl sm:text-3xl text-[#F7E3A1] leading-relaxed">
-              مَنْظُومَةُ تَنْبِيهَاتٍ فِي الْأَدَاءِ
-            </p>
-
-            <h2 className="text-lg sm:text-2xl font-black font-headline tracking-tight leading-snug">
-              Seratus Kaidah Penyempurnaan Pelaksanaan Tilawah &amp; Timbangan Lafazh Al-Qur’an
-            </h2>
+            <div className="space-y-2 pt-1">
+              <p dir="rtl" className="font-arabic text-2xl sm:text-3xl text-[#F7E3A1] leading-[1.85] text-center sm:text-left">
+                مَنْظُومَةُ تَنْبِيهَاتٍ فِي الْأَدَاءِ
+              </p>
+              <div className="h-px w-16 bg-[#D4AF37]/45 mx-auto sm:mx-0" />
+              <h2 className="text-lg sm:text-2xl font-black font-headline tracking-tight leading-snug text-center sm:text-left">
+                Seratus Kaidah Penyempurnaan Pelaksanaan Tilawah &amp; Timbangan Lafazh Al-Qur’an
+              </h2>
+            </div>
 
             <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
               Setiap modul menyajikan lembaran kaidah kitab lengkap dengan lafazh Arab berharakat, perbandingan pengucapan fasih vs kekeliruan yang dihindari, serta intisari kaidah. Saat evaluasi dibuka, lembar materi ditutup otomatis untuk menguji ketajaman pemahaman secara jujur.
@@ -241,16 +243,20 @@ export default function TanbihatBookPage() {
                           )}
                         </div>
 
-                        <p dir="rtl" className="font-arabic text-xl text-[#800000] leading-relaxed">
-                          {meeting.arabicTitle}
-                        </p>
-
-                        <h3 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
-                          {meeting.title}
-                        </h3>
-                        <p className="text-[11px] font-semibold text-amber-900/80">
-                          {meeting.author}
-                        </p>
+                        <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-3.5 py-2.5 text-center space-y-1.5 mt-1">
+                          <p dir="rtl" className="font-arabic text-xl sm:text-2xl text-[#800000] leading-[1.8] text-center">
+                            {meeting.arabicTitle}
+                          </p>
+                          <div className="h-px w-12 mx-auto bg-[#D4AF37]/40" />
+                          <div>
+                            <h3 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
+                              {meeting.title}
+                            </h3>
+                            <p className="text-[11px] font-semibold text-amber-900/80 mt-0.5">
+                              {meeting.author}
+                            </p>
+                          </div>
+                        </div>
                         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-0.5">
                           {renderRichText(meeting.summary)}
                         </p>
