@@ -30,16 +30,16 @@ import { TANBIHAT_MEETINGS } from '@/lib/tanbihat/data';
 
 const TANBIHAT_KITAB_ITEM = {
   id: 'tanbihat',
-  title: 'Manzhumah Tanbihat fil Ada’',
-  author: 'Syaikh Ibrahim Al-Akhdar • Daurah Ustadz Miftahul Khair',
-  level: 'Daurah Bertahap',
-  category: 'Ada’ Tilawah',
+  title: 'Kitab Tanbīhāt fil Adā’',
+  author: 'Manhaj Syaikh Ibrahim Al-Akhdar & Syaikh Abdullah bin Jarallah',
+  level: 'Mutawassith ( Penyempurna )',
+  category: 'Adā’ Tilawah',
   total_chapters: TANBIHAT_MEETINGS.length,
-  unit_label: `${TANBIHAT_MEETINGS.length} Modul • 60 Soal`,
+  unit_label: `${TANBIHAT_MEETINGS.length} Modul • 60 Bagian`,
   slug: 'tanbihat',
   is_active: true,
   description:
-    '100 Ringkasan Manzhumah Tanbihat fil Ada’. Satu pertemuan satu modul dengan alur belajar → soal bergantian (60 penggal materi & 60 soal, materi ditutup saat menjawab).',
+    'Kaidah penyempurnaan pelaksanaan tilawah Al-Qur’an, kemurnian lahjah Arabiyyah, tahqīq, nabr, dan uslūb ayat dengan metode lembar syarah → soal evaluasi bergantian.',
 };
 
 export default function MatanDashboard() {
@@ -169,7 +169,7 @@ export default function MatanDashboard() {
         <h1 className="text-3xl font-bold font-headline tracking-tight">Metode Matan &amp; Syarah</h1>
         <p className="text-muted-foreground text-sm">
           Pelajari dan kuasai matan-matan ilmiah {fullSalutation} secara bertahap mulai dari bacaan bait berharakat,
-          penjelasan syarah ulama Salaf, contoh i&apos;rab ayat Al-Qur&apos;an, hingga evaluasi pemahaman per bab dan per pertemuan.
+          penjelasan syarah ulama Salaf, contoh i&apos;rab ayat Al-Qur&apos;an, hingga evaluasi pemahaman per bab dan per modul.
         </p>
       </div>
 
@@ -287,18 +287,21 @@ export default function MatanDashboard() {
             </CardContent>
           </Card>
 
-          {/* Banner Kitab Baru: Manzhumah Tanbihat fil Ada’ */}
-          <Card className="rounded-2xl border-primary/25 bg-white shadow-sm overflow-hidden">
+          {/* Banner Kitab Baru: Kitab Tanbīhāt fil Adā’ */}
+          <Card className="rounded-2xl border-[#D4AF37]/45 bg-gradient-to-br from-[#FCF9F1] via-white to-[#FAF4E4] shadow-sm overflow-hidden">
             <CardContent className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-2 max-w-xl">
+              <div className="space-y-1.5 max-w-xl">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-wider">
-                  <Sparkles className="w-3 h-3" /> Kitab Baru • Ada’ Tilawah (Ustadz Miftahul Khair)
+                  <Sparkles className="w-3 h-3" /> Kitab Baru • Ilmu Adā’ Tilawah
                 </div>
+                <p dir="rtl" className="font-arabic text-xl text-[#800000] leading-relaxed">
+                  مَنْظُومَةُ تَنْبِيهَاتٍ فِي الْأَدَاءِ
+                </p>
                 <h2 className="text-xl font-black font-headline tracking-tight text-slate-900">
-                  100 Ringkasan Manzhumah Tanbihat fil Ada’
+                  Kitab Tanbīhāt fil Adā’
                 </h2>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Satu pertemuan satu modul dengan metode <strong>belajar → soal bergantian</strong>: Pertemuan 1 memuat 60 penggal materi singkat dan 60 soal pemahaman (materi ditutup selama menjawab soal).
+                  Kaidah penyempurnaan pelafalan dan timbangan kata Al-Qur’an dengan metode <strong>lembar syarah → evaluasi bergantian</strong>: Modul 1 memuat 60 lembaran kaidah berharakat lengkap dan 60 soal pemahaman (lembar materi ditutup selama menjawab soal).
                 </p>
               </div>
               <div className="flex flex-col sm:items-end gap-2 shrink-0">
@@ -307,7 +310,7 @@ export default function MatanDashboard() {
                   className="bg-primary hover:bg-primary/90 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-sm"
                 >
                   <Link href="/matan/tanbihat/1">
-                    <Play className="w-3.5 h-3.5 mr-1.5 fill-current" /> Mulai Pertemuan 1
+                    <Play className="w-3.5 h-3.5 mr-1.5 fill-current" /> Mulai Modul 1
                   </Link>
                 </Button>
                 <Button
@@ -317,7 +320,7 @@ export default function MatanDashboard() {
                   className="text-primary hover:bg-primary/5 text-[11px] font-bold h-8"
                 >
                   <Link href="/matan/tanbihat">
-                    Daftar Modul Pertemuan <ChevronRight className="w-3.5 h-3.5 ml-1" />
+                    Lihat Daftar Modul Kitab <ChevronRight className="w-3.5 h-3.5 ml-1" />
                   </Link>
                 </Button>
               </div>
@@ -366,7 +369,7 @@ export default function MatanDashboard() {
                           {matan.title}
                         </h3>
                         <p className="text-[11px] font-semibold text-muted-foreground">
-                          Karya: {matan.author}
+                          Rujukan: {matan.author}
                         </p>
                       </div>
 

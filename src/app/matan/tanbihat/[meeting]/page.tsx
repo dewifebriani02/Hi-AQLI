@@ -6,5 +6,11 @@ export default async function MeetingPage({ params }: { params: Promise<{ meetin
   const { meeting } = await params;
   const found = TANBIHAT_MEETINGS.find((m) => String(m.number) === meeting);
   if (!found) notFound();
-  return <TanbihatLesson meeting={meeting} meetingTitle={found.title} />;
+  return (
+    <TanbihatLesson
+      meeting={meeting}
+      meetingTitle={found.title}
+      arabicTitle={found.arabicTitle}
+    />
+  );
 }

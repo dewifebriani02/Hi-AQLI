@@ -5,18 +5,29 @@ import type { TanbihatSegment, TanbihatUpcomingMeeting } from './types';
 export interface TanbihatMeeting {
   number: number;
   title: string;
-  speaker: string;
+  arabicTitle: string;
+  author: string;
   summary: string;
+  chapters: string[];
   segments: TanbihatSegment[];
 }
 
 export const TANBIHAT_MEETINGS: TanbihatMeeting[] = [
   {
     number: 1,
-    title: 'Pengantar Husnul Ada’ & Tujuh Poin Latihan',
-    speaker: 'Ustadz Miftahul Khair',
+    title: 'Fondasi Husnul Adā’, Tadabbur & Tujuh Kaidah Penempatan Wazan',
+    arabicTitle: 'تَنْبِيهَاتٌ فِي الْأَدَاءِ — الْوَحْدَةُ الْأُولَىٰ',
+    author: 'Manhaj Syaikh Ibrahim Al-Akhdar & Syaikh Abdullah bin Jarallah',
     summary:
-      'Pengantar makna ada’ tilawah, peran tadabbur, perbedaan tahqiq dan nabr (wazan), larangan menekan tanwin, kejelasan batas antarkata, kadar sukun & tasydid, serta praktik alladzina vs alladzi.',
+      'Membahas hakikat husnul adā’ dan kemurnian lahjah Arabiyyah, keselarasan tadabbur dengan uslūb ayat, perbedaan tahqīq dan nabr (wazan), dua bentuk ikhtilās, larangan menekan tanwin, kejelasan batas antarkata, kadar sukun & tasydid, serta perbandingan الَّذِينَ dan الَّذِي.',
+    chapters: [
+      'Bab 1 • Hakikat Husnul Adā’ & Fondasi Tilawah',
+      'Bab 2 • Tadabbur, Makna Ayat & Uslūb Kalimat',
+      'Bab 3 • Pilar Manhaj Adā’, Tahqīq & Nabr',
+      'Bab 4 • Ikhtilās, Kata Berakhir Sukun & Tanwin',
+      'Bab 5 • Kejelasan Batas Antarkata & Kadar Sukun',
+      'Bab 6 • Kadar Tasydid & Perbandingan الَّذِينَ vs الَّذِي',
+    ],
     segments: [...PERTEMUAN_1_PART_1, ...PERTEMUAN_1_PART_2],
   },
 ];
@@ -24,12 +35,14 @@ export const TANBIHAT_MEETINGS: TanbihatMeeting[] = [
 export const TANBIHAT_UPCOMING_MEETINGS: TanbihatUpcomingMeeting[] = [
   {
     meeting_number: 2,
-    title: 'Pertemuan 2 • Lanjutan Poin-Poin Ringkasan Tanbihat fil Ada’',
-    summary: 'Modul pertemuan kedua akan dibuka dengan format materi singkat dan soal bergantian setelah transkrip pertemuan tersedia.',
+    title: 'Modul 2 • Lanjutan Kaidah Wazan & Kesempurnaan Adā’ Kalimat',
+    summary:
+      'Pembahasan lanjutan kaidah-kaidah penyempurnaan pelafalan kata dan keselarasan timbangan harakat dalam Al-Qur’an dengan format belajar-soal bergantian.',
   },
   {
     meeting_number: 3,
-    title: 'Pertemuan 3 & Seterusnya • Modul Bertahap per Pertemuan',
-    summary: 'Setiap pertemuan daurah disusun menjadi satu modul mandiri agar peserta belajar sedikit demi sedikit lalu langsung menguji pemahaman.',
+    title: 'Modul 3 & Seterusnya • Rangkaian Seratus Kaidah Tanbīhāt fil Adā’',
+    summary:
+      'Setiap bagian kitab disusun bertahap menjadi satu modul mandiri berisi lembaran syarah singkat dan latihan soal pemahaman tanpa melihat materi.',
   },
 ];

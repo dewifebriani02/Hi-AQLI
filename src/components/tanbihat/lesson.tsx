@@ -1,15 +1,18 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
+  BookmarkCheck,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   EyeOff,
   Loader2,
   Lock,
+  Minus,
+  Plus,
   RotateCcw,
   Sparkles,
   Trophy,
@@ -20,17 +23,54 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { authFetch } from '@/db/client';
+import { useFontSize } from '@/contexts/font-size-context';
 import type { present } from '@/lib/tanbihat/progress';
 
 type View = ReturnType<typeof present>;
 
+// Matches contiguous Arabic script words (including harakat/punctuation between Arabic words)
+const ARABIC_RUN_RE =
+  /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*)/g;
+
+function renderRichText(text: string): React.ReactNode {
+  if (!text) return null;
+  const parts = text.split(ARABIC_RUN_RE);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    if (idx % 2 === 1) {
+      return (
+        <span
+          key={idx}
+          dir="rtl"
+          className="font-arabic text-[1.35em] leading-[1.85] text-[#800000] font-normal px-1 inline-block align-baseline"
+        >
+          {part}
+        </span>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+const CHAPTER_PILLS = [
+  { num: 1, short: 'Husnul Adā’' },
+  { num: 2, short: 'Tadabbur & Uslūb' },
+  { num: 3, short: 'Tahqīq & Nabr' },
+  { num: 4, short: 'Ikhtilās & Tanwin' },
+  { num: 5, short: 'Batas Kata & Sukun' },
+  { num: 6, short: 'Tasydid & الَّذِينَ' },
+];
+
 export function TanbihatLesson({
   meeting,
   meetingTitle,
+  arabicTitle,
 }: {
   meeting: string;
   meetingTitle?: string;
+  arabicTitle?: string;
 }) {
+  const { fontSize, increaseFontSize, decreaseFontSize } = useFontSize();
   const [view, setView] = useState<View | null>(null);
   const [selected, setSelected] = useState('');
   const [busy, setBusy] = useState(false);
@@ -116,40 +156,93 @@ export function TanbihatLesson({
   }
 
   const progressPercent = view ? Math.round((view.answered / Math.max(1, view.total)) * 100) : 0;
+  const activeBab = view ? Math.min(6, Math.floor(view.index / 10) + 1) : 1;
+  const arabicDisplaySize = Math.max(24, Math.min(44, fontSize + 4));
 
   return (
-    <div className="max-w-3xl mx-auto px-4 pt-4 pb-28 space-y-5">
-      <div className="flex items-center justify-between gap-2">
-        <Button asChild variant="outline" size="sm" className="h-8 px-2.5 rounded-xl text-xs font-bold bg-white">
+    <div className="max-w-3xl mx-auto px-2 sm:px-4 pt-3 pb-28 space-y-5">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="h-8 px-3 rounded-xl text-xs font-bold bg-white border-slate-200 hover:border-[#800000]/30 hover:text-[#800000]"
+        >
           <Link href="/matan/tanbihat">
-            <ChevronLeft className="w-4 h-4 mr-1" /> Daftar Pertemuan
+            <ChevronLeft className="w-4 h-4 mr-1 text-[#800000]" /> Daftar Modul Kitab
           </Link>
         </Button>
-        <Badge variant="outline" className="border-primary/20 text-primary bg-white text-[10px] font-bold uppercase tracking-wider">
-          Pertemuan {meeting} • 60 Materi &amp; Soal
-        </Badge>
+
+        <div className="flex items-center gap-2">
+          <div
+            className="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-2 py-0.5 shadow-2xs"
+            title="Ukuran Huruf Arab"
+          >
+            <button
+              type="button"
+              onClick={decreaseFontSize}
+              aria-label="Perkecil huruf Arab"
+              className="w-6 h-6 rounded-lg flex items-center justify-center text-[#800000] hover:bg-slate-100 transition-colors"
+            >
+              <Minus className="w-3 h-3" />
+            </button>
+            <span className="font-arabic text-sm text-[#800000] px-1 select-none">ع</span>
+            <button
+              type="button"
+              onClick={increaseFontSize}
+              aria-label="Perbesar huruf Arab"
+              className="w-6 h-6 rounded-lg flex items-center justify-center text-[#800000] hover:bg-slate-100 transition-colors"
+            >
+              <Plus className="w-3 h-3" />
+            </button>
+          </div>
+
+          <Badge
+            variant="outline"
+            className="border-[#D4AF37]/50 bg-[#FDFBF5] text-[#800000] text-[10px] font-black uppercase tracking-wider px-2.5 py-1"
+          >
+            Modul {meeting} • 60 Bagian
+          </Badge>
+        </div>
       </div>
 
-      <header className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-primary">
-          <BookOpen className="w-4 h-4" />
-          <p className="text-xs font-bold tracking-widest text-primary uppercase">
-            Tanbihat fil Ada’ • Pertemuan {meeting}
-          </p>
+      {/* Book Title Banner */}
+      <div className="rounded-2xl bg-gradient-to-br from-[#800000] via-[#6b0000] to-[#4d0000] text-white p-4 sm:p-5 shadow-md relative overflow-hidden">
+        <div className="absolute -right-6 -bottom-8 opacity-[0.07] pointer-events-none">
+          <BookOpen className="w-40 h-40 rotate-12" />
         </div>
-        <h1 className="text-xl sm:text-2xl font-bold font-headline tracking-tight text-slate-900">
-          {meetingTitle || 'Belajar Sedikit, Uji Pemahaman'}
-        </h1>
-      </header>
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#F3D98B]">
+              <Sparkles className="w-3 h-3" /> Kitab Tanbīhāt fil Adā’ • Modul {meeting}
+            </div>
+            <h1 className="text-base sm:text-xl font-black font-headline tracking-tight leading-snug">
+              {meetingTitle || 'Kaidah Penyempurnaan Pelaksanaan Tilawah'}
+            </h1>
+          </div>
+          {arabicTitle && (
+            <p
+              dir="rtl"
+              className="font-arabic text-xl sm:text-2xl text-[#F7E3A1] leading-relaxed shrink-0 self-end sm:self-center"
+            >
+              {arabicTitle}
+            </p>
+          )}
+        </div>
+      </div>
 
       {error && (
-        <Card role="alert" className="border-amber-200 bg-amber-50/70 rounded-2xl shadow-sm">
+        <Card role="alert" className="border-amber-200 bg-amber-50/80 rounded-2xl shadow-sm">
           <CardContent className="p-5 space-y-3">
             <p className="text-sm font-semibold text-slate-800">{error}</p>
             {login ? (
-              <Button asChild className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold text-xs h-10 px-4">
+              <Button
+                asChild
+                className="bg-[#800000] hover:bg-[#660000] text-white rounded-xl font-bold text-xs h-10 px-4"
+              >
                 <Link href={`/login?redirectTo=${encodeURIComponent(`/matan/tanbihat/${meeting}`)}`}>
-                  Masuk Akun untuk Mulai Belajar
+                  Masuk Akun untuk Membuka Kitab
                 </Link>
               </Button>
             ) : (
@@ -167,28 +260,33 @@ export function TanbihatLesson({
       )}
 
       {!view && !error && (
-        <Card className="rounded-2xl border-slate-200/80 bg-white shadow-sm">
-          <CardContent className="py-16 flex flex-col items-center justify-center gap-3 text-muted-foreground" role="status">
-            <Loader2 className="w-7 h-7 animate-spin text-primary" />
-            <p className="text-xs font-semibold">Memuat progres belajar…</p>
+        <Card className="rounded-3xl border-slate-200/80 bg-white shadow-sm">
+          <CardContent
+            className="py-20 flex flex-col items-center justify-center gap-3 text-muted-foreground"
+            role="status"
+          >
+            <Loader2 className="w-8 h-8 animate-spin text-[#800000]" />
+            <p className="text-xs font-black uppercase tracking-widest text-slate-400">
+              Membuka Lembaran Kitab…
+            </p>
           </CardContent>
         </Card>
       )}
 
       {view && (
         <>
-          {/* Progress Bar */}
+          {/* Progress & 6-Bab Strip */}
           <Card className="rounded-2xl border-slate-200/80 bg-white shadow-sm">
-            <CardContent className="p-4 space-y-2">
+            <CardContent className="p-3.5 sm:p-4 space-y-3">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-slate-700">
-                  Progres Pertemuan {meeting}: <strong className="text-primary">{view.answered}</strong> / {view.total} soal dijawab
+                  Capaian Modul: <strong className="text-[#800000]">{view.answered}</strong> / {view.total} bagian tuntas
                 </span>
-                <span className="text-primary">{progressPercent}%</span>
+                <span className="text-[#800000] font-black">{progressPercent}%</span>
               </div>
-              <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary transition-all duration-300 rounded-full"
+                  className="h-full bg-gradient-to-r from-[#800000] to-[#B8860B] transition-all duration-300 rounded-full"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -198,101 +296,199 @@ export function TanbihatLesson({
                 value={view.answered}
                 max={view.total}
               />
+
+              {/* 6 Bab Indicator */}
+              {view.phase !== 'complete' && (
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                  {CHAPTER_PILLS.map((bab) => {
+                    const babDone = view.answered >= bab.num * 10;
+                    const isCurrent = activeBab === bab.num;
+                    return (
+                      <div
+                        key={bab.num}
+                        className={cn(
+                          'px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 flex items-center gap-1 border transition-colors',
+                          isCurrent
+                            ? 'bg-[#800000] text-white border-[#800000] shadow-2xs'
+                            : babDone
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                              : 'bg-slate-50 text-slate-500 border-slate-200/70'
+                        )}
+                      >
+                        {babDone && (
+                          <CheckCircle2
+                            className={cn(
+                              'w-3 h-3 shrink-0',
+                              isCurrent ? 'text-[#F3D98B]' : 'text-emerald-600'
+                            )}
+                          />
+                        )}
+                        <span>
+                          Bab {bab.num}: {renderRichText(bab.short)}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </CardContent>
           </Card>
 
-          {/* Main Step Card */}
+          {/* Main Book / Quiz Card */}
           <Card
-            className="rounded-2xl border-slate-200/80 bg-white shadow-sm overflow-hidden"
+            className="rounded-[1.75rem] sm:rounded-[2rem] border border-slate-200/90 bg-white shadow-xl overflow-hidden"
             aria-live="polite"
             aria-busy={busy}
           >
-            <CardContent className="p-5 sm:p-7 space-y-5">
+            {/* Ornamental Top Ribbon */}
+            <div className="h-1.5 bg-gradient-to-r from-[#800000] via-[#D4AF37] to-[#800000]" />
+
+            <CardContent className="p-5 sm:p-8 space-y-6">
+              {/* ================= FASE MATERI (LEMBARAN KITAB) ================= */}
               {view.phase === 'material' && (
                 <>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge className="bg-primary/10 text-primary hover:bg-primary/15 text-[11px] font-bold rounded-lg px-2.5 py-0.5">
-                      Materi {view.index + 1} dari {view.total}
-                    </Badge>
-                    <span className="text-[11px] font-semibold text-muted-foreground">
-                      {view.section} • Rujukan {view.sourceTime}
-                    </span>
-                  </div>
+                  {/* Chapter & Page Header */}
+                  <div className="space-y-2.5 border-b border-slate-100 pb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#800000] bg-[#800000]/8 px-3 py-1 rounded-full">
+                        <BookOpen className="w-3.5 h-3.5" /> Lembar Materi {view.index + 1} / {view.total}
+                      </span>
+                      <span className="text-[11px] font-bold text-amber-900 bg-[#FDFBF5] border border-[#D4AF37]/40 px-2.5 py-0.5 rounded-full">
+                        {renderRichText(view.section)}
+                      </span>
+                    </div>
 
-                  <div className="space-y-3">
-                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-                      {view.title}
+                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug pt-1">
+                      {renderRichText(view.title)}
                     </h2>
-                    <div
-                      className="text-base text-slate-700 leading-relaxed bg-slate-50/80 border border-slate-100 rounded-xl p-4 sm:p-5"
-                      dangerouslySetInnerHTML={{ __html: view.material }}
-                    />
                   </div>
 
-                  <div className="flex items-start gap-2.5 rounded-xl bg-amber-50/80 border border-amber-200/70 p-3.5 text-xs text-amber-900">
-                    <EyeOff className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                    <p className="leading-relaxed">
-                      <strong>Perhatian:</strong> Begitu tombol di bawah ditekan, penggal materi ini akan <strong>ditutup</strong> dan tidak dapat dilihat kembali selama menjawab soal.
-                    </p>
-                  </div>
+                  {/* Ornamental Arabic Showcase Box */}
+                  {view.arabicHighlight && (
+                    <div className="relative rounded-2xl bg-gradient-to-b from-[#FCF9F1] via-[#FAF4E4] to-[#FCF9F1] border border-[#D4AF37]/45 px-4 py-6 sm:px-8 sm:py-7 text-center shadow-inner overflow-hidden">
+                      <div className="flex items-center justify-center gap-3 mb-3">
+                        <div className="h-[1px] w-10 sm:w-14 bg-[#D4AF37]/60" />
+                        <Sparkles className="w-4 h-4 text-[#B8860B]" />
+                        <div className="h-[1px] w-10 sm:w-14 bg-[#D4AF37]/60" />
+                      </div>
 
-                  <Button
-                    disabled={busy}
-                    onClick={() => void act('start')}
-                    className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-11 px-5 text-sm"
-                  >
-                    {busy ? (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Membuka Soal…
-                      </>
-                    ) : (
-                      <>
-                        Saya Sudah Membaca • Buka Soal <ChevronRight className="w-4 h-4 ml-1.5" />
-                      </>
+                      <p
+                        dir="rtl"
+                        style={{ fontSize: `${arabicDisplaySize}px`, lineHeight: 2.05 }}
+                        className="font-arabic text-slate-900 font-normal px-1 sm:px-3 select-text"
+                      >
+                        {view.arabicHighlight}
+                      </p>
+
+                      {view.arabicCaption && (
+                        <p className="mt-3 pt-3 border-t border-[#D4AF37]/25 text-xs sm:text-sm text-slate-600 italic leading-relaxed max-w-xl mx-auto">
+                          {renderRichText(view.arabicCaption)}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Book Syarah Prose */}
+                  <div
+                    className={cn(
+                      'text-[15px] sm:text-base text-slate-700 leading-[1.9]',
+                      '[&_p]:mb-3.5 [&_p:last-child]:mb-0',
+                      '[&_ul]:my-3 [&_ol]:my-3 [&_li]:leading-[1.85]',
+                      '[&_strong]:text-slate-900 [&_strong]:font-bold'
                     )}
-                  </Button>
+                    dangerouslySetInnerHTML={{ __html: view.material }}
+                  />
+
+                  {/* Intisari Kaidah Callout */}
+                  {view.keyTakeaway && (
+                    <div className="rounded-2xl bg-gradient-to-r from-[#800000]/[0.04] via-[#FAF6EC] to-[#D4AF37]/[0.10] border border-[#D4AF37]/40 border-l-4 border-l-[#800000] p-4 sm:p-5 space-y-1.5">
+                      <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#800000]">
+                        <BookmarkCheck className="w-3.5 h-3.5 text-[#B8860B]" /> Intisari Kaidah
+                      </div>
+                      <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                        {renderRichText(view.keyTakeaway)}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Footer Notice & CTA */}
+                  <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <EyeOff className="w-4 h-4 text-[#800000] shrink-0" />
+                      <span>Lembar materi ini akan ditutup selama menjawab soal evaluasi.</span>
+                    </div>
+
+                    <Button
+                      disabled={busy}
+                      onClick={() => void act('start')}
+                      className="w-full sm:w-auto bg-[#800000] hover:bg-[#660000] text-white font-black rounded-xl h-12 px-6 text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-[#800000]/15 shrink-0"
+                    >
+                      {busy ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Membuka Soal…
+                        </>
+                      ) : (
+                        <>
+                          Pahami &amp; Buka Soal {view.index + 1}
+                          <ChevronRight className="w-4 h-4 ml-1.5 text-[#F3D98B]" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </>
               )}
 
+              {/* ================= FASE KUIS (MATERI DITUTUP) ================= */}
               {view.phase === 'quiz' && (
                 <>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge className="bg-primary text-white text-[11px] font-bold rounded-lg px-2.5 py-0.5">
-                      Soal {view.index + 1} dari {view.total}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                    <Badge className="bg-[#800000] hover:bg-[#800000] text-white text-[11px] font-black uppercase tracking-wider rounded-full px-3 py-1">
+                      Evaluasi Soal {view.index + 1} / {view.total}
                     </Badge>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
-                      <Lock className="w-3.5 h-3.5 text-primary" /> Materi Ditutup
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-full">
+                      <Lock className="w-3.5 h-3.5 text-[#800000]" /> Lembar Materi Ditutup
                     </span>
                   </div>
 
-                  <fieldset disabled={busy} className="space-y-3">
-                    <legend className="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-3">
-                      {view.question}
+                  <fieldset disabled={busy} className="space-y-4">
+                    <legend className="w-full rounded-2xl bg-[#FCF9F2] border border-[#D4AF37]/35 p-4 sm:p-5 text-base sm:text-xl font-bold text-slate-900 leading-relaxed mb-1">
+                      {renderRichText(view.question)}
                     </legend>
+
                     <div className="space-y-2.5">
                       {view.options.map((option, i) => {
                         const isSelected = selected === option;
+                        const letter = String.fromCharCode(65 + i);
                         return (
                           <label
                             key={option}
                             className={cn(
-                              'flex items-start gap-3 border rounded-xl p-3.5 sm:p-4 cursor-pointer transition-all text-sm sm:text-base',
+                              'flex items-start gap-3.5 border-2 rounded-2xl p-3.5 sm:p-4 cursor-pointer transition-all text-sm sm:text-base',
                               isSelected
-                                ? 'border-primary bg-primary/5 ring-1 ring-primary/20 font-medium text-slate-900'
-                                : 'border-slate-200 hover:border-primary/40 bg-white text-slate-700'
+                                ? 'border-[#800000] bg-[#800000]/[0.04] shadow-sm text-slate-900'
+                                : 'border-slate-200/90 hover:border-[#D4AF37] bg-white text-slate-700'
                             )}
                           >
                             <input
-                              className="mt-1 accent-[#800000] shrink-0"
+                              className="sr-only"
                               type="radio"
                               name="answer"
                               value={option}
                               checked={isSelected}
                               onChange={() => setSelected(option)}
                             />
-                            <span className="leading-relaxed">
-                              <strong className="text-primary mr-1.5">{String.fromCharCode(65 + i)}.</strong>
-                              {option}
+                            <span
+                              className={cn(
+                                'w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 mt-0.5 transition-colors',
+                                isSelected
+                                  ? 'bg-[#800000] text-white'
+                                  : 'bg-slate-100 text-slate-600'
+                              )}
+                            >
+                              {letter}
+                            </span>
+                            <span className="leading-relaxed pt-0.5 flex-1">
+                              {renderRichText(option)}
                             </span>
                           </label>
                         );
@@ -300,119 +496,157 @@ export function TanbihatLesson({
                     </div>
                   </fieldset>
 
-                  <Button
-                    disabled={busy || !selected}
-                    onClick={() => void act('answer')}
-                    className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-11 px-6 text-sm"
-                  >
-                    {busy ? (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Menyimpan Jawaban…
-                      </>
-                    ) : (
-                      'Kirim Jawaban'
-                    )}
-                  </Button>
+                  <div className="pt-2 flex justify-end">
+                    <Button
+                      disabled={busy || !selected}
+                      onClick={() => void act('answer')}
+                      className="w-full sm:w-auto bg-[#800000] hover:bg-[#660000] text-white font-black rounded-xl h-12 px-7 text-xs sm:text-sm uppercase tracking-wider shadow-md"
+                    >
+                      {busy ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Memeriksa Jawaban…
+                        </>
+                      ) : (
+                        'Kirim Jawaban'
+                      )}
+                    </Button>
+                  </div>
                 </>
               )}
 
+              {/* ================= FASE PEMBAHASAN (FEEDBACK) ================= */}
               {view.phase === 'feedback' && (
                 <>
                   <div
                     className={cn(
-                      'flex items-center gap-2.5 rounded-xl p-3.5 border',
+                      'flex items-center gap-3 rounded-2xl p-4 border',
                       view.correct
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                        : 'bg-amber-50 border-amber-200 text-amber-950'
+                        ? 'bg-emerald-50/90 border-emerald-200 text-emerald-950'
+                        : 'bg-amber-50/90 border-amber-200 text-amber-950'
                     )}
                   >
                     {view.correct ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
                     ) : (
-                      <XCircle className="w-5 h-5 text-amber-600 shrink-0" />
+                      <XCircle className="w-6 h-6 text-amber-600 shrink-0" />
                     )}
                     <div>
-                      <p className="text-sm font-black">
-                        {view.correct ? 'Masyaallah, Jawaban Tepat!' : 'Belum Tepat — Mari Pahami Kembali'}
+                      <p className="text-sm sm:text-base font-black">
+                        {view.correct
+                          ? 'Masyaallah, Jawaban Tepat!'
+                          : 'Belum Tepat — Mari Simak Ulasan Kaidahnya'}
                       </p>
                       <p className="text-xs opacity-85">
-                        Pembahasan Soal {view.index + 1} dari {view.total} • {view.title}
+                        Pembahasan Bagian {view.index + 1} dari {view.total} • {renderRichText(view.title)}
                       </p>
                     </div>
                   </div>
+
+                  {view.arabicHighlight && (
+                    <div className="rounded-2xl bg-[#FCF9F1] border border-[#D4AF37]/40 px-4 py-4 text-center">
+                      <p
+                        dir="rtl"
+                        style={{ fontSize: `${Math.max(22, arabicDisplaySize - 2)}px`, lineHeight: 1.95 }}
+                        className="font-arabic text-slate-900"
+                      >
+                        {view.arabicHighlight}
+                      </p>
+                    </div>
+                  )}
 
                   <div className="space-y-3 text-sm sm:text-base">
                     {!view.correct && view.selectedAnswer && (
-                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm text-slate-600">
-                        <span className="font-bold text-slate-800">Jawaban yang dipilih:</span> {view.selectedAnswer}
+                      <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-3.5 text-xs sm:text-sm text-rose-950">
+                        <span className="font-black uppercase text-[10px] tracking-wider text-rose-700 block mb-1">
+                          Jawaban yang Dipilih
+                        </span>
+                        {renderRichText(view.selectedAnswer)}
                       </div>
                     )}
-                    <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3.5 text-xs sm:text-sm text-emerald-950">
-                      <span className="font-bold">Jawaban yang tepat:</span> {view.answer}
+
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-xs sm:text-sm text-emerald-950">
+                      <span className="font-black uppercase text-[10px] tracking-wider text-emerald-800 block mb-1">
+                        ✓ Jawaban yang Tepat
+                      </span>
+                      <span className="font-semibold">{renderRichText(view.answer)}</span>
                     </div>
-                    <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 space-y-1">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
-                        Ringkasan Pembahasan
+
+                    <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 space-y-1.5">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-[#800000]">
+                        Syarah &amp; Pembahasan
                       </p>
-                      <p className="text-slate-700 leading-relaxed">{view.explanation}</p>
+                      <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
+                        {renderRichText(view.explanation)}
+                      </p>
                     </div>
                   </div>
 
-                  <Button
-                    disabled={busy}
-                    onClick={() => void act('next')}
-                    className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-11 px-5 text-sm"
-                  >
-                    {busy ? (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Memuat…
-                      </>
-                    ) : view.index + 1 === view.total ? (
-                      <>
-                        Lihat Hasil Pertemuan <Trophy className="w-4 h-4 ml-1.5" />
-                      </>
-                    ) : (
-                      <>
-                        Lanjut ke Materi {view.index + 2} <ChevronRight className="w-4 h-4 ml-1.5" />
-                      </>
-                    )}
-                  </Button>
+                  <div className="pt-1 flex justify-end">
+                    <Button
+                      disabled={busy}
+                      onClick={() => void act('next')}
+                      className="w-full sm:w-auto bg-[#800000] hover:bg-[#660000] text-white font-black rounded-xl h-12 px-6 text-xs sm:text-sm uppercase tracking-wider shadow-md"
+                    >
+                      {busy ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Memuat…
+                        </>
+                      ) : view.index + 1 === view.total ? (
+                        <>
+                          Lihat Hasil Modul <Trophy className="w-4 h-4 ml-1.5 text-[#F3D98B]" />
+                        </>
+                      ) : (
+                        <>
+                          Lanjut ke Lembar Materi {view.index + 2}
+                          <ChevronRight className="w-4 h-4 ml-1.5 text-[#F3D98B]" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </>
               )}
 
+              {/* ================= FASE SELESAI (COMPLETE) ================= */}
               {view.phase === 'complete' && (
                 <>
                   <div className="flex flex-col items-center text-center gap-3 py-4">
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
-                      <Trophy className="w-7 h-7" />
+                    <div className="w-16 h-16 rounded-2xl bg-[#FAF4E4] border border-[#D4AF37]/50 text-[#800000] flex items-center justify-center shadow-sm">
+                      <Trophy className="w-8 h-8 text-[#B8860B]" />
                     </div>
-                    <Badge className="bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-0.5">
-                      <Sparkles className="w-3 h-3 mr-1" /> Modul Pertemuan {meeting} Tuntas
+                    <Badge className="bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-0.5">
+                      <Sparkles className="w-3 h-3 mr-1" /> Modul {meeting} Tuntas
                     </Badge>
+                    <p dir="rtl" className="font-arabic text-2xl text-[#800000]">
+                      الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ
+                    </p>
                     <h2 className="text-2xl font-black text-slate-900">
-                      Alhamdulillah, Pertemuan {meeting} Selesai!
+                      Modul {meeting} Selesai Dipelajari
                     </h2>
-                    <p className="text-lg font-bold text-primary">
-                      Skor: {view.score} dari {view.total} soal benar ({Math.round((view.score / Math.max(1, view.total)) * 100)}%)
+                    <p className="text-lg font-black text-[#800000]">
+                      Skor Evaluasi: {view.score} / {view.total} Benar (
+                      {Math.round((view.score / Math.max(1, view.total)) * 100)}%)
                     </p>
                     <p className="text-sm text-muted-foreground max-w-lg leading-relaxed">
-                      Seluruh 60 penggal materi dan 60 soal pemahaman pada pertemuan ini telah dipelajari. Teruskan murajaah serta latihan pelafalan (talaqqi) bersama guru.
+                      Seluruh 60 lembaran kaidah dan 60 evaluasi pemahaman pada modul ini telah diselesaikan. Ikatlah ilmu dengan murāja‘ah serta sempurnakan praktiknya melalui talaqqī dan musyāfahah.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap justify-center gap-3 pt-2">
-                    <Button asChild className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold text-xs h-10 px-5">
-                      <Link href="/matan/tanbihat">Kembali ke Daftar Pertemuan</Link>
+                    <Button
+                      asChild
+                      className="bg-[#800000] hover:bg-[#660000] text-white rounded-xl font-bold text-xs h-10 px-5"
+                    >
+                      <Link href="/matan/tanbihat">Kembali ke Daftar Modul Kitab</Link>
                     </Button>
                   </div>
 
-                  <details className="border border-slate-200 rounded-xl p-4 bg-slate-50/60 text-sm">
+                  <details className="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 text-sm">
                     <summary className="cursor-pointer font-bold text-slate-700 flex items-center gap-2">
-                      <RotateCcw className="w-4 h-4 text-primary" /> Ulangi Pertemuan {meeting} dari Awal
+                      <RotateCcw className="w-4 h-4 text-[#800000]" /> Murāja‘ah Ulang Modul {meeting} dari Awal
                     </summary>
                     <div className="pt-3 space-y-3 text-xs text-muted-foreground">
                       <p>
-                        Mengulangi modul akan mereset progres ke Materi 1 dari {view.total} agar dapat berlatih kembali dari awal.
+                        Mengulangi modul akan mengatur ulang progres ke Lembar Materi 1 dari {view.total} untuk latihan penguatan dari awal.
                       </p>
                       <Button
                         variant="outline"
@@ -420,7 +654,7 @@ export function TanbihatLesson({
                         onClick={() => void act('restart')}
                         className="rounded-xl font-bold text-xs h-9 bg-white"
                       >
-                        Mulai Ulang 60 Materi &amp; Soal
+                        Mulai Ulang 60 Lembar Materi &amp; Soal
                       </Button>
                     </div>
                   </details>

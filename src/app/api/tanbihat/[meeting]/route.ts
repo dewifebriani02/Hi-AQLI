@@ -19,7 +19,7 @@ async function handle(request: NextRequest, context: Context, write: boolean) {
     if (!auth.userId) return json({ error: 'Silakan masuk untuk menyimpan progres belajar.' }, 401);
     const { meeting: id } = await context.params;
     const meeting = TANBIHAT_MEETINGS.find(m => String(m.number) === id);
-    if (!meeting) return json({ error: 'Pertemuan belum tersedia.' }, 404);
+    if (!meeting) return json({ error: 'Modul belum tersedia.' }, 404);
     let body: any;
     if (write) {
       try { body = await request.json(); } catch { return json({ error: 'Permintaan tidak valid.' }, 400); }

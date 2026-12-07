@@ -9,10 +9,9 @@ export interface TanbihatSegment {
   id: string;
   number: number;
   section: string;
-  source_time: string;
   title: string;
-  arabic_highlight?: string;
-  arabic_caption?: string;
+  arabic_highlight: string;
+  arabic_caption: string;
   materi_html: string;
   key_takeaway: string;
   quiz: TanbihatQuiz;

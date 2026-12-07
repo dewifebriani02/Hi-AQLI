@@ -54,7 +54,7 @@ export function present(state: Progress, segments: TanbihatSegment[]) {
     answered: state.answers.length,
   };
 
-  // Do not send study text or answer keys while the user is answering.
+  // Do not send study text, Arabic showcase, takeaway, or answer keys while the user is answering.
   if (state.phase === 'quiz') {
     return {
       ...common,
@@ -70,8 +70,10 @@ export function present(state: Progress, segments: TanbihatSegment[]) {
       phase: 'material' as const,
       title: segment.title,
       section: segment.section,
+      arabicHighlight: segment.arabic_highlight,
+      arabicCaption: segment.arabic_caption,
       material: segment.materi_html,
-      sourceTime: segment.source_time,
+      keyTakeaway: segment.key_takeaway,
     };
   }
 
@@ -85,6 +87,9 @@ export function present(state: Progress, segments: TanbihatSegment[]) {
       answer: segment.quiz.correct,
       explanation: segment.quiz.explanation,
       title: segment.title,
+      section: segment.section,
+      arabicHighlight: segment.arabic_highlight,
+      arabicCaption: segment.arabic_caption,
     };
   }
 
