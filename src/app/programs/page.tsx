@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from "react";
 import { useUser } from "@/db";
 import { useDoc } from "@/db";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap, HeartHandshake, Library, CheckCircle2, ScrollText, Search, Users } from "lucide-react";
+import { ADMIN_WHATSAPP_LOCAL, getAdminWhatsappUrl } from "@/lib/whatsapp";
 
 const PROGRAMS = [
   {
@@ -176,14 +176,20 @@ export default function ProgramsPage() {
           <h3 className="text-2xl font-black text-slate-900 mb-4">
             Bingung Memilih Program?
           </h3>
-          <p className="text-slate-600 mb-6 max-w-xl mx-auto">
+          <p className="text-slate-600 mb-2 max-w-xl mx-auto">
             Konsultasikan dengan tim Hi AQLI untuk menentukan program yang paling sesuai dengan target dan kemampuan {fullSalutation}.
+          </p>
+          <p className="text-xs font-bold text-[#800000] mb-6">
+            Simpan nomor Admin Hi AQLI ({ADMIN_WHATSAPP_LOCAL}) terlebih dahulu agar chat konsultasi &amp; pengingat berjalan lancar.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild variant="outline" className="border-slate-300 hover:bg-slate-50">
-              <Link href="https://wa.me/6283132582803" target="_blank">
+              <Link
+                href={getAdminWhatsappUrl("Assalamu'alaikum Admin Hi AQLI, saya ingin berkonsultasi mengenai pilihan program belajar 🌸")}
+                target="_blank"
+              >
                 <Users className="w-4 h-4 mr-2" />
-                Konsultasi via WhatsApp
+                Konsultasi via WhatsApp ({ADMIN_WHATSAPP_LOCAL})
               </Link>
             </Button>
             <Button asChild className="bg-[#800000] hover:bg-[#800000]/90 text-white">

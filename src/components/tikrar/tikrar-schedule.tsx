@@ -37,6 +37,8 @@ import {
 import { formatQuotaRange, generateTikrarStepSchedule, STEPS_PER_PAGE, TIKRAR_STEPS } from '@/lib/tikrar-steps';
 import type { TikrarSummary } from '@/lib/tikrar-server';
 import { Switch } from '@/components/ui/switch';
+import { SaveAdminWaCard } from '@/components/common/save-admin-wa-card';
+import { ADMIN_WHATSAPP_LOCAL, ADMIN_WHATSAPP_NAME } from '@/lib/whatsapp';
 import {
   ArrowRight,
   Bell,
@@ -186,15 +188,21 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
   const [expandedPaceMap, setExpandedPaceMap] = useState<Record<string, boolean>>({});
   const [showFull23StepsReference, setShowFull23StepsReference] = useState(false);
   const [waReminderEnabled, setWaReminderEnabled] = useState(true);
+  const [alreadySavedAdminWa, setAlreadySavedAdminWa] = useState(false);
+  const [savedAdminWa, setSavedAdminWa] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     authFetch('/api/reminders')
       .then((r) => r.json())
       .then((res) => {
-        if (res?.data?.wa_reminders) {
-          setWaReminderEnabled(res.data.wa_reminders.tikrar !== false && res.data.wa_reminders.global !== false);
+        const reminders = res?.wa_reminders || res?.data?.wa_reminders;
+        if (reminders) {
+          setWaReminderEnabled(reminders.tikrar !== false && reminders.global !== false);
         }
+        const savedFlag = Boolean(res?.has_saved_admin_wa || res?.data?.has_saved_admin_wa);
+        setAlreadySavedAdminWa(savedFlag);
+        if (savedFlag) setSavedAdminWa(true);
       })
       .catch(() => {});
   }, [user]);
@@ -281,6 +289,14 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
 
   const handleSave = async () => {
     if (!user || isSaving) return;
+    if (waReminderEnabled && !alreadySavedAdminWa && !savedAdminWa) {
+      toast({
+        variant: 'destructive',
+        title: 'Wajib Simpan Nomor Admin',
+        description: `Silakan simpan nomor ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan centang konfirmasi terlebih dahulu.`,
+      });
+      return;
+    }
     setIsSaving(true);
     try {
       const res = await authFetch('/api/tikrar/schedule', {
@@ -296,10 +312,12 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
           halaqah_id: selectedHalaqahId || null,
           mark_prior_pages_done: startPage > juzRange.startPage ? markPriorPagesDone : false,
           wa_reminder_enabled: waReminderEnabled,
+          saved_admin_wa: savedAdminWa || alreadySavedAdminWa,
         }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error?.message || 'Gagal menyimpan target.');
+      setAlreadySavedAdminWa((prev) => prev || savedAdminWa);
       const waNote = json.data?.whatsappSent ? ' Notifikasi jadwal telah dikirim ke WhatsApp Ukhti.' : '';
       toast({
         title: 'Target & Jadwal Tersimpan',
@@ -1078,6 +1096,15 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                 <Switch checked={waReminderEnabled} onCheckedChange={setWaReminderEnabled} />
               </div>
             </div>
+
+            {waReminderEnabled && !alreadySavedAdminWa && (
+              <SaveAdminWaCard
+                checked={savedAdminWa}
+                onCheckedChange={setSavedAdminWa}
+                salutation="Ukhti"
+                idPrefix="tikrar-sched-admin-wa"
+              />
+            )}
 
             <div className="bg-[#fdfbf7] border border-primary/20 rounded-xl p-4 text-xs text-stone-700 leading-relaxed space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">

@@ -1,11 +1,16 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Bell, BellOff, Loader2, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { Bell, BellOff, Loader2, MessageSquare, CheckCircle2, UserPlus } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import {
+  ADMIN_VCARD_PATH,
+  ADMIN_WHATSAPP_LOCAL,
+  ADMIN_WHATSAPP_NAME,
+} from '@/lib/whatsapp';
 
 export type ProgramReminderKey =
   | 'global'
@@ -109,7 +114,7 @@ export function WaReminderBar({
           ? `Pengingat WA ${programLabel} Diaktifkan`
           : `Pengingat WA ${programLabel} Dinonaktifkan`,
         description: nextVal
-          ? `Anda akan menerima notifikasi & pengingat ${programLabel} melalui WhatsApp.`
+          ? `Pastikan nomor ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}) tersimpan di kontak HP Anda agar pengingat masuk lancar.`
           : `Pengingat WhatsApp untuk ${programLabel} telah dimatikan. Anda dapat mengaktifkannya kembali kapan saja.`,
       });
     } catch (err: any) {
@@ -197,7 +202,7 @@ export function WaReminderBar({
             <p className="text-[11px] font-medium opacity-75 truncate">
               {description ||
                 (enabled
-                  ? 'Notifikasi pengingat jadwal & target dikirim ke WhatsApp Anda'
+                  ? `Pengirim: ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}) — wajib simpan kontak`
                   : 'Pengingat WhatsApp dimatikan untuk program ini')}
             </p>
           </div>
@@ -235,7 +240,7 @@ export function WaReminderBar({
           >
             {enabled ? <MessageSquare className="h-5 w-5" /> : <BellOff className="h-5 w-5" />}
           </div>
-          <div className="space-y-0.5">
+          <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
               <h4 className="text-sm font-black text-slate-900">
                 {title || `Notifikasi & Pengingat WhatsApp (${programLabel})`}
@@ -260,9 +265,23 @@ export function WaReminderBar({
             <p className="text-xs text-slate-600 font-medium leading-relaxed">
               {description ||
                 (enabled
-                  ? `Pengingat otomatis ${programLabel} akan dikirimkan ke nomor WhatsApp Anda. Anda dapat menonaktifkannya kapan saja.`
+                  ? `Pengingat otomatis ${programLabel} dikirim dari nomor resmi ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}).`
                   : `Pengingat WhatsApp untuk ${programLabel} sedang dinonaktifkan. Geser tombol di samping untuk mengaktifkan kembali.`)}
             </p>
+            {enabled && (
+              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                <a
+                  href={ADMIN_VCARD_PATH}
+                  download="Admin-Hi-AQLI.vcf"
+                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-black text-white hover:bg-emerald-700 transition-colors"
+                >
+                  <UserPlus className="h-3 w-3" /> Simpan Kontak Admin ({ADMIN_WHATSAPP_LOCAL})
+                </a>
+                <span className="text-[10px] font-bold text-slate-500">
+                  Wajib simpan agar pengingat WA tidak terblokir.
+                </span>
+              </div>
+            )}
             {!hasWhatsapp && (
               <p className="text-[11px] font-bold text-amber-700 pt-1">
                 ⚠️ Nomor WhatsApp belum tercatat di Profil Anda. Lengkapi nomor WA di menu Profil agar notifikasi terkirim.

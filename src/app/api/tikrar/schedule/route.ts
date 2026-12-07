@@ -16,6 +16,7 @@ import {
 import { formatQuotaRange, generateTikrarStepSchedule, normalizeTargetRange } from '@/lib/tikrar-steps';
 import { buildTikrarSummary, ensureTikrarPaceColumn, replacePendingBlockSchedules } from '@/lib/tikrar-server';
 import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
+import { ADMIN_WHATSAPP_LOCAL } from '@/lib/whatsapp';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 let durationConstraintMigrated = false;
@@ -54,7 +55,6 @@ export async function POST(req: NextRequest) {
       Number(body.start_page ?? body.start_from_page),
       Number(body.end_page)
     );
-    // Pilihan akad per halaman (w1–w4 / d1–d8); klien lama yang hanya mengirim duration_months dipetakan ke pilihan terdekat
     const paceCode = resolveTikrarPaceCode(body.pace_code, Number(body.duration_months) || 2);
     const paceMeta = getTikrarPaceOption(paceCode);
     const durationMonths = paceMeta.durationMonths;
@@ -78,17 +78,6 @@ export async function POST(req: NextRequest) {
 
     await client.query('BEGIN');
 
-    await client.query(
-      `UPDATE public.tikrar_targets SET is_active = false, ended_at = now() WHERE user_id = $1 AND is_active`,
-      [ctx.userId]
-    );
-    const { rows: targetRows } = await client.query(
-      `INSERT INTO public.tikrar_targets (
-         user_id, halaqah_id, juz, start_page, end_page, start_date, duration_months, pace_code, active_days_per_week, daily_step_quota
-       ) VALUES ($1, $2, $3, $4, $5, $6::date, $7, $8, $9, $10)
-       RETURNING id`,
-      [ctx.userId, halaqahId, juz, startPage, endPage, startDate, durationMonths, paceCode, activeDaysPerWeek, schedule.dailyQuota]
-    );
     const { rows: currentUserRows } = await client.query(
       `SELECT id, full_name, username, salutation, whatsapp, phone, followed_halaqahs, wa_blocked_at, wa_opt_out, metadata
        FROM public.users WHERE id = $1 LIMIT 1`,
@@ -101,6 +90,30 @@ export async function POST(req: NextRequest) {
       typeof body.wa_reminder_enabled === 'boolean'
         ? body.wa_reminder_enabled
         : existingWaReminders.tikrar !== false;
+
+    if (waReminderEnabled && !existingMeta.has_saved_admin_wa && body.saved_admin_wa !== true) {
+      await client.query('ROLLBACK');
+      return NextResponse.json(
+        {
+          error: {
+            message: `Wajib menyimpan nomor WhatsApp Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan mencentang konfirmasi terlebih dahulu.`,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    await client.query(
+      `UPDATE public.tikrar_targets SET is_active = false, ended_at = now() WHERE user_id = $1 AND is_active`,
+      [ctx.userId]
+    );
+    const { rows: targetRows } = await client.query(
+      `INSERT INTO public.tikrar_targets (
+         user_id, halaqah_id, juz, start_page, end_page, start_date, duration_months, pace_code, active_days_per_week, daily_step_quota
+       ) VALUES ($1, $2, $3, $4, $5, $6::date, $7, $8, $9, $10)
+       RETURNING id`,
+      [ctx.userId, halaqahId, juz, startPage, endPage, startDate, durationMonths, paceCode, activeDaysPerWeek, schedule.dailyQuota]
+    );
 
     const nextWaReminders = {
       ...existingWaReminders,
@@ -141,7 +154,16 @@ export async function POST(req: NextRequest) {
         JSON.stringify(nextFollowed),
         ctx.userId,
         waReminderEnabled,
-        JSON.stringify({ wa_reminders: nextWaReminders }),
+        JSON.stringify({
+          wa_reminders: nextWaReminders,
+          ...(body.saved_admin_wa === true
+            ? {
+                has_saved_admin_wa: true,
+                saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+                saved_admin_wa_at: new Date().toISOString(),
+              }
+            : {}),
+        }),
       ]
     );
 
@@ -188,7 +210,8 @@ export async function POST(req: NextRequest) {
           `⏳ *Periode:* ${formatDateID(firstDateKey)} s.d. ${formatDateID(endDateKey)} (≈ ${formatMonthsID(est.months)} bulan)\n\n` +
           `Mari awali langkah pertama menghafal di *Halaman ${startPage}* pada ${formatDateID(firstDateKey)}:\n` +
           `🔗 https://hiaqli.pro/tikrar\n\n` +
-          `Semoga Allah senantiasa memudahkan, mengokohkan hafalan, dan memberkahi setiap ayat yang ${callName} lantunkan. Aamiin ya Rabbal 'alamin 🤲✨`;
+          `Semoga Allah senantiasa memudahkan, mengokohkan hafalan, dan memberkahi setiap ayat yang ${callName} lantunkan. Aamiin ya Rabbal 'alamin 🤲✨\n\n` +
+          `_Pastikan nomor Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) tersimpan di kontak HP ${callName} agar pengingat langkah harian berikutnya terkirim lancar._`;
 
         const sendRes = await whatsappService.sendTextMessage(phone, waMessage);
         whatsappSent = sendRes.success;

@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
 import { isProgramFree, programKeyFromType } from '@/lib/program-settings';
-import { isValidWhatsapp, normalizeWhatsapp } from '@/lib/whatsapp';
+import { ADMIN_WHATSAPP_LOCAL, isValidWhatsapp, normalizeWhatsapp } from '@/lib/whatsapp';
 import { ALL_JUZ_NUMBERS, assignMufradatGroup, AssignedGroupInfo } from '@/lib/user-activation';
 
 function fail(message: string, status: number) {
@@ -39,7 +39,18 @@ export async function POST(req: NextRequest) {
 
   // Only known, short metadata fields from the client are stored.
   const rawMeta = body.metadata && typeof body.metadata === 'object' && !Array.isArray(body.metadata) ? body.metadata : {};
-  const metadata: Record<string, string | boolean> = { akadAccepted: rawMeta.akadAccepted === true };
+  if (rawMeta.savedAdminWa !== true) {
+    return fail(
+      `Wajib menyimpan nomor WhatsApp Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan mencentang konfirmasi terlebih dahulu.`,
+      400
+    );
+  }
+
+  const metadata: Record<string, string | boolean> = {
+    akadAccepted: rawMeta.akadAccepted === true,
+    savedAdminWa: true,
+    savedAdminWaNumber: ADMIN_WHATSAPP_LOCAL,
+  };
   for (const key of ['schedule', 'target', 'level'] as const) {
     if (typeof rawMeta[key] === 'string' && rawMeta[key].length <= 40) metadata[key] = rawMeta[key];
   }
@@ -89,7 +100,7 @@ export async function POST(req: NextRequest) {
       const { rows: pendingRows } = await client.query(
         `UPDATE public.halaqah_registrations
             SET status = 'verified', verified_at = now(), start_date = now(), updated_at = now(),
-                metadata = COALESCE(metadata, '{}'::jsonb) || '{"promoted_free": true}'::jsonb
+                metadata = COALESCE(metadata, '{}'::jsonb) || $3::jsonb
           WHERE id = (
             SELECT id FROM public.halaqah_registrations
              WHERE user_id = $1 AND halaqah_id = $2 AND status = 'pending_verification'
@@ -97,7 +108,15 @@ export async function POST(req: NextRequest) {
              ORDER BY created_at DESC LIMIT 1
           )
           RETURNING id`,
-        [ctx.userId, halaqahId]
+        [
+          ctx.userId,
+          halaqahId,
+          JSON.stringify({
+            promoted_free: true,
+            savedAdminWa: true,
+            savedAdminWaNumber: ADMIN_WHATSAPP_LOCAL,
+          }),
+        ]
       );
       registrationId = pendingRows[0]?.id;
     }
@@ -136,13 +155,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Profile access activation
+    // Profile access activation + persist saved admin WA confirmation
     const followed: string[] = Array.isArray(user.followed_halaqahs) ? user.followed_halaqahs : [];
-    const sets: string[] = ['followed_halaqahs = $2', 'whatsapp = $3', 'updated_at = now()'];
+    const sets: string[] = [
+      'followed_halaqahs = $2',
+      'whatsapp = $3',
+      "metadata = COALESCE(metadata, '{}'::jsonb) || $4::jsonb",
+      'updated_at = now()',
+    ];
     const values: any[] = [
       ctx.userId,
       JSON.stringify(followed.includes(halaqahId) ? followed : [...followed, halaqahId]),
       whatsapp,
+      JSON.stringify({
+        has_saved_admin_wa: true,
+        saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+        saved_admin_wa_at: new Date().toISOString(),
+      }),
     ];
     const push = (sql: string, value: any) => {
       values.push(value);

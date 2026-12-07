@@ -53,6 +53,8 @@ import {
   MufradatScheduleDay,
 } from '@/lib/mufradat-schedule-generator';
 import { useRouter } from 'next/navigation';
+import { SaveAdminWaCard } from '@/components/common/save-admin-wa-card';
+import { ADMIN_WHATSAPP_LOCAL, ADMIN_WHATSAPP_NAME } from '@/lib/whatsapp';
 
 interface MufradatScheduleProps {
   userData: any;
@@ -103,6 +105,14 @@ export function MufradatSchedule({
   const [waReminderEnabled, setWaReminderEnabled] = useState<boolean>(
     summaryData?.waReminderEnabled !== false
   );
+  const alreadySavedAdminWa = Boolean(
+    summaryData?.hasSavedAdminWa || userData?.metadata?.has_saved_admin_wa
+  );
+  const [savedAdminWa, setSavedAdminWa] = useState<boolean>(alreadySavedAdminWa);
+
+  useEffect(() => {
+    if (alreadySavedAdminWa) setSavedAdminWa(true);
+  }, [alreadySavedAdminWa]);
   const [isSaving, setIsSaving] = useState(false);
   const [expandedWeek, setExpandedWeek] = useState<number | null>(1);
 
@@ -153,6 +163,14 @@ export function MufradatSchedule({
   }, [groups, target?.groupId, selectedGroupId, userData?.mufradat_group_id]);
 
   const handleSaveSchedule = async () => {
+    if (waReminderEnabled && !alreadySavedAdminWa && !savedAdminWa) {
+      toast({
+        variant: 'destructive',
+        title: 'Wajib Simpan Nomor Admin',
+        description: `Silakan simpan nomor ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan centang konfirmasi terlebih dahulu.`,
+      });
+      return;
+    }
     setIsSaving(true);
     try {
       const res = await authFetch('/api/mufradat/schedule', {
@@ -166,6 +184,7 @@ export function MufradatSchedule({
           start_date: startDate,
           group_id: selectedGroupId || undefined,
           wa_reminder_enabled: waReminderEnabled,
+          saved_admin_wa: savedAdminWa || alreadySavedAdminWa,
         }),
       });
       const json = await res.json();
@@ -919,6 +938,15 @@ export function MufradatSchedule({
                 <Switch checked={waReminderEnabled} onCheckedChange={setWaReminderEnabled} />
               </div>
             </div>
+
+            {waReminderEnabled && !alreadySavedAdminWa && (
+              <SaveAdminWaCard
+                checked={savedAdminWa}
+                onCheckedChange={setSavedAdminWa}
+                salutation={userData?.salutation || 'Ukhti'}
+                idPrefix="mufradat-sched-admin-wa"
+              />
+            )}
 
             {/* RINGKASAN AKAD & SIMPAN (IDENTIK DENGAN HI TIKRAR) */}
             <div className="bg-[#fdfbf7] border border-primary/20 rounded-xl p-4 text-xs text-stone-700 leading-relaxed space-y-1.5">

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { pool, query } from '@/lib/db';
 import { hashPassword, verifyPassword, signToken, getTokenFromRequest, verifyToken } from '@/lib/auth-server';
 import { activateUserPrograms } from '@/lib/user-activation';
+import { ADMIN_WHATSAPP_LOCAL, isValidWhatsapp, normalizeWhatsapp } from '@/lib/whatsapp';
 import { v4 as uuidv4 } from 'uuid';
 
 export async function POST(
@@ -102,6 +103,25 @@ export async function POST(
         return NextResponse.json({ error: { message: 'Password minimal 6 karakter' } }, { status: 400 });
       }
 
+      const rawPhone = metadata.whatsapp || metadata.phone || '';
+      if (!isValidWhatsapp(rawPhone)) {
+        return NextResponse.json(
+          { error: { message: 'Nomor WhatsApp aktif wajib diisi dengan format yang valid.' } },
+          { status: 400 }
+        );
+      }
+
+      if (metadata.saved_admin_wa !== true) {
+        return NextResponse.json(
+          {
+            error: {
+              message: `Wajib menyimpan nomor WhatsApp Admin (${ADMIN_WHATSAPP_LOCAL}) di kontak HP terlebih dahulu sebelum mendaftar.`,
+            },
+          },
+          { status: 400 }
+        );
+      }
+
       // Check existing
       const existing = await query(
         `SELECT id FROM public.users WHERE LOWER(email) = LOWER($1) LIMIT 1`,
@@ -116,7 +136,7 @@ export async function POST(
       const hashed = hashPassword(password);
       const username = metadata.username || metadata.full_name || email.split('@')[0];
       const fullName = metadata.full_name || username;
-      const phone = metadata.whatsapp || metadata.phone || null;
+      const phone = normalizeWhatsapp(rawPhone);
       const salutation = metadata.salutation || 'Ukhti';
       const firstNameRaw = (fullName || username || 'AQLI').split(' ')[0].toUpperCase().replace(/[^A-Z0-9]/g, '') || 'AQLI';
 
@@ -149,7 +169,13 @@ export async function POST(
           }
         }
 
-        const mergedMeta = { has_chosen_salutation: true, ...metadata };
+        const mergedMeta = {
+          has_chosen_salutation: true,
+          ...metadata,
+          has_saved_admin_wa: true,
+          saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+          saved_admin_wa_at: new Date().toISOString(),
+        };
         await client.query(
           `INSERT INTO public.users (
             id, email, encrypted_password, username, full_name, phone, whatsapp,
@@ -178,7 +204,9 @@ export async function POST(
         user_metadata: {
           full_name: fullName,
           username,
-          ...metadata
+          ...metadata,
+          has_saved_admin_wa: true,
+          saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
         },
         app_metadata: {},
         created_at: new Date().toISOString(),

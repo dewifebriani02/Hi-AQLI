@@ -119,7 +119,13 @@ export async function GET(req: NextRequest) {
         const username = profile.given_name || email.split('@')[0];
         const firstNameRaw = (fullName || username || 'AQLI').split(' ')[0].toUpperCase().replace(/[^A-Z0-9]/g, '') || 'AQLI';
         const referralCode = `AQLI-${firstNameRaw}${Math.floor(10 + Math.random() * 89)}`;
-        const metadata = { avatar_url: picture, full_name: fullName, has_chosen_salutation: false };
+        const metadata = {
+          avatar_url: picture,
+          full_name: fullName,
+          has_chosen_salutation: false,
+          has_saved_admin_wa: false,
+          registered_via: 'google',
+        };
 
         await client.query(
           `INSERT INTO public.users (

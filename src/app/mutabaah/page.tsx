@@ -59,6 +59,8 @@ import { useRouter } from "next/navigation";
 import { getRandomQuote } from "@/lib/mutabaah-quotes";
 import { useToast } from "@/hooks/use-toast";
 import { WaReminderBar } from "@/components/common/wa-reminder-bar";
+import { SaveAdminWaCard } from "@/components/common/save-admin-wa-card";
+import { ADMIN_WHATSAPP_LOCAL, ADMIN_WHATSAPP_NAME } from "@/lib/whatsapp";
 
 interface MutabaahTargetConfig {
   preset_id: string;
@@ -146,6 +148,8 @@ export default function MutabaahPage() {
   const [eveningReminderTime, setEveningReminderTime] = useState<string>('20:30');
   const [commitmentNote, setCommitmentNote] = useState<string>('');
   const [waReminderEnabled, setWaReminderEnabled] = useState<boolean>(true);
+  const [alreadySavedAdminWa, setAlreadySavedAdminWa] = useState<boolean>(false);
+  const [savedAdminWa, setSavedAdminWa] = useState<boolean>(false);
   const [savedTarget, setSavedTarget] = useState<MutabaahTargetConfig | null>(null);
   const [savingTarget, setSavingTarget] = useState<boolean>(false);
   const [sendingTestWa, setSendingTestWa] = useState<boolean>(false);
@@ -195,6 +199,10 @@ export default function MutabaahPage() {
           const active =
             data.wa_reminders.global !== false && data.wa_reminders.mutabaah !== false;
           setWaReminderEnabled(active);
+        }
+        if (typeof data.has_saved_admin_wa === 'boolean') {
+          setAlreadySavedAdminWa(data.has_saved_admin_wa);
+          if (data.has_saved_admin_wa) setSavedAdminWa(true);
         }
         if (data.mutabaah_target) {
           const t = data.mutabaah_target as MutabaahTargetConfig;
@@ -255,6 +263,15 @@ export default function MutabaahPage() {
       return;
     }
 
+    if (waReminderEnabled && !alreadySavedAdminWa && !savedAdminWa) {
+      toast({
+        variant: 'destructive',
+        title: 'Wajib Simpan Nomor Admin',
+        description: `Silakan simpan nomor ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan centang konfirmasi terlebih dahulu.`,
+      });
+      return;
+    }
+
     setSavingTarget(true);
     try {
       const res = await fetch('/api/reminders', {
@@ -264,6 +281,7 @@ export default function MutabaahPage() {
           action: 'save_mutabaah_target',
           target: payloadTarget,
           wa_reminder_enabled: waReminderEnabled,
+          saved_admin_wa: savedAdminWa || alreadySavedAdminWa,
         }),
       });
       const data = await res.json();
@@ -272,6 +290,7 @@ export default function MutabaahPage() {
       }
 
       setSavedTarget(data.mutabaah_target || payloadTarget);
+      if (savedAdminWa) setAlreadySavedAdminWa(true);
       toast({
         title: 'Target & Pengingat Mutaba\'ah Disimpan!',
         description: data.wa_sent
@@ -1204,6 +1223,15 @@ export default function MutabaahPage() {
                       />
                     </div>
                   </div>
+
+                  {Boolean(user) && waReminderEnabled && !alreadySavedAdminWa && (
+                    <SaveAdminWaCard
+                      checked={savedAdminWa}
+                      onCheckedChange={setSavedAdminWa}
+                      salutation={salutation}
+                      idPrefix="mutabaah-target-admin-wa"
+                    />
+                  )}
 
                   {waReminderEnabled && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-amber-200/70">

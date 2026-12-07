@@ -14,6 +14,7 @@ import {
   normalizeMufradatRange,
 } from '@/lib/mufradat-schedule-generator';
 import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
+import { ADMIN_WHATSAPP_LOCAL } from '@/lib/whatsapp';
 
 let schemaMigrated = false;
 
@@ -83,6 +84,7 @@ export async function buildMufradatScheduleSummary(userId: string) {
     !userRow.wa_opt_out &&
     userMeta.wa_reminders?.global !== false &&
     userMeta.wa_reminders?.mufradat !== false;
+  const hasSavedAdminWa = Boolean(userMeta.has_saved_admin_wa);
 
   // Determine passed pages (score >= 80% on mufradat_page_{pageId})
   const passedPagesSet = new Set<number>();
@@ -215,6 +217,7 @@ export async function buildMufradatScheduleSummary(userId: string) {
     groups: groupsRes.rows,
     userGroupId: userRow.mufradat_group_id || null,
     waReminderEnabled,
+    hasSavedAdminWa,
   };
 }
 
@@ -282,6 +285,18 @@ export async function POST(req: NextRequest) {
         ? body.wa_reminder_enabled
         : existingWaReminders.mufradat !== false;
 
+    if (waReminderEnabled && !existingMeta.has_saved_admin_wa && body.saved_admin_wa !== true) {
+      await client.query('ROLLBACK');
+      return NextResponse.json(
+        {
+          error: {
+            message: `Wajib menyimpan nomor WhatsApp Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan mencentang konfirmasi terlebih dahulu.`,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
     if (!groupId) {
       groupId = userInfo.mufradat_group_id || null;
       if (!groupId) {
@@ -333,6 +348,13 @@ export async function POST(req: NextRequest) {
             active_days_per_week: activeDaysPerWeek,
           },
           wa_reminders: nextWaReminders,
+          ...(body.saved_admin_wa === true
+            ? {
+                has_saved_admin_wa: true,
+                saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+                saved_admin_wa_at: new Date().toISOString(),
+              }
+            : {}),
         }),
         ctx.userId,
         waReminderEnabled,
@@ -371,7 +393,8 @@ export async function POST(req: NextRequest) {
           (activeGroup?.name ? `👥 *Grup Monitoring:* ${activeGroup.name}\n` : '') +
           `\nMari mulai belajar kosakata per ayat dan selesaikan kuis halaman pertama (${startPage}) hari ini:\n` +
           `🔗 https://hiaqli.pro/mufradat/page/${startPage}\n\n` +
-          `Semoga Allah senantiasa memudahkan langkah ${callName} dalam memahami dan menghafal kalam-Nya. Aamiin ya Rabbal 'alamin 🤲✨`;
+          `Semoga Allah senantiasa memudahkan langkah ${callName} dalam memahami dan menghafal kalam-Nya. Aamiin ya Rabbal 'alamin 🤲✨\n\n` +
+          `_Pastikan nomor Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) tersimpan di kontak HP ${callName} agar pengingat jadwal berikutnya terkirim lancar._`;
 
         const sendRes = await whatsappService.sendTextMessage(phone, waMessage);
         whatsappSent = sendRes.success;

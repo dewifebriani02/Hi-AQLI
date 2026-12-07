@@ -8,6 +8,7 @@ import { cn, scrollToTopInstant } from '@/lib/utils';
 import { BottomNav } from '@/components/common/bottom-nav';
 import { PWAInstallPrompt } from '@/components/common/pwa-install-prompt';
 import { GlobalReportWidget, ReportTriggerButton } from '@/components/common/report-issue-widget';
+import { GoogleOnboardingModal } from '@/components/common/google-onboarding-modal';
 import { AuthProvider, useUser, db, signOut, useDoc } from '@/db';
 import { useUserPermissions } from '@/lib/permissions';
 import { Trophy, Zap, ShieldAlert, LogOut, Smartphone, Minus, Plus } from 'lucide-react';
@@ -56,7 +57,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
   }, [pathname, mounted]);
 
   const { isSuperUser, isMusyrifah } = useUserPermissions(user?.id);
-  const { data: userData, isLoading: isUserDocLoading } = useDoc("users", user?.id);
+  const { data: userData, isLoading: isUserDocLoading, refresh: refreshUserData } = useDoc("users", user?.id);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstallable, setIsInstallable] = useState(false);
 
@@ -299,6 +300,13 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
         </SidebarInset>
       </div>
       {showBottomNav && <BottomNav />}
+      {!isAuthPage && !isAdminRoute && !hasAdminAccess && user && userData && (
+        <GoogleOnboardingModal
+          userId={user.id}
+          userData={userData}
+          onCompleted={() => refreshUserData?.()}
+        />
+      )}
       <GlobalReportWidget />
       <Toaster />
       <PWAInstallPrompt 

@@ -116,6 +116,11 @@ export default function DashboardPage() {
     // Show forcer only if user is logged in, but hasn't chosen a salutation yet.
     // Check both the metadata flag AND if the salutation field is empty/default.
     if (!isUserLoading && !isUserDocLoading && user && userData) {
+      // GoogleOnboardingModal handles salutation + WA + Save Admin WA when has_saved_admin_wa === false
+      if (userData.metadata?.has_saved_admin_wa === false) {
+        setShowSalutationForcer(false);
+        return;
+      }
       const hasChosen = !!userData.metadata?.has_chosen_salutation;
       const hasSalutationSet = !!userData.salutation && userData.salutation !== "";
       

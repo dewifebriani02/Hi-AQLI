@@ -57,7 +57,8 @@ import {
   TableRow
 } from "@/components/ui/table";
 import { cn } from '@/lib/utils';
-import { normalizeWhatsapp, whatsappErrorMessage } from '@/lib/whatsapp';
+import { ADMIN_WHATSAPP_LOCAL, ADMIN_WHATSAPP_NAME, normalizeWhatsapp, whatsappErrorMessage } from '@/lib/whatsapp';
+import { SaveAdminWaCard } from '@/components/common/save-admin-wa-card';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { WaReminderBar } from '@/components/common/wa-reminder-bar';
@@ -84,6 +85,7 @@ export default function ProfilePage() {
   const [username, setUsername] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [salutation, setSalutation] = useState("Ukhti");
+  const [savedAdminWa, setSavedAdminWa] = useState(false);
 
   // Check Admin Roles (guarded when user is not loaded)
   const { data: adminRole } = useDoc(user ? "roles_admin" : null, user?.id);
@@ -144,6 +146,7 @@ export default function ProfilePage() {
       setUsername(userData.username || "");
       setWhatsapp(userData.whatsapp || "");
       setSalutation(userData.salutation || "Ukhti");
+      setSavedAdminWa(Boolean(userData.metadata?.has_saved_admin_wa));
     }
   }, [userData, user]);
 
@@ -168,6 +171,14 @@ export default function ProfilePage() {
       toast({ variant: "destructive", title: "Nomor WhatsApp tidak valid", description: waError });
       return;
     }
+    if (!savedAdminWa) {
+      toast({
+        variant: "destructive",
+        title: "Wajib Simpan Nomor Admin",
+        description: `Silakan simpan nomor ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan centang konfirmasi terlebih dahulu.`,
+      });
+      return;
+    }
     const normalizedWa = normalizeWhatsapp(whatsapp);
 
     setIsUpdating(true);
@@ -179,7 +190,10 @@ export default function ProfilePage() {
         salutation: salutation,
         metadata: {
           ...(userData?.metadata || {}),
-          has_chosen_salutation: true
+          has_chosen_salutation: true,
+          has_saved_admin_wa: true,
+          saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+          saved_admin_wa_at: userData?.metadata?.saved_admin_wa_at || new Date().toISOString(),
         }
       };
       if (normalizedWa !== userData?.whatsapp) {
@@ -369,6 +383,13 @@ export default function ProfilePage() {
                         )}
                         <p className="text-[10px] text-amber-600 font-bold italic">*Wajib untuk koordinasi halaqah/program. Diterima: 0812..., +62812..., 62812...</p>
                       </div>
+                      <SaveAdminWaCard
+                        checked={savedAdminWa}
+                        onCheckedChange={setSavedAdminWa}
+                        salutation={salutation}
+                        previouslySaved={Boolean(userData?.metadata?.has_saved_admin_wa)}
+                        idPrefix="profile-edit-admin-wa"
+                      />
                     </div>
                     <DialogFooter>
                       <Button type="submit" disabled={isUpdating} className="w-full h-14 bg-[#800000] hover:bg-[#800000]/90 text-white font-black uppercase tracking-widest rounded-xl">

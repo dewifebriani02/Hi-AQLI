@@ -1,4 +1,17 @@
-// Normalisasi nomor WhatsApp ke format Fonnte (62XXXXXXXXXX, hanya digit).
+export const ADMIN_WHATSAPP_LOCAL = "08567712914";
+export const ADMIN_WHATSAPP_DISPLAY = "0856-7712-914";
+export const ADMIN_WHATSAPP_E164 = "628567712914";
+export const ADMIN_WHATSAPP_NAME = "Admin Hi AQLI";
+export const ADMIN_VCARD_PATH = "/api/contact/admin-vcard";
+
+export function getAdminWhatsappUrl(customMessage?: string): string {
+  const defaultMsg =
+    "Assalamu'alaikum Admin Hi AQLI, saya sudah menyimpan nomor Admin 08567712914 di kontak HP saya 🌸";
+  const msg = customMessage ?? defaultMsg;
+  return `https://wa.me/${ADMIN_WHATSAPP_E164}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
+}
+
+// Normalisasi nomor WhatsApp ke format Fonnte/WatZap (62XXXXXXXXXX, hanya digit).
 // Menerima input umum: "0812...", "+62812...", "62812...", "812...", dengan spasi/dash.
 export function normalizeWhatsapp(input: string): string {
   if (!input) return "";

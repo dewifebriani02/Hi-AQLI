@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -18,7 +17,8 @@ import Link from 'next/link';
 import { Logo } from '@/components/common/logo';
 import { Suspense } from 'react';
 import { validateEmail, cn } from '@/lib/utils';
-import { normalizeWhatsapp, whatsappErrorMessage } from '@/lib/whatsapp';
+import { ADMIN_WHATSAPP_LOCAL, normalizeWhatsapp, whatsappErrorMessage } from '@/lib/whatsapp';
+import { SaveAdminWaCard } from '@/components/common/save-admin-wa-card';
 
 // Debug check for components to avoid Error #130
 
@@ -35,9 +35,10 @@ function RegisterContent() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<React.ReactNode | null>(null);
   const [confirmPassword, setConfirmPassword] = useState('');
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [savedAdminWa, setSavedAdminWa] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [salutation, setSalutation] = useState('Ukhti');
@@ -169,7 +170,10 @@ function RegisterContent() {
             referral_code: generatedCode,
             whatsapp: whatsapp || user.user_metadata?.whatsapp || '',
             metadata: {
-              has_chosen_salutation: true
+              has_chosen_salutation: true,
+              has_saved_admin_wa: true,
+              saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+              saved_admin_wa_at: new Date().toISOString(),
             },
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
@@ -228,6 +232,12 @@ function RegisterContent() {
       return;
     }
 
+    if (!savedAdminWa) {
+      setError(`Wajib menyimpan nomor WhatsApp Admin (${ADMIN_WHATSAPP_LOCAL}) di kontak HP ${salutation} dan mencentang konfirmasi terlebih dahulu.`);
+      setLoading(false);
+      return;
+    }
+
     if (password !== confirmPassword) {
       setError('Kata sandi tidak cocok. Mohon ulangi kembali.');
       setLoading(false);
@@ -235,7 +245,7 @@ function RegisterContent() {
     }
 
     if (!agreedToTerms) {
-      setError('Ukhti harus setuju dengan Syarat & Ketentuan untuk melanjutkan.');
+      setError(`${salutation} harus setuju dengan Syarat & Ketentuan untuk melanjutkan.`);
       setLoading(false);
       return;
     }
@@ -247,6 +257,7 @@ function RegisterContent() {
         whatsapp: normalizeWhatsapp(whatsapp),
         salutation: salutation || 'Ukhti',
         referred_by_code: referralCode || undefined,
+        saved_admin_wa: true,
       }
     });
 
@@ -256,7 +267,7 @@ function RegisterContent() {
       if (signUpError.message?.toLowerCase().includes('already registered')) {
         setError(
           <>
-            Email ini sudah terdaftar. Silakan <Link href="/login" className="underline font-black">Masuk ke Akun</Link> Ukhti atau gunakan fitur lupa kata sandi jika lupa password.
+            Email ini sudah terdaftar. Silakan <Link href="/login" className="underline font-black">Masuk ke Akun</Link> {salutation} atau gunakan fitur lupa kata sandi jika lupa password.
           </>
         );
       } else {
@@ -272,7 +283,7 @@ function RegisterContent() {
         if (signUpData.session) {
           toast({
             title: "Masyallah, Pendaftaran Berhasil!",
-            description: "Selamat datang di Hi AQLI, Ukhti otomatis masuk.",
+            description: `Selamat datang di Hi AQLI, ${salutation} otomatis masuk.`,
           });
           setTimeout(() => {
             const destination = redirectTo !== '/' 
@@ -286,9 +297,9 @@ function RegisterContent() {
         } else {
           toast({
             title: "Pendaftaran Berhasil!",
-            description: "Mohon cek email Ukhti untuk klik link aktivasi sebelum login.",
+            description: `Mohon cek email ${salutation} untuk klik link aktivasi sebelum login.`,
           });
-          setError("Silakan cek kotak masuk (atau folder spam) email Ukhti untuk memverifikasi akun sebelum masuk.");
+          setError(`Silakan cek kotak masuk (atau folder spam) email ${salutation} untuk memverifikasi akun sebelum masuk.`);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       } else {
@@ -365,14 +376,12 @@ function RegisterContent() {
                         <span className="opacity-70 text-[9px]">InsyaAllah belajar Al-Qur&apos;an lebih semangat bersama sahabat.</span></>
                     ) : (
                       <>Maaf, Kode Undangan <span className="text-rose-600 underline">{referralCode}</span> Tidak Valid. <br />
-                        <span className="opacity-70 text-[9px]">Ukhti tetap bisa melanjutkan pendaftaran seperti biasa.</span></>
+                        <span className="opacity-70 text-[9px]">{salutation} tetap bisa melanjutkan pendaftaran seperti biasa.</span></>
                     )}
                 </AlertDescription>
               </div>
             </Alert>
           )}
-
-
 
           <form onSubmit={handleRegister} className="space-y-4">
             <div className="space-y-2">
@@ -412,6 +421,13 @@ function RegisterContent() {
                 <p className="text-[10px] text-rose-600 font-bold px-1 animate-in fade-in slide-in-from-top-1">⚠ {whatsappErrorMessage(whatsapp)}</p>
               )}
             </div>
+
+            <SaveAdminWaCard
+              checked={savedAdminWa}
+              onCheckedChange={setSavedAdminWa}
+              salutation={salutation}
+              idPrefix="register-admin-wa"
+            />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -596,7 +612,7 @@ function RegisterContent() {
             <Button
               type="submit"
               className="w-full bg-[#800000] hover:bg-[#800000]/90 text-white font-black h-14 rounded-xl shadow-lg transition-all active:scale-[0.98] uppercase tracking-widest"
-              disabled={loading || googleLoading || !agreedToTerms}
+              disabled={loading || googleLoading || !agreedToTerms || !savedAdminWa}
             >
               {loading ? <Loader2 className="animate-spin mr-2 h-5 w-5" /> : <><UserPlus className="mr-2 h-5 w-5" /> Daftar Sekarang</>}
             </Button>

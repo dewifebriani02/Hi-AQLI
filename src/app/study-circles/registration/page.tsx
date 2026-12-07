@@ -38,13 +38,23 @@ import {
   Info,
   AlertCircle,
   Image as ImageIcon,
+  UserPlus,
 } from "lucide-react";
 import {useUser, db, authFetch } from "@/db";
 import { isProgramFree, programKeyFromType } from "@/lib/program-settings";
 import { useDoc, useCollection } from "@/db";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { normalizeWhatsapp, whatsappErrorMessage } from "@/lib/whatsapp";
+import {
+  ADMIN_VCARD_PATH,
+  ADMIN_WHATSAPP_DISPLAY,
+  ADMIN_WHATSAPP_LOCAL,
+  ADMIN_WHATSAPP_NAME,
+  getAdminWhatsappUrl,
+  normalizeWhatsapp,
+  whatsappErrorMessage,
+} from "@/lib/whatsapp";
+import { AdminWaSavedBanner, SaveAdminWaCard } from "@/components/common/save-admin-wa-card";
 import Link from "next/link";
 
 const levels = [
@@ -243,6 +253,7 @@ function RegistrationForm() {
   const [infaqAmount, setInfaqAmount] = useState<number>(0);
   const [paymentDuration, setPaymentDuration] = useState(1); // Months
   const [akadAccepted, setAkadAccepted] = useState(false);
+  const [savedAdminWa, setSavedAdminWa] = useState(false);
 
   // Voucher States
   const [voucherCode, setVoucherCode] = useState("");
@@ -357,6 +368,15 @@ function RegistrationForm() {
     }
     if (user && !name) setName(user.user_metadata?.full_name || "");
   }, [user, isUserLoading, router, name, halaqahId]);
+
+  useEffect(() => {
+    if (!whatsapp && (userData?.whatsapp || userData?.phone)) {
+      setWhatsapp(userData.whatsapp || userData.phone || "");
+    }
+    if (!name && (userData?.full_name || userData?.username)) {
+      setName(userData.full_name || userData.username || "");
+    }
+  }, [userData?.whatsapp, userData?.phone, userData?.full_name, userData?.username]);
 
   useEffect(() => {
     if (step === 2 && isPremiumProgram && !appliedVoucher) {
@@ -478,6 +498,14 @@ function RegistrationForm() {
       toast({ variant: "destructive", title: "Nomor WhatsApp tidak valid", description: waError });
       return;
     }
+    if (!savedAdminWa) {
+      toast({
+        variant: "destructive",
+        title: "Wajib Simpan Nomor Admin",
+        description: `Silakan simpan nomor ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}) di kontak HP ${fullSalutation} dan centang konfirmasi terlebih dahulu.`,
+      });
+      return;
+    }
     if (isMufradat && !akadAccepted) {
       toast({ variant: "destructive", title: "Mohon baca dan setujui Akad Commitment Mufradat" });
       return;
@@ -512,6 +540,15 @@ function RegistrationForm() {
   };
 
   const handleConfirm = async () => {
+    if (!savedAdminWa && !forceShowForm) {
+      toast({
+        variant: "destructive",
+        title: "Wajib Simpan Nomor Admin",
+        description: `Silakan simpan nomor ${ADMIN_WHATSAPP_NAME} (${ADMIN_WHATSAPP_LOCAL}) terlebih dahulu.`,
+      });
+      setStep(1);
+      return;
+    }
     if (isPremiumProgram && !appliedVoucher && (!senderName || !proofFile)) {
       toast({ variant: "destructive", title: "Lengkapi data pembayaran" });
       return;
@@ -546,10 +583,10 @@ function RegistrationForm() {
             level: isTikrar ? parseInt(level) : null,
             target_juz: isTikrar ? parseInt(targetJuz) : null,
             metadata: isMufradat
-              ? { schedule: durationMonths, target: mufradatTarget, akadAccepted: true }
+              ? { schedule: durationMonths, target: mufradatTarget, akadAccepted: true, savedAdminWa: true }
               : isTikrar
-                ? { target: targetJuz, level, akadAccepted: true }
-                : { akadAccepted: true },
+                ? { target: targetJuz, level, akadAccepted: true, savedAdminWa: true }
+                : { akadAccepted: true, savedAdminWa: true },
           }),
         });
         const json = await res.json().catch(() => ({}));
@@ -589,6 +626,8 @@ function RegistrationForm() {
           schedule: durationMonths,
           target: mufradatTarget,
           akadAccepted: true,
+          savedAdminWa: true,
+          savedAdminWaNumber: ADMIN_WHATSAPP_LOCAL,
           unitPrice: 0,
           infaqBase: infaqAmount,
           paymentDuration: paymentDuration,
@@ -597,19 +636,27 @@ function RegistrationForm() {
           is_resume: forceShowForm
         } : isNgaji ? {
           akadAccepted: true,
+          savedAdminWa: true,
+          savedAdminWaNumber: ADMIN_WHATSAPP_LOCAL,
           infaqBase: infaqAmount,
           paymentDuration: paymentDuration,
           voucher_code: appliedVoucher?.code || null,
           referral_code: appliedReferral?.referral_code || null,
         } : isTikrar ? {
           akadAccepted: true,
+          savedAdminWa: true,
+          savedAdminWaNumber: ADMIN_WHATSAPP_LOCAL,
           target: targetJuz,
           level: level,
           infaqBase: infaqAmount,
           paymentDuration: paymentDuration,
           voucher_code: appliedVoucher?.code || null,
           referral_code: appliedReferral?.referral_code || null,
-        } : (appliedVoucher ? { voucher_code: appliedVoucher.code } : null)
+        } : {
+          savedAdminWa: true,
+          savedAdminWaNumber: ADMIN_WHATSAPP_LOCAL,
+          ...(appliedVoucher ? { voucher_code: appliedVoucher.code } : {}),
+        }
       };
 
       if (forceShowForm && existingReg?.id) {
@@ -624,7 +671,18 @@ function RegistrationForm() {
       }
 
       if (user?.id) {
-        await db.from("users").update({ whatsapp: regData.whatsapp }).eq('id', user.id);
+        await db
+          .from("users")
+          .update({
+            whatsapp: regData.whatsapp,
+            metadata: {
+              ...(userData?.metadata || {}),
+              has_saved_admin_wa: true,
+              saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+              saved_admin_wa_at: new Date().toISOString(),
+            },
+          })
+          .eq('id', user.id);
       }
 
       if (appliedVoucher) {
@@ -776,6 +834,7 @@ function RegistrationForm() {
                 )}
               </div>
             )}
+            <AdminWaSavedBanner salutation={fullSalutation} />
             <Button asChild className={cn("w-full font-black h-14 rounded-xl text-lg shadow-lg", isActuallyActive ? "bg-emerald-600 hover:bg-emerald-700" : "bg-[#800000]")}>
               <Link href={isActuallyActive ? 
                 (isTikrar ? '/tikrar' : 
@@ -886,6 +945,10 @@ function RegistrationForm() {
               )}
             </div>
 
+            <div className="px-4">
+              <AdminWaSavedBanner salutation={fullSalutation} />
+            </div>
+
             <Button asChild className="w-full bg-[#800000] hover:bg-[#800000]/90 text-white font-black h-14 rounded-xl shadow-lg">
               <Link href={isMufradat || selectedHalaqahId === 'mufradat-premium' ? "/mufradat" : (isTikrar || selectedHalaqahId === 'tikrar-premium' ? "/tikrar" : "/")}>
                 MULAI SEKARANG
@@ -978,6 +1041,14 @@ function RegistrationForm() {
                   )}
                 </div>
               </div>
+
+              <SaveAdminWaCard
+                checked={savedAdminWa}
+                onCheckedChange={setSavedAdminWa}
+                salutation={fullSalutation}
+                previouslySaved={Boolean(userData?.metadata?.has_saved_admin_wa)}
+                idPrefix="halaqah-reg-admin-wa"
+              />
 
               {/* Referral Code Section */}
               {!isFree && (
@@ -1596,18 +1667,28 @@ function RegistrationForm() {
       {/* Official Admin Contact Info */}
       <div className="w-full mt-8 p-6 bg-white/50 backdrop-blur-sm rounded-3xl border-2 border-dashed border-[#800000]/20 text-center space-y-3">
         <p className="text-[10px] font-black text-[#800000] uppercase tracking-[0.2em]">Informasi Resmi Hi AQLI</p>
-        <div className="flex flex-col items-center gap-2">
-          <Link 
-            href="https://wa.me/6283132582803" 
-            target="_blank"
-            className="flex items-center gap-2 bg-[#800000]/5 px-4 py-2 rounded-full hover:bg-[#800000]/10 transition-colors"
-          >
-            <Phone className="w-4 h-4 text-[#800000]" />
-            <span className="text-sm font-black text-[#800000]">0831 3258 2803</span>
-            <Badge className="bg-[#800000] text-white border-none text-[8px] h-4">ADMIN UTAMA</Badge>
-          </Link>
+        <div className="flex flex-col items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <a
+              href={ADMIN_VCARD_PATH}
+              download="Admin-Hi-AQLI.vcf"
+              className="flex items-center gap-1.5 bg-emerald-600 text-white px-4 py-2 rounded-full hover:bg-emerald-700 transition-colors text-xs font-black shadow-xs"
+            >
+              <UserPlus className="w-3.5 h-3.5" />
+              Simpan Kontak ({ADMIN_WHATSAPP_LOCAL})
+            </a>
+            <Link
+              href={getAdminWhatsappUrl()}
+              target="_blank"
+              className="flex items-center gap-2 bg-[#800000]/5 px-4 py-2 rounded-full hover:bg-[#800000]/10 transition-colors"
+            >
+              <Phone className="w-4 h-4 text-[#800000]" />
+              <span className="text-sm font-black text-[#800000]">{ADMIN_WHATSAPP_DISPLAY}</span>
+              <Badge className="bg-[#800000] text-white border-none text-[8px] h-4">ADMIN UTAMA</Badge>
+            </Link>
+          </div>
           <p className="text-[10px] text-muted-foreground font-bold italic px-4">
-            "Silakan hubungi nomor di atas untuk konfirmasi manual atau pertanyaan seputar program."
+            "Wajib simpan nomor {ADMIN_WHATSAPP_NAME} ({ADMIN_WHATSAPP_LOCAL}) di kontak HP agar notifikasi &amp; pengingat kelas masuk lancar tanpa terblokir WhatsApp."
           </p>
         </div>
       </div>

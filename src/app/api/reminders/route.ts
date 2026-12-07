@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
 import { whatsappService, normalizePhoneNumber } from '@/lib/services/whatsapp';
+import { ADMIN_WHATSAPP_LOCAL } from '@/lib/whatsapp';
 import {
   TIKRAR_WA_DOA_BARAKAH,
   TIKRAR_WA_SALUTATION,
@@ -64,6 +65,7 @@ export async function GET(req: NextRequest) {
       ngaji_target: metadata.ngaji_target || null,
       has_whatsapp: Boolean(user.whatsapp || user.phone),
       whatsapp_number: user.whatsapp || user.phone || null,
+      has_saved_admin_wa: Boolean(metadata.has_saved_admin_wa),
     });
   } catch (error: any) {
     console.error('[REMINDERS_GET_ERROR]:', error);
@@ -122,6 +124,13 @@ export async function POST(req: NextRequest) {
       const nextMeta = {
         ...currentMeta,
         wa_reminders: nextReminders,
+        ...(body.saved_admin_wa === true
+          ? {
+              has_saved_admin_wa: true,
+              saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+              saved_admin_wa_at: new Date().toISOString(),
+            }
+          : {}),
       };
 
       await pool.query(
@@ -144,6 +153,15 @@ export async function POST(req: NextRequest) {
         typeof body.wa_reminder_enabled === 'boolean'
           ? body.wa_reminder_enabled
           : currentReminders.mutabaah !== false;
+
+      if (waReminderEnabled && !currentMeta.has_saved_admin_wa && body.saved_admin_wa !== true) {
+        return NextResponse.json(
+          {
+            error: `Wajib menyimpan nomor WhatsApp Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan mencentang konfirmasi terlebih dahulu.`,
+          },
+          { status: 400 }
+        );
+      }
 
       const sanitizedTarget = {
         preset_id: String(target.preset_id || 'istiqomah'),
@@ -170,6 +188,13 @@ export async function POST(req: NextRequest) {
         ...currentMeta,
         mutabaah_target: sanitizedTarget,
         wa_reminders: nextReminders,
+        ...(body.saved_admin_wa === true
+          ? {
+              has_saved_admin_wa: true,
+              saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+              saved_admin_wa_at: new Date().toISOString(),
+            }
+          : {}),
       };
 
       await pool.query(
@@ -205,7 +230,7 @@ export async function POST(req: NextRequest) {
           `\n_"Amalan yang paling dicintai oleh Allah adalah amalan yang kontinu (istiqomah) walaupun sedikit."_ (HR. Bukhari & Muslim)\n\n` +
           `Mari mulai isi ceklis amalan hari ini:\n` +
           `🔗 https://hiaqli.pro/mutabaah\n\n` +
-          `_Pengingat WhatsApp Hi Mutaba'ah saat ini AKTIF. ${callName} dapat menonaktifkannya kapan saja di tab Target & Pengingat Hi Mutaba'ah._`;
+          `_Pengingat WhatsApp Hi Mutaba'ah saat ini AKTIF. Pastikan nomor Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) tersimpan di kontak HP ${callName}._`;
 
         try {
           const sendRes = await whatsappService.sendTextMessage(phone, waText);
@@ -250,6 +275,15 @@ export async function POST(req: NextRequest) {
           ? body.wa_reminder_enabled
           : currentReminders.muhasabah !== false;
 
+      if (waReminderEnabled && !currentMeta.has_saved_admin_wa && body.saved_admin_wa !== true) {
+        return NextResponse.json(
+          {
+            error: `Wajib menyimpan nomor WhatsApp Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) di kontak HP dan mencentang konfirmasi terlebih dahulu.`,
+          },
+          { status: 400 }
+        );
+      }
+
       const sanitizedTarget = {
         preset_id: String(target.preset_id || 'penjagaan_hati'),
         preset_label: String(target.preset_label || 'Penjagaan Lisan & Hati'),
@@ -277,6 +311,13 @@ export async function POST(req: NextRequest) {
         ...currentMeta,
         muhasabah_target: sanitizedTarget,
         wa_reminders: nextReminders,
+        ...(body.saved_admin_wa === true
+          ? {
+              has_saved_admin_wa: true,
+              saved_admin_wa_number: ADMIN_WHATSAPP_LOCAL,
+              saved_admin_wa_at: new Date().toISOString(),
+            }
+          : {}),
       };
 
       await pool.query(
@@ -307,7 +348,7 @@ export async function POST(req: NextRequest) {
           `\n_"Hisablah (evaluasilah) diri kalian sebelum kalian dihisab, dan timbanglah amal kalian sebelum ditimbang."_ (Umar bin Khattab radhiyallahu 'anhu)\n\n` +
           `Mari lakukan evaluasi diri malam ini:\n` +
           `🔗 https://hiaqli.pro/muhasabah\n\n` +
-          `_Pengingat WhatsApp Hi Muhasabah saat ini AKTIF. ${callName} dapat menonaktifkannya kapan saja di tab Target & Pengingat Hi Muhasabah._`;
+          `_Pengingat WhatsApp Hi Muhasabah saat ini AKTIF. Pastikan nomor Admin Hi AQLI (${ADMIN_WHATSAPP_LOCAL}) tersimpan di kontak HP ${callName}._`;
 
         try {
           const sendRes = await whatsappService.sendTextMessage(phone, waText);
