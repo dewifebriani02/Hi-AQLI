@@ -37,7 +37,7 @@ export default function MatanChapterMap() {
 
   const chapterOptions = useMemo(() => ({
     filters: [{ column: 'matan_id', operator: '==', value: currentMatan?.id }],
-    orderBy: [{ column: 'chapter_number', direction: 'asc' as const }],
+    orderBy: { column: 'chapter_number', ascending: true },
   }), [currentMatan?.id]);
 
   const { data: chapters, isLoading: isChaptersLoading } = useCollection(
@@ -52,7 +52,10 @@ export default function MatanChapterMap() {
   const { data: progress } = useCollection(user ? "matan_user_progress" : null, progressOptions);
   const { data: quizAttempts } = useCollection(user ? "quiz_attempts" : null, progressOptions);
 
-  const matanTitle = currentMatan?.title || (slug === 'ajurumiyah' ? 'Matan Al-Ajurumiyah' : slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : 'Matan');
+  const matanTitle =
+    slug === 'ajurumiyah'
+      ? 'Matan Al-Ajurumiyah'
+      : currentMatan?.title || (slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : 'Matan');
   const displayChapters = chapters?.length ? chapters : AJURUMIYAH_CHAPTERS;
 
   const completedFlags = useMemo(() => {
@@ -72,9 +75,9 @@ export default function MatanChapterMap() {
   }
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-32">
-      {/* Header — Selaras dengan Halaman Hi Tikrar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-4 px-1">
+    <div className="flex flex-col gap-6 max-w-5xl mx-auto w-full px-3.5 sm:px-6 pt-4 pb-32">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-primary">
             <BookOpen className="w-4 h-4" />
@@ -82,13 +85,13 @@ export default function MatanChapterMap() {
               Hi Matan • Kurikulum Kitab
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <Button asChild variant="outline" size="sm" className="h-8 px-2.5 rounded-xl text-xs font-bold">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <Button asChild variant="outline" size="sm" className="h-8 px-3 rounded-xl text-xs font-bold bg-white">
               <Link href="/matan">
                 <ChevronLeft className="w-4 h-4 mr-1" /> Kembali
               </Link>
             </Button>
-            <h1 className="text-2xl sm:text-3xl font-bold font-headline tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black font-headline tracking-tight text-slate-900">
               {matanTitle}
             </h1>
           </div>
@@ -114,10 +117,10 @@ export default function MatanChapterMap() {
         </Card>
       </div>
 
-      {/* Daftar Bab — Gaya Kartu Bersih ala Hi Tikrar */}
+      {/* Daftar Bab */}
       <Card className="border-slate-200/80 rounded-2xl bg-white shadow-sm">
         <CardContent className="p-4 sm:p-5 space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-primary" />
               <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-900">
@@ -183,7 +186,7 @@ export default function MatanChapterMap() {
                         size="sm"
                         variant={isCompleted ? "outline" : "default"}
                         className={cn(
-                          "rounded-xl text-xs font-bold h-9 px-4",
+                          "rounded-xl text-xs font-bold h-9 px-4 w-full sm:w-auto",
                           isCompleted
                             ? "border-emerald-300 text-emerald-800 hover:bg-emerald-50"
                             : "bg-primary hover:bg-primary/90 text-white"
