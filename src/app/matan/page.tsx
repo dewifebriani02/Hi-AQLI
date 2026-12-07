@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Trophy,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Sparkles,
@@ -107,7 +108,12 @@ export default function MatanDashboard() {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   // Null by default so Peta Materi ALWAYS shows all books first before drilling into one book's syllabus
   const [selectedSyllabusSlug, setSelectedSyllabusSlug] = useState<'ajurumiyah' | 'tanbihat' | null>(null);
+  const [expandedBookIds, setExpandedBookIds] = useState<Record<string, boolean>>({});
   const [tanbihatProgress, setTanbihatProgress] = useState<TanbihatView | null>(null);
+
+  const toggleBookDetail = (bookId: string) => {
+    setExpandedBookIds((prev) => ({ ...prev, [bookId]: !prev[bookId] }));
+  };
 
   const { data: matans, isLoading: isMatansLoading } = useCollection('matans');
   const { data: allChapters } = useCollection('matan_chapters');
@@ -352,6 +358,20 @@ export default function MatanDashboard() {
   const filteredActiveBooks = filteredBooks.filter((b) => b.isUnlocked);
   const filteredUpcomingBooks = filteredBooks.filter((b) => !b.isUnlocked);
 
+  const areAllDetailsExpanded =
+    filteredBooks.length > 0 && filteredBooks.every((b) => Boolean(expandedBookIds[b.id]));
+
+  const toggleAllBookDetails = () => {
+    const nextValue = !areAllDetailsExpanded;
+    setExpandedBookIds((prev) => {
+      const updated = { ...prev };
+      for (const b of filteredBooks) {
+        updated[b.id] = nextValue;
+      }
+      return updated;
+    });
+  };
+
   if (isMatansLoading) {
     return (
       <div className="flex justify-center py-20">
@@ -507,199 +527,298 @@ export default function MatanDashboard() {
         </TabsList>
 
         {/* ================= TAB 1: DAFTAR KITAB ================= */}
-        <TabsContent value="kitab" className="space-y-5 outline-none mt-0">
-          {/* Filter Bidang Ilmu */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            {(
-              [
-                { key: 'all', label: `Semua (${catalogBooks.length})` },
-                { key: 'nahwu', label: 'Ilmu Nahwu (1)' },
-                { key: 'ada', label: 'Adā’ Tilawah (1)' },
-                { key: 'tajwid', label: 'Ilmu Tajwid (2)' },
-              ] as const
-            ).map((pill) => {
-              const active = categoryFilter === pill.key;
-              return (
+        <TabsContent value="kitab" className="space-y-4 outline-none mt-0">
+          {/* Filter Bidang Ilmu + Kontrol Ringkas/Detail Semua */}
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              {(
+                [
+                  { key: 'all', label: `Semua (${catalogBooks.length})` },
+                  { key: 'nahwu', label: 'Ilmu Nahwu (1)' },
+                  { key: 'ada', label: 'Adā’ Tilawah (1)' },
+                  { key: 'tajwid', label: 'Ilmu Tajwid (2)' },
+                ] as const
+              ).map((pill) => {
+                const active = categoryFilter === pill.key;
+                return (
+                  <button
+                    key={pill.key}
+                    type="button"
+                    onClick={() => setCategoryFilter(pill.key)}
+                    className={cn(
+                      'px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold shrink-0 border transition-all',
+                      active
+                        ? 'bg-[#800000] text-white border-[#800000] shadow-2xs'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-[#800000]/35 hover:text-[#800000]'
+                    )}
+                  >
+                    {pill.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {filteredBooks.length > 0 && (
+              <div className="flex items-center justify-between gap-2 px-0.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  {filteredActiveBooks.length > 0
+                    ? `Kitab Aktif (${filteredActiveBooks.length})`
+                    : `Daftar Kitab (${filteredBooks.length})`}
+                </span>
                 <button
-                  key={pill.key}
                   type="button"
-                  onClick={() => setCategoryFilter(pill.key)}
-                  className={cn(
-                    'px-3 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all',
-                    active
-                      ? 'bg-[#800000] text-white border-[#800000] shadow-2xs'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-[#800000]/35 hover:text-[#800000]'
-                  )}
+                  onClick={toggleAllBookDetails}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#800000] hover:text-[#660000] transition-colors"
                 >
-                  {pill.label}
+                  <span>{areAllDetailsExpanded ? 'Ringkas semua detail' : 'Buka semua detail'}</span>
+                  <ChevronDown
+                    className={cn(
+                      'w-3.5 h-3.5 transition-transform duration-200',
+                      areAllDetailsExpanded && 'rotate-180'
+                    )}
+                  />
                 </button>
-              );
-            })}
+              </div>
+            )}
           </div>
 
-          {/* Kitab Aktif — Tata Letak Vertikal Rapi (Tanpa Teks Terpotong/Bertumpuk di Mobile) */}
+          {/* Kitab Aktif — Ringkas, Rapi & Detail Bisa Hide/Unhide */}
           {filteredActiveBooks.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredActiveBooks.map((book) => (
-                <Card
-                  key={book.id}
-                  className="rounded-2xl border border-slate-200/90 hover:border-[#800000]/40 bg-white shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
-                >
-                  <div className="h-1.5 bg-gradient-to-r from-[#800000] via-[#D4AF37] to-[#800000]" />
-                  <CardContent className="p-4 sm:p-5 flex flex-col justify-between gap-4 flex-1">
-                    <div className="space-y-3">
-                      {/* Satu Baris Badge Rapi */}
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center rounded-lg bg-[#800000]/10 text-[#800000] text-[10px] font-black uppercase tracking-wider px-2.5 py-1 whitespace-nowrap">
-                          {book.category} • {book.shortLevel}
-                        </span>
-                        {book.isCompleted ? (
-                          <Badge className="bg-emerald-600 text-white text-[10px] font-black px-2.5 py-0.5 shrink-0 whitespace-nowrap">
-                            <CheckCircle2 className="w-3 h-3 mr-1" /> Tuntas
-                          </Badge>
-                        ) : book.hasStarted ? (
-                          <Badge
-                            variant="outline"
-                            className="border-amber-300 bg-amber-50 text-amber-900 text-[10px] font-bold px-2.5 py-0.5 shrink-0 whitespace-nowrap"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {filteredActiveBooks.map((book) => {
+                const isExpanded = Boolean(expandedBookIds[book.id]);
+                return (
+                  <Card
+                    key={book.id}
+                    className="rounded-2xl border border-slate-200/85 hover:border-[#800000]/35 bg-white shadow-2xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
+                  >
+                    <div className="h-1 bg-gradient-to-r from-[#800000] via-[#D4AF37] to-[#800000]" />
+                    <CardContent className="p-3.5 sm:p-4 flex flex-col justify-between gap-3 flex-1">
+                      <div className="space-y-2.5">
+                        {/* Baris Badge Seragam */}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center rounded-full bg-[#800000]/[0.07] text-[#800000] text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 whitespace-nowrap">
+                            {book.category} • {book.shortLevel}
+                          </span>
+                          {book.isCompleted ? (
+                            <Badge className="rounded-full bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 shrink-0 whitespace-nowrap">
+                              <CheckCircle2 className="w-3 h-3 mr-1" /> Tuntas
+                            </Badge>
+                          ) : book.hasStarted ? (
+                            <Badge
+                              variant="outline"
+                              className="rounded-full border-[#E3C56B] bg-[#FDF8EA] text-[#7A5400] text-[10px] font-bold px-2.5 py-0.5 shrink-0 whitespace-nowrap"
+                            >
+                              Sedang Dipelajari
+                            </Badge>
+                          ) : (
+                            <Badge
+                              variant="outline"
+                              className="rounded-full border-[#DFC272]/60 bg-[#FDFBF6] text-[#800000] text-[10px] font-bold px-2.5 py-0.5 shrink-0 whitespace-nowrap"
+                            >
+                              Kitab Aktif
+                            </Badge>
+                          )}
+                        </div>
+
+                        {/* Kotak Judul Kitab — Arab di Atas, Indonesia & Penulis di Bawah */}
+                        <div className="rounded-xl bg-gradient-to-b from-[#FDFBF6] to-[#F7F0DE]/85 border border-[#DFC272]/45 px-3.5 py-2.5 text-center space-y-1.5">
+                          <p
+                            dir="rtl"
+                            className="font-arabic text-[22px] sm:text-2xl text-[#7D0A0A] leading-[1.6] text-center w-full"
                           >
-                            Sedang Dipelajari
-                          </Badge>
-                        ) : (
-                          <Badge
-                            variant="outline"
-                            className="border-[#D4AF37]/50 bg-[#FCF9F1] text-[#800000] text-[10px] font-bold px-2.5 py-0.5 shrink-0 whitespace-nowrap"
+                            {book.arabicTitle}
+                          </p>
+                          <div className="h-px w-10 mx-auto bg-[#D4AF37]/45" />
+                          <div className="space-y-0.5">
+                            <h2 className="text-[15px] sm:text-base font-extrabold text-slate-900 tracking-tight leading-snug">
+                              {book.title}
+                            </h2>
+                            <p className="text-[11px] font-medium text-[#7A5C35] leading-snug">
+                              {book.author}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Baris Ringkas Unit + Toggle Hide/Unhide Detail Kitab */}
+                        <div className="flex items-center justify-between gap-2 pt-0.5">
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 min-w-0">
+                            <Layers className="w-3.5 h-3.5 text-[#800000]/75 shrink-0" />
+                            <span className="truncate">{book.unitText}</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => toggleBookDetail(book.id)}
+                            aria-expanded={isExpanded}
+                            className={cn(
+                              'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors shrink-0 whitespace-nowrap',
+                              isExpanded
+                                ? 'border-[#800000]/30 bg-[#800000]/[0.06] text-[#800000]'
+                                : 'border-slate-200/90 bg-slate-50/90 text-slate-600 hover:border-[#800000]/35 hover:text-[#800000]'
+                            )}
                           >
-                            Kitab Aktif
-                          </Badge>
+                            <span>{isExpanded ? 'Tutup detail' : 'Detail kitab'}</span>
+                            <ChevronDown
+                              className={cn(
+                                'w-3.5 h-3.5 transition-transform duration-200',
+                                isExpanded && 'rotate-180'
+                              )}
+                            />
+                          </button>
+                        </div>
+
+                        {/* Panel Detail Kitab (Tersembunyi Secara Default) */}
+                        {isExpanded && (
+                          <div className="rounded-xl bg-slate-50/90 border border-slate-200/75 px-3 py-2.5 space-y-2 animate-in fade-in slide-in-from-top-1 duration-150">
+                            <p className="text-xs text-slate-600 leading-relaxed">
+                              {book.description}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#7A5400] bg-[#FDF8EA] border border-[#E6CE88]/65 px-2.5 py-0.5 rounded-full">
+                                <Sparkles className="w-3 h-3 text-[#B8860B] shrink-0" />
+                                {book.methodBadge}
+                              </span>
+                            </div>
+                          </div>
                         )}
                       </div>
 
-                      {/* Kotak Judul Kitab — Judul Arab di Atas, Judul Indonesia & Penulis di Bawah */}
-                      <div className="rounded-xl bg-gradient-to-b from-[#FCF9F1] to-[#FAF4E4]/90 border border-[#D4AF37]/40 px-4 py-3.5 text-center space-y-2">
-                        <p
-                          dir="rtl"
-                          className="font-arabic text-2xl sm:text-[26px] text-[#800000] leading-[1.85] text-center w-full"
-                        >
-                          {book.arabicTitle}
-                        </p>
-                        <div className="h-px w-14 mx-auto bg-[#D4AF37]/45" />
-                        <div className="pt-0.5 space-y-0.5">
-                          <h2 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
-                            {book.title}
-                          </h2>
-                          <p className="text-[11px] font-semibold text-amber-950/75 leading-snug">
-                            {book.author}
-                          </p>
+                      {/* Progres & Tombol Aksi */}
+                      <div className="space-y-2.5 pt-2.5 border-t border-slate-100">
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                            <span className="text-slate-600 truncate">{book.progressLabel}</span>
+                            <span className="text-[#800000] font-black tabular-nums shrink-0">
+                              {book.progressPercent}%
+                            </span>
+                          </div>
+                          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div
+                              className={cn(
+                                'h-full rounded-full transition-all duration-300',
+                                book.isCompleted
+                                  ? 'bg-emerald-600'
+                                  : 'bg-gradient-to-r from-[#800000] to-[#C59B27]'
+                              )}
+                              style={{ width: `${book.progressPercent}%` }}
+                            />
+                          </div>
                         </div>
-                      </div>
 
-                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                        {book.description}
-                      </p>
-
-                      {/* Info Unit & Metode */}
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#800000] bg-[#800000]/6 px-2.5 py-1 rounded-lg">
-                          <Layers className="w-3 h-3 shrink-0" />
-                          {book.unitText}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-200/70 px-2.5 py-1 rounded-lg">
-                          <Sparkles className="w-3 h-3 text-[#B8860B] shrink-0" />
-                          {book.methodBadge}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Progres & Tombol Aksi */}
-                    <div className="space-y-3 pt-3 border-t border-slate-100">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                          <span className="text-slate-600 truncate">{book.progressLabel}</span>
-                          <span className="text-[#800000] font-black shrink-0">{book.progressPercent}%</span>
+                        <div className="grid grid-cols-[1fr_auto] items-center gap-2">
+                          <Button
+                            asChild
+                            className="bg-[#800000] hover:bg-[#660000] text-white font-bold text-xs h-9 rounded-xl shadow-2xs px-3.5"
+                          >
+                            <Link href={book.primaryHref}>
+                              <Play className="w-3.5 h-3.5 mr-1.5 fill-current shrink-0" />
+                              <span className="truncate">{book.primaryLabel}</span>
+                            </Link>
+                          </Button>
+                          <Button
+                            asChild
+                            variant="outline"
+                            className="border-slate-200 hover:border-[#800000]/35 hover:text-[#800000] font-bold text-xs h-9 px-3 rounded-xl bg-white whitespace-nowrap"
+                          >
+                            <Link href={book.secondaryHref}>
+                              {book.secondaryLabel}
+                              <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
+                            </Link>
+                          </Button>
                         </div>
-                        <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                          <div
-                            className={cn(
-                              'h-full rounded-full transition-all duration-300',
-                              book.isCompleted
-                                ? 'bg-emerald-600'
-                                : 'bg-gradient-to-r from-[#800000] to-[#C59B27]'
-                            )}
-                            style={{ width: `${book.progressPercent}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-[1fr_auto] items-center gap-2">
-                        <Button
-                          asChild
-                          className="bg-[#800000] hover:bg-[#660000] text-white font-black text-xs h-10 rounded-xl shadow-2xs px-3.5"
-                        >
-                          <Link href={book.primaryHref}>
-                            <Play className="w-3.5 h-3.5 mr-1.5 fill-current shrink-0" />
-                            <span className="truncate">{book.primaryLabel}</span>
-                          </Link>
-                        </Button>
-                        <Button
-                          asChild
-                          variant="outline"
-                          className="border-slate-200 hover:border-[#800000]/35 hover:text-[#800000] font-bold text-xs h-10 px-3 rounded-xl bg-white whitespace-nowrap"
-                        >
-                          <Link href={book.secondaryHref}>
-                            {book.secondaryLabel}
-                            <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-
-          {/* Kitab Segera Hadir */}
-          {filteredUpcomingBooks.length > 0 && (
-            <div className="space-y-2.5 pt-1">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 px-0.5">
-                Kurikulum Berikutnya • Segera Hadir
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {filteredUpcomingBooks.map((book) => (
-                  <Card
-                    key={book.id}
-                    className="rounded-2xl border border-slate-200/75 bg-slate-50/80 shadow-none overflow-hidden"
-                  >
-                    <CardContent className="p-4 sm:p-5 space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center rounded-lg bg-slate-200/80 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 whitespace-nowrap">
-                          {book.category} • {book.shortLevel}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 shrink-0 whitespace-nowrap">
-                          <Lock className="w-3.5 h-3.5" /> Segera Hadir
-                        </span>
-                      </div>
-
-                      <div className="rounded-xl bg-white/85 border border-slate-200/70 px-4 py-3 text-center space-y-1.5">
-                        <p dir="rtl" className="font-arabic text-xl sm:text-2xl text-slate-600 text-center w-full leading-[1.8]">
-                          {book.arabicTitle}
-                        </p>
-                        <div className="h-px w-12 mx-auto bg-slate-200" />
-                        <div className="pt-0.5">
-                          <h4 className="text-sm sm:text-base font-bold text-slate-800 leading-snug">{book.title}</h4>
-                          <p className="text-[11px] font-medium text-slate-500 mt-0.5">{book.author}</p>
-                        </div>
-                      </div>
-
-                      <p className="text-xs text-slate-500 leading-relaxed">{book.description}</p>
-
-                      <div className="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-slate-500 font-semibold">
-                        <span>{book.unitText}</span>
-                        <span>{book.methodBadge}</span>
                       </div>
                     </CardContent>
                   </Card>
-                ))}
+                );
+              })}
+            </div>
+          )}
+
+          {/* Kitab Segera Hadir — Ringkas & Bisa Hide/Unhide Detail */}
+          {filteredUpcomingBooks.length > 0 && (
+            <div className="space-y-2.5 pt-1">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-0.5">
+                Kurikulum Berikutnya • Segera Hadir ({filteredUpcomingBooks.length})
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {filteredUpcomingBooks.map((book) => {
+                  const isExpanded = Boolean(expandedBookIds[book.id]);
+                  return (
+                    <Card
+                      key={book.id}
+                      className="rounded-2xl border border-slate-200/75 bg-slate-50/75 shadow-none overflow-hidden"
+                    >
+                      <CardContent className="p-3.5 sm:p-4 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center rounded-full bg-slate-200/75 text-slate-700 text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 whitespace-nowrap">
+                            {book.category} • {book.shortLevel}
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-white/80 border border-slate-200/80 px-2.5 py-0.5 text-[10px] font-bold text-slate-400 shrink-0 whitespace-nowrap">
+                            <Lock className="w-3 h-3" /> Segera Hadir
+                          </span>
+                        </div>
+
+                        <div className="rounded-xl bg-white/90 border border-slate-200/75 px-3.5 py-2.5 text-center space-y-1.5">
+                          <p
+                            dir="rtl"
+                            className="font-arabic text-xl sm:text-[22px] text-slate-600 text-center w-full leading-[1.6]"
+                          >
+                            {book.arabicTitle}
+                          </p>
+                          <div className="h-px w-10 mx-auto bg-slate-200" />
+                          <div className="space-y-0.5">
+                            <h4 className="text-sm sm:text-[15px] font-bold text-slate-800 leading-snug">
+                              {book.title}
+                            </h4>
+                            <p className="text-[11px] font-medium text-slate-500">
+                              {book.author}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 pt-0.5">
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 min-w-0">
+                            <Layers className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                            <span className="truncate">{book.unitText}</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => toggleBookDetail(book.id)}
+                            aria-expanded={isExpanded}
+                            className={cn(
+                              'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors shrink-0 whitespace-nowrap',
+                              isExpanded
+                                ? 'border-slate-300 bg-white text-slate-700'
+                                : 'border-slate-200/90 bg-white/80 text-slate-500 hover:border-slate-300 hover:text-slate-700'
+                            )}
+                          >
+                            <span>{isExpanded ? 'Tutup detail' : 'Detail kitab'}</span>
+                            <ChevronDown
+                              className={cn(
+                                'w-3.5 h-3.5 transition-transform duration-200',
+                                isExpanded && 'rotate-180'
+                              )}
+                            />
+                          </button>
+                        </div>
+
+                        {isExpanded && (
+                          <div className="rounded-xl bg-white/90 border border-slate-200/75 px-3 py-2.5 space-y-2 animate-in fade-in slide-in-from-top-1 duration-150">
+                            <p className="text-xs text-slate-500 leading-relaxed">
+                              {book.description}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                                <Sparkles className="w-3 h-3 text-slate-400 shrink-0" />
+                                {book.methodBadge}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </CardContent>
+                    </Card>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -736,42 +855,42 @@ export default function MatanDashboard() {
                         key={book.id}
                         type="button"
                         onClick={() => setSelectedSyllabusSlug(targetSlug)}
-                        className="group rounded-2xl border border-slate-200/90 hover:border-[#800000] bg-white p-4 sm:p-5 text-left shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3.5"
+                        className="group rounded-2xl border border-slate-200/85 hover:border-[#800000]/60 bg-white p-3.5 sm:p-4 text-left shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-3"
                       >
-                        <div className="space-y-3 w-full">
+                        <div className="space-y-2.5 w-full">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center rounded-lg bg-[#800000]/10 text-[#800000] text-[10px] font-black uppercase tracking-wider px-2.5 py-1 whitespace-nowrap">
+                            <span className="inline-flex items-center rounded-full bg-[#800000]/[0.07] text-[#800000] text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 whitespace-nowrap">
                               {book.category}
                             </span>
-                            <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                            <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full whitespace-nowrap tabular-nums">
                               {book.doneUnits} / {book.totalUnits} {book.slug === 'ajurumiyah' ? 'Bab' : 'Bagian'}
                             </span>
                           </div>
 
-                          <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-4 py-3 text-center space-y-1.5">
+                          <div className="rounded-xl bg-gradient-to-b from-[#FDFBF6] to-[#F7F0DE]/85 border border-[#DFC272]/45 px-3.5 py-2.5 text-center space-y-1.5">
                             <p
                               dir="rtl"
-                              className="font-arabic text-2xl text-[#800000] leading-[1.8] text-center w-full"
+                              className="font-arabic text-[22px] sm:text-2xl text-[#7D0A0A] leading-[1.6] text-center w-full"
                             >
                               {book.arabicTitle}
                             </p>
-                            <div className="h-px w-12 mx-auto bg-[#D4AF37]/40" />
-                            <div className="pt-0.5">
-                              <h3 className="text-base font-black text-slate-900 group-hover:text-[#800000] transition-colors leading-snug">
+                            <div className="h-px w-10 mx-auto bg-[#D4AF37]/45" />
+                            <div className="space-y-0.5">
+                              <h3 className="text-[15px] sm:text-base font-extrabold text-slate-900 group-hover:text-[#800000] transition-colors tracking-tight leading-snug">
                                 {book.title}
                               </h3>
-                              <p className="text-[11px] font-semibold text-amber-950/70 leading-snug mt-0.5">
+                              <p className="text-[11px] font-medium text-[#7A5C35] leading-snug">
                                 {book.author}
                               </p>
                             </div>
                           </div>
 
-                          <p className="text-xs text-slate-500 leading-relaxed">
+                          <p className="text-[11px] font-medium text-slate-500 leading-relaxed">
                             {book.syllabusSummary}
                           </p>
                         </div>
 
-                        <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between w-full text-xs font-black text-[#800000]">
+                        <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between w-full text-xs font-bold text-[#800000]">
                           <span>Lihat Peta Materi Kitab Ini</span>
                           <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#800000]/10 group-hover:bg-[#800000] group-hover:text-white transition-colors">
                             <ChevronRight className="w-4 h-4" />
@@ -784,31 +903,31 @@ export default function MatanDashboard() {
                   return (
                     <div
                       key={book.id}
-                      className="rounded-2xl border border-slate-200/75 bg-slate-50/80 p-4 sm:p-5 flex flex-col justify-between gap-3 opacity-85"
+                      className="rounded-2xl border border-slate-200/75 bg-slate-50/75 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 opacity-90"
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center rounded-lg bg-slate-200/80 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 whitespace-nowrap">
+                          <span className="inline-flex items-center rounded-full bg-slate-200/75 text-slate-700 text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 whitespace-nowrap">
                             {book.category}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 whitespace-nowrap">
-                            <Lock className="w-3.5 h-3.5" /> Segera Hadir
+                          <span className="inline-flex items-center gap-1 rounded-full bg-white/80 border border-slate-200/80 px-2.5 py-0.5 text-[10px] font-bold text-slate-400 whitespace-nowrap">
+                            <Lock className="w-3 h-3" /> Segera Hadir
                           </span>
                         </div>
 
-                        <div className="rounded-xl bg-white/85 border border-slate-200/70 px-4 py-3 text-center space-y-1.5">
-                          <p dir="rtl" className="font-arabic text-xl text-slate-500 text-center w-full leading-[1.8]">
+                        <div className="rounded-xl bg-white/90 border border-slate-200/75 px-3.5 py-2.5 text-center space-y-1.5">
+                          <p dir="rtl" className="font-arabic text-xl sm:text-[22px] text-slate-600 text-center w-full leading-[1.6]">
                             {book.arabicTitle}
                           </p>
-                          <div className="h-px w-12 mx-auto bg-slate-200" />
-                          <div className="pt-0.5">
-                            <h3 className="text-sm sm:text-base font-bold text-slate-800">{book.title}</h3>
-                            <p className="text-[11px] text-slate-500 mt-0.5">{book.author}</p>
+                          <div className="h-px w-10 mx-auto bg-slate-200" />
+                          <div className="space-y-0.5">
+                            <h3 className="text-sm sm:text-[15px] font-bold text-slate-800">{book.title}</h3>
+                            <p className="text-[11px] font-medium text-slate-500">{book.author}</p>
                           </div>
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-400">
+                      <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-medium text-slate-500">
                         <span>{book.syllabusSummary}</span>
                       </div>
                     </div>
