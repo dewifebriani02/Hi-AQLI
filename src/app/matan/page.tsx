@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Trophy,
+  ChevronLeft,
   ChevronRight,
   Sparkles,
   Lock,
@@ -104,7 +105,8 @@ export default function MatanDashboard() {
 
   const [activeTab, setActiveTab] = useState<'kitab' | 'silabus' | 'capaian'>('kitab');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
-  const [selectedSyllabusSlug, setSelectedSyllabusSlug] = useState<'ajurumiyah' | 'tanbihat'>('ajurumiyah');
+  // Null by default so Peta Materi ALWAYS shows all books first before drilling into one book's syllabus
+  const [selectedSyllabusSlug, setSelectedSyllabusSlug] = useState<'ajurumiyah' | 'tanbihat' | null>(null);
   const [tanbihatProgress, setTanbihatProgress] = useState<TanbihatView | null>(null);
 
   const { data: matans, isLoading: isMatansLoading } = useCollection('matans');
@@ -202,7 +204,7 @@ export default function MatanDashboard() {
 
   const totalCombinedXp = ajurumiyahXp + tanbihatXp;
 
-  // Normalized Multi-Kitab Catalog (each book appears ONCE with unified metadata & progress)
+  // Normalized Multi-Kitab Catalog
   const catalogBooks = useMemo(() => {
     const dbAjurumiyah = matans?.find((m: any) => m.slug === 'ajurumiyah');
     const dbTuhfah = matans?.find((m: any) => m.slug === 'tuhfatul-athfal');
@@ -213,10 +215,10 @@ export default function MatanDashboard() {
     return [
       {
         id: dbAjurumiyah?.id || 'ajurumiyah',
-        slug: 'ajurumiyah',
+        slug: 'ajurumiyah' as const,
         filterKey: 'nahwu' as const,
         category: 'Ilmu Nahwu',
-        level: "Mubtadi' (Dasar)",
+        shortLevel: 'Dasar',
         arabicTitle: 'مَتْنُ الْآجُرُّومِيَّةِ',
         title: 'Matan Al-Ajurumiyah',
         author: dbAjurumiyah?.author || 'Al-Imam Ibnu Ajurrum Ash-Shinhaji',
@@ -225,6 +227,7 @@ export default function MatanDashboard() {
         methodBadge: 'Bait Berharakat • Syarah • Kuis Bab',
         isUnlocked: true,
         unitText: `${ajurumiyahTotalCount} Bab Kurikulum`,
+        syllabusSummary: `${ajurumiyahTotalCount} Bab Ilmu Nahwu • Bait, Syarah & Kuis Bab`,
         doneUnits: ajurumiyahDoneCount,
         totalUnits: ajurumiyahTotalCount,
         progressLabel: `${ajurumiyahDoneCount} / ${ajurumiyahTotalCount} Bab Tuntas`,
@@ -238,22 +241,23 @@ export default function MatanDashboard() {
             ? `Lanjut Bab ${nextAjurumiyahChapter?.chapter_number || 1}`
             : 'Mulai Bab 1',
         secondaryHref: '/matan/ajurumiyah',
-        secondaryLabel: `Peta ${ajurumiyahTotalCount} Bab`,
+        secondaryLabel: 'Daftar Bab',
       },
       {
         id: 'tanbihat',
-        slug: 'tanbihat',
+        slug: 'tanbihat' as const,
         filterKey: 'ada' as const,
         category: 'Adā’ Tilawah',
-        level: 'Mutawassith (Penyempurna)',
+        shortLevel: 'Mutawassith',
         arabicTitle: 'مَنْظُومَةُ تَنْبِيهَاتٍ فِي الْأَدَاءِ',
         title: 'Kitab Tanbīhāt fil Adā’',
         author: 'Manhaj Syaikh Ibrahim Al-Akhdar & Syaikh Abdullah bin Jarallah',
         description:
-          'Rujukan kaidah penyempurnaan pelafalan Al-Qur’an, kemurnian lahjah Arabiyyah, tahqīq, nabr, dan uslūb ayat dengan evaluasi bergantian (lembar materi ditutup saat menjawab soal).',
-        methodBadge: 'Lembar Syarah → Soal Evaluasi Terkunci',
+          'Rujukan kaidah penyempurnaan pelafalan Al-Qur’an, kemurnian lahjah Arabiyyah, tahqīq, nabr, dan uslūb ayat dengan evaluasi bergantian.',
+        methodBadge: 'Lembar Syarah → Soal Terkunci',
         isUnlocked: true,
-        unitText: `${TANBIHAT_MEETINGS.length} Modul • ${tanbihatTotalSegments} Bagian`,
+        unitText: `${TANBIHAT_MEETINGS.length} Modul • 6 Bab (${tanbihatTotalSegments} Bagian)`,
+        syllabusSummary: `Modul 1 (6 Bab • ${tanbihatTotalSegments} Lembar Syarah & Soal)`,
         doneUnits: tanbihatAnsweredCount,
         totalUnits: tanbihatTotalSegments,
         progressLabel: tanbihatIsComplete
@@ -271,22 +275,23 @@ export default function MatanDashboard() {
             ? `Lanjut Bagian ${Math.min(tanbihatTotalSegments, tanbihatAnsweredCount + 1)}`
             : 'Mulai Modul 1',
         secondaryHref: '/matan/tanbihat',
-        secondaryLabel: 'Detail Modul',
+        secondaryLabel: 'Detail Kitab',
       },
       {
         id: dbTuhfah?.id || 'tuhfatul-athfal',
-        slug: 'tuhfatul-athfal',
+        slug: 'tuhfatul-athfal' as const,
         filterKey: 'tajwid' as const,
         category: 'Ilmu Tajwid',
-        level: "Mubtadi' (Dasar)",
+        shortLevel: 'Dasar',
         arabicTitle: 'مَتْنُ تُحْفَةِ الْأَطْفَالِ',
         title: dbTuhfah?.title || 'Matan Tuhfatul Athfal',
         author: dbTuhfah?.author || 'Syaikh Sulaiman Al-Jamzuri',
         description:
           'Manzhumah bait syair kaidah dasar ilmu Tajwid yang mencakup hukum Nun Sakinah, Tanwin, Mim Sakinah, Lam Ta‘rif, serta pembagian Mad.',
-        methodBadge: '61 Bait Nazham • Syarah & Evaluasi',
+        methodBadge: '61 Bait Nazham • Syarah & Kuis',
         isUnlocked: Boolean(dbTuhfah?.is_active),
         unitText: '10 Bab Tajwid Dasar',
+        syllabusSummary: '10 Bab Tajwid Dasar • 61 Bait Nazham',
         doneUnits: 0,
         totalUnits: 10,
         progressLabel: 'Segera Hadir',
@@ -296,22 +301,23 @@ export default function MatanDashboard() {
         primaryHref: '/matan/tuhfatul-athfal',
         primaryLabel: 'Buka Kitab',
         secondaryHref: '/matan/tuhfatul-athfal',
-        secondaryLabel: 'Lihat Bab',
+        secondaryLabel: 'Daftar Bab',
       },
       {
         id: dbJazariyah?.id || 'jazariyah',
-        slug: 'jazariyah',
+        slug: 'jazariyah' as const,
         filterKey: 'tajwid' as const,
         category: 'Ilmu Tajwid',
-        level: 'Mutawassith (Menengah)',
+        shortLevel: 'Menengah',
         arabicTitle: 'الْمُقَدِّمَةُ الْجَزَرِيَّةُ',
         title: dbJazariyah?.title || 'Matan Al-Jazariyah',
         author: dbJazariyah?.author || 'Al-Imam Ibnul Jazari',
         description:
           "Manzhumah rujukan utama Makhārijul Hurūf, Shifātul Hurūf, Tafkhīm & Tarqīq, Waqaf, Ibtidā', serta kaidah Rasm Mushaf.",
-        methodBadge: '109 Bait Nazham • Syarah & Evaluasi',
+        methodBadge: '109 Bait Nazham • Syarah & Kuis',
         isUnlocked: Boolean(dbJazariyah?.is_active),
         unitText: '17 Bab Tajwid Lanjutan',
+        syllabusSummary: '17 Bab Tajwid Lanjutan • 109 Bait Nazham',
         doneUnits: 0,
         totalUnits: 17,
         progressLabel: 'Segera Hadir',
@@ -321,7 +327,7 @@ export default function MatanDashboard() {
         primaryHref: '/matan/jazariyah',
         primaryLabel: 'Buka Kitab',
         secondaryHref: '/matan/jazariyah',
-        secondaryLabel: 'Lihat Bab',
+        secondaryLabel: 'Daftar Bab',
       },
     ];
   }, [
@@ -372,7 +378,7 @@ export default function MatanDashboard() {
         </p>
       </div>
 
-      {/* Ringkasan Multi-Kitab — 2x2 di Mobile (Anti-Terpotong), 4 Kolom di Desktop */}
+      {/* Ringkasan Multi-Kitab — 2x2 di Mobile, 4 Kolom di Desktop */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
         <Card className="border-slate-200/85 shadow-2xs rounded-2xl bg-white">
           <CardContent className="p-3.5 sm:p-4 flex flex-col justify-between gap-2 h-full">
@@ -459,10 +465,16 @@ export default function MatanDashboard() {
         </Card>
       </div>
 
-      {/* Navigasi Tab — Ringkas, Rapi di Mobile, & Mencakup Seluruh Kitab */}
+      {/* Navigasi Tab */}
       <Tabs
         value={activeTab}
-        onValueChange={(v) => setActiveTab(v as 'kitab' | 'silabus' | 'capaian')}
+        onValueChange={(v) => {
+          const nextTab = v as 'kitab' | 'silabus' | 'capaian';
+          setActiveTab(nextTab);
+          if (nextTab === 'silabus') {
+            setSelectedSyllabusSlug(null);
+          }
+        }}
         className="w-full space-y-4"
       >
         <TabsList className="grid w-full grid-cols-3 h-11 bg-slate-200/70 p-1 rounded-xl gap-1">
@@ -475,6 +487,11 @@ export default function MatanDashboard() {
           </TabsTrigger>
           <TabsTrigger
             value="silabus"
+            onClick={() => {
+              if (activeTab === 'silabus') {
+                setSelectedSyllabusSlug(null);
+              }
+            }}
             className="font-bold gap-1.5 px-2 py-2 data-[state=active]:bg-[#800000] data-[state=active]:text-white rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap"
           >
             <Layers className="w-3.5 h-3.5 shrink-0" />
@@ -489,13 +506,13 @@ export default function MatanDashboard() {
           </TabsTrigger>
         </TabsList>
 
-        {/* ================= TAB 1: DAFTAR KITAB (MULTI-KITAB TANPA DUPLIKASI) ================= */}
+        {/* ================= TAB 1: DAFTAR KITAB ================= */}
         <TabsContent value="kitab" className="space-y-5 outline-none mt-0">
           {/* Filter Bidang Ilmu */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             {(
               [
-                { key: 'all', label: `Semua Bidang (${catalogBooks.length})` },
+                { key: 'all', label: `Semua (${catalogBooks.length})` },
                 { key: 'nahwu', label: 'Ilmu Nahwu (1)' },
                 { key: 'ada', label: 'Adā’ Tilawah (1)' },
                 { key: 'tajwid', label: 'Ilmu Tajwid (2)' },
@@ -520,7 +537,7 @@ export default function MatanDashboard() {
             })}
           </div>
 
-          {/* Kitab Aktif */}
+          {/* Kitab Aktif — Tata Letak Vertikal Rapi (Tanpa Teks Terpotong/Bertumpuk di Mobile) */}
           {filteredActiveBooks.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {filteredActiveBooks.map((book) => (
@@ -529,69 +546,75 @@ export default function MatanDashboard() {
                   className="rounded-2xl border border-slate-200/90 hover:border-[#800000]/40 bg-white shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
                 >
                   <div className="h-1.5 bg-gradient-to-r from-[#800000] via-[#D4AF37] to-[#800000]" />
-                  <CardContent className="p-5 flex flex-col justify-between gap-4 flex-1">
-                    <div className="space-y-3.5">
-                      {/* Badge Row */}
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <Badge className="bg-[#800000]/10 text-[#800000] hover:bg-[#800000]/15 text-[10px] font-black uppercase tracking-wider rounded-lg px-2.5 py-0.5 border-none">
-                          {book.category} • {book.level}
-                        </Badge>
+                  <CardContent className="p-4 sm:p-5 flex flex-col justify-between gap-4 flex-1">
+                    <div className="space-y-3">
+                      {/* Satu Baris Badge Rapi */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center rounded-lg bg-[#800000]/10 text-[#800000] text-[10px] font-black uppercase tracking-wider px-2.5 py-1 whitespace-nowrap">
+                          {book.category} • {book.shortLevel}
+                        </span>
                         {book.isCompleted ? (
-                          <Badge className="bg-emerald-600 text-white text-[10px] font-black px-2.5 py-0.5">
+                          <Badge className="bg-emerald-600 text-white text-[10px] font-black px-2.5 py-0.5 shrink-0 whitespace-nowrap">
                             <CheckCircle2 className="w-3 h-3 mr-1" /> Tuntas
                           </Badge>
                         ) : book.hasStarted ? (
                           <Badge
                             variant="outline"
-                            className="border-amber-300 bg-amber-50 text-amber-900 text-[10px] font-bold px-2.5 py-0.5"
+                            className="border-amber-300 bg-amber-50 text-amber-900 text-[10px] font-bold px-2.5 py-0.5 shrink-0 whitespace-nowrap"
                           >
                             Sedang Dipelajari
                           </Badge>
                         ) : (
                           <Badge
                             variant="outline"
-                            className="border-[#D4AF37]/50 bg-[#FCF9F1] text-[#800000] text-[10px] font-bold px-2.5 py-0.5"
+                            className="border-[#D4AF37]/50 bg-[#FCF9F1] text-[#800000] text-[10px] font-bold px-2.5 py-0.5 shrink-0 whitespace-nowrap"
                           >
                             Kitab Aktif
                           </Badge>
                         )}
                       </div>
 
-                      {/* Ornamental Arabic Title Box */}
-                      <div className="rounded-xl bg-gradient-to-r from-[#FCF9F1] via-[#FAF4E4] to-[#FCF9F1] border border-[#D4AF37]/40 px-3.5 py-3 flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <h2 className="text-lg font-black text-slate-900 leading-snug">
-                            {book.title}
-                          </h2>
-                          <p className="text-[11px] font-semibold text-amber-950/75 mt-0.5 line-clamp-1">
-                            {book.author}
-                          </p>
-                        </div>
+                      {/* Kotak Judul Kitab — Kaligrafi Arab Penuh di Atas, Judul & Penulis Utuh di Bawah */}
+                      <div className="rounded-xl bg-gradient-to-b from-[#FCF9F1] to-[#FAF4E4]/90 border border-[#D4AF37]/40 px-3.5 py-3 space-y-2">
                         <p
                           dir="rtl"
-                          className="font-arabic text-xl sm:text-2xl text-[#800000] leading-relaxed shrink-0"
+                          className="font-arabic text-xl sm:text-2xl text-[#800000] leading-relaxed text-right w-full"
                         >
                           {book.arabicTitle}
                         </p>
+                        <div className="border-t border-[#D4AF37]/25 pt-2">
+                          <h2 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
+                            {book.title}
+                          </h2>
+                          <p className="text-[11px] font-semibold text-amber-950/75 leading-snug mt-0.5">
+                            {book.author}
+                          </p>
+                        </div>
                       </div>
 
                       <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                         {book.description}
                       </p>
 
-                      {/* Method Tag */}
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600 bg-slate-50 border border-slate-200/70 px-2.5 py-1 rounded-lg">
-                        <Sparkles className="w-3 h-3 text-[#B8860B] shrink-0" />
-                        <span>{book.methodBadge}</span>
+                      {/* Info Unit & Metode */}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#800000] bg-[#800000]/6 px-2.5 py-1 rounded-lg">
+                          <Layers className="w-3 h-3 shrink-0" />
+                          {book.unitText}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-200/70 px-2.5 py-1 rounded-lg">
+                          <Sparkles className="w-3 h-3 text-[#B8860B] shrink-0" />
+                          {book.methodBadge}
+                        </span>
                       </div>
                     </div>
 
-                    {/* Progress & Action Buttons */}
-                    <div className="space-y-3.5 pt-3 border-t border-slate-100">
+                    {/* Progres & Tombol Aksi */}
+                    <div className="space-y-3 pt-3 border-t border-slate-100">
                       <div className="space-y-1.5">
-                        <div className="flex items-center justify-between text-xs font-bold">
-                          <span className="text-slate-600">{book.progressLabel}</span>
-                          <span className="text-[#800000] font-black">{book.progressPercent}%</span>
+                        <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                          <span className="text-slate-600 truncate">{book.progressLabel}</span>
+                          <span className="text-[#800000] font-black shrink-0">{book.progressPercent}%</span>
                         </div>
                         <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                           <div
@@ -606,10 +629,10 @@ export default function MatanDashboard() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="grid grid-cols-[1fr_auto] items-center gap-2">
                         <Button
                           asChild
-                          className="flex-1 bg-[#800000] hover:bg-[#660000] text-white font-black text-xs h-10 rounded-xl shadow-2xs"
+                          className="bg-[#800000] hover:bg-[#660000] text-white font-black text-xs h-10 rounded-xl shadow-2xs px-3.5"
                         >
                           <Link href={book.primaryHref}>
                             <Play className="w-3.5 h-3.5 mr-1.5 fill-current shrink-0" />
@@ -619,11 +642,11 @@ export default function MatanDashboard() {
                         <Button
                           asChild
                           variant="outline"
-                          className="border-slate-200 hover:border-[#800000]/35 hover:text-[#800000] font-bold text-xs h-10 px-3.5 rounded-xl bg-white shrink-0"
+                          className="border-slate-200 hover:border-[#800000]/35 hover:text-[#800000] font-bold text-xs h-10 px-3 rounded-xl bg-white whitespace-nowrap"
                         >
                           <Link href={book.secondaryHref}>
                             {book.secondaryLabel}
-                            <ChevronRight className="w-3.5 h-3.5 ml-1" />
+                            <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                           </Link>
                         </Button>
                       </div>
@@ -637,40 +660,38 @@ export default function MatanDashboard() {
           {/* Kitab Segera Hadir */}
           {filteredUpcomingBooks.length > 0 && (
             <div className="space-y-2.5 pt-1">
-              <div className="flex items-center justify-between px-0.5">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
-                  Kurikulum Berikutnya • Segera Hadir
-                </h3>
-              </div>
+              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 px-0.5">
+                Kurikulum Berikutnya • Segera Hadir
+              </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 {filteredUpcomingBooks.map((book) => (
                   <Card
                     key={book.id}
-                    className="rounded-2xl border border-slate-200/75 bg-slate-50/75 shadow-none overflow-hidden"
+                    className="rounded-2xl border border-slate-200/75 bg-slate-50/80 shadow-none overflow-hidden"
                   >
                     <CardContent className="p-4 sm:p-5 space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <Badge className="bg-slate-200/80 text-slate-700 hover:bg-slate-200 text-[10px] font-bold uppercase tracking-wider rounded-lg px-2.5 py-0.5 border-none">
-                          {book.category} • {book.level}
-                        </Badge>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400">
+                        <span className="inline-flex items-center rounded-lg bg-slate-200/80 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 whitespace-nowrap">
+                          {book.category} • {book.shortLevel}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 shrink-0 whitespace-nowrap">
                           <Lock className="w-3.5 h-3.5" /> Segera Hadir
                         </span>
                       </div>
 
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h4 className="text-base font-bold text-slate-800">{book.title}</h4>
-                          <p className="text-[11px] font-medium text-slate-500">{book.author}</p>
-                        </div>
-                        <p dir="rtl" className="font-arabic text-lg text-slate-500 shrink-0">
+                      <div className="rounded-xl bg-white/80 border border-slate-200/70 px-3.5 py-2.5 space-y-1.5">
+                        <p dir="rtl" className="font-arabic text-lg sm:text-xl text-slate-600 text-right w-full leading-relaxed">
                           {book.arabicTitle}
                         </p>
+                        <div className="border-t border-slate-100 pt-1.5">
+                          <h4 className="text-sm sm:text-base font-bold text-slate-800 leading-snug">{book.title}</h4>
+                          <p className="text-[11px] font-medium text-slate-500">{book.author}</p>
+                        </div>
                       </div>
 
                       <p className="text-xs text-slate-500 leading-relaxed">{book.description}</p>
 
-                      <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs text-slate-500 font-semibold">
+                      <div className="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-slate-500 font-semibold">
                         <span>{book.unitText}</span>
                         <span>{book.methodBadge}</span>
                       </div>
@@ -682,309 +703,388 @@ export default function MatanDashboard() {
           )}
         </TabsContent>
 
-        {/* ================= TAB 2: PETA MATERI (PEMILIH KITAB MULTI-KURIKULUM) ================= */}
+        {/* ================= TAB 2: PETA MATERI (DAFTAR SEMUA KITAB DULU → BARU SILABUS KITAB) ================= */}
         <TabsContent value="silabus" className="space-y-4 outline-none mt-0">
-          {/* Pemilih Kitab untuk Melihat Peta Materi */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => setSelectedSyllabusSlug('ajurumiyah')}
-              className={cn(
-                'p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3',
-                selectedSyllabusSlug === 'ajurumiyah'
-                  ? 'border-[#800000] bg-[#800000] text-white shadow-sm'
-                  : 'border-slate-200 bg-white text-slate-800 hover:border-[#800000]/40'
-              )}
-            >
-              <div className="min-w-0 space-y-0.5">
-                <span
-                  className={cn(
-                    'text-[10px] font-black uppercase tracking-wider block',
-                    selectedSyllabusSlug === 'ajurumiyah' ? 'text-[#F7E3A1]' : 'text-[#800000]'
-                  )}
-                >
-                  Ilmu Nahwu • {ajurumiyahDoneCount}/{ajurumiyahTotalCount} Bab
-                </span>
-                <p className="text-sm sm:text-base font-black truncate">Matan Al-Ajurumiyah</p>
-              </div>
-              <span
-                dir="rtl"
-                className={cn(
-                  'font-arabic text-lg sm:text-xl shrink-0',
-                  selectedSyllabusSlug === 'ajurumiyah' ? 'text-[#F7E3A1]' : 'text-[#800000]'
-                )}
-              >
-                الْآجُرُّومِيَّةُ
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSelectedSyllabusSlug('tanbihat')}
-              className={cn(
-                'p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3',
-                selectedSyllabusSlug === 'tanbihat'
-                  ? 'border-[#800000] bg-[#800000] text-white shadow-sm'
-                  : 'border-slate-200 bg-white text-slate-800 hover:border-[#800000]/40'
-              )}
-            >
-              <div className="min-w-0 space-y-0.5">
-                <span
-                  className={cn(
-                    'text-[10px] font-black uppercase tracking-wider block',
-                    selectedSyllabusSlug === 'tanbihat' ? 'text-[#F7E3A1]' : 'text-[#800000]'
-                  )}
-                >
-                  Adā’ Tilawah • {tanbihatAnsweredCount}/{tanbihatTotalSegments} Bagian
-                </span>
-                <p className="text-sm sm:text-base font-black truncate">Kitab Tanbīhāt fil Adā’</p>
-              </div>
-              <span
-                dir="rtl"
-                className={cn(
-                  'font-arabic text-lg sm:text-xl shrink-0',
-                  selectedSyllabusSlug === 'tanbihat' ? 'text-[#F7E3A1]' : 'text-[#800000]'
-                )}
-              >
-                تَنْبِيهَاتٌ
-              </span>
-            </button>
-          </div>
-
-          {/* Peta Materi Kitab 1: Matan Al-Ajurumiyah */}
-          {selectedSyllabusSlug === 'ajurumiyah' && (
-            <Card className="border-slate-200/85 rounded-2xl bg-white shadow-sm">
-              <CardContent className="p-4 sm:p-5 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                  <div>
-                    <h3 className="text-sm font-black uppercase tracking-wider text-slate-900">
-                      Silabus 7 Bab • Matan Al-Ajurumiyah
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Setiap bab memuat bait Arab berharakat, penjelasan syarah, contoh ayat, dan kuis pemahaman (lulus minimal 80%).
-                    </p>
-                  </div>
-                  <Badge
-                    variant="outline"
-                    className="w-fit text-[10px] font-bold border-[#800000]/25 text-[#800000]"
-                  >
-                    {ajurumiyahDoneCount} / {ajurumiyahTotalCount} Bab Tuntas
-                  </Badge>
+          {/* LANGKAH 1: TAMPILKAN SEMUA DAFTAR KITAB TERLEBIH DAHULU */}
+          {selectedSyllabusSlug === null && (
+            <div className="space-y-4">
+              <div className="rounded-2xl bg-white border border-slate-200/85 p-4 flex items-start gap-3 shadow-2xs">
+                <div className="w-9 h-9 rounded-xl bg-[#800000]/10 text-[#800000] flex items-center justify-center shrink-0 mt-0.5">
+                  <Layers className="w-4 h-4" />
                 </div>
+                <div className="space-y-0.5">
+                  <h2 className="text-sm font-black text-slate-900">
+                    Pilih Kitab untuk Membuka Peta Materi
+                  </h2>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Pilih salah satu kitab di bawah ini untuk menelusuri urutan bab, cakupan kaidah, serta status ketuntasannya.
+                  </p>
+                </div>
+              </div>
 
-                <div className="space-y-2.5">
-                  {ajurumiyahChapters.map((chapter: any, idx: number) => {
-                    const isCompleted = ajurumiyahCompletedFlags[idx];
-                    const isPrevCompleted = idx > 0 ? ajurumiyahCompletedFlags[idx - 1] : true;
-                    const isUnlocked = idx === 0 || isCompleted || isPrevCompleted;
-                    const targetHref = isUnlocked ? `/matan/ajurumiyah/${chapter.id}` : '#';
+              {/* Daftar Seluruh Kitab (Aktif + Segera Hadir) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {catalogBooks.map((book) => {
+                  const canOpenSyllabus = book.slug === 'ajurumiyah' || book.slug === 'tanbihat';
 
+                  if (canOpenSyllabus && book.isUnlocked) {
+                    const targetSlug = book.slug;
                     return (
-                      <div
-                        key={chapter.id || idx}
-                        className={cn(
-                          'p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all',
-                          isCompleted
-                            ? 'border-emerald-200 bg-emerald-50/35'
-                            : isUnlocked
-                              ? 'border-slate-200 bg-white hover:border-[#800000]/35'
-                              : 'border-slate-100 bg-slate-50/70 opacity-65'
-                        )}
+                      <button
+                        key={book.id}
+                        type="button"
+                        onClick={() => setSelectedSyllabusSlug(targetSlug)}
+                        className="group rounded-2xl border border-slate-200/90 hover:border-[#800000] bg-white p-4 sm:p-5 text-left shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3.5"
                       >
-                        <div className="flex items-start gap-3">
-                          <div
-                            className={cn(
-                              'w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 mt-0.5',
-                              isCompleted
-                                ? 'bg-emerald-600 text-white'
-                                : isUnlocked
-                                  ? 'bg-[#800000] text-white'
-                                  : 'bg-slate-200 text-slate-500'
-                            )}
-                          >
-                            {isCompleted ? (
-                              <CheckCircle2 className="w-4 h-4" />
-                            ) : (
-                              chapter.chapter_number || idx + 1
-                            )}
+                        <div className="space-y-3 w-full">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center rounded-lg bg-[#800000]/10 text-[#800000] text-[10px] font-black uppercase tracking-wider px-2.5 py-1 whitespace-nowrap">
+                              {book.category}
+                            </span>
+                            <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                              {book.doneUnits} / {book.totalUnits} {book.slug === 'ajurumiyah' ? 'Bab' : 'Bagian'}
+                            </span>
                           </div>
-                          <div className="space-y-0.5">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-[10px] font-black uppercase tracking-wider text-[#800000]">
-                                Bab {chapter.chapter_number || idx + 1}
-                              </span>
-                              {isCompleted && (
-                                <Badge className="bg-emerald-600 text-white text-[9px] px-2 py-0">
-                                  Tuntas
-                                </Badge>
-                              )}
-                            </div>
-                            <h4 className="text-sm font-bold text-slate-900">{chapter.title}</h4>
-                            <p className="text-xs text-slate-500 leading-relaxed">
-                              {chapter.description}
+
+                          <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-3.5 py-2.5 space-y-1.5">
+                            <p
+                              dir="rtl"
+                              className="font-arabic text-xl text-[#800000] leading-relaxed text-right w-full"
+                            >
+                              {book.arabicTitle}
                             </p>
+                            <div className="border-t border-[#D4AF37]/20 pt-1.5">
+                              <h3 className="text-base font-black text-slate-900 group-hover:text-[#800000] transition-colors leading-snug">
+                                {book.title}
+                              </h3>
+                              <p className="text-[11px] font-semibold text-amber-950/70 leading-snug mt-0.5">
+                                {book.author}
+                              </p>
+                            </div>
                           </div>
+
+                          <p className="text-xs text-slate-500 leading-relaxed">
+                            {book.syllabusSummary}
+                          </p>
                         </div>
 
-                        <div className="flex items-center justify-end shrink-0">
-                          {isUnlocked ? (
-                            <Button
-                              asChild
-                              size="sm"
-                              variant={isCompleted ? 'outline' : 'default'}
-                              className={cn(
-                                'rounded-xl text-xs font-bold h-9 px-4 w-full sm:w-auto',
-                                isCompleted
-                                  ? 'border-emerald-300 text-emerald-800 hover:bg-emerald-50'
-                                  : 'bg-[#800000] hover:bg-[#660000] text-white'
-                              )}
-                            >
-                              <Link href={targetHref}>
-                                {isCompleted ? 'Murāja‘ah & Kuis' : 'Mulai Bab'}
-                                <ChevronRight className="w-4 h-4 ml-1" />
-                              </Link>
-                            </Button>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 px-3">
-                              <Lock className="w-3.5 h-3.5" /> Terkunci
-                            </span>
-                          )}
+                        <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between w-full text-xs font-black text-[#800000]">
+                          <span>Lihat Peta Materi Kitab Ini</span>
+                          <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#800000]/10 group-hover:bg-[#800000] group-hover:text-white transition-colors">
+                            <ChevronRight className="w-4 h-4" />
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={book.id}
+                      className="rounded-2xl border border-slate-200/75 bg-slate-50/80 p-4 sm:p-5 flex flex-col justify-between gap-3 opacity-85"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center rounded-lg bg-slate-200/80 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 whitespace-nowrap">
+                            {book.category}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 whitespace-nowrap">
+                            <Lock className="w-3.5 h-3.5" /> Segera Hadir
+                          </span>
+                        </div>
+
+                        <div className="rounded-xl bg-white/80 border border-slate-200/70 px-3.5 py-2.5 space-y-1">
+                          <p dir="rtl" className="font-arabic text-lg text-slate-500 text-right w-full leading-relaxed">
+                            {book.arabicTitle}
+                          </p>
+                          <div className="border-t border-slate-100 pt-1">
+                            <h3 className="text-sm sm:text-base font-bold text-slate-800">{book.title}</h3>
+                            <p className="text-[11px] text-slate-500">{book.author}</p>
+                          </div>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              </CardContent>
-            </Card>
+
+                      <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-400">
+                        <span>{book.syllabusSummary}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           )}
 
-          {/* Peta Materi Kitab 2: Kitab Tanbihat fil Ada' */}
-          {selectedSyllabusSlug === 'tanbihat' && (
-            <Card className="border-slate-200/85 rounded-2xl bg-white shadow-sm">
-              <CardContent className="p-4 sm:p-5 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-black uppercase tracking-wider text-slate-900">
-                        Silabus Modul 1 • Kitab Tanbīhāt fil Adā’
-                      </h3>
-                      <Badge
-                        variant="outline"
-                        className="border-[#D4AF37]/50 bg-[#FCF9F1] text-[#800000] text-[10px] font-bold gap-1"
-                      >
-                        <EyeOff className="w-3 h-3" /> Materi Terkunci Saat Soal
-                      </Badge>
-                    </div>
-                    <p className="text-xs text-slate-500">
-                      60 lembaran syarah dan 60 soal evaluasi yang terbagi secara sistematis ke dalam 6 Bab pembahasan:
+          {/* LANGKAH 2A: SILABUS MATAN AL-AJURUMIYAH SETELAH DIPILIH */}
+          {selectedSyllabusSlug === 'ajurumiyah' && (
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSelectedSyllabusSlug(null)}
+                  className="h-9 px-3.5 rounded-xl text-xs font-bold bg-white border-slate-200 hover:border-[#800000]/40 hover:text-[#800000]"
+                >
+                  <ChevronLeft className="w-4 h-4 mr-1 text-[#800000]" />
+                  Semua Daftar Kitab
+                </Button>
+                <Badge
+                  variant="outline"
+                  className="text-[10px] font-bold border-[#800000]/25 bg-white text-[#800000] px-2.5 py-1"
+                >
+                  {ajurumiyahDoneCount} / {ajurumiyahTotalCount} Bab Tuntas
+                </Badge>
+              </div>
+
+              <Card className="border-slate-200/85 rounded-2xl bg-white shadow-sm overflow-hidden">
+                <div className="h-1.5 bg-gradient-to-r from-[#800000] via-[#D4AF37] to-[#800000]" />
+                <CardContent className="p-4 sm:p-5 space-y-4">
+                  <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-4 py-3 space-y-1.5">
+                    <p dir="rtl" className="font-arabic text-xl sm:text-2xl text-[#800000] text-right leading-relaxed">
+                      مَتْنُ الْآجُرُّومِيَّةِ
                     </p>
+                    <div className="border-t border-[#D4AF37]/25 pt-1.5">
+                      <h3 className="text-base sm:text-lg font-black text-slate-900">
+                        Peta Materi 7 Bab • Matan Al-Ajurumiyah
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                        Setiap bab memuat bait Arab berharakat, penjelasan syarah, contoh ayat, dan kuis pemahaman (lulus minimal 80%).
+                      </p>
+                    </div>
                   </div>
 
-                  <Button
-                    asChild
-                    size="sm"
-                    className="bg-[#800000] hover:bg-[#660000] text-white rounded-xl text-xs font-black h-9 px-4 shrink-0"
-                  >
-                    <Link href="/matan/tanbihat/1">
-                      <Play className="w-3.5 h-3.5 mr-1.5 fill-current" />
-                      {tanbihatIsComplete
-                        ? 'Lihat Hasil Modul 1'
-                        : tanbihatAnsweredCount > 0
-                          ? `Lanjut Bagian ${tanbihatAnsweredCount + 1}`
-                          : 'Buka Modul 1'}
-                    </Link>
-                  </Button>
-                </div>
+                  <div className="space-y-2.5">
+                    {ajurumiyahChapters.map((chapter: any, idx: number) => {
+                      const isCompleted = ajurumiyahCompletedFlags[idx];
+                      const isPrevCompleted = idx > 0 ? ajurumiyahCompletedFlags[idx - 1] : true;
+                      const isUnlocked = idx === 0 || isCompleted || isPrevCompleted;
+                      const targetHref = isUnlocked ? `/matan/ajurumiyah/${chapter.id}` : '#';
 
-                <div className="space-y-2.5">
-                  {TANBIHAT_BAB_OVERVIEW.map((bab) => {
-                    const startIdx = (bab.num - 1) * 10;
-                    const babAnswered = Math.max(0, Math.min(10, tanbihatAnsweredCount - startIdx));
-                    const isBabDone = babAnswered >= 10;
-                    const isBabActive =
-                      !tanbihatIsComplete &&
-                      tanbihatAnsweredCount >= startIdx &&
-                      tanbihatAnsweredCount < bab.num * 10;
-
-                    return (
-                      <div
-                        key={bab.num}
-                        className={cn(
-                          'p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all',
-                          isBabDone
-                            ? 'border-emerald-200 bg-emerald-50/35'
-                            : isBabActive
-                              ? 'border-[#D4AF37] bg-[#FCF9F1]/80'
-                              : 'border-slate-200/80 bg-white'
-                        )}
-                      >
-                        <div className="flex items-start gap-3">
-                          <div
-                            className={cn(
-                              'w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 mt-0.5',
-                              isBabDone
-                                ? 'bg-emerald-600 text-white'
-                                : isBabActive
-                                  ? 'bg-[#800000] text-[#F7E3A1]'
-                                  : 'bg-slate-100 text-slate-600'
-                            )}
-                          >
-                            {isBabDone ? <CheckCircle2 className="w-4 h-4" /> : bab.num}
+                      return (
+                        <div
+                          key={chapter.id || idx}
+                          className={cn(
+                            'p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all',
+                            isCompleted
+                              ? 'border-emerald-200 bg-emerald-50/35'
+                              : isUnlocked
+                                ? 'border-slate-200 bg-white hover:border-[#800000]/35'
+                                : 'border-slate-100 bg-slate-50/70 opacity-65'
+                          )}
+                        >
+                          <div className="flex items-start gap-3">
+                            <div
+                              className={cn(
+                                'w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 mt-0.5',
+                                isCompleted
+                                  ? 'bg-emerald-600 text-white'
+                                  : isUnlocked
+                                    ? 'bg-[#800000] text-white'
+                                    : 'bg-slate-200 text-slate-500'
+                              )}
+                            >
+                              {isCompleted ? (
+                                <CheckCircle2 className="w-4 h-4" />
+                              ) : (
+                                chapter.chapter_number || idx + 1
+                              )}
+                            </div>
+                            <div className="space-y-0.5 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-[10px] font-black uppercase tracking-wider text-[#800000]">
+                                  Bab {chapter.chapter_number || idx + 1}
+                                </span>
+                                {isCompleted && (
+                                  <Badge className="bg-emerald-600 text-white text-[9px] px-2 py-0">
+                                    Tuntas
+                                  </Badge>
+                                )}
+                              </div>
+                              <h4 className="text-sm font-bold text-slate-900">{chapter.title}</h4>
+                              <p className="text-xs text-slate-500 leading-relaxed">
+                                {chapter.description}
+                              </p>
+                            </div>
                           </div>
-                          <div className="space-y-0.5">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-[10px] font-black uppercase tracking-wider text-[#800000]">
-                                Bab {bab.num} • {bab.range}
-                              </span>
-                              <Badge
-                                variant="outline"
+
+                          <div className="flex items-center justify-end shrink-0">
+                            {isUnlocked ? (
+                              <Button
+                                asChild
+                                size="sm"
+                                variant={isCompleted ? 'outline' : 'default'}
                                 className={cn(
-                                  'text-[9px] px-2 py-0 font-bold',
-                                  isBabDone
-                                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                                    : isBabActive
-                                      ? 'border-amber-300 bg-amber-50 text-amber-900'
-                                      : 'border-slate-200 text-slate-500'
+                                  'rounded-xl text-xs font-bold h-9 px-4 w-full sm:w-auto',
+                                  isCompleted
+                                    ? 'border-emerald-300 text-emerald-800 hover:bg-emerald-50'
+                                    : 'bg-[#800000] hover:bg-[#660000] text-white'
                                 )}
                               >
-                                {babAnswered}/10 Bagian
-                              </Badge>
-                            </div>
-                            <h4 className="text-sm font-bold text-slate-900">
-                              {renderRichText(bab.title)}
-                            </h4>
-                            <p className="text-xs text-slate-500 leading-relaxed">
-                              {renderRichText(bab.desc)}
-                            </p>
+                                <Link href={targetHref}>
+                                  {isCompleted ? 'Murāja‘ah & Kuis' : 'Mulai Bab'}
+                                  <ChevronRight className="w-4 h-4 ml-1" />
+                                </Link>
+                              </Button>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 px-2">
+                                <Lock className="w-3.5 h-3.5" /> Terkunci
+                              </span>
+                            )}
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Modul Mendatang */}
-                <div className="pt-2 border-t border-slate-100 space-y-2">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
-                    Modul Lanjutan dalam Kitab Ini
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {TANBIHAT_UPCOMING_MEETINGS.map((up) => (
-                      <div
-                        key={up.meeting_number}
-                        className="rounded-xl border border-slate-100 bg-slate-50/75 p-3 flex items-center justify-between gap-2"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-700 truncate">{up.title}</p>
-                          <p className="text-[11px] text-slate-500 line-clamp-1">{up.summary}</p>
-                        </div>
-                        <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* LANGKAH 2B: SILABUS KITAB TANBIHAT FIL ADA' SETELAH DIPILIH */}
+          {selectedSyllabusSlug === 'tanbihat' && (
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSelectedSyllabusSlug(null)}
+                  className="h-9 px-3.5 rounded-xl text-xs font-bold bg-white border-slate-200 hover:border-[#800000]/40 hover:text-[#800000]"
+                >
+                  <ChevronLeft className="w-4 h-4 mr-1 text-[#800000]" />
+                  Semua Daftar Kitab
+                </Button>
+                <Badge
+                  variant="outline"
+                  className="border-[#D4AF37]/50 bg-[#FCF9F1] text-[#800000] text-[10px] font-bold gap-1 px-2.5 py-1"
+                >
+                  <EyeOff className="w-3 h-3" /> Materi Terkunci Saat Soal
+                </Badge>
+              </div>
+
+              <Card className="border-slate-200/85 rounded-2xl bg-white shadow-sm overflow-hidden">
+                <div className="h-1.5 bg-gradient-to-r from-[#800000] via-[#D4AF37] to-[#800000]" />
+                <CardContent className="p-4 sm:p-5 space-y-4">
+                  <div className="rounded-xl bg-[#FCF9F1] border border-[#D4AF37]/35 px-4 py-3 space-y-2.5">
+                    <p dir="rtl" className="font-arabic text-xl sm:text-2xl text-[#800000] text-right leading-relaxed">
+                      مَنْظُومَةُ تَنْبِيهَاتٍ فِي الْأَدَاءِ
+                    </p>
+                    <div className="border-t border-[#D4AF37]/25 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <h3 className="text-base sm:text-lg font-black text-slate-900">
+                          Peta Materi Modul 1 • Kitab Tanbīhāt fil Adā’
+                        </h3>
+                        <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                          60 lembaran syarah dan 60 soal evaluasi yang terbagi ke dalam 6 Bab pembahasan:
+                        </p>
+                      </div>
+                      <Button
+                        asChild
+                        size="sm"
+                        className="bg-[#800000] hover:bg-[#660000] text-white rounded-xl text-xs font-black h-9 px-4 shrink-0 w-full sm:w-auto"
+                      >
+                        <Link href="/matan/tanbihat/1">
+                          <Play className="w-3.5 h-3.5 mr-1.5 fill-current" />
+                          {tanbihatIsComplete
+                            ? 'Lihat Hasil Modul 1'
+                            : tanbihatAnsweredCount > 0
+                              ? `Lanjut Bagian ${tanbihatAnsweredCount + 1}`
+                              : 'Buka Modul 1'}
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {TANBIHAT_BAB_OVERVIEW.map((bab) => {
+                      const startIdx = (bab.num - 1) * 10;
+                      const babAnswered = Math.max(0, Math.min(10, tanbihatAnsweredCount - startIdx));
+                      const isBabDone = babAnswered >= 10;
+                      const isBabActive =
+                        !tanbihatIsComplete &&
+                        tanbihatAnsweredCount >= startIdx &&
+                        tanbihatAnsweredCount < bab.num * 10;
+
+                      return (
+                        <div
+                          key={bab.num}
+                          className={cn(
+                            'p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all',
+                            isBabDone
+                              ? 'border-emerald-200 bg-emerald-50/35'
+                              : isBabActive
+                                ? 'border-[#D4AF37] bg-[#FCF9F1]/80'
+                                : 'border-slate-200/80 bg-white'
+                          )}
+                        >
+                          <div className="flex items-start gap-3">
+                            <div
+                              className={cn(
+                                'w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 mt-0.5',
+                                isBabDone
+                                  ? 'bg-emerald-600 text-white'
+                                  : isBabActive
+                                    ? 'bg-[#800000] text-[#F7E3A1]'
+                                    : 'bg-slate-100 text-slate-600'
+                              )}
+                            >
+                              {isBabDone ? <CheckCircle2 className="w-4 h-4" /> : bab.num}
+                            </div>
+                            <div className="space-y-0.5 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-[10px] font-black uppercase tracking-wider text-[#800000]">
+                                  Bab {bab.num} • {bab.range}
+                                </span>
+                                <Badge
+                                  variant="outline"
+                                  className={cn(
+                                    'text-[9px] px-2 py-0 font-bold',
+                                    isBabDone
+                                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                                      : isBabActive
+                                        ? 'border-amber-300 bg-amber-50 text-amber-900'
+                                        : 'border-slate-200 text-slate-500'
+                                  )}
+                                >
+                                  {babAnswered}/10 Bagian
+                                </Badge>
+                              </div>
+                              <h4 className="text-sm font-bold text-slate-900">
+                                {renderRichText(bab.title)}
+                              </h4>
+                              <p className="text-xs text-slate-500 leading-relaxed">
+                                {renderRichText(bab.desc)}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Modul Mendatang */}
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+                      Modul Lanjutan dalam Kitab Ini
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {TANBIHAT_UPCOMING_MEETINGS.map((up) => (
+                        <div
+                          key={up.meeting_number}
+                          className="rounded-xl border border-slate-100 bg-slate-50/75 p-3 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-700 truncate">{up.title}</p>
+                            <p className="text-[11px] text-slate-500 line-clamp-1">{up.summary}</p>
+                          </div>
+                          <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           )}
         </TabsContent>
 
@@ -993,7 +1093,7 @@ export default function MatanDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Kartu Capaian 1: Matan Al-Ajurumiyah */}
             <Card className="border-slate-200/85 rounded-2xl bg-white shadow-sm flex flex-col justify-between">
-              <CardContent className="p-5 space-y-4 flex flex-col justify-between h-full">
+              <CardContent className="p-4 sm:p-5 space-y-4 flex flex-col justify-between h-full">
                 <div className="space-y-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -1004,7 +1104,7 @@ export default function MatanDashboard() {
                         Matan Al-Ajurumiyah
                       </h3>
                     </div>
-                    <Badge className="bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-50 text-xs font-black">
+                    <Badge className="bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-50 text-xs font-black shrink-0">
                       {ajurumiyahXp} XP
                     </Badge>
                   </div>
@@ -1074,7 +1174,7 @@ export default function MatanDashboard() {
 
             {/* Kartu Capaian 2: Kitab Tanbihat fil Ada' */}
             <Card className="border-slate-200/85 rounded-2xl bg-white shadow-sm flex flex-col justify-between">
-              <CardContent className="p-5 space-y-4 flex flex-col justify-between h-full">
+              <CardContent className="p-4 sm:p-5 space-y-4 flex flex-col justify-between h-full">
                 <div className="space-y-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -1085,7 +1185,7 @@ export default function MatanDashboard() {
                         Kitab Tanbīhāt fil Adā’
                       </h3>
                     </div>
-                    <Badge className="bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-50 text-xs font-black">
+                    <Badge className="bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-50 text-xs font-black shrink-0">
                       {tanbihatXp} XP
                     </Badge>
                   </div>
@@ -1152,7 +1252,7 @@ export default function MatanDashboard() {
                     variant="outline"
                     className="rounded-xl text-xs font-bold h-9 border-slate-200"
                   >
-                    <Link href="/matan/tanbihat">Daftar Modul</Link>
+                    <Link href="/matan/tanbihat">Detail Modul</Link>
                   </Button>
                 </div>
               </CardContent>

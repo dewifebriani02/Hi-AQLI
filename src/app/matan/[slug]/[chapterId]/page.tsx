@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { 
-  ChevronLeft, 
-  BookOpen, 
-  Zap, 
-  Sparkles, 
+import {
+  ChevronLeft,
+  BookOpen,
+  Zap,
+  Sparkles,
   CheckCircle2,
   XCircle,
   ArrowRight,
@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { useQuizScrollTop } from "@/hooks/use-quiz-scroll-top";
+import { useFontSize } from "@/contexts/font-size-context";
 
 import { useUser, db, useCollection, useDoc } from '@/db';
 import {
@@ -46,11 +47,11 @@ export default function MatanChapterReader() {
   const router = useRouter();
   const { user } = useUser();
   const { fontSize } = useFontSize();
+  const arabicDisplaySize = Math.max(24, Math.min(48, (fontSize || 28) + 6));
   const slug = params.slug as string;
   const chapterId = params.chapterId as string;
 
   const isUuidChapter = UUID_RE.test(chapterId || '');
-
 
   const { data: chapterDoc } = useDoc(
     isUuidChapter ? "matan_chapters" : null,
@@ -425,7 +426,7 @@ export default function MatanChapterReader() {
   return (
     <div className="min-h-screen pb-32 selection:bg-[#800000]/10 font-body">
       {/* Branded Header with Prev/Next Chapter Navigation */}
-      <div className="sticky top-16 sm:top-20 z-30 bg-white/95 backdrop-blur-xl border-b border-slate-100 px-3 sm:px-4 py-3 sm:py-4">
+      <div className="sticky top-16 sm:top-20 z-30 bg-white/95 backdrop-blur-xl border-b border-slate-100 px-3.5 sm:px-4 py-3 sm:py-4">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <Button asChild variant="ghost" size="icon" className="rounded-2xl text-slate-900 hover:bg-[#800000]/5 shrink-0">
@@ -443,7 +444,7 @@ export default function MatanChapterReader() {
                 )}
               </div>
               <p className="text-[10px] font-bold text-[#800000] uppercase tracking-widest mt-1">
-                {slug} • Bab {chapterStepLabel} / {totalChapters}
+                Matan Al-Ajurumiyah • Bab {chapterStepLabel} / {totalChapters}
               </p>
             </div>
           </div>
@@ -476,7 +477,7 @@ export default function MatanChapterReader() {
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-2 sm:px-4 py-6 sm:py-8 space-y-6 sm:space-y-8">
+      <div className="max-w-3xl mx-auto px-3.5 sm:px-4 py-5 sm:py-8 space-y-6 sm:space-y-8">
         {/* Quick Chapter Selector Strip */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
           {AJURUMIYAH_CHAPTERS.map((chap) => {
@@ -539,7 +540,7 @@ export default function MatanChapterReader() {
 
         {/* Bait Card */}
         <div className="relative">
-           <div className="relative bg-white rounded-[2rem] sm:rounded-[2.5rem] border border-slate-200 p-5 sm:p-8 md:p-12 shadow-xl flex flex-col items-center text-center space-y-6 sm:space-y-8 overflow-hidden">
+           <div className="relative bg-white rounded-3xl sm:rounded-[2.5rem] border border-slate-200 p-5 sm:p-8 md:p-12 shadow-xl flex flex-col items-center text-center space-y-6 sm:space-y-8 overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none text-[#800000]">
                  <BookOpen className="w-64 h-64 rotate-12" />
               </div>
@@ -551,12 +552,16 @@ export default function MatanChapterReader() {
                     <div className="h-[2px] w-12 bg-[#800000]/10" />
                  </div>
 
-                 <h3 style={{ fontSize: `${fontSize}px`, lineHeight: 1.9 }} className="font-arabic leading-[1.9] text-slate-900 direction-rtl px-1 sm:px-4 font-headline" dir="rtl">
+                 <h3
+                   style={{ fontSize: `${arabicDisplaySize}px`, lineHeight: 1.95 }}
+                   className="font-arabic leading-[1.95] text-slate-900 direction-rtl px-1 sm:px-4 font-headline"
+                   dir="rtl"
+                 >
                     {item.bait_arabic}
                  </h3>
                  
                   <div className="pt-4 space-y-5 border-t border-slate-100">
-                    <p className="text-base sm:text-xl font-medium text-slate-600 leading-relaxed italic max-w-2xl mx-auto normal-case">
+                    <p className="text-sm sm:text-lg font-medium text-slate-600 leading-relaxed italic max-w-2xl mx-auto normal-case">
                        &ldquo;{item.translation}&rdquo;
                     </p>
                     
@@ -587,8 +592,11 @@ export default function MatanChapterReader() {
               </div>
 
               {!showSyarah && (
-                <Button onClick={() => setShowSyarah(true)} className="h-14 px-8 rounded-2xl bg-[#800000] text-white font-black uppercase tracking-widest hover:bg-[#660000] shadow-xl shadow-[#800000]/20">
-                  Buka Syarah &amp; Kuis Bab Ini <ArrowRight className="w-5 h-5 ml-2 text-[#D4AF37]" />
+                <Button
+                  onClick={() => setShowSyarah(true)}
+                  className="h-12 sm:h-14 px-6 sm:px-8 w-full sm:w-auto rounded-2xl bg-[#800000] text-white font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-[#660000] shadow-xl shadow-[#800000]/20"
+                >
+                  Buka Syarah &amp; Kuis Bab Ini <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 text-[#D4AF37] shrink-0" />
                 </Button>
               )}
            </div>
@@ -597,20 +605,26 @@ export default function MatanChapterReader() {
         {/* Syarah & Quiz */}
         {showSyarah && (
           <div className="animate-in fade-in slide-in-from-bottom-10 duration-500 space-y-8">
-             <div className="bg-white border border-slate-200 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 md:p-10 shadow-xl">
-                <h4 className="flex items-center gap-2.5 text-xs font-black text-[#800000] uppercase tracking-widest mb-6">
+             <div className="bg-white border border-slate-200 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-10 shadow-xl">
+                <h4 className="flex items-center gap-2.5 text-xs font-black text-[#800000] uppercase tracking-widest mb-5">
                    <Zap className="w-5 h-5 fill-current text-[#D4AF37]" /> Syarah &amp; Penjelasan Kaidah
                 </h4>
-                <div className="text-slate-700 leading-relaxed text-base sm:text-lg font-medium normal-case" dangerouslySetInnerHTML={{ __html: item.syarah_text || '' }} />
+                <div className="text-slate-700 leading-relaxed text-sm sm:text-lg font-medium normal-case" dangerouslySetInnerHTML={{ __html: item.syarah_text || '' }} />
                 
                 {/* Lab I'rab */}
                 {item.example_verse?.text && (
-                  <div className="mt-8 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-[#800000]/5 to-white border-2 border-[#800000]/10 text-center space-y-5">
+                  <div className="mt-7 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-[#800000]/5 to-white border-2 border-[#800000]/10 text-center space-y-4">
                      <p className="text-[10px] font-black uppercase tracking-widest text-[#800000]">Contoh Penerapan dalam Al-Qur&apos;an</p>
-                     <div style={{ fontSize: `${fontSize}px`, lineHeight: 1.9 }} className="font-arabic text-slate-900 leading-loose" dir="rtl">{item.example_verse.text}</div>
-                     <Button asChild className="h-12 px-8 rounded-2xl bg-[#800000] text-white font-black shadow-lg">
+                     <div
+                       style={{ fontSize: `${arabicDisplaySize}px`, lineHeight: 1.95 }}
+                       className="font-arabic text-slate-900 leading-loose"
+                       dir="rtl"
+                     >
+                       {item.example_verse.text}
+                     </div>
+                     <Button asChild className="h-11 sm:h-12 px-5 sm:px-8 w-full sm:w-auto rounded-2xl bg-[#800000] text-white font-black text-xs sm:text-sm shadow-lg">
                         <Link href={`/irab/${item.example_verse.surah}/${item.example_verse.ayat}`}>
-                          Buka Ayat Ini di Lab Hi I&apos;rab <Sparkles className="w-4 h-4 ml-2 text-[#D4AF37]" />
+                          Buka Ayat Ini di Lab Hi I&apos;rab <Sparkles className="w-4 h-4 ml-2 text-[#D4AF37] shrink-0" />
                         </Link>
                      </Button>
                   </div>
@@ -621,21 +635,21 @@ export default function MatanChapterReader() {
              {quizzes.length > 0 && (
                <div id="quiz-anchor" className="scroll-mt-32">
                   {quizStage === 'start' && (
-                    <Card className="bg-[#800000] border-4 border-[#D4AF37]/20 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 text-center space-y-6 shadow-2xl relative overflow-hidden">
+                    <Card className="bg-[#800000] border-4 border-[#D4AF37]/20 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 text-center space-y-6 shadow-2xl relative overflow-hidden">
                       <div className="space-y-2">
-                         <h2 className="text-2xl sm:text-3xl font-black text-white italic">Uji Pemahaman {chapterTitle}</h2>
+                         <h2 className="text-xl sm:text-3xl font-black text-white italic">Uji Pemahaman {chapterTitle}</h2>
                          <p className="text-amber-100/80 text-xs sm:text-sm">
                            Selesaikan tantangan ({quizzes.length} soal, minimal lulus 80%) untuk membuka bab berikutnya.
                          </p>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                         <button onClick={() => startQuiz('relax')} className="p-6 rounded-2xl bg-white/10 border border-white/15 hover:border-[#D4AF37] transition-all text-left">
-                            <MapIcon className="w-8 h-8 text-[#D4AF37] mb-2" />
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                         <button onClick={() => startQuiz('relax')} className="p-5 sm:p-6 rounded-2xl bg-white/10 border border-white/15 hover:border-[#D4AF37] transition-all text-left">
+                            <MapIcon className="w-7 h-7 sm:w-8 sm:h-8 text-[#D4AF37] mb-2" />
                             <div className="text-white font-black uppercase text-sm">Mode Santai</div>
                             <div className="text-[10px] text-white/60 uppercase">Tanpa Batas Waktu</div>
                          </button>
-                         <button onClick={() => startQuiz('sprint')} className="p-6 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 hover:border-[#D4AF37] transition-all text-left">
-                            <Timer className="w-8 h-8 text-[#D4AF37] mb-2" />
+                         <button onClick={() => startQuiz('sprint')} className="p-5 sm:p-6 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 hover:border-[#D4AF37] transition-all text-left">
+                            <Timer className="w-7 h-7 sm:w-8 sm:h-8 text-[#D4AF37] mb-2" />
                             <div className="text-[#D4AF37] font-black uppercase text-sm">Flashcard Sprint</div>
                             <div className="text-[10px] text-[#D4AF37]/70 uppercase">10 Detik / Soal</div>
                          </button>
@@ -644,9 +658,9 @@ export default function MatanChapterReader() {
                   )}
 
                   {quizStage === 'playing' && currentQuestion && (
-                    <Card className="bg-white border-none rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl overflow-hidden">
-                       <div className="p-5 bg-slate-50 border-b border-slate-100 space-y-3">
-                          <div className="flex justify-between items-center px-2">
+                    <Card className="bg-white border-none rounded-3xl sm:rounded-[2.5rem] shadow-2xl overflow-hidden">
+                       <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-100 space-y-3">
+                          <div className="flex justify-between items-center px-1 sm:px-2">
                              <span className="text-[10px] font-black text-[#800000] uppercase tracking-widest">Soal {currentQuizIdx + 1} / {quizzes.length}</span>
                              <div className="flex items-center gap-2">
                                 <Timer className={cn("w-4 h-4", isSprintMode && timeLeft < 4 ? "text-rose-500 animate-pulse" : "text-slate-400")} />
@@ -656,15 +670,15 @@ export default function MatanChapterReader() {
                           <Progress value={((currentQuizIdx + 1) / quizzes.length) * 100} className="h-2 bg-[#800000]/5 [&>div]:bg-[#D4AF37]" />
                        </div>
                        <div className="p-5 sm:p-10 flex flex-col items-center justify-center text-center space-y-6 sm:space-y-8">
-                          <h3 className="text-lg sm:text-2xl font-black text-[#800000] leading-snug max-w-xl">{currentQuestion.question}</h3>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-2xl">
+                          <h3 className="text-base sm:text-2xl font-black text-[#800000] leading-snug max-w-xl">{currentQuestion.question}</h3>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl">
                              {currentQuestion.options.map((opt, i) => (
                                 <button
                                   key={i}
                                   disabled={!!selectedAnswer}
                                   onClick={() => handleAnswer(opt)}
                                   className={cn(
-                                    "p-5 rounded-2xl border-2 font-bold text-sm flex justify-between items-center transition-all text-left gap-3",
+                                    "p-4 sm:p-5 rounded-2xl border-2 font-bold text-xs sm:text-sm flex justify-between items-center transition-all text-left gap-3",
                                     selectedAnswer === opt 
                                       ? (isCorrect ? "bg-emerald-50 border-emerald-500 text-emerald-700" : "bg-rose-50 border-rose-500 text-rose-700")
                                       : (selectedAnswer && opt === currentQuestion.correct ? "bg-emerald-50/50 border-emerald-500/30 text-emerald-700" : "bg-white border-slate-200 text-slate-700 hover:border-[#D4AF37] hover:text-[#800000]")
@@ -681,10 +695,10 @@ export default function MatanChapterReader() {
 
                   {quizStage === 'result' && (
                     <div className="space-y-8 animate-in zoom-in duration-300">
-                      <Card className="bg-white border-none rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl overflow-hidden">
-                        <div className={cn("p-10 text-center flex flex-col items-center gap-3 text-white", isQuizPassed ? "bg-[#800000]" : "bg-slate-800")}>
-                           <Trophy className={cn("w-20 h-20 mb-1 text-[#D4AF37]", isQuizPassed && "animate-bounce")} />
-                           <h2 className="text-2xl sm:text-3xl font-black italic uppercase">
+                      <Card className="bg-white border-none rounded-3xl sm:rounded-[2.5rem] shadow-2xl overflow-hidden">
+                        <div className={cn("p-8 sm:p-10 text-center flex flex-col items-center gap-3 text-white", isQuizPassed ? "bg-[#800000]" : "bg-slate-800")}>
+                           <Trophy className={cn("w-16 h-16 sm:w-20 sm:h-20 mb-1 text-[#D4AF37]", isQuizPassed && "animate-bounce")} />
+                           <h2 className="text-xl sm:text-3xl font-black italic uppercase">
                              {isQuizPassed ? "MasyaAllah, Bab Tuntas!" : "Belum Mencapai Target 80%"}
                            </h2>
                            <p className="text-xs font-bold opacity-80 uppercase tracking-widest">
@@ -693,7 +707,7 @@ export default function MatanChapterReader() {
                         </div>
                         
                         <CardContent className="p-5 sm:p-8 space-y-6">
-                           <div className="grid grid-cols-2 gap-4">
+                           <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
                               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-center">
                                  <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Akurasi</div>
                                  <div className="text-2xl font-black text-[#800000]">{Math.round((score / quizzes.length) * 100)}%</div>
@@ -711,7 +725,7 @@ export default function MatanChapterReader() {
                                    {wrongAnswers.map((w, idx) => (
                                      <div key={idx} className="p-3.5 bg-rose-50 border border-rose-100 rounded-xl">
                                         <p className="text-xs font-bold text-slate-800">{w.question}</p>
-                                        <div className="flex justify-between mt-1 text-[10px] font-bold">
+                                        <div className="flex flex-wrap justify-between gap-1 mt-1 text-[10px] font-bold">
                                            <span className="text-rose-600">Anda: {w.userSelected === "__timeout__" ? "Waktu Habis" : w.userSelected}</span>
                                            <span className="text-emerald-700">Benar: {w.correct}</span>
                                         </div>
@@ -725,18 +739,18 @@ export default function MatanChapterReader() {
                               {isQuizPassed && nextChapter && (
                                 <Button
                                   asChild
-                                  className="h-14 rounded-2xl bg-[#D4AF37] hover:bg-[#B8860B] text-black font-black shadow-xl uppercase tracking-wider text-xs sm:text-sm gap-2"
+                                  className="h-13 sm:h-14 rounded-2xl bg-[#D4AF37] hover:bg-[#B8860B] text-black font-black shadow-xl uppercase tracking-wider text-xs sm:text-sm gap-2 px-4"
                                 >
                                   <Link href={`/matan/${slug}/${nextChapter.id}`}>
-                                    LANJUT KE BAB {nextChapter.chapter_number}: {nextChapter.title.toUpperCase()}
-                                    <ArrowRight className="w-5 h-5" />
+                                    <span className="truncate">LANJUT KE BAB {nextChapter.chapter_number}: {nextChapter.title.toUpperCase()}</span>
+                                    <ArrowRight className="w-5 h-5 shrink-0" />
                                   </Link>
                                 </Button>
                               )}
-                              <Button onClick={resetQuiz} variant={isQuizPassed ? "outline" : "default"} className={cn("h-13 rounded-2xl font-black gap-2", !isQuizPassed && "bg-[#800000] text-white shadow-xl")}>
+                              <Button onClick={resetQuiz} variant={isQuizPassed ? "outline" : "default"} className={cn("h-12 sm:h-13 rounded-2xl font-black gap-2 text-xs sm:text-sm", !isQuizPassed && "bg-[#800000] text-white shadow-xl")}>
                                 <RefreshCw className="w-4 h-4" /> ULANGI KUIS BAB INI
                               </Button>
-                              <Button asChild variant="ghost" className="h-12 rounded-2xl font-bold text-slate-500">
+                              <Button asChild variant="ghost" className="h-11 sm:h-12 rounded-2xl font-bold text-slate-500 text-xs sm:text-sm">
                                 <Link href={`/matan/${slug}`}>KEMBALI KE DAFTAR BAB</Link>
                               </Button>
                            </div>
@@ -752,18 +766,18 @@ export default function MatanChapterReader() {
                             <div className="divide-y divide-slate-100">
                                {leaderboardEntries.length > 0 ? leaderboardEntries.map((entry, idx) => (
                                  <div key={entry.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
-                                    <div className="flex items-center gap-4">
-                                       <div className={cn("w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black", idx === 0 ? "bg-[#D4AF37] text-white" : "bg-slate-100 text-slate-400")}>{idx + 1}</div>
-                                       <Avatar className="h-10 w-10 border-2 border-white shadow-sm">
+                                    <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                                       <div className={cn("w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black shrink-0", idx === 0 ? "bg-[#D4AF37] text-white" : "bg-slate-100 text-slate-400")}>{idx + 1}</div>
+                                       <Avatar className="h-9 w-9 sm:h-10 sm:w-10 border-2 border-white shadow-sm shrink-0">
                                           <AvatarImage src={entry.avatarUrl} />
                                           <AvatarFallback className="bg-[#800000] text-white text-xs font-black">{entry.name[0]}</AvatarFallback>
                                        </Avatar>
-                                       <div>
-                                          <div className="text-sm font-black text-slate-900 leading-none mb-1">{entry.name}</div>
+                                       <div className="min-w-0">
+                                          <div className="text-sm font-black text-slate-900 leading-none mb-1 truncate">{entry.name}</div>
                                           <div className="text-[10px] font-bold text-slate-400 uppercase">Skor {entry.score}/{entry.totalQuestions} • {entry.time}</div>
                                        </div>
                                     </div>
-                                    <div className="text-xs font-black text-[#800000] italic">+{entry.xp} XP</div>
+                                    <div className="text-xs font-black text-[#800000] italic shrink-0 ml-2">+{entry.xp} XP</div>
                                  </div>
                                )) : (
                                  <div className="p-8 text-center text-xs font-bold text-slate-400 italic">
