@@ -26,6 +26,21 @@ import {
   AJURUMIYAH_CHAPTERS,
   isMatanChapterCompleted,
 } from '@/lib/matan-data';
+import { TANBIHAT_MEETINGS } from '@/lib/tanbihat/data';
+
+const TANBIHAT_KITAB_ITEM = {
+  id: 'tanbihat',
+  title: 'Manzhumah Tanbihat fil Ada’',
+  author: 'Syaikh Ibrahim Al-Akhdar • Daurah Ustadz Miftahul Khair',
+  level: 'Daurah Bertahap',
+  category: 'Ada’ Tilawah',
+  total_chapters: TANBIHAT_MEETINGS.length,
+  unit_label: `${TANBIHAT_MEETINGS.length} Modul • 60 Soal`,
+  slug: 'tanbihat',
+  is_active: true,
+  description:
+    '100 Ringkasan Manzhumah Tanbihat fil Ada’. Satu pertemuan satu modul dengan alur belajar → soal bergantian (60 penggal materi & 60 soal, materi ditutup saat menjawab).',
+};
 
 export default function MatanDashboard() {
   const { user } = useUser();
@@ -45,42 +60,52 @@ export default function MatanDashboard() {
   const { data: quizAttempts } = useCollection(user ? "quiz_attempts" : null, progressOptions);
 
   const displayMatans = useMemo(() => {
-    if (matans?.length) return matans;
-    return [
-      {
-        id: 'ajurumiyah',
-        title: 'Matan Al-Ajurumiyah',
-        author: 'Al-Imam Ibnu Ajurrum Ash-Shinhaji',
-        level: "Mubtadi' (Dasar)",
-        category: 'Nahwu',
-        total_chapters: AJURUMIYAH_CHAPTERS.length,
-        slug: 'ajurumiyah',
-        is_active: true,
-        description: 'Kitab rujukan dasar ilmu Nahwu untuk memahami kaidah i\'rab, kedudukan kalimat Arab, dan struktur ayat Al-Qur\'an.'
-      },
-      {
-        id: 'tuhfatul-athfal',
-        title: 'Matan Tuhfatul Athfal',
-        author: 'Syaikh Sulaiman Al-Jamzuri',
-        level: "Mubtadi' (Dasar)",
-        category: 'Tajwid',
-        total_chapters: 10,
-        slug: 'tuhfatul-athfal',
-        is_active: false,
-        description: 'Manzhumah bait syair kaidah dasar ilmu Tajwid (Hukum Nun Sukun, Tanwin, Mim Sukun, dan Mad).'
-      },
-      {
-        id: 'jazariyah',
-        title: 'Matan Al-Jazariyah',
-        author: 'Al-Imam Ibnul Jazari',
-        level: 'Mutawassith (Menengah)',
-        category: 'Tajwid',
-        total_chapters: 17,
-        slug: 'jazariyah',
-        is_active: false,
-        description: 'Manzhumah kaidah Makharijul Huruf, Shifatul Huruf, Waqaf, Ibtida\', dan penyempurna tilawah mutqin.'
-      }
-    ];
+    const base = matans?.length
+      ? [...matans]
+      : [
+          {
+            id: 'ajurumiyah',
+            title: 'Matan Al-Ajurumiyah',
+            author: 'Al-Imam Ibnu Ajurrum Ash-Shinhaji',
+            level: "Mubtadi' (Dasar)",
+            category: 'Nahwu',
+            total_chapters: AJURUMIYAH_CHAPTERS.length,
+            slug: 'ajurumiyah',
+            is_active: true,
+            description:
+              "Kitab rujukan dasar ilmu Nahwu untuk memahami kaidah i'rab, kedudukan kalimat Arab, dan struktur ayat Al-Qur'an.",
+          },
+          {
+            id: 'tuhfatul-athfal',
+            title: 'Matan Tuhfatul Athfal',
+            author: 'Syaikh Sulaiman Al-Jamzuri',
+            level: "Mubtadi' (Dasar)",
+            category: 'Tajwid',
+            total_chapters: 10,
+            slug: 'tuhfatul-athfal',
+            is_active: false,
+            description:
+              'Manzhumah bait syair kaidah dasar ilmu Tajwid (Hukum Nun Sukun, Tanwin, Mim Sukun, dan Mad).',
+          },
+          {
+            id: 'jazariyah',
+            title: 'Matan Al-Jazariyah',
+            author: 'Al-Imam Ibnul Jazari',
+            level: 'Mutawassith (Menengah)',
+            category: 'Tajwid',
+            total_chapters: 17,
+            slug: 'jazariyah',
+            is_active: false,
+            description:
+              "Manzhumah kaidah Makharijul Huruf, Shifatul Huruf, Waqaf, Ibtida', dan penyempurna tilawah mutqin.",
+          },
+        ];
+
+    if (!base.some((item: any) => item.slug === 'tanbihat')) {
+      const insertIdx = base.length >= 1 ? 1 : 0;
+      base.splice(insertIdx, 0, TANBIHAT_KITAB_ITEM);
+    }
+    return base;
   }, [matans]);
 
   const primaryMatan = displayMatans[0];
@@ -144,7 +169,7 @@ export default function MatanDashboard() {
         <h1 className="text-3xl font-bold font-headline tracking-tight">Metode Matan &amp; Syarah</h1>
         <p className="text-muted-foreground text-sm">
           Pelajari dan kuasai matan-matan ilmiah {fullSalutation} secara bertahap mulai dari bacaan bait berharakat,
-          penjelasan syarah ulama Salaf, contoh i&apos;rab ayat Al-Qur&apos;an, hingga evaluasi pemahaman per bab.
+          penjelasan syarah ulama Salaf, contoh i&apos;rab ayat Al-Qur&apos;an, hingga evaluasi pemahaman per bab dan per pertemuan.
         </p>
       </div>
 
@@ -262,11 +287,50 @@ export default function MatanDashboard() {
             </CardContent>
           </Card>
 
+          {/* Banner Kitab Baru: Manzhumah Tanbihat fil Ada’ */}
+          <Card className="rounded-2xl border-primary/25 bg-white shadow-sm overflow-hidden">
+            <CardContent className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-2 max-w-xl">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3" /> Kitab Baru • Ada’ Tilawah (Ustadz Miftahul Khair)
+                </div>
+                <h2 className="text-xl font-black font-headline tracking-tight text-slate-900">
+                  100 Ringkasan Manzhumah Tanbihat fil Ada’
+                </h2>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Satu pertemuan satu modul dengan metode <strong>belajar → soal bergantian</strong>: Pertemuan 1 memuat 60 penggal materi singkat dan 60 soal pemahaman (materi ditutup selama menjawab soal).
+                </p>
+              </div>
+              <div className="flex flex-col sm:items-end gap-2 shrink-0">
+                <Button
+                  asChild
+                  className="bg-primary hover:bg-primary/90 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-sm"
+                >
+                  <Link href="/matan/tanbihat/1">
+                    <Play className="w-3.5 h-3.5 mr-1.5 fill-current" /> Mulai Pertemuan 1
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="text-primary hover:bg-primary/5 text-[11px] font-bold h-8"
+                >
+                  <Link href="/matan/tanbihat">
+                    Daftar Modul Pertemuan <ChevronRight className="w-3.5 h-3.5 ml-1" />
+                  </Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Daftar Kitab Matan */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {displayMatans.map((matan: any) => {
-              const isUnlocked = matan.is_active || matan.slug === 'ajurumiyah';
-              const babTotal = matan.slug === 'ajurumiyah' ? chaptersList.length : (matan.total_chapters || 26);
+              const isUnlocked = matan.is_active || matan.slug === 'ajurumiyah' || matan.slug === 'tanbihat';
+              const unitLabel =
+                matan.unit_label ||
+                `${matan.slug === 'ajurumiyah' ? chaptersList.length : matan.total_chapters || 26} Bab`;
               return (
                 <Card
                   key={matan.id}
@@ -314,7 +378,7 @@ export default function MatanDashboard() {
                     <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
                         <ScrollText className="w-4 h-4 text-primary" />
-                        <span>{babTotal} Bab</span>
+                        <span>{unitLabel}</span>
                       </div>
 
                       {isUnlocked ? (
