@@ -165,78 +165,61 @@ const murajaahPageCache = new Map<
 >();
 
 /**
- * Palet warna ayat 4 Blok Syaamil di atas Mushaf Madinah Putih Bersih (#FFFFFF)
- * - Blok 1 (A): Hijau
- * - Blok 2 (B): Kuning / Emas Tua (kontras tinggi agar jelas dibaca di latar putih)
- * - Blok 3 (C): Biru
- * - Blok 4 (D): Merah
+ * Palet warna BACKGROUND 4 Blok Syaamil pada Mushaf Madinah 15 Baris.
+ * Tulisan ayat tetap hitam pekat (#09090b) agar tajam dibaca (bukan tulisannya yang distabilo),
+ * sedangkan latar belakang blok menyatu utuh per blok (Hijau, Kuning, Biru, Merah).
  */
 const MUSHAF_BLOCK_COLOR_STYLE: Record<
   BlockId,
   {
     letter: 'A' | 'B' | 'C' | 'D';
     name: string;
-    inkClass: string;
-    wordTintClass: string;
-    tajwidUnderlineClass: string;
+    blockBgClass: string;
     ayahBadgeClass: string;
     startTagClass: string;
     chipClass: string;
     chipActiveClass: string;
-    maskedBgClass: string;
   }
 > = {
   1: {
     letter: 'A',
     name: 'Hijau',
-    inkClass: 'text-[#047857]',
-    wordTintClass: 'bg-emerald-50/75 hover:bg-emerald-100/80',
-    tajwidUnderlineClass: 'bg-emerald-50/55 border-b-2 border-emerald-400/70',
+    blockBgClass: 'bg-[#dcfce7]/80',
     ayahBadgeClass:
-      'bg-emerald-50 text-[#047857] border-emerald-400 hover:bg-[#047857] hover:text-white',
+      'bg-white/90 text-[#047857] border-emerald-500/80 hover:bg-[#047857] hover:text-white',
     startTagClass: 'bg-emerald-700 text-white',
     chipClass: 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100',
     chipActiveClass: 'bg-emerald-700 text-white border-emerald-700',
-    maskedBgClass: 'bg-emerald-100/60',
   },
   2: {
     letter: 'B',
     name: 'Kuning',
-    inkClass: 'text-[#b45309]',
-    wordTintClass: 'bg-amber-50/85 hover:bg-amber-100/85',
-    tajwidUnderlineClass: 'bg-amber-50/65 border-b-2 border-amber-400/80',
+    blockBgClass: 'bg-[#fef3c7]/85',
     ayahBadgeClass:
-      'bg-amber-50 text-[#b45309] border-amber-400 hover:bg-amber-600 hover:text-white',
+      'bg-white/90 text-[#b45309] border-amber-500/80 hover:bg-amber-600 hover:text-white',
     startTagClass: 'bg-amber-500 text-stone-950',
     chipClass: 'bg-amber-50 text-amber-950 border-amber-300 hover:bg-amber-100',
     chipActiveClass: 'bg-amber-500 text-stone-950 border-amber-600',
-    maskedBgClass: 'bg-amber-100/65',
   },
   3: {
     letter: 'C',
     name: 'Biru',
-    inkClass: 'text-[#1d4ed8]',
-    wordTintClass: 'bg-sky-50/80 hover:bg-sky-100/85',
-    tajwidUnderlineClass: 'bg-sky-50/55 border-b-2 border-sky-400/75',
+    blockBgClass: 'bg-[#dbeafe]/80',
     ayahBadgeClass:
-      'bg-sky-50 text-[#1d4ed8] border-sky-400 hover:bg-[#1d4ed8] hover:text-white',
+      'bg-white/90 text-[#1d4ed8] border-sky-500/80 hover:bg-[#1d4ed8] hover:text-white',
     startTagClass: 'bg-blue-700 text-white',
     chipClass: 'bg-sky-50 text-sky-950 border-sky-300 hover:bg-sky-100',
     chipActiveClass: 'bg-blue-700 text-white border-blue-700',
-    maskedBgClass: 'bg-sky-100/60',
   },
   4: {
     letter: 'D',
     name: 'Merah',
-    inkClass: 'text-[#be123c]',
-    wordTintClass: 'bg-rose-50/75 hover:bg-rose-100/80',
-    tajwidUnderlineClass: 'bg-rose-50/55 border-b-2 border-rose-400/75',
+    blockBgClass: 'bg-[#ffe4e6]/80',
     ayahBadgeClass:
-      'bg-rose-50 text-[#be123c] border-rose-400 hover:bg-[#be123c] hover:text-white',
+      'bg-white/90 text-[#be123c] border-rose-500/80 hover:bg-[#be123c] hover:text-white',
     startTagClass: 'bg-rose-700 text-white',
     chipClass: 'bg-rose-50 text-rose-950 border-rose-300 hover:bg-rose-100',
     chipActiveClass: 'bg-rose-700 text-white border-rose-700',
-    maskedBgClass: 'bg-rose-100/60',
   },
 };
 
@@ -574,8 +557,9 @@ export function TikrarMurajaah({
   );
   const [loadingVerses, setLoadingVerses] = useState<boolean>(() => !initialCached);
 
-  // Default mode warna ayat = 'blok' (warna ayat sesuai 4 Blok Syaamil), opsi ganti ke 'tajwid'
-  const [colorMode, setColorMode] = useState<'blok' | 'tajwid'>('blok');
+  // Default: Latar 4 Blok menyala (background blok berwarna lembut, tulisan tetap hitam pekat), Tajwid opsional
+  const [showBlockBg, setShowBlockBg] = useState<boolean>(true);
+  const [showTajwid, setShowTajwid] = useState<boolean>(false);
   const [showTranslation, setShowTranslation] = useState<boolean>(false);
   const [bilGhaibMode, setBilGhaibMode] = useState<boolean>(false);
   const [peekedBlocks, setPeekedBlocks] = useState<Record<number, boolean>>({});
@@ -1184,8 +1168,8 @@ export function TikrarMurajaah({
                 Halaman {page} • QS. {surahName}
               </h3>
               <p className="text-xs text-white/85 max-w-xl leading-relaxed">
-                Ulangi hafalan {salutation} pada Mushaf Madinah 15 baris dengan warna ayat sesuai 4 Blok Syaamil
-                (Hijau, Kuning, Biru, Merah) dan counter siklus fleksibel. Progres Ziyadah 40x tetap aman.
+                Ulangi hafalan {salutation} pada Mushaf Madinah 15 baris dengan latar warna 4 Blok Syaamil
+                (Hijau, Kuning, Biru, Merah) dan tulisan ayat hitam tajam. Progres Ziyadah 40x tetap aman.
               </p>
             </div>
 
@@ -1771,35 +1755,33 @@ export function TikrarMurajaah({
           <CardContent className="p-3.5 sm:p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                {/* Switcher Warna Blok (Default) vs Tajwid Warna */}
-                <div className="inline-flex items-center bg-stone-100 p-0.5 rounded-full border border-stone-200">
-                  <button
-                    type="button"
-                    onClick={() => setColorMode('blok')}
-                    className={cn(
-                      'inline-flex items-center gap-1.5 px-3 h-7 rounded-full text-[11px] font-black transition-all',
-                      colorMode === 'blok'
-                        ? 'bg-primary text-white shadow-2xs'
-                        : 'text-stone-700 hover:text-stone-950'
-                    )}
-                  >
-                    <Layers className="w-3 h-3" />
-                    <span>Warna 4 Blok</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setColorMode('tajwid')}
-                    className={cn(
-                      'inline-flex items-center gap-1.5 px-3 h-7 rounded-full text-[11px] font-black transition-all',
-                      colorMode === 'tajwid'
-                        ? 'bg-primary text-white shadow-2xs'
-                        : 'text-stone-700 hover:text-stone-950'
-                    )}
-                  >
-                    <Palette className="w-3 h-3" />
-                    <span>Tajwid</span>
-                  </button>
-                </div>
+                {/* Toggle Latar 4 Blok (Default ON) & Tajwid Warna (Opsional) */}
+                <button
+                  type="button"
+                  onClick={() => setShowBlockBg((v) => !v)}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-[11px] font-black border transition-colors',
+                    showBlockBg
+                      ? 'bg-primary text-white border-primary shadow-2xs'
+                      : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
+                  )}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Latar 4 Blok</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowTajwid((v) => !v)}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-[11px] font-black border transition-colors',
+                    showTajwid
+                      ? 'bg-primary text-white border-primary shadow-2xs'
+                      : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
+                  )}
+                >
+                  <Palette className="w-3.5 h-3.5" />
+                  <span>Tajwid</span>
+                </button>
 
                 {/* Toggle Uji Bil-Ghaib pada Mushaf Madinah */}
                 <button
@@ -1976,7 +1958,7 @@ export function TikrarMurajaah({
           </CardContent>
         </Card>
 
-        {colorMode === 'tajwid' && <TajwidLegendBar />}
+        {showTajwid && <TajwidLegendBar />}
 
         {/* Kanvas Mushaf Madinah Rasm Utsmani 15 Baris */}
         <TooltipProvider delayDuration={0}>
@@ -2036,11 +2018,11 @@ export function TikrarMurajaah({
                       </div>
                     </div>
 
-                    {/* 15 Baris Standar Mushaf Madinah Rasm Utsmani */}
+                    {/* 15 Baris Standar Mushaf Madinah Rasm Utsmani dengan Latar Blok Menyatu */}
                     <div
                       className={cn(
-                        'py-1 flex flex-col justify-between',
-                        isCenteredSpecialPage ? 'gap-3 py-6' : 'gap-0.5'
+                        '-mx-2.5 flex flex-col justify-between rounded-lg overflow-hidden',
+                        isCenteredSpecialPage ? 'gap-2.5 py-5 px-2.5' : 'gap-0'
                       )}
                       dir="rtl"
                     >
@@ -2048,7 +2030,7 @@ export function TikrarMurajaah({
                         const item = mushafLines.get(ln);
 
                         if (!item) {
-                          return <div key={`line-${ln}`} className="h-10" />;
+                          return <div key={`line-${ln}`} className="h-10 bg-white" />;
                         }
 
                         if (item.type === 'surah_header') {
@@ -2057,7 +2039,7 @@ export function TikrarMurajaah({
                             <div
                               key={`line-${ln}`}
                               dir="ltr"
-                              className="my-1 py-1.5 px-4 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
+                              className="mx-2.5 my-1 py-1.5 px-4 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
                             >
                               <span className="text-xs font-black uppercase tracking-wider text-[#800000] truncate">
                                 {ch
@@ -2075,167 +2057,294 @@ export function TikrarMurajaah({
                           return (
                             <div
                               key={`line-${ln}`}
-                              className="py-1 text-center font-arabic text-[22px] text-stone-900 leading-relaxed select-none"
+                              className="mx-2.5 py-1 bg-white text-center font-arabic text-[22px] text-[#09090b] leading-relaxed select-none"
                             >
                               بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
                             </div>
                           );
                         }
 
+                        const totalTokens = item.tokens.length;
+                        type LineEntry = {
+                          tok: (typeof item.tokens)[number];
+                          idx: number;
+                          blockId: BlockId;
+                          weight: number;
+                          alignClass: string;
+                        };
+                        const entries: LineEntry[] = item.tokens.map((tok, idx) => {
+                          const blockId: BlockId =
+                            tok.kind === 'end'
+                              ? verseEndBlockMap.get(tok.verseKey) || 1
+                              : wordBlockMap.get(`${tok.verseKey}:${tok.wordPosition}`) || 1;
+                          const weight =
+                            totalTokens <= 1
+                              ? 1
+                              : idx === 0 || idx === totalTokens - 1
+                              ? 1
+                              : 2;
+                          const alignClass =
+                            totalTokens <= 1
+                              ? 'justify-center'
+                              : idx === 0
+                              ? 'justify-start'
+                              : idx === totalTokens - 1
+                              ? 'justify-end'
+                              : 'justify-center';
+                          return { tok, idx, blockId, weight, alignClass };
+                        });
+
+                        const runs: Array<{
+                          blockId: BlockId;
+                          totalWeight: number;
+                          items: LineEntry[];
+                        }> = [];
+                        entries.forEach((entry) => {
+                          const lastRun = runs[runs.length - 1];
+                          if (lastRun && lastRun.blockId === entry.blockId) {
+                            lastRun.items.push(entry);
+                            lastRun.totalWeight += entry.weight;
+                          } else {
+                            runs.push({
+                              blockId: entry.blockId,
+                              totalWeight: entry.weight,
+                              items: [entry],
+                            });
+                          }
+                        });
+
+                        const renderToken = (entry: LineEntry) => {
+                          const { tok, idx, blockId } = entry;
+                          const bStyle = MUSHAF_BLOCK_COLOR_STYLE[blockId];
+
+                          if (tok.kind === 'end') {
+                            const isCurVerse = playingVerseKey === tok.verseKey;
+                            const isLoadingCurVerse = loadingAudioKey === tok.verseKey;
+                            return (
+                              <button
+                                key={`end-${ln}-${idx}`}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  playFromVerseKey(tok.verseKey, true);
+                                }}
+                                title={
+                                  isCurVerse
+                                    ? `Hentikan audio QS ${tok.verseKey}`
+                                    : `Putar murottal QS ${tok.verseKey} (Blok ${bStyle.letter})`
+                                }
+                                className={cn(
+                                  'inline-flex items-center justify-center w-[24px] h-[24px] rounded-full border-2 text-[11px] font-arabic font-bold shrink-0 transition-all select-none cursor-pointer relative z-10',
+                                  isCurVerse
+                                    ? 'bg-primary text-white border-primary shadow-sm scale-110'
+                                    : showBlockBg
+                                    ? bStyle.ayahBadgeClass
+                                    : 'bg-stone-50 text-stone-800 border-stone-300 hover:bg-primary hover:text-white hover:border-primary'
+                                )}
+                              >
+                                {isLoadingCurVerse ? (
+                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                ) : (
+                                  <span className="leading-none">
+                                    {toArabicIndicDigits(tok.ayahNumber)}
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          }
+
+                          const wordKey = `${tok.verseKey}:${tok.wordPosition}`;
+                          const isFirstWordOfBlock = firstWordKeyByBlock[blockId] === wordKey;
+                          const isBlockHidden = bilGhaibMode && !peekedBlocks[blockId];
+                          const wid = `murajaah-p${page}-l${ln}-${tok.verseKey}-${tok.wordIndex}`;
+                          const isCurVerse = playingVerseKey === tok.verseKey;
+
+                          if (isBlockHidden) {
+                            return (
+                              <span
+                                key={wid}
+                                onClick={() => togglePeekBlock(blockId)}
+                                title={`Blok ${bStyle.letter} (${bStyle.name}) disembunyikan • Ketuk untuk mengintip Blok ${bStyle.letter}`}
+                                className="relative inline-flex items-center cursor-pointer transition-all"
+                              >
+                                {isFirstWordOfBlock && (
+                                  <span
+                                    dir="ltr"
+                                    className={cn(
+                                      'inline-flex items-center justify-center text-[8.5px] font-sans font-black w-3.5 h-3.5 rounded-full ml-0.5 shrink-0',
+                                      bStyle.startTagClass
+                                    )}
+                                  >
+                                    {bStyle.letter}
+                                  </span>
+                                )}
+                                <span
+                                  style={{ fontSize: '20.5px', lineHeight: 1.85 }}
+                                  className="font-arabic whitespace-nowrap text-[#09090b] blur-[7px] opacity-25 select-none"
+                                >
+                                  {tok.word.text_uthmani}
+                                </span>
+                              </span>
+                            );
+                          }
+
+                          return (
+                            <Tooltip
+                              key={wid}
+                              open={openWord === wid || pinnedWord === wid}
+                              onOpenChange={() => {}}
+                            >
+                              <TooltipTrigger asChild>
+                                <span
+                                  tabIndex={0}
+                                  onMouseEnter={() => showWord(wid)}
+                                  onMouseLeave={() => hideWordLater(wid)}
+                                  onFocus={() => showWord(wid)}
+                                  onBlur={() => hideWordLater(wid)}
+                                  onClick={() => {
+                                    if (bilGhaibMode) {
+                                      togglePeekBlock(blockId);
+                                      return;
+                                    }
+                                    setPinnedWord((cur) => (cur === wid ? null : wid));
+                                    showWord(wid);
+                                  }}
+                                  style={{
+                                    fontSize: '20.5px',
+                                    lineHeight: 1.85,
+                                  }}
+                                  className={cn(
+                                    'relative inline-flex items-center font-arabic text-[#09090b] cursor-help rounded px-0.5 hover:bg-black/[0.06] outline-none transition-colors select-none whitespace-nowrap',
+                                    isCurVerse && 'bg-white/90 ring-1 ring-primary/40 shadow-2xs',
+                                    pinnedWord === wid && 'ring-2 ring-primary/40 bg-white/80'
+                                  )}
+                                >
+                                  {isFirstWordOfBlock && (
+                                    <span
+                                      dir="ltr"
+                                      title={`Awal Blok ${bStyle.letter} (${bStyle.name})`}
+                                      className={cn(
+                                        'inline-flex items-center justify-center text-[8px] font-sans font-black w-3.5 h-3.5 rounded-full ml-0.5 shrink-0 shadow-2xs',
+                                        bStyle.startTagClass
+                                      )}
+                                    >
+                                      {bStyle.letter}
+                                    </span>
+                                  )}
+                                  <span>
+                                    {showTajwid
+                                      ? renderTajwidWord(tok.word, true)
+                                      : tok.word.text_uthmani}
+                                  </span>
+                                </span>
+                              </TooltipTrigger>
+                              <TooltipPortal>
+                                <TooltipContent className="bg-primary text-white border-none shadow-lg py-1.5 px-3 z-[100]">
+                                  <p className="text-xs font-bold font-sans">
+                                    <span className="opacity-80 mr-1">
+                                      [Blok {bStyle.letter}]
+                                    </span>
+                                    {tok.word.translation?.text || `QS ${tok.verseKey}`}
+                                  </p>
+                                </TooltipContent>
+                              </TooltipPortal>
+                            </Tooltip>
+                          );
+                        };
+
+                        if (isCenteredSpecialPage) {
+                          const singleStyle = MUSHAF_BLOCK_COLOR_STYLE[runs[0]?.blockId || 1];
+                          return (
+                            <div
+                              key={`line-${ln}`}
+                              className={cn(
+                                'w-full flex items-center justify-center rounded-lg',
+                                runs.length === 1 && (showBlockBg || bilGhaibMode)
+                                  ? cn(singleStyle.blockBgClass, 'py-1 px-3 gap-2.5')
+                                  : 'gap-0'
+                              )}
+                            >
+                              {runs.length === 1
+                                ? runs[0].items.map((entry) => renderToken(entry))
+                                : runs.map((run, rIdx) => {
+                                    const rStyle = MUSHAF_BLOCK_COLOR_STYLE[run.blockId];
+                                    return (
+                                      <div
+                                        key={`run-${ln}-${rIdx}`}
+                                        className={cn(
+                                          'flex items-center gap-2.5 py-1 px-2.5',
+                                          (showBlockBg || bilGhaibMode) && rStyle.blockBgClass,
+                                          rIdx === 0 && 'rounded-r-lg',
+                                          rIdx === runs.length - 1 && 'rounded-l-lg'
+                                        )}
+                                      >
+                                        {run.items.map((entry) => renderToken(entry))}
+                                      </div>
+                                    );
+                                  })}
+                            </div>
+                          );
+                        }
+
+                        // Baris tunggal 1 blok penuh: satu strip latar blok mulus dari tepi kanan ke kiri
+                        if (runs.length === 1) {
+                          const rStyle = MUSHAF_BLOCK_COLOR_STYLE[runs[0].blockId];
+                          return (
+                            <div
+                              key={`line-${ln}`}
+                              className={cn(
+                                'w-full flex items-center px-2.5 py-0.5 border-b border-stone-900/[0.06] last:border-b-0',
+                                totalTokens <= 1 ? 'justify-center' : 'justify-between',
+                                showBlockBg || bilGhaibMode ? rStyle.blockBgClass : 'bg-white'
+                              )}
+                            >
+                              {runs[0].items.map((entry) => renderToken(entry))}
+                            </div>
+                          );
+                        }
+
+                        // Baris pergantian blok di tengah baris: latar terbagi mulus tepat di batas blok dengan posisi kata tetap rata kanan-kiri Mushaf Madinah
                         return (
                           <div
                             key={`line-${ln}`}
-                            className={cn(
-                              'w-full flex items-center border-b border-stone-200/45 last:border-b-0 py-0.5',
-                              isCenteredSpecialPage
-                                ? 'justify-center gap-2.5'
-                                : 'justify-between gap-0.5'
-                            )}
+                            className="w-full flex items-stretch border-b border-stone-900/[0.06] last:border-b-0"
                           >
-                            {item.tokens.map((tok, idx) => {
-                              if (tok.kind === 'end') {
-                                const endBlockId = verseEndBlockMap.get(tok.verseKey) || 1;
-                                const bStyle = MUSHAF_BLOCK_COLOR_STYLE[endBlockId];
-                                const isCurVerse = playingVerseKey === tok.verseKey;
-                                const isLoadingCurVerse = loadingAudioKey === tok.verseKey;
-                                return (
-                                  <button
-                                    key={`end-${ln}-${idx}`}
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      playFromVerseKey(tok.verseKey, true);
-                                    }}
-                                    title={
-                                      isCurVerse
-                                        ? `Hentikan audio QS ${tok.verseKey}`
-                                        : `Putar murottal QS ${tok.verseKey} (Blok ${bStyle.letter})`
-                                    }
-                                    className={cn(
-                                      'inline-flex items-center justify-center w-[24px] h-[24px] rounded-full border-2 text-[11px] font-arabic font-bold shrink-0 transition-all select-none cursor-pointer relative z-10',
-                                      isCurVerse
-                                        ? 'bg-primary text-white border-primary shadow-sm scale-110'
-                                        : bStyle.ayahBadgeClass
-                                    )}
-                                  >
-                                    {isLoadingCurVerse ? (
-                                      <Loader2 className="w-3 h-3 animate-spin" />
-                                    ) : (
-                                      <span className="leading-none">
-                                        {toArabicIndicDigits(tok.ayahNumber)}
-                                      </span>
-                                    )}
-                                  </button>
-                                );
-                              }
-
-                              const wordKey = `${tok.verseKey}:${tok.wordPosition}`;
-                              const blockId = wordBlockMap.get(wordKey) || 1;
-                              const bStyle = MUSHAF_BLOCK_COLOR_STYLE[blockId];
-                              const isFirstWordOfBlock = firstWordKeyByBlock[blockId] === wordKey;
-                              const isBlockHidden = bilGhaibMode && !peekedBlocks[blockId];
-                              const wid = `murajaah-p${page}-l${ln}-${tok.verseKey}-${tok.wordIndex}`;
-                              const isCurVerse = playingVerseKey === tok.verseKey;
-
-                              if (isBlockHidden) {
-                                return (
-                                  <span
-                                    key={wid}
-                                    onClick={() => togglePeekBlock(blockId)}
-                                    title={`Blok ${bStyle.letter} (${bStyle.name}) disembunyikan • Ketuk untuk mengintip Blok ${bStyle.letter}`}
-                                    className={cn(
-                                      'relative inline-flex items-center rounded px-0.5 cursor-pointer transition-all',
-                                      bStyle.maskedBgClass
-                                    )}
-                                  >
-                                    {isFirstWordOfBlock && (
-                                      <span
-                                        dir="ltr"
-                                        className={cn(
-                                          'inline-flex items-center justify-center text-[8.5px] font-sans font-black w-3.5 h-3.5 rounded-full ml-0.5 shrink-0',
-                                          bStyle.startTagClass
-                                        )}
-                                      >
-                                        {bStyle.letter}
-                                      </span>
-                                    )}
-                                    <span
-                                      style={{ fontSize: '20.5px', lineHeight: 1.85 }}
-                                      className={cn(
-                                        'font-arabic whitespace-nowrap blur-[7px] opacity-35 select-none',
-                                        bStyle.inkClass
-                                      )}
-                                    >
-                                      {tok.word.text_uthmani}
-                                    </span>
-                                  </span>
-                                );
-                              }
-
+                            {runs.map((run, rIdx) => {
+                              const rStyle = MUSHAF_BLOCK_COLOR_STYLE[run.blockId];
+                              const isFirstRun = rIdx === 0;
+                              const isLastRun = rIdx === runs.length - 1;
                               return (
-                                <Tooltip
-                                  key={wid}
-                                  open={openWord === wid || pinnedWord === wid}
-                                  onOpenChange={() => {}}
+                                <div
+                                  key={`run-${ln}-${rIdx}`}
+                                  style={{
+                                    flexGrow: run.totalWeight,
+                                    flexShrink: 0,
+                                    flexBasis: 'auto',
+                                  }}
+                                  className={cn(
+                                    'flex items-center py-0.5',
+                                    showBlockBg || bilGhaibMode ? rStyle.blockBgClass : 'bg-white',
+                                    isFirstRun && 'pr-2.5',
+                                    isLastRun && 'pl-2.5',
+                                    !isFirstRun &&
+                                      (showBlockBg || bilGhaibMode) &&
+                                      'border-r border-stone-900/10'
+                                  )}
                                 >
-                                  <TooltipTrigger asChild>
-                                    <span
-                                      tabIndex={0}
-                                      onMouseEnter={() => showWord(wid)}
-                                      onMouseLeave={() => hideWordLater(wid)}
-                                      onFocus={() => showWord(wid)}
-                                      onBlur={() => hideWordLater(wid)}
-                                      onClick={() => {
-                                        if (bilGhaibMode) {
-                                          togglePeekBlock(blockId);
-                                          return;
-                                        }
-                                        setPinnedWord((cur) => (cur === wid ? null : wid));
-                                        showWord(wid);
-                                      }}
+                                  {run.items.map((entry) => (
+                                    <div
+                                      key={`cell-${ln}-${entry.idx}`}
                                       style={{
-                                        fontSize: '20.5px',
-                                        lineHeight: 1.85,
+                                        flexGrow: entry.weight,
+                                        flexShrink: 0,
+                                        flexBasis: 'auto',
                                       }}
-                                      className={cn(
-                                        'relative inline-flex items-center font-arabic cursor-help rounded px-0.5 outline-none transition-colors select-none whitespace-nowrap',
-                                        colorMode === 'blok'
-                                          ? cn(bStyle.inkClass, bStyle.wordTintClass)
-                                          : cn('text-[#09090b]', bStyle.tajwidUnderlineClass),
-                                        isCurVerse && 'bg-amber-200/85 ring-1 ring-amber-400',
-                                        pinnedWord === wid && 'ring-2 ring-primary/40'
-                                      )}
+                                      className={cn('flex items-center', entry.alignClass)}
                                     >
-                                      {isFirstWordOfBlock && (
-                                        <span
-                                          dir="ltr"
-                                          title={`Awal Blok ${bStyle.letter} (${bStyle.name})`}
-                                          className={cn(
-                                            'inline-flex items-center justify-center text-[8px] font-sans font-black w-3.5 h-3.5 rounded-full ml-0.5 shrink-0 shadow-2xs',
-                                            bStyle.startTagClass
-                                          )}
-                                        >
-                                          {bStyle.letter}
-                                        </span>
-                                      )}
-                                      <span>
-                                        {colorMode === 'tajwid'
-                                          ? renderTajwidWord(tok.word, true)
-                                          : tok.word.text_uthmani}
-                                      </span>
-                                    </span>
-                                  </TooltipTrigger>
-                                  <TooltipPortal>
-                                    <TooltipContent className="bg-primary text-white border-none shadow-lg py-1.5 px-3 z-[100]">
-                                      <p className="text-xs font-bold font-sans">
-                                        <span className="opacity-80 mr-1">
-                                          [Blok {bStyle.letter}]
-                                        </span>
-                                        {tok.word.translation?.text || `QS ${tok.verseKey}`}
-                                      </p>
-                                    </TooltipContent>
-                                  </TooltipPortal>
-                                </Tooltip>
+                                      {renderToken(entry)}
+                                    </div>
+                                  ))}
+                                </div>
                               );
                             })}
                           </div>
