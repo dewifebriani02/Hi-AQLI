@@ -39,9 +39,7 @@ import { useFontSize } from "@/contexts/font-size-context";
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
 } from "@/components/ui/select";
 
@@ -268,19 +266,14 @@ export default function IrabSurahDetailPage() {
                   </span>
                 </SelectTrigger>
                 <SelectContent className="max-h-80 max-w-[min(92vw,460px)]">
-                  <SelectGroup>
-                    <SelectLabel className="px-2.5 py-1.5 text-[10px] font-medium italic text-stone-500 border-b border-stone-100 whitespace-normal">
-                      *Adā&apos;: cara, gaya, &amp; tempo pembawaan bacaan (Tahqiq, Tadwir, Hadr, Muallim, Mujawwad).
-                    </SelectLabel>
-                    {RECITERS.map((r) => (
-                      <SelectItem key={r.id} value={String(r.id)} className="text-xs py-2.5">
-                        <div className="flex flex-col gap-0.5 whitespace-normal">
-                          <span className="font-bold text-stone-900">{r.name}</span>
-                          <ReciterMetaBadges reciter={r} compact />
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
+                  {RECITERS.map((r) => (
+                    <SelectItem key={r.id} value={String(r.id)} className="text-xs py-2.5">
+                      <div className="flex flex-col gap-0.5 whitespace-normal">
+                        <span className="font-bold text-stone-900">{r.name}</span>
+                        <ReciterMetaBadges reciter={r} compact />
+                      </div>
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

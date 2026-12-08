@@ -95,9 +95,8 @@ function TilawahPageContent() {
         <DialogContent className="max-w-md max-h-[82vh] overflow-hidden flex flex-col rounded-2xl border shadow-xl">
           <DialogHeader>
             <DialogTitle className="font-bold text-lg text-primary">Pilih Qari Murottal</DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground space-y-1">
-              <span className="block">Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah (Syathibiyyah / Thayyibah), detail masjid/kota, serta keterangan Adā&apos;*.</span>
-              <span className="block text-[11px] italic text-stone-500">*Adā&apos;: cara, gaya, &amp; tempo pembawaan bacaan Al-Qur&apos;an (Tahqiq, Tadwir, Hadr, Muallim, Mujawwad).</span>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah (Syathibiyyah / Thayyibah), detail masjid/kota, serta gaya &amp; tempo bacaan (Tahqiq, Tadwir, Hadr, Muallim, Mujawwad).
             </DialogDescription>
           </DialogHeader>
           <div className="py-2 flex flex-col gap-3 overflow-hidden">

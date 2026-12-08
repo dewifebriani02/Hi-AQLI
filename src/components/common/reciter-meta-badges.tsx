@@ -49,7 +49,7 @@ function getOriginBadgeClass(category: ReciterCategory, isSelected: boolean): st
  *    IMAM KUWAIT, MUQRI' SYAM, QARI MESIR.
  * 2. Tanda Jalur Qira'ah (`qiraahPath`): Hafs • Jalur Syathibiyyah (4–5 Harakat) vs Jalur Thayyibah (Qashr 2 Harakat).
  * 3. Tanda Detail Imam / Masjid / Kota (`imamLabel`).
- * 4. Keterangan Adā'* (`adaNote`): Murattal, Tahqiq, Tadwir, Hadr, Muallim, Mujawwad.
+ * 4. Keterangan Gaya & Tempo Bacaan (`adaNote`): Murattal, Tahqiq, Tadwir, Hadr, Muallim, Mujawwad.
  */
 export function ReciterMetaBadges({
   reciter,
@@ -105,9 +105,8 @@ export function ReciterMetaBadges({
         {reciter.imamLabel}
       </span>
 
-      {/* 4. Keterangan Adā'* (Gaya & Tempo Tilawah) — wajib tampil pada SEMUA 45 Qari */}
+      {/* 4. Keterangan Gaya & Tempo Bacaan — wajib tampil pada SEMUA 45 Qari */}
       <span
-        title="*Adā': Cara, gaya, dan tempo pembawaan bacaan Al-Qur'an (Tahqiq, Tadwir, Hadr, Muallim, Mujawwad)"
         className={cn(
           "inline-flex items-center rounded-md border font-semibold leading-tight",
           sizeClass,

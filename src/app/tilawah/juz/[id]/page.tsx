@@ -357,9 +357,8 @@ export default function TilawahJuzDetailPage() {
               <DialogTitle className="font-bold text-lg text-primary">
                 Pilih Qari Murottal
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground space-y-1">
-                <span className="block">Pilih Qari tilawah Juz {id}. Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah, dan keterangan Adā&apos;*.</span>
-                <span className="block text-[11px] italic text-stone-500">*Adā&apos;: cara, gaya, &amp; tempo pembawaan bacaan Al-Qur&apos;an (Tahqiq, Tadwir, Hadr, Muallim, Mujawwad).</span>
+              <DialogDescription className="text-xs text-muted-foreground">
+                Pilih Qari tilawah Juz {id}. Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah, serta gaya &amp; tempo bacaan.
               </DialogDescription>
             </DialogHeader>
             <div className="py-2 flex flex-col gap-3 overflow-hidden">
