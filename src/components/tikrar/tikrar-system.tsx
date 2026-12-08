@@ -2112,7 +2112,7 @@ export function TikrarSystem({
                     className={cn(
                       "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black transition-all touch-manipulation cursor-pointer",
                       isSelectedPageCleared || isPriorMemorizedPage
-                        ? "bg-teal-400 text-stone-950 hover:bg-teal-300 shadow-xs"
+                        ? "bg-[#D4AF37] text-stone-950 hover:bg-amber-300 shadow-xs"
                         : "bg-white/15 text-white border border-white/25 hover:bg-white/25"
                     )}
                     title="Buka halaman ini di Mode Murajaah (Counter Siklus)"

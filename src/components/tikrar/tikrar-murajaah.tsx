@@ -1151,7 +1151,7 @@ export function TikrarMurajaah({
   return (
     <div className="space-y-5 pb-24">
       {/* Header Ringkasan Murajaah */}
-      <Card className="border-none bg-gradient-to-br from-[#0f766e] via-[#115e59] to-[#134e4a] text-white shadow-xl overflow-hidden relative border-b-4 border-[#D4AF37]">
+      <Card className="border-none bg-gradient-to-br from-[#800000] via-[#600000] to-[#3b0000] text-white shadow-xl overflow-hidden relative border-b-4 border-[#D4AF37]">
         <div className="absolute right-[-16px] top-[-16px] opacity-10 pointer-events-none">
           <RefreshCw className="w-36 h-36 text-[#D4AF37]" />
         </div>
@@ -1169,12 +1169,12 @@ export function TikrarMurajaah({
                   Juz {juz} • Hal. {page}
                 </Badge>
                 {memorizedSet.has(page) && (
-                  <Badge className="bg-emerald-300 text-emerald-950 border-none text-[10px] font-black">
+                  <Badge className="bg-amber-300 text-stone-950 border-none text-[10px] font-black">
                     ★ Sudah Hafal
                   </Badge>
                 )}
                 {isCompletedToday && (
-                  <Badge className="bg-amber-300 text-stone-950 border-none text-[10px] font-black">
+                  <Badge className="bg-white text-[#800000] border-none text-[10px] font-black">
                     ✓ Tuntas Hari Ini
                   </Badge>
                 )}
@@ -1183,7 +1183,7 @@ export function TikrarMurajaah({
               <h3 className="text-2xl sm:text-3xl font-black font-headline">
                 Halaman {page} • QS. {surahName}
               </h3>
-              <p className="text-xs text-teal-100/90 max-w-xl leading-relaxed">
+              <p className="text-xs text-white/85 max-w-xl leading-relaxed">
                 Ulangi hafalan {salutation} pada Mushaf Madinah 15 baris dengan warna ayat sesuai 4 Blok Syaamil
                 (Hijau, Kuning, Biru, Merah) dan counter siklus fleksibel. Progres Ziyadah 40x tetap aman.
               </p>
@@ -1191,7 +1191,7 @@ export function TikrarMurajaah({
 
             <div className="grid grid-cols-3 gap-2 w-full md:w-auto shrink-0">
               <div className="bg-white/10 backdrop-blur-sm px-3 py-2.5 rounded-2xl border border-white/15">
-                <span className="text-[9.5px] font-bold uppercase tracking-wider text-teal-100/80 block">
+                <span className="text-[9.5px] font-bold uppercase tracking-wider text-amber-200/85 block">
                   Inventaris
                 </span>
                 <span className="text-sm sm:text-base font-black text-white">
@@ -1199,7 +1199,7 @@ export function TikrarMurajaah({
                 </span>
               </div>
               <div className="bg-white/10 backdrop-blur-sm px-3 py-2.5 rounded-2xl border border-white/15">
-                <span className="text-[9.5px] font-bold uppercase tracking-wider text-teal-100/80 block">
+                <span className="text-[9.5px] font-bold uppercase tracking-wider text-amber-200/85 block">
                   Hari Ini
                 </span>
                 <span className="text-sm sm:text-base font-black text-[#D4AF37]">
@@ -1207,10 +1207,10 @@ export function TikrarMurajaah({
                 </span>
               </div>
               <div className="bg-white/10 backdrop-blur-sm px-3 py-2.5 rounded-2xl border border-white/15">
-                <span className="text-[9.5px] font-bold uppercase tracking-wider text-teal-100/80 block">
+                <span className="text-[9.5px] font-bold uppercase tracking-wider text-amber-200/85 block">
                   Total Siklus
                 </span>
-                <span className="text-sm sm:text-base font-black text-emerald-300">
+                <span className="text-sm sm:text-base font-black text-amber-300">
                   #{statsSummary.totalCycles}
                 </span>
               </div>
@@ -1232,7 +1232,7 @@ export function TikrarMurajaah({
                 className={cn(
                   'px-3 py-1.5 rounded-lg text-xs font-black transition-all',
                   filterMode === 'wird'
-                    ? 'bg-[#0f766e] text-white shadow-xs'
+                    ? 'bg-primary text-white shadow-xs'
                     : 'text-stone-600 hover:text-stone-900'
                 )}
               >
@@ -1244,7 +1244,7 @@ export function TikrarMurajaah({
                 className={cn(
                   'px-3 py-1.5 rounded-lg text-xs font-black transition-all',
                   filterMode === 'all_hafalan'
-                    ? 'bg-[#0f766e] text-white shadow-xs'
+                    ? 'bg-primary text-white shadow-xs'
                     : 'text-stone-600 hover:text-stone-900'
                 )}
               >
@@ -1256,7 +1256,7 @@ export function TikrarMurajaah({
                 className={cn(
                   'px-3 py-1.5 rounded-lg text-xs font-black transition-all',
                   filterMode === 'free'
-                    ? 'bg-[#0f766e] text-white shadow-xs'
+                    ? 'bg-primary text-white shadow-xs'
                     : 'text-stone-600 hover:text-stone-900'
                 )}
               >
@@ -1315,12 +1315,12 @@ export function TikrarMurajaah({
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Qaribah */}
-                  <div className="rounded-xl border border-rose-200/80 bg-rose-50/40 p-3 space-y-2">
+                  <div className="rounded-xl border border-primary/20 bg-primary/[0.04] p-3 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-black text-rose-900 flex items-center gap-1">
-                        <Flame className="w-3.5 h-3.5 text-rose-600" /> Murajaah Qaribah (Hafalan Baru)
+                      <span className="text-[11px] font-black text-primary flex items-center gap-1">
+                        <Flame className="w-3.5 h-3.5 text-primary" /> Murajaah Qaribah (Hafalan Baru)
                       </span>
-                      <span className="text-[10px] font-bold text-rose-700">Saran: 5x/hari</span>
+                      <span className="text-[10px] font-bold text-primary/80">Saran: 5x/hari</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {qaribahPages.map((p) => {
@@ -1337,7 +1337,7 @@ export function TikrarMurajaah({
                               active
                                 ? 'bg-primary text-white border-primary shadow-xs'
                                 : doneToday
-                                ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                                ? 'bg-amber-100 text-amber-950 border-[#D4AF37]'
                                 : 'bg-white text-stone-800 border-stone-200 hover:border-primary/40'
                             )}
                           >
@@ -1353,12 +1353,12 @@ export function TikrarMurajaah({
                   </div>
 
                   {/* Ba'idah */}
-                  <div className="rounded-xl border border-teal-200/80 bg-teal-50/40 p-3 space-y-2">
+                  <div className="rounded-xl border border-amber-300/80 bg-amber-50/50 p-3 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-black text-teal-900 flex items-center gap-1">
-                        <RefreshCw className="w-3.5 h-3.5 text-teal-700" /> Murajaah Ba&apos;idah (Rotasi Harian)
+                      <span className="text-[11px] font-black text-amber-950 flex items-center gap-1">
+                        <RefreshCw className="w-3.5 h-3.5 text-[#996515]" /> Murajaah Ba&apos;idah (Rotasi Harian)
                       </span>
-                      <span className="text-[10px] font-bold text-teal-700">Saran: 3x/putaran</span>
+                      <span className="text-[10px] font-bold text-[#996515]">Saran: 3x/putaran</span>
                     </div>
                     {baidahPages.length === 0 ? (
                       <p className="text-[11px] text-stone-500">
@@ -1378,10 +1378,10 @@ export function TikrarMurajaah({
                               className={cn(
                                 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black border transition-all',
                                 active
-                                  ? 'bg-[#0f766e] text-white border-[#0f766e] shadow-xs'
+                                  ? 'bg-primary text-white border-primary shadow-xs'
                                   : doneToday
-                                  ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
-                                  : 'bg-white text-stone-800 border-stone-200 hover:border-teal-500'
+                                  ? 'bg-amber-100 text-amber-950 border-[#D4AF37]'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-primary/40'
                               )}
                             >
                               <span>Hal. {p}</span>
@@ -1430,10 +1430,10 @@ export function TikrarMurajaah({
                         className={cn(
                           'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black border transition-all',
                           active
-                            ? 'bg-[#0f766e] text-white border-[#0f766e]'
+                            ? 'bg-primary text-white border-primary'
                             : doneToday
-                            ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
-                            : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-white hover:border-teal-500'
+                            ? 'bg-amber-100 text-amber-950 border-[#D4AF37]'
+                            : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-white hover:border-primary/40'
                         )}
                       >
                         <span>Hal. {p}</span>
@@ -1462,7 +1462,7 @@ export function TikrarMurajaah({
                     const r = getJuzPageRange(nextJuz);
                     setPage(r.startPage);
                   }}
-                  className="h-8 px-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+                  className="h-8 px-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-primary/25"
                 >
                   {Array.from({ length: 30 }, (_, i) => i + 1).map((j) => (
                     <option key={j} value={j}>
@@ -1510,9 +1510,9 @@ export function TikrarMurajaah({
                       className={cn(
                         'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all',
                         active
-                          ? 'bg-[#0f766e] text-white border-[#0f766e] font-black'
+                          ? 'bg-primary text-white border-primary font-black'
                           : doneToday
-                          ? 'bg-emerald-100 text-emerald-900 border-emerald-300 font-black'
+                          ? 'bg-amber-100 text-amber-950 border-[#D4AF37] font-black'
                           : isMem
                           ? 'bg-amber-50 text-amber-950 border-amber-300'
                           : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-white'
@@ -1533,7 +1533,7 @@ export function TikrarMurajaah({
       </Card>
 
       {/* Panel Counter Siklus Murajaah */}
-      <Card className="border-2 border-[#0f766e]/25 bg-white shadow-md rounded-2xl">
+      <Card className="border-2 border-primary/20 bg-white shadow-md rounded-2xl">
         <CardContent className="p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -1546,8 +1546,8 @@ export function TikrarMurajaah({
                   className={cn(
                     'px-2.5 py-1 rounded-lg text-xs font-black border transition-all',
                     currentRecord.targetReps === preset
-                      ? 'bg-[#0f766e] text-white border-[#0f766e] shadow-2xs'
-                      : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-teal-500'
+                      ? 'bg-primary text-white border-primary shadow-2xs'
+                      : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-primary/40'
                   )}
                 >
                   {preset}x
@@ -1562,7 +1562,7 @@ export function TikrarMurajaah({
                 className={cn(
                   'px-2.5 py-1 rounded-lg text-[11px] font-black transition-all',
                   counterGranularity === 'page'
-                    ? 'bg-white text-[#0f766e] shadow-2xs'
+                    ? 'bg-white text-primary shadow-2xs'
                     : 'text-stone-600'
                 )}
               >
@@ -1574,7 +1574,7 @@ export function TikrarMurajaah({
                 className={cn(
                   'px-2.5 py-1 rounded-lg text-[11px] font-black transition-all inline-flex items-center gap-1',
                   counterGranularity === 'blocks'
-                    ? 'bg-white text-[#0f766e] shadow-2xs'
+                    ? 'bg-white text-primary shadow-2xs'
                     : 'text-stone-600'
                 )}
               >
@@ -1590,7 +1590,7 @@ export function TikrarMurajaah({
                   <span className="text-sm font-black text-stone-900">
                     Counter Murajaah Halaman {page}
                   </span>
-                  <Badge className="bg-teal-100 text-teal-900 border-none text-[10px] font-black">
+                  <Badge className="bg-amber-100 text-amber-950 border border-amber-300/70 text-[10px] font-black">
                     Siklus Selesai: #{currentRecord.cycleCount}
                   </Badge>
                   <Badge variant="outline" className="text-[10px] font-bold border-stone-200 text-stone-600">
@@ -1620,8 +1620,8 @@ export function TikrarMurajaah({
                   className={cn(
                     'flex-1 sm:flex-initial min-w-[200px] h-14 px-5 rounded-2xl font-black text-white shadow-md transition-all active:scale-[0.98] flex items-center justify-between gap-3 touch-manipulation select-none',
                     isCycleDoneNow
-                      ? 'bg-emerald-600 hover:bg-emerald-700'
-                      : 'bg-[#0f766e] hover:bg-[#115e59]'
+                      ? 'bg-gradient-to-r from-[#800000] to-[#5a0000] ring-2 ring-[#D4AF37] hover:opacity-95'
+                      : 'bg-primary hover:bg-primary/90'
                   )}
                 >
                   <span className="flex items-center gap-2 text-xs uppercase tracking-wider">
@@ -1654,7 +1654,7 @@ export function TikrarMurajaah({
                   Counter Murajaah 4 Blok • Halaman {page} (Masing-masing {currentRecord.targetReps}x)
                 </span>
                 <div className="flex items-center gap-2">
-                  <Badge className="bg-teal-100 text-teal-900 border-none text-[10px] font-black">
+                  <Badge className="bg-amber-100 text-amber-950 border border-amber-300/70 text-[10px] font-black">
                     Siklus Selesai: #{currentRecord.cycleCount}
                   </Badge>
                   <Button
@@ -1680,14 +1680,14 @@ export function TikrarMurajaah({
                       key={`m-blk-${bId}`}
                       className={cn(
                         'rounded-2xl border-2 p-3 flex flex-col justify-between gap-2 transition-all bg-white',
-                        done ? 'border-emerald-500 bg-emerald-50/40' : theme.cardBorder
+                        done ? 'border-[#D4AF37] bg-amber-50/50' : theme.cardBorder
                       )}
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
                           className={cn(
                             'text-[10.5px] font-black px-2 py-0.5 rounded-full',
-                            done ? 'bg-emerald-600 text-white' : theme.badgeClass
+                            done ? 'bg-[#D4AF37] text-stone-950' : theme.badgeClass
                           )}
                         >
                           Blok {page}-{BLOCK_LETTERS[bId]}
@@ -1711,7 +1711,7 @@ export function TikrarMurajaah({
                           onClick={() => handleIncrementBlock(bId)}
                           className={cn(
                             'flex-1 h-10 rounded-xl font-black text-xs text-white flex items-center justify-center gap-1.5 transition-all active:scale-95',
-                            done ? 'bg-emerald-600' : 'bg-[#0f766e] hover:bg-[#115e59]'
+                            done ? 'bg-[#996515] hover:bg-[#805310]' : 'bg-primary hover:bg-primary/90'
                           )}
                         >
                           <span>
@@ -1728,9 +1728,9 @@ export function TikrarMurajaah({
           )}
 
           {isCycleDoneNow && (
-            <div className="rounded-xl bg-emerald-50 border border-emerald-300 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2 text-emerald-950">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="rounded-xl bg-amber-50 border border-[#D4AF37] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 text-amber-950">
+                <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                 <span className="text-xs font-bold">
                   Putaran Murajaah Halaman {page} selesai! Siap lanjut siklus berikutnya atau pindah halaman wird.
                 </span>
@@ -1741,7 +1741,7 @@ export function TikrarMurajaah({
                   size="sm"
                   variant="outline"
                   onClick={handleStartNextCycle}
-                  className="h-8 rounded-xl text-[11px] font-black border-emerald-400 bg-white text-emerald-900"
+                  className="h-8 rounded-xl text-[11px] font-black border-[#D4AF37] bg-white text-amber-950 hover:bg-amber-100/60"
                 >
                   <RotateCcw className="w-3 h-3 mr-1" /> Siklus #{currentRecord.cycleCount + 1}
                 </Button>
@@ -1750,7 +1750,7 @@ export function TikrarMurajaah({
                     type="button"
                     size="sm"
                     onClick={() => navigateToPage(nextWirdPage)}
-                    className="h-8 rounded-xl text-[11px] font-black bg-emerald-700 hover:bg-emerald-800 text-white"
+                    className="h-8 rounded-xl text-[11px] font-black bg-primary hover:bg-primary/90 text-white"
                   >
                     Lanjut Hal. {nextWirdPage} <ArrowRight className="w-3 h-3 ml-1" />
                   </Button>
@@ -1779,7 +1779,7 @@ export function TikrarMurajaah({
                     className={cn(
                       'inline-flex items-center gap-1.5 px-3 h-7 rounded-full text-[11px] font-black transition-all',
                       colorMode === 'blok'
-                        ? 'bg-[#0f766e] text-white shadow-2xs'
+                        ? 'bg-primary text-white shadow-2xs'
                         : 'text-stone-700 hover:text-stone-950'
                     )}
                   >
@@ -1792,7 +1792,7 @@ export function TikrarMurajaah({
                     className={cn(
                       'inline-flex items-center gap-1.5 px-3 h-7 rounded-full text-[11px] font-black transition-all',
                       colorMode === 'tajwid'
-                        ? 'bg-emerald-700 text-white shadow-2xs'
+                        ? 'bg-primary text-white shadow-2xs'
                         : 'text-stone-700 hover:text-stone-950'
                     )}
                   >
@@ -1983,7 +1983,7 @@ export function TikrarMurajaah({
           {loadingVerses || verses.length === 0 ? (
             <Card className="border-2 border-stone-200 bg-white shadow-sm rounded-2xl">
               <CardContent className="py-20 flex flex-col items-center justify-center gap-3 text-muted-foreground">
-                <Loader2 className="w-6 h-6 animate-spin text-[#0f766e]" />
+                <Loader2 className="w-6 h-6 animate-spin text-primary" />
                 <span className="text-xs font-bold">
                   Memuat Mushaf Madinah Halaman {page}...
                 </span>
@@ -2367,7 +2367,7 @@ export function TikrarMurajaah({
               >
                 {soundOn ? (
                   <>
-                    <Volume2 className="w-3.5 h-3.5 mr-1 text-emerald-700" /> Aktif
+                    <Volume2 className="w-3.5 h-3.5 mr-1 text-primary" /> Aktif
                   </>
                 ) : (
                   <>

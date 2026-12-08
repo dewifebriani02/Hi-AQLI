@@ -137,15 +137,15 @@ export default function TikrarPage() {
         <p className="text-muted-foreground text-sm">
           Satu rumah hafalan {fullSalutation}: tambah hafalan baru hingga mutqin di{' '}
           <strong className="text-primary">Mode Ziyadah (40x)</strong>, lalu jaga &amp; ulangi hafalan yang sudah lulus dengan{' '}
-          <strong className="text-[#0f766e]">Mode Murajaah (Counter Siklus)</strong>.
+          <strong className="text-[#996515]">Mode Murajaah (Counter Siklus)</strong>.
         </p>
       </div>
 
-      {/* Switcher 2 Mode Utama di Dalam Hi Tikrar: Ziyadah (40x) <-> Murajaah (Counter Siklus) */}
+      {/* Switcher 2 Mode Utama Berdampingan (Side-by-Side di Semua Layar): Ziyadah <-> Murajaah */}
       <div
         role="tablist"
         aria-label="Pilih Mode Hi Tikrar"
-        className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-stone-200/80 p-1.5 rounded-2xl border border-stone-200/90 shadow-2xs"
+        className="grid grid-cols-2 gap-1.5 sm:gap-2 bg-stone-200/80 p-1 sm:p-1.5 rounded-2xl border border-stone-200/90 shadow-2xs"
       >
         <button
           type="button"
@@ -153,38 +153,40 @@ export default function TikrarPage() {
           aria-selected={tikrarMode === 'ziyadah'}
           onClick={() => handleModeChange('ziyadah')}
           className={cn(
-            'flex items-center justify-between gap-2.5 px-4 py-3 rounded-xl text-left transition-all touch-manipulation',
+            'flex items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-left transition-all touch-manipulation min-w-0',
             tikrarMode === 'ziyadah'
               ? 'bg-primary text-white shadow-md'
-              : 'bg-white/70 hover:bg-white text-stone-700'
+              : 'bg-white/80 hover:bg-white text-stone-700'
           )}
         >
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <div
               className={cn(
-                'w-9 h-9 rounded-xl flex items-center justify-center shrink-0',
+                'w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0',
                 tikrarMode === 'ziyadah' ? 'bg-white/15 text-[#D4AF37]' : 'bg-primary/10 text-primary'
               )}
             >
-              <Sprout className="w-5 h-5" />
+              <Sprout className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-black tracking-tight truncate">
-                Mode Ziyadah • 40x
+              <div className="text-[11.5px] sm:text-sm font-black tracking-tight truncate">
+                <span className="sm:hidden">Ziyadah</span>
+                <span className="hidden sm:inline">Mode Ziyadah • 40x</span>
               </div>
               <div
                 className={cn(
-                  'text-[10.5px] font-semibold truncate',
+                  'text-[9.5px] sm:text-[10.5px] font-semibold truncate',
                   tikrarMode === 'ziyadah' ? 'text-amber-200' : 'text-stone-500'
                 )}
               >
-                Hafalan Baru 4 Blok, Gabungan &amp; Ujian
+                <span className="sm:hidden">Hafalan Baru</span>
+                <span className="hidden sm:inline">Hafalan Baru 4 Blok, Gabungan &amp; Ujian</span>
               </div>
             </div>
           </div>
           <span
             className={cn(
-              'text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shrink-0',
+              'text-[9.5px] sm:text-[10px] font-black uppercase px-1.5 sm:px-2.5 py-0.5 rounded-full shrink-0',
               tikrarMode === 'ziyadah'
                 ? 'bg-[#D4AF37] text-stone-950'
                 : 'bg-stone-100 text-stone-600'
@@ -200,41 +202,45 @@ export default function TikrarPage() {
           aria-selected={tikrarMode === 'murajaah'}
           onClick={() => handleModeChange('murajaah')}
           className={cn(
-            'flex items-center justify-between gap-2.5 px-4 py-3 rounded-xl text-left transition-all touch-manipulation',
+            'flex items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-left transition-all touch-manipulation min-w-0',
             tikrarMode === 'murajaah'
-              ? 'bg-[#0f766e] text-white shadow-md'
-              : 'bg-white/70 hover:bg-white text-stone-700'
+              ? 'bg-primary text-white shadow-md'
+              : 'bg-white/80 hover:bg-white text-stone-700'
           )}
         >
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <div
               className={cn(
-                'w-9 h-9 rounded-xl flex items-center justify-center shrink-0',
-                tikrarMode === 'murajaah' ? 'bg-white/15 text-amber-300' : 'bg-teal-50 text-[#0f766e]'
+                'w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0',
+                tikrarMode === 'murajaah'
+                  ? 'bg-white/15 text-[#D4AF37]'
+                  : 'bg-amber-50 text-[#996515] border border-amber-200/70'
               )}
             >
-              <RefreshCw className="w-5 h-5" />
+              <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-black tracking-tight truncate">
-                Mode Murajaah • Counter Siklus
+              <div className="text-[11.5px] sm:text-sm font-black tracking-tight truncate">
+                <span className="sm:hidden">Murajaah</span>
+                <span className="hidden sm:inline">Mode Murajaah • Counter Siklus</span>
               </div>
               <div
                 className={cn(
-                  'text-[10.5px] font-semibold truncate',
-                  tikrarMode === 'murajaah' ? 'text-teal-100' : 'text-stone-500'
+                  'text-[9.5px] sm:text-[10.5px] font-semibold truncate',
+                  tikrarMode === 'murajaah' ? 'text-amber-200' : 'text-stone-500'
                 )}
               >
-                Ulang Hafalan Lulus (3x / 5x / 10x / Bil-Ghaib)
+                <span className="sm:hidden">Counter Siklus</span>
+                <span className="hidden sm:inline">Ulang Hafalan Lulus (3x / 5x / 10x / Bil-Ghaib)</span>
               </div>
             </div>
           </div>
           <span
             className={cn(
-              'text-[10px] font-black px-2.5 py-0.5 rounded-full shrink-0',
+              'text-[9.5px] sm:text-[10px] font-black px-1.5 sm:px-2.5 py-0.5 rounded-full shrink-0',
               tikrarMode === 'murajaah'
-                ? 'bg-amber-300 text-stone-950'
-                : 'bg-teal-50 text-[#0f766e] border border-teal-200'
+                ? 'bg-[#D4AF37] text-stone-950'
+                : 'bg-amber-50 text-[#996515] border border-amber-200'
             )}
           >
             {memorizedPagesCount > 0 ? `${memorizedPagesCount} Hal` : 'Siklus'}
@@ -334,7 +340,7 @@ export default function TikrarPage() {
                       size="sm"
                       variant="outline"
                       onClick={() => handleModeChange('murajaah')}
-                      className="border-[#0f766e] text-[#0f766e] bg-white hover:bg-teal-50 font-black text-xs h-10 px-5 rounded-xl"
+                      className="border-primary/30 text-primary bg-white hover:bg-primary/5 font-black text-xs h-10 px-5 rounded-xl"
                     >
                       <RefreshCw className="w-4 h-4 mr-1.5" /> Buka Mode Murajaah
                     </Button>
