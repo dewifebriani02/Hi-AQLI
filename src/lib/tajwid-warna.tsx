@@ -21,53 +21,57 @@ export interface TajwidCategoryMeta {
   dotColor: string;
 }
 
+/**
+ * Palet Tajwid Warna kontras tinggi yang dikalibrasi khusus di atas latar Mushaf Putih Bersih (#FFFFFF)
+ * dan tinta dasar hitam pekat (#09090b), tanpa menambahkan padding horizontal yang dapat memutus sambungan huruf Arab.
+ */
 export const TAJWID_CATEGORIES: Record<TajwidCategoryKey, TajwidCategoryMeta> = {
   ghunnah: {
     key: 'ghunnah',
     label: 'Ghunnah / Idgham Bighunnah / Mimi',
     shortLabel: 'Ghunnah & Idgham Bighunnah',
     description: 'Dengung 2 harakat (Nun/Mim bertasydid, Idgham Bighunnah, Idgham Mimi)',
-    textClass: 'text-[#15803d] font-bold',
-    dotColor: '#15803d',
+    textClass: 'text-[#16a34a] font-bold',
+    dotColor: '#16a34a',
   },
   ikhfa: {
     key: 'ikhfa',
     label: 'Ikhfa Haqiqi & Ikhfa Syafawi',
     shortLabel: 'Ikhfa',
     description: 'Samar disertai dengung 2 harakat',
-    textClass: 'text-[#c2410c] font-bold',
-    dotColor: '#c2410c',
+    textClass: 'text-[#ea580c] font-bold',
+    dotColor: '#ea580c',
   },
   iqlab: {
     key: 'iqlab',
     label: 'Iqlab',
     shortLabel: 'Iqlab',
     description: 'Nun sukun/tanwin bertemu Ba berubah menjadi Mim berdengung',
-    textClass: 'text-[#0284c7] font-bold',
-    dotColor: '#0284c7',
+    textClass: 'text-[#2563eb] font-bold',
+    dotColor: '#2563eb',
   },
   qalqalah: {
     key: 'qalqalah',
     label: 'Qalqalah',
     shortLabel: 'Qalqalah',
     description: 'Pantulan bunyi huruf ق ط ب ج د saat sukun/waqaf',
-    textClass: 'text-[#0f766e] font-bold',
-    dotColor: '#0f766e',
+    textClass: 'text-[#0891b2] font-bold',
+    dotColor: '#0891b2',
   },
   mad_long: {
     key: 'mad_long',
     label: 'Mad Wajib / Jaiz / Lazim (4–6 Harakat)',
     shortLabel: 'Mad Wajib / Jaiz / Lazim',
     description: 'Bacaan panjang 4–6 harakat (Muttashil, Munfashil, Lazim)',
-    textClass: 'text-[#be123c] font-bold',
-    dotColor: '#be123c',
+    textClass: 'text-[#e11d48] font-bold',
+    dotColor: '#e11d48',
   },
   mad_normal: {
     key: 'mad_normal',
     label: "Mad Thabi'i / Arid Lissukun",
     shortLabel: "Mad Thabi'i / Arid",
     description: 'Bacaan panjang 2 harakat (atau 2/4/6 saat waqaf Arid Lissukun)',
-    textClass: 'text-[#9333ea]',
+    textClass: 'text-[#9333ea] font-semibold',
     dotColor: '#9333ea',
   },
   idgham_no_ghunnah: {
@@ -75,16 +79,16 @@ export const TAJWID_CATEGORIES: Record<TajwidCategoryKey, TajwidCategoryMeta> = 
     label: 'Idgham Bilaghunnah / Mutajanisain',
     shortLabel: 'Idgham Bilaghunnah',
     description: 'Melebur ke huruf berikutnya tanpa dengung (Lam / Ra)',
-    textClass: 'text-[#64748b]',
-    dotColor: '#64748b',
+    textClass: 'text-[#475569] font-semibold',
+    dotColor: '#475569',
   },
   silent: {
     key: 'silent',
     label: 'Hamzah Washal / Lam Syamsiyah / Huruf Senyap',
     shortLabel: 'Tidak Dibaca (Washal/Syamsiyah)',
     description: 'Huruf yang tidak dilafalkan saat bacaan bersambung',
-    textClass: 'text-[#94a3b8]',
-    dotColor: '#94a3b8',
+    textClass: 'text-[#a1a1aa]',
+    dotColor: '#a1a1aa',
   },
 };
 
@@ -291,7 +295,7 @@ export function TajwidLegendBar({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'rounded-xl bg-white/95 border border-stone-200/90 px-3 py-2 shadow-2xs transition-all',
+        'rounded-xl bg-white border border-stone-200 px-3 py-2 shadow-2xs transition-all',
         isOpen && 'space-y-2',
         className
       )}
@@ -308,11 +312,11 @@ export function TajwidLegendBar({ className }: { className?: string }) {
             Panduan Warna Tajwid
           </span>
           {!isOpen && (
-            <span className="hidden sm:inline-flex items-center gap-1 shrink-0 ml-1">
+            <span className="inline-flex items-center gap-1 shrink-0 ml-1">
               {TAJWID_LEGEND_ITEMS.slice(0, 6).map((item) => (
                 <span
                   key={item.key}
-                  className="w-2 h-2 rounded-full"
+                  className="w-2.5 h-2.5 rounded-full ring-1 ring-black/5"
                   style={{ backgroundColor: item.dotColor }}
                 />
               ))}
@@ -326,7 +330,7 @@ export function TajwidLegendBar({ className }: { className?: string }) {
       </button>
 
       {isOpen && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1.5 border-t border-stone-100">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 pt-1.5 border-t border-stone-100">
           {TAJWID_LEGEND_ITEMS.map((item) => (
             <span
               key={item.key}
@@ -334,7 +338,7 @@ export function TajwidLegendBar({ className }: { className?: string }) {
               className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-stone-800"
             >
               <span
-                className="w-2.5 h-2.5 rounded-full shrink-0"
+                className="w-2.5 h-2.5 rounded-full shrink-0 ring-1 ring-black/10"
                 style={{ backgroundColor: item.dotColor }}
               />
               <span>{item.shortLabel}</span>

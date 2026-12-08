@@ -531,7 +531,7 @@ export default function SurahDetailPage() {
                         "rounded-2xl border p-3.5 sm:p-4 transition-colors space-y-2.5",
                         isCur || isHighlighted
                           ? "bg-amber-50/90 border-amber-400 ring-2 ring-amber-300/70 shadow-sm"
-                          : "bg-[#FAF7F5]/60 border-stone-200/80"
+                          : "bg-white border-stone-200 shadow-2xs"
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -597,7 +597,7 @@ export default function SurahDetailPage() {
                                         fontSize: `${fontSize}px`,
                                         lineHeight: 1.55,
                                       }}
-                                      className="font-arabic text-stone-950"
+                                      className="font-arabic text-[#09090b]"
                                     >
                                       {renderTajwidWord(w, showTajwid)}
                                     </span>
@@ -643,7 +643,7 @@ export default function SurahDetailPage() {
                                     lineHeight: 1.8,
                                   }}
                                   className={cn(
-                                    "font-arabic text-stone-950 cursor-help hover:bg-[#D4AF37]/20 rounded px-0.5 outline-none transition-colors",
+                                    "font-arabic text-[#09090b] cursor-help hover:bg-[#D4AF37]/20 rounded px-0.5 outline-none transition-colors",
                                     pinnedWord === wid && "bg-[#D4AF37]/30"
                                   )}
                                 >
@@ -676,7 +676,7 @@ export default function SurahDetailPage() {
                       </div>
 
                       {showTranslation && transText && (
-                        <p className="text-xs leading-relaxed text-stone-700 bg-white/80 rounded-xl px-3 py-2 border-l-4 border-primary/30">
+                        <p className="text-xs leading-relaxed text-stone-700 bg-stone-50/90 rounded-xl px-3 py-2 border-l-4 border-primary/30">
                           &ldquo;{transText}&rdquo;
                         </p>
                       )}

@@ -1028,11 +1028,11 @@ export function MushafPage({
                     transform: `scale(${effectivePageScale})`,
                     transformOrigin: "top left",
                   }}
-                  className="rounded-2xl bg-[#FFFDF7] border-[3px] border-[#C59B27]/80 shadow-md p-2.5 select-none"
+                  className="rounded-2xl bg-white border-2 border-stone-200 shadow-md p-2.5 select-none"
                 >
-                  <div className="rounded-xl border border-[#800000]/25 bg-[#FFFDF7] px-5 py-4 space-y-2.5">
+                  <div className="rounded-xl border border-stone-200/90 bg-white px-5 py-4 space-y-2.5">
                     {/* Header Atas Mushaf — 1 Baris Standar */}
-                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#C59B27]/40 text-xs font-black text-[#800000] whitespace-nowrap">
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-stone-200 text-xs font-black text-[#800000] whitespace-nowrap">
                       <span className="truncate">{pageSurahRangeLabel || surahName}</span>
                       <div className="flex items-center gap-2 shrink-0">
                         <span className="text-xs font-bold text-stone-500">
@@ -1072,7 +1072,7 @@ export function MushafPage({
                             <div
                               key={`line-${ln}`}
                               dir="ltr"
-                              className="my-1 py-1.5 px-4 rounded-xl bg-gradient-to-r from-[#800000]/10 via-[#C59B27]/20 to-[#800000]/10 border border-[#C59B27]/60 flex items-center justify-between gap-2"
+                              className="my-1 py-1.5 px-4 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
                             >
                               <span className="text-xs font-black uppercase tracking-wider text-[#800000] truncate">
                                 {ch
@@ -1132,7 +1132,7 @@ export function MushafPage({
                                       "inline-flex items-center justify-center w-[24px] h-[24px] rounded-full border-2 text-[11px] font-arabic font-bold shrink-0 transition-all select-none cursor-pointer relative z-10",
                                       isCurVerse || isTargetVerse
                                         ? "bg-primary text-white border-primary shadow-sm scale-110"
-                                        : "bg-[#FFF8E1] text-[#800000] border-[#C59B27]/85 hover:bg-[#800000] hover:text-white hover:border-[#800000]"
+                                        : "bg-stone-50 text-[#800000] border-stone-300 hover:bg-[#800000] hover:text-white hover:border-[#800000]"
                                     )}
                                   >
                                     {isLoadingCurVerse ? (
@@ -1178,7 +1178,7 @@ export function MushafPage({
                                         lineHeight: 1.85,
                                       }}
                                       className={cn(
-                                        "font-arabic text-stone-950 cursor-help rounded px-0.5 outline-none transition-colors select-none whitespace-nowrap",
+                                        "font-arabic text-[#09090b] cursor-help rounded px-0.5 outline-none transition-colors select-none whitespace-nowrap",
                                         isCurVerse || isTargetVerse
                                           ? "bg-amber-200/80 text-stone-950"
                                           : "hover:bg-[#D4AF37]/25",
@@ -1206,7 +1206,7 @@ export function MushafPage({
                     </div>
 
                     {/* Footer Bawah Nomor Halaman Mushaf */}
-                    <div className="pt-2 border-t border-[#C59B27]/40 flex items-center justify-between text-[11px] text-stone-500 font-bold">
+                    <div className="pt-2 border-t border-stone-200 flex items-center justify-between text-[11px] text-stone-500 font-bold">
                       <span>Ketuk kata untuk arti</span>
                       <span className="inline-flex items-center justify-center px-4 py-0.5 rounded-full bg-[#800000] text-white text-xs font-black tracking-wider shadow-sm">
                         {page}
@@ -1241,7 +1241,7 @@ export function MushafPage({
                             "rounded-xl border px-3.5 py-2.5 transition-colors cursor-pointer",
                             isCur || isTarget
                               ? "bg-amber-50 border-amber-400"
-                              : "bg-[#FAF7F5]/70 border-stone-200/80 hover:bg-stone-100/70"
+                              : "bg-stone-50/70 border-stone-200/80 hover:bg-stone-100/80"
                           )}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1">
@@ -1284,7 +1284,7 @@ export function MushafPage({
                       "rounded-2xl border p-3.5 sm:p-4 transition-colors space-y-2.5",
                       isCur || isTarget
                         ? "bg-amber-50/90 border-amber-400 shadow-sm"
-                        : "bg-[#FAF7F5]/60 border-stone-200/80"
+                        : "bg-white border-stone-200 shadow-2xs"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -1347,7 +1347,7 @@ export function MushafPage({
                                       fontSize: `${fontSize}px`,
                                       lineHeight: 1.55,
                                     }}
-                                    className="font-arabic text-stone-950"
+                                    className="font-arabic text-[#09090b]"
                                   >
                                     {renderTajwidWord(w, showTajwid)}
                                   </span>
@@ -1394,7 +1394,7 @@ export function MushafPage({
                                   lineHeight: 1.8,
                                 }}
                                 className={cn(
-                                  "font-arabic text-stone-950 cursor-help hover:bg-[#D4AF37]/20 rounded px-0.5 outline-none transition-colors",
+                                  "font-arabic text-[#09090b] cursor-help hover:bg-[#D4AF37]/20 rounded px-0.5 outline-none transition-colors",
                                   pinnedWord === wid && "bg-[#D4AF37]/30"
                                 )}
                               >
@@ -1421,7 +1421,7 @@ export function MushafPage({
                     </div>
 
                     {showTranslation && transText && (
-                      <p className="text-xs leading-relaxed text-stone-700 bg-white/80 rounded-xl px-3 py-2 border-l-4 border-primary/30">
+                      <p className="text-xs leading-relaxed text-stone-700 bg-stone-50/90 rounded-xl px-3 py-2 border-l-4 border-primary/30">
                         &ldquo;{transText}&rdquo;
                       </p>
                     )}

@@ -184,6 +184,7 @@ export interface TikrarSystemProps {
   onDataChanged?: () => void;
   onOpenScheduleTab?: () => void;
   onOpenGroupRecapTab?: () => void;
+  onOpenMurajaahMode?: (page: number) => void;
   summary?: TikrarSummary | null;
 }
 
@@ -324,6 +325,7 @@ export function TikrarSystem({
   onDataChanged,
   onOpenScheduleTab,
   onOpenGroupRecapTab,
+  onOpenMurajaahMode,
   summary = null,
 }: TikrarSystemProps = {}) {
   const { user, isUserLoading } = useUser();
@@ -2102,6 +2104,22 @@ export function TikrarSystem({
                   <Badge className="bg-amber-400 text-black hover:bg-amber-400 text-[10px] font-black">
                     ★ Halaman Lulus Setoran
                   </Badge>
+                )}
+                {onOpenMurajaahMode && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenMurajaahMode(page)}
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black transition-all touch-manipulation cursor-pointer",
+                      isSelectedPageCleared || isPriorMemorizedPage
+                        ? "bg-teal-400 text-stone-950 hover:bg-teal-300 shadow-xs"
+                        : "bg-white/15 text-white border border-white/25 hover:bg-white/25"
+                    )}
+                    title="Buka halaman ini di Mode Murajaah (Counter Siklus)"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    Counter Murajaah Hal. {page}
+                  </button>
                 )}
               </div>
 
@@ -3938,7 +3956,7 @@ function TilawahMushafCard({
                     'rounded-2xl border p-3.5 sm:p-4 transition-colors space-y-2.5',
                     isCur
                       ? 'bg-amber-50/90 border-amber-400 shadow-sm'
-                      : 'bg-[#FAF7F5]/60 border-stone-200/80'
+                      : 'bg-white border-stone-200 shadow-2xs'
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -3980,7 +3998,7 @@ function TilawahMushafCard({
                                   pinnedWord === wid && 'ring-2 ring-primary/40'
                                 )}
                               >
-                                <span style={{ fontSize: `${fontSize}px`, lineHeight: 1.55 }} className="font-arabic text-stone-950">
+                                <span style={{ fontSize: `${fontSize}px`, lineHeight: 1.55 }} className="font-arabic text-[#09090b]">
                                   {renderTajwidWord(w, showTajwid)}
                                 </span>
                                 <span
@@ -4014,7 +4032,7 @@ function TilawahMushafCard({
                               }}
                               style={{ fontSize: `${fontSize}px`, lineHeight: 1.8 }}
                               className={cn(
-                                'font-arabic text-stone-950 cursor-help hover:bg-[#D4AF37]/20 rounded px-0.5 outline-none transition-colors',
+                                'font-arabic text-[#09090b] cursor-help hover:bg-[#D4AF37]/20 rounded px-0.5 outline-none transition-colors',
                                 pinnedWord === wid && 'bg-[#D4AF37]/30'
                               )}
                             >
@@ -4035,7 +4053,7 @@ function TilawahMushafCard({
                   </div>
 
                   {showTranslation && transText && (
-                    <p className="text-xs leading-relaxed text-stone-700 bg-white/80 rounded-xl px-3 py-2 border-l-4 border-primary/30">
+                    <p className="text-xs leading-relaxed text-stone-700 bg-stone-50/90 rounded-xl px-3 py-2 border-l-4 border-primary/30">
                       &ldquo;{transText}&rdquo;
                     </p>
                   )}
@@ -4738,7 +4756,7 @@ function MaqtaCard({
             <div
               className={cn(
                 'rounded-xl p-3 border border-white/60 border-r-4 border-r-[#B91C1C] shadow-sm space-y-2 transition-colors',
-                showTajwid ? 'bg-white/95' : 'bg-white/40'
+                showTajwid ? 'bg-white' : 'bg-white/45'
               )}
             >
               <div className="flex items-center justify-between gap-2">
@@ -4790,7 +4808,7 @@ function MaqtaCard({
                     )}
                   >
                     <div className="flex flex-wrap justify-center items-start gap-x-1 gap-y-2" dir="rtl">
-                      {tokensA.map((t) => renderToken(t, showTajwid ? 'text-stone-950' : 'text-[#991B1B]'))}
+                      {tokensA.map((t) => renderToken(t, showTajwid ? 'text-[#09090b]' : 'text-[#991B1B]'))}
                     </div>
                     {renderSubBlockTranslations(partAVerses, isPlayingInPartA)}
                   </div>
@@ -4847,7 +4865,7 @@ function MaqtaCard({
                     )}
                   >
                     <div className="flex flex-wrap justify-center items-start gap-x-1 gap-y-2" dir="rtl">
-                      {tokensB.map((t) => renderToken(t, 'text-stone-950'))}
+                      {tokensB.map((t) => renderToken(t, 'text-[#09090b]'))}
                     </div>
                     {renderSubBlockTranslations(partBVerses, isPlayingInPartB)}
                   </div>

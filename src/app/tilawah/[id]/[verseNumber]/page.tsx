@@ -252,7 +252,7 @@ export default function VerseDetailPage() {
         <CardContent className="p-4 sm:p-6 space-y-4">
           {showTajwid && <TajwidLegendBar />}
 
-          <div className="rounded-2xl border bg-[#FAF7F5]/60 border-stone-200/80 p-4 space-y-4">
+          <div className="rounded-2xl border bg-white border-stone-200 shadow-2xs p-4 space-y-4">
             <TooltipProvider delayDuration={0}>
               <div className="flex flex-wrap justify-start items-start gap-x-1.5 gap-y-2.5 w-full" dir="rtl">
                 {verse?.words
@@ -273,7 +273,7 @@ export default function VerseDetailPage() {
                           >
                             <span
                               style={{ fontSize: `${fontSize}px`, lineHeight: 1.55 }}
-                              className="font-arabic text-stone-950"
+                              className="font-arabic text-[#09090b]"
                             >
                               {renderTajwidWord(word, showTajwid)}
                             </span>
@@ -290,7 +290,7 @@ export default function VerseDetailPage() {
                             role="button"
                             onPointerEnter={() => setActiveWordIdx(wordIdx)}
                             style={{ fontSize: `${fontSize}px`, lineHeight: 1.8 }}
-                            className="font-arabic text-stone-950 hover:bg-[#D4AF37]/20 rounded px-0.5 outline-none cursor-help inline-block"
+                            className="font-arabic text-[#09090b] hover:bg-[#D4AF37]/20 rounded px-0.5 outline-none cursor-help inline-block"
                           >
                             {renderTajwidWord(word, showTajwid)}
                           </span>
@@ -306,7 +306,7 @@ export default function VerseDetailPage() {
               </div>
             </TooltipProvider>
 
-            <div className="text-left bg-white/80 rounded-xl px-3.5 py-2.5 border-l-4 border-primary/30" dir="ltr">
+            <div className="text-left bg-stone-50/90 rounded-xl px-3.5 py-2.5 border-l-4 border-primary/30" dir="ltr">
               <p className="text-[10px] font-bold uppercase tracking-widest text-primary mb-1">
                 Terjemahan Kemenag RI
               </p>
@@ -359,7 +359,7 @@ export default function VerseDetailPage() {
                       <div className="flex flex-col items-start gap-1">
                         <span
                           style={{ fontSize: `${Math.max(20, Math.round(fontSize * 0.85))}px` }}
-                          className="font-arabic text-stone-950 text-right"
+                          className="font-arabic text-[#09090b] text-right"
                           dir="rtl"
                         >
                           {renderTajwidWord(word, showTajwid)}

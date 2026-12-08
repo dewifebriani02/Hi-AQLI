@@ -1042,7 +1042,7 @@ export default function DashboardPage() {
                         <span className="text-amber-400">Hi Tikrar 40x</span>
                       </h2>
                       <p className="text-slate-100 text-sm font-medium leading-relaxed mb-6 opacity-90 max-w-md">
-                        Hafalan kuat &amp; terstruktur dengan Mushaf 4 Blok Warna Syaamil, Tajwid Warna, audio simak 5x, counter repetisi 40x otomatis, hingga simulasi &amp; setoran ujian halaman.
+                        Satu rumah hafalan lengkap: Mode Ziyadah 40x (Mushaf 4 Blok Warna Syaamil &amp; Tajwid Warna) untuk hafalan baru, serta Mode Murajaah (Counter Siklus &amp; Uji Bil-Ghaib) untuk menjaga hafalan lulus.
                       </p>
                       <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
                         <div className="flex items-center gap-2">
