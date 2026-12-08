@@ -346,8 +346,8 @@ export default function TilawahJuzDetailPage() {
               className="h-9 px-3 text-xs font-bold border-primary/20 text-primary rounded-xl whitespace-nowrap shrink-0 self-start sm:self-end"
             >
               <Mic2 className="w-3.5 h-3.5 mr-1.5 shrink-0 text-primary" />
-              <span className="truncate max-w-[150px]">
-                {activeReciter?.name || "Pilih Qari"}
+              <span className="truncate max-w-[165px] sm:max-w-[270px]">
+                {activeReciter ? `${activeReciter.name} • [${activeReciter.shortTag}]` : "Pilih Qari"}
               </span>
               <ChevronDown className="w-3.5 h-3.5 ml-1.5 shrink-0 opacity-70" />
             </Button>
@@ -358,7 +358,7 @@ export default function TilawahJuzDetailPage() {
                 Pilih Qari Murottal
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
-                Pilih Qari untuk mendengarkan tilawah Juz {id}.
+                Pilih Qari tilawah Juz {id}. Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah, dan keterangan manhaj &amp; adā&apos;.
               </DialogDescription>
             </DialogHeader>
             <div className="py-2 flex flex-col gap-3 overflow-hidden">
@@ -366,7 +366,7 @@ export default function TilawahJuzDetailPage() {
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Cari Syaikh, Nabawi, Syathibiyyah, Mesir..."
+                  placeholder="Cari Syaikh, Nabawi, Haram, Saudi, Syathibiyyah, Mesir..."
                   className="w-full h-11 pl-10 pr-4 rounded-xl bg-muted/50 border border-border/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
                   value={searchReciter}
                   onChange={(e) => setSearchReciter(e.target.value)}

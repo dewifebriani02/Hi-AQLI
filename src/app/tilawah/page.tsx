@@ -96,7 +96,7 @@ function TilawahPageContent() {
           <DialogHeader>
             <DialogTitle className="font-bold text-lg text-primary">Pilih Qari Murottal</DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Dilengkapi keterangan posisi Imam, tanda Qari Mesir, serta jalur qira&apos;ah (Syathibiyyah / Thayyibah).
+              Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah (Syathibiyyah / Thayyibah), detail masjid/kota, serta keterangan manhaj &amp; adā&apos;.
             </DialogDescription>
           </DialogHeader>
           <div className="py-2 flex flex-col gap-3 overflow-hidden">
@@ -104,7 +104,7 @@ function TilawahPageContent() {
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
               <input
                 type="text"
-                placeholder="Cari Syaikh, Nabawi, Syathibiyyah, Mesir..."
+                placeholder="Cari Syaikh, Nabawi, Haram, Saudi, Syathibiyyah, Mesir..."
                 className="w-full h-11 pl-10 pr-4 rounded-xl bg-muted/50 border border-border/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
                 value={searchReciter}
                 onChange={(e) => setSearchReciter(e.target.value)}
@@ -193,11 +193,14 @@ function TilawahPageContent() {
               variant="outline"
               size="sm"
               onClick={() => setShowReciterDialog(true)}
+              title={`${activeReciter.name} • [${activeReciter.originTag}] • ${activeReciter.qiraahPath}`}
               className="h-8 px-2.5 text-xs font-bold border-primary/20 text-primary rounded-xl"
             >
-              <Mic2 className="w-3.5 h-3.5 mr-1 text-primary" />
-              <span className="truncate max-w-[140px]">{activeReciter.name}</span>
-              <ChevronDown className="w-3 h-3 ml-1 opacity-70" />
+              <Mic2 className="w-3.5 h-3.5 mr-1 text-primary shrink-0" />
+              <span className="truncate max-w-[140px] sm:max-w-[260px]">
+                {activeReciter.name} • [{activeReciter.shortTag}]
+              </span>
+              <ChevronDown className="w-3 h-3 ml-1 opacity-70 shrink-0" />
             </Button>
           </div>
           <SurahList baseUrl="/tilawah" isStudent={isStudent} selectedReciterId={selectedReciterId} />
@@ -211,11 +214,14 @@ function TilawahPageContent() {
               variant="outline"
               size="sm"
               onClick={() => setShowReciterDialog(true)}
+              title={`${activeReciter.name} • [${activeReciter.originTag}] • ${activeReciter.qiraahPath}`}
               className="h-8 px-2.5 text-xs font-bold border-primary/20 text-primary rounded-xl"
             >
-              <Mic2 className="w-3.5 h-3.5 mr-1 text-primary" />
-              <span className="truncate max-w-[140px]">{activeReciter.name}</span>
-              <ChevronDown className="w-3 h-3 ml-1 opacity-70" />
+              <Mic2 className="w-3.5 h-3.5 mr-1 text-primary shrink-0" />
+              <span className="truncate max-w-[140px] sm:max-w-[260px]">
+                {activeReciter.name} • [{activeReciter.shortTag}]
+              </span>
+              <ChevronDown className="w-3 h-3 ml-1 opacity-70 shrink-0" />
             </Button>
           </div>
           <JuzList baseUrl="/tilawah" variant="tilawah" isStudent={isStudent} selectedReciterId={selectedReciterId} />

@@ -2190,7 +2190,7 @@ export function TikrarSystem({
             <div>
               <DialogTitle className="text-primary font-black">Pilih Qari Al-Qur&apos;an</DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                Dilengkapi tanda Imam, penanda Qari Mesir, serta jalur qira&apos;ah (Default &amp; Fallback: Syaikh Ibrahim Al-Akhdar • Jalur Syathibiyyah).
+                Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah, detail masjid/kota, dan keterangan manhaj (Default &amp; Fallback: Syaikh Ibrahim Al-Akhdar • Jalur Syathibiyyah).
               </DialogDescription>
             </div>
             <div className="relative">
@@ -2199,7 +2199,7 @@ export function TikrarSystem({
                 type="text"
                 value={tikrarReciterSearch}
                 onChange={(e) => setTikrarReciterSearch(e.target.value)}
-                placeholder="Cari Syaikh, Nabawi, Syathibiyyah, Mesir..."
+                placeholder="Cari Syaikh, Nabawi, Haram, Saudi, Syathibiyyah, Mesir..."
                 className="w-full h-9 pl-8 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
@@ -2437,7 +2437,7 @@ export function TikrarSystem({
               size="sm"
               onClick={() => setShowReciterDialog(true)}
               className="h-9 flex-1 sm:flex-initial px-2 sm:px-3 text-[11px] sm:text-xs font-bold border-primary/20 text-primary rounded-xl whitespace-nowrap shrink-0"
-              title={`Pilih Qari Murattal (${RECITERS.find((r) => r.id === selectedReciterId)?.name || "Qari"})`}
+              title={`Pilih Qari Murattal (${currentReciter.name} • [${currentReciter.originTag}] • ${currentReciter.qiraahPath})`}
             >
               <Mic2 className="w-3.5 h-3.5 mr-1 shrink-0 text-primary" />
               <span>Pilih Qari</span>

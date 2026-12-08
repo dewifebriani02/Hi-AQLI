@@ -592,8 +592,8 @@ export function MushafPage({
 
   const surahName = useMemo(() => getSurahNameForPage(page), [page]);
   const pageSurahRangeLabel = useMemo(() => getPageSurahRangeLabel(verses), [verses]);
-  const activeReciterName = useMemo(
-    () => RECITERS.find((r) => r.id === selectedReciterId)?.name || "Syaikh Ibrahim Al-Akhdar",
+  const activeReciter = useMemo(
+    () => RECITERS.find((r) => r.id === selectedReciterId) || RECITERS[0],
     [selectedReciterId]
   );
 
@@ -736,15 +736,15 @@ export function MushafPage({
               </PopoverTrigger>
               <PopoverContent
                 align="end"
-                className="w-80 p-3.5 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-3"
+                className="w-80 sm:w-96 p-3.5 rounded-2xl border-2 border-primary/15 bg-white shadow-xl space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <h4 className="text-xs font-black uppercase tracking-wider text-primary">
                       Murottal &amp; Pilihan Qari
                     </h4>
-                    <p className="text-[11px] text-muted-foreground truncate">
-                      Aktif: {activeReciterName}
+                    <p className="text-[11px] text-muted-foreground truncate" title={`${activeReciter.name} • [${activeReciter.originTag}] • ${activeReciter.qiraahPath}`}>
+                      Aktif: {activeReciter.name} • [{activeReciter.shortTag}]
                     </p>
                   </div>
                   {playingKey || loadingAudioKey ? (
@@ -781,7 +781,7 @@ export function MushafPage({
                     type="text"
                     value={reciterSearch}
                     onChange={(e) => setReciterSearch(e.target.value)}
-                    placeholder="Cari Syaikh, Nabawi, Syathibiyyah, Mesir..."
+                    placeholder="Cari Syaikh, Nabawi, Haram, Saudi, Syathibiyyah, Mesir..."
                     className="w-full h-8 pl-8 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>

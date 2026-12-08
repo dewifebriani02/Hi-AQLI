@@ -32,6 +32,7 @@ import {
   prefetchMp3QuranSurahTimings,
   setStoredReciterId,
 } from "@/lib/quran-reciters";
+import { ReciterMetaBadges } from "@/components/common/reciter-meta-badges";
 import { useUser, useCollection } from "@/db";
 import { useToast } from "@/hooks/use-toast";
 import { useFontSize } from "@/contexts/font-size-context";
@@ -40,7 +41,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select";
 
 export default function IrabSurahDetailPage() {
@@ -257,23 +257,20 @@ export default function IrabSurahDetailPage() {
             <div className="flex items-center gap-2 flex-1 min-w-[200px]">
               <Volume2 className="w-3.5 h-3.5 text-[#800000] shrink-0" />
               <Select value={String(selectedReciterId)} onValueChange={selectReciter}>
-                <SelectTrigger className="h-8 text-xs font-semibold bg-white border-slate-200 rounded-lg max-w-[300px]">
+                <SelectTrigger
+                  className="h-8 text-xs font-semibold bg-white border-slate-200 rounded-lg max-w-[340px] sm:max-w-[460px]"
+                  title={`${activeReciter.name} • [${activeReciter.originTag}] • ${activeReciter.qiraahPath}`}
+                >
                   <span className="truncate">
-                    {activeReciter.name}
-                    {activeReciter.isEgyptian ? " (Mesir)" : ""}
+                    {activeReciter.name} • [{activeReciter.shortTag}]
                   </span>
                 </SelectTrigger>
-                <SelectContent className="max-h-80">
+                <SelectContent className="max-h-80 max-w-[min(92vw,460px)]">
                   {RECITERS.map((r) => (
-                    <SelectItem key={r.id} value={String(r.id)} className="text-xs py-2">
-                      <div className="flex flex-col gap-0.5">
-                        <span className="font-bold">
-                          {r.name}
-                          {r.isEgyptian ? " • [Qari Mesir]" : ""}
-                        </span>
-                        <span className="text-[10px] text-muted-foreground">
-                          {r.imamLabel} • {r.qiraahPath}
-                        </span>
+                    <SelectItem key={r.id} value={String(r.id)} className="text-xs py-2.5">
+                      <div className="flex flex-col gap-0.5 whitespace-normal">
+                        <span className="font-bold text-stone-900">{r.name}</span>
+                        <ReciterMetaBadges reciter={r} compact />
                       </div>
                     </SelectItem>
                   ))}
