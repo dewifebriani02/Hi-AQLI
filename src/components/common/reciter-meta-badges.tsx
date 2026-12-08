@@ -43,13 +43,13 @@ function getOriginBadgeClass(category: ReciterCategory, isSelected: boolean): st
 }
 
 /**
- * Menampilkan 4 tanda visual yang lengkap dan konsisten untuk SEMUA Qari (bukan Mesir saja):
+ * Menampilkan 4 tanda visual yang lengkap, ilmiah, dan netral untuk SEMUA 45 Qari:
  * 1. Tanda Utama Kapital Berwarna (`originTag`): IMAM MASJID NABAWI, IMAM MASJID QUBA, IMAM MASJIDIL HARAM,
- *    MANTAN IMAM NABAWI • SAUDI, IMAM & QARI SAUDI, QARI YAMAN • SAUDI, MUQRI' UEA • TELUK,
+ *    MANTAN IMAM NABAWI • SAUDI, IMAM & QARI SAUDI, MUQRI' SAUDI, QARI YAMAN • SAUDI, MUQRI' UEA • TELUK,
  *    IMAM KUWAIT, MUQRI' SYAM, QARI MESIR.
- * 2. Tanda Detail Imam / Masjid / Kota (`imamLabel`).
- * 3. Tanda Jalur Qira'ah (`qiraahPath`): Hafs • Jalur Syathibiyyah (4–5 Harakat) vs Jalur Thayyibah (Qashr 2 Harakat).
- * 4. Tanda Manhaj & Gaya Adā' (`manhajNote`): Sejalur Haramain / Ahlussunnah / Catatan khusus.
+ * 2. Tanda Jalur Qira'ah (`qiraahPath`): Hafs • Jalur Syathibiyyah (4–5 Harakat) vs Jalur Thayyibah (Qashr 2 Harakat).
+ * 3. Tanda Detail Imam / Masjid / Kota (`imamLabel`).
+ * 4. Keterangan Adā'* (`adaNote`): Murattal, Tahqiq, Tadwir, Hadr, Muallim, Mujawwad.
  */
 export function ReciterMetaBadges({
   reciter,
@@ -105,19 +105,20 @@ export function ReciterMetaBadges({
         {reciter.imamLabel}
       </span>
 
-      {/* 4. Tanda Manhaj & Gaya Ada' — wajib tampil pada SEMUA 45 Qari */}
+      {/* 4. Keterangan Adā'* (Gaya & Tempo Tilawah) — wajib tampil pada SEMUA 45 Qari */}
       <span
+        title="*Adā': Cara, gaya, dan tempo pembawaan bacaan Al-Qur'an (Tahqiq, Tadwir, Hadr, Muallim, Mujawwad)"
         className={cn(
           "inline-flex items-center rounded-md border font-semibold leading-tight",
           sizeClass,
           isSelected
             ? "bg-white/15 text-white/90 border-white/25"
-            : reciter.hasCautionNote
+            : reciter.isSlowMujawwad
             ? "bg-amber-50 text-amber-900 border-amber-300"
             : "bg-emerald-50/80 text-emerald-900 border-emerald-200"
         )}
       >
-        {reciter.manhajNote}
+        {reciter.adaNote}
       </span>
     </div>
   );
