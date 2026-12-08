@@ -2189,8 +2189,9 @@ export function TikrarSystem({
           <DialogHeader className="p-5 pb-3 shrink-0 border-b border-stone-100 space-y-2">
             <div>
               <DialogTitle className="text-primary font-black">Pilih Qari Al-Qur&apos;an</DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah, detail masjid/kota, serta gaya &amp; tempo bacaan (Default: Syaikh Ibrahim Al-Akhdar • Jalur Syathibiyyah).
+              <DialogDescription className="text-xs text-muted-foreground mt-0.5 space-y-1">
+                <span className="block">Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah, detail masjid/kota, serta gaya &amp; tempo bacaan.</span>
+                <span className="block text-[11px] font-semibold text-amber-800">★ = Rekomendasi jalur sanad Masjid Nabawi (Syaikh Ibrahim Al-Akhdar &amp; murid-murid beliau).</span>
               </DialogDescription>
             </div>
             <div className="relative">

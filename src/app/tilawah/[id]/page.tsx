@@ -359,8 +359,9 @@ export default function SurahDetailPage() {
               <DialogTitle className="font-bold text-lg text-primary">
                 Pilih Qari Murottal
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground">
-                Pilih Qari tilawah surat {surah?.name_simple}. Semua Qari dilengkapi tanda kedudukan/asal Imam, jalur qira&apos;ah, serta gaya &amp; tempo bacaan.
+              <DialogDescription className="text-xs text-muted-foreground space-y-1">
+                <span className="block">Pilih Qari tilawah surat {surah?.name_simple}. Semua Qari dilengkapi tanda asal Imam, jalur qira&apos;ah, serta gaya &amp; tempo bacaan.</span>
+                <span className="block text-[11px] font-semibold text-amber-800">★ = Rekomendasi jalur sanad Masjid Nabawi (Syaikh Ibrahim Al-Akhdar &amp; murid-murid beliau).</span>
               </DialogDescription>
             </DialogHeader>
             <div className="py-2 flex flex-col gap-3 overflow-hidden">

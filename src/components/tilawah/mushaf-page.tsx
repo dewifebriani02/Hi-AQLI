@@ -775,15 +775,20 @@ export function MushafPage({
                 </div>
 
                 {/* Pencarian Qari */}
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={reciterSearch}
-                    onChange={(e) => setReciterSearch(e.target.value)}
-                    placeholder="Cari Syaikh, Nabawi, Haram, Tahqiq, Tadwir, Syathibiyyah..."
-                    className="w-full h-8 pl-8 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  />
+                <div className="space-y-1.5">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={reciterSearch}
+                      onChange={(e) => setReciterSearch(e.target.value)}
+                      placeholder="Cari Syaikh, ★ murid Ibrahim, Nabawi, Syathibiyyah..."
+                      className="w-full h-8 pl-8 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+                  <p className="text-[10.5px] font-semibold text-amber-800 leading-snug px-0.5">
+                    ★ = Rekomendasi jalur Masjid Nabawi (Syaikh Ibrahim Al-Akhdar &amp; murid-murid beliau).
+                  </p>
                 </div>
 
                 {/* Daftar Pilihan Qari (Klik langsung memutar murottal dengan Qari tersebut) */}

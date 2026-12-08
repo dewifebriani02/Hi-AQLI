@@ -28,6 +28,8 @@ export interface Reciter {
   category: ReciterCategory;
   /** Penanda Qari Mesir */
   isEgyptian?: boolean;
+  /** Penanda Qari rekomendasi jalur/sanad Syaikhul Qurra' Masjid Nabawi (Syaikh Ibrahim Al-Akhdar & murid-murid beliau) */
+  isRecommendedNabawiLineage?: boolean;
   /** Penanda tempo lambat Mujawwad */
   isSlowMujawwad?: boolean;
   provider?: ReciterProvider;
@@ -62,10 +64,11 @@ export const RECITERS: Reciter[] = [
   // =========================================================================
   {
     id: 21001,
-    name: "Syaikh Ibrahim Al-Akhdar",
+    name: "Syaikh Ibrahim Al-Akhdar ★",
     originTag: "IMAM MASJID NABAWI",
     shortTag: "Imam Masjid Nabawi • Syathibiyyah",
     imamLabel: "Syaikhul Qurra' Masjid Nabawi, Madinah",
+    isRecommendedNabawiLineage: true,
     qiraahPath: "Hafs • Jalur Syathibiyyah (4–5 Harakat)",
     adaNote: "Murattal Tahqiq • Mushaf Madinah (Default & Fallback)",
     category: "nabawi",
@@ -111,10 +114,11 @@ export const RECITERS: Reciter[] = [
   },
   {
     id: 21004,
-    name: "Syaikh Abdul Muhsin Al-Qasim",
+    name: "Syaikh Abdul Muhsin Al-Qasim ★",
     originTag: "IMAM MASJID NABAWI",
     shortTag: "Imam Masjid Nabawi • Syathibiyyah",
-    imamLabel: "Imam & Khathib Masjid Nabawi, Madinah",
+    imamLabel: "Imam & Khathib Masjid Nabawi • Murid Syaikh Ibrahim Al-Akhdar",
+    isRecommendedNabawiLineage: true,
     qiraahPath: "Hafs • Jalur Syathibiyyah (4–5 Harakat)",
     adaNote: "Murattal Tadwir–Hadr • Tempo Sedang-Cepat & Lugas",
     category: "nabawi",
@@ -159,10 +163,11 @@ export const RECITERS: Reciter[] = [
   },
   {
     id: 21181,
-    name: "Syaikh Muhammad Barhaji",
+    name: "Syaikh Muhammad Barhaji ★",
     originTag: "IMAM MASJID NABAWI",
     shortTag: "Imam Masjid Nabawi • Thayyibah",
-    imamLabel: "Imam Masjid Nabawi, Madinah",
+    imamLabel: "Imam Masjid Nabawi • Murid Utama Syaikh Ibrahim Al-Akhdar",
+    isRecommendedNabawiLineage: true,
     qiraahPath: "Hafs • Jalur Thayyibah (Qashr 2 Harakat)",
     adaNote: "Murattal Tadwir • Qashr Munfashil (Tempo Tenang)",
     category: "nabawi",
@@ -307,10 +312,11 @@ export const RECITERS: Reciter[] = [
   },
   {
     id: 130,
-    name: "Syaikh Yasser Ad-Dussary",
+    name: "Syaikh Yasser Ad-Dussary ★",
     originTag: "IMAM MASJIDIL HARAM",
     shortTag: "Imam Masjidil Haram • Syathibiyyah",
-    imamLabel: "Imam & Khathib Masjidil Haram, Makkah",
+    imamLabel: "Imam Masjidil Haram • Murid Syaikh Ibrahim Al-Akhdar",
+    isRecommendedNabawiLineage: true,
     qiraahPath: "Hafs • Jalur Syathibiyyah (4–5 Harakat)",
     adaNote: "Murattal Tadwir • Artikulasi Tegas & Jelas",
     category: "haram",
@@ -323,10 +329,11 @@ export const RECITERS: Reciter[] = [
   },
   {
     id: 175,
-    name: "Syaikh Abdullah Al-Juhany",
+    name: "Syaikh Abdullah Al-Juhany ★",
     originTag: "IMAM MASJIDIL HARAM",
     shortTag: "Imam Masjidil Haram • Syathibiyyah",
-    imamLabel: "Imam & Khathib Masjidil Haram (Mantan Imam Nabawi & Quba)",
+    imamLabel: "Imam Masjidil Haram & Mantan Imam Nabawi • Murid Syaikh Ibrahim Al-Akhdar",
+    isRecommendedNabawiLineage: true,
     qiraahPath: "Hafs • Jalur Syathibiyyah (4–5 Harakat)",
     adaNote: "Murattal Tadwir–Hadr • Tempo Mengalir & Jelas",
     category: "haram",
@@ -371,8 +378,25 @@ export const RECITERS: Reciter[] = [
   },
 
   // =========================================================================
-  // 3. IMAM & MUQRI' SAUDI ARABIA (14 QARI)
+  // 3. IMAM & MUQRI' SAUDI ARABIA (15 QARI)
   // =========================================================================
+  {
+    id: 21178,
+    name: "Prof. Syaikh Ibrahim bin Sa'id Ad-Dossari ★",
+    originTag: "MUQRI' SAUDI",
+    shortTag: "Muqri' Saudi • Syathibiyyah",
+    imamLabel: "Guru Besar Qira'at Riyadh • Murid Syaikh Ibrahim Al-Akhdar",
+    isRecommendedNabawiLineage: true,
+    qiraahPath: "Hafs • Jalur Syathibiyyah (4–5 Harakat)",
+    adaNote: "Murattal Tahqiq–Tadwir • Tempo Tenang & Tajwid Presisi",
+    category: "saudi",
+    style: "[Muqri' Saudi] Guru Besar Qira'at • Murid Syaikh Ibrahim Al-Akhdar • Hafs Syathibiyyah",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/ibrahim-dosari/r2/",
+    mp3QuranTimingReadId: 232,
+    tikrarFeatured: true,
+    tikrarDescription: "[Muqri' Saudi] Murid Syaikh Ibrahim Al-Akhdar • Hafs Jalur Syathibiyyah • Murattal Tahqiq",
+  },
   {
     id: 21013,
     name: "Syaikh Sa'ad Al-Ghamidi",
@@ -637,14 +661,15 @@ export const RECITERS: Reciter[] = [
   },
 
   // =========================================================================
-  // 5. QARI KUWAIT & MUQRI' SYAM (2 QARI)
+  // 5. QARI KUWAIT & MUQRI' SYAM (3 QARI)
   // =========================================================================
   {
     id: 7,
-    name: "Syaikh Mishary Rashid Alafasy",
+    name: "Syaikh Mishary Rashid Alafasy ★",
     originTag: "IMAM KUWAIT",
     shortTag: "Imam Kuwait • Syathibiyyah",
-    imamLabel: "Imam Masjid Al-Kabir, Kuwait",
+    imamLabel: "Imam Masjid Al-Kabir Kuwait • Murid Syaikh Ibrahim Al-Akhdar (Madinah)",
+    isRecommendedNabawiLineage: true,
     qiraahPath: "Hafs • Jalur Syathibiyyah (4–5 Harakat)",
     adaNote: "Murattal Tadwir • Artikulasi Jernih & Tempo Stabil",
     category: "kuwait",
@@ -654,6 +679,23 @@ export const RECITERS: Reciter[] = [
     mp3QuranServer: "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/",
     tikrarFeatured: true,
     tikrarDescription: "[Imam Kuwait] Masjid Al-Kabir • Hafs Jalur Syathibiyyah • Murattal Tadwir",
+  },
+  {
+    id: 21259,
+    name: "Syaikh Ahmad An-Nafees ★",
+    originTag: "IMAM KUWAIT",
+    shortTag: "Imam Kuwait • Syathibiyyah",
+    imamLabel: "Imam Masjid Al-Kabir Kuwait • Murid Syaikh Ibrahim Al-Akhdar (Madinah)",
+    isRecommendedNabawiLineage: true,
+    qiraahPath: "Hafs • Jalur Syathibiyyah (4–5 Harakat)",
+    adaNote: "Murattal Tadwir • Tempo Tenang & Khusyu'",
+    category: "kuwait",
+    style: "[Imam Kuwait] Masjid Al-Kabir Kuwait • Murid Syaikh Ibrahim Al-Akhdar • Hafs Syathibiyyah",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/",
+    mp3QuranTimingReadId: 259,
+    tikrarFeatured: true,
+    tikrarDescription: "[Imam Kuwait] Murid Syaikh Ibrahim Al-Akhdar • Hafs Jalur Syathibiyyah • Murattal Tadwir",
   },
   {
     id: 21203,
@@ -847,6 +889,7 @@ export function matchesReciterSearch(reciter: Reciter, rawQuery: string): boolea
     reciter.imamLabel,
     reciter.qiraahPath,
     reciter.adaNote,
+    reciter.isRecommendedNabawiLineage ? "rekomendasi bintang murid sanad ibrahim al-akhdar nabawi ★" : "",
     reciter.tikrarDescription || "",
   ]
     .join(" ")
