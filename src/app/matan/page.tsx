@@ -17,6 +17,8 @@ import {
   ScrollText,
   Library,
   EyeOff,
+  Search,
+  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -97,6 +99,21 @@ const TANBIHAT_BAB_OVERVIEW = [
   },
 ];
 
+function normalizeBookSearchText(value: string): string {
+  if (!value) return '';
+  return value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .toLowerCase()
+    .replace(/['’‘`\-_.,•/()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 type CategoryFilter = 'all' | 'nahwu' | 'ada' | 'tajwid';
 
 export default function MatanDashboard() {
@@ -106,6 +123,7 @@ export default function MatanDashboard() {
 
   const [activeTab, setActiveTab] = useState<'kitab' | 'silabus' | 'capaian'>('kitab');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   // Null by default so Peta Materi ALWAYS shows all books first before drilling into one book's syllabus
   const [selectedSyllabusSlug, setSelectedSyllabusSlug] = useState<'ajurumiyah' | 'tanbihat' | null>(null);
   const [expandedBookIds, setExpandedBookIds] = useState<Record<string, boolean>>({});
@@ -350,10 +368,36 @@ export default function MatanDashboard() {
   ]);
 
   const activeBooks = useMemo(() => catalogBooks.filter((b) => b.isUnlocked), [catalogBooks]);
+  const normalizedQuery = useMemo(() => normalizeBookSearchText(searchQuery), [searchQuery]);
+
+  const searchMatchedBooks = useMemo(() => {
+    if (!normalizedQuery) return catalogBooks;
+    const tokens = normalizedQuery.split(' ').filter(Boolean);
+    return catalogBooks.filter((b) => {
+      const haystack = normalizeBookSearchText(
+        `${b.title} ${b.arabicTitle} ${b.author} ${b.category} ${b.shortLevel} ${b.unitText}`
+      );
+      const compactHaystack = haystack.replace(/\s+/g, '');
+      return tokens.every(
+        (tok) => haystack.includes(tok) || compactHaystack.includes(tok)
+      );
+    });
+  }, [catalogBooks, normalizedQuery]);
+
+  const categoryCounts = useMemo(
+    () => ({
+      all: searchMatchedBooks.length,
+      nahwu: searchMatchedBooks.filter((b) => b.filterKey === 'nahwu').length,
+      ada: searchMatchedBooks.filter((b) => b.filterKey === 'ada').length,
+      tajwid: searchMatchedBooks.filter((b) => b.filterKey === 'tajwid').length,
+    }),
+    [searchMatchedBooks]
+  );
+
   const filteredBooks = useMemo(() => {
-    if (categoryFilter === 'all') return catalogBooks;
-    return catalogBooks.filter((b) => b.filterKey === categoryFilter);
-  }, [catalogBooks, categoryFilter]);
+    if (categoryFilter === 'all') return searchMatchedBooks;
+    return searchMatchedBooks.filter((b) => b.filterKey === categoryFilter);
+  }, [searchMatchedBooks, categoryFilter]);
 
   const filteredActiveBooks = filteredBooks.filter((b) => b.isUnlocked);
   const filteredUpcomingBooks = filteredBooks.filter((b) => !b.isUnlocked);
@@ -528,15 +572,37 @@ export default function MatanDashboard() {
 
         {/* ================= TAB 1: DAFTAR KITAB ================= */}
         <TabsContent value="kitab" className="space-y-4 outline-none mt-0">
-          {/* Filter Bidang Ilmu + Kontrol Ringkas/Detail Semua */}
+          {/* Pencarian Judul Kitab + Filter Bidang Ilmu + Kontrol Ringkas/Detail Semua */}
           <div className="space-y-2.5">
+            <div className="relative group">
+              <Search className="w-4 h-4 text-slate-400 group-focus-within:text-[#800000] transition-colors pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari judul kitab (Indonesia / Arab) atau penulis..."
+                aria-label="Cari judul kitab"
+                className="w-full h-10 pl-9 pr-9 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:border-[#800000]/55 focus:ring-2 focus:ring-[#800000]/10 transition-all"
+              />
+              {searchQuery.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Hapus kata kunci pencarian"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-100 hover:bg-[#800000]/10 text-slate-500 hover:text-[#800000] flex items-center justify-center transition-colors"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
               {(
                 [
-                  { key: 'all', label: `Semua (${catalogBooks.length})` },
-                  { key: 'nahwu', label: 'Ilmu Nahwu (1)' },
-                  { key: 'ada', label: 'Adā’ Tilawah (1)' },
-                  { key: 'tajwid', label: 'Ilmu Tajwid (2)' },
+                  { key: 'all', label: `Semua (${categoryCounts.all})` },
+                  { key: 'nahwu', label: `Ilmu Nahwu (${categoryCounts.nahwu})` },
+                  { key: 'ada', label: `Adā’ Tilawah (${categoryCounts.ada})` },
+                  { key: 'tajwid', label: `Ilmu Tajwid (${categoryCounts.tajwid})` },
                 ] as const
               ).map((pill) => {
                 const active = categoryFilter === pill.key;
@@ -822,6 +888,47 @@ export default function MatanDashboard() {
               </div>
             </div>
           )}
+
+          {filteredBooks.length === 0 && (
+            <Card className="rounded-2xl border border-dashed border-slate-300 bg-white/90 shadow-none">
+              <CardContent className="p-6 text-center space-y-2.5">
+                <div className="w-10 h-10 rounded-full bg-[#800000]/10 text-[#800000] flex items-center justify-center mx-auto">
+                  <Search className="w-4 h-4" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-slate-800">
+                    Kitab tidak ditemukan
+                  </p>
+                  <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+                    Tidak ada judul kitab atau penulis yang cocok{' '}
+                    {searchQuery.trim() ? (
+                      <>
+                        dengan kata kunci{' '}
+                        <span className="font-semibold text-slate-700">&ldquo;{searchQuery.trim()}&rdquo;</span>
+                      </>
+                    ) : (
+                      'pada kategori ini'
+                    )}
+                    .
+                  </p>
+                </div>
+                <div className="pt-1">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setCategoryFilter('all');
+                    }}
+                    className="h-8 px-3.5 rounded-xl text-xs font-bold border-slate-200 text-[#800000] hover:bg-[#800000]/5 hover:border-[#800000]/35"
+                  >
+                    Reset Pencarian &amp; Filter
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
 
         {/* ================= TAB 2: PETA MATERI (DAFTAR SEMUA KITAB DULU → BARU SILABUS KITAB) ================= */}
@@ -843,9 +950,50 @@ export default function MatanDashboard() {
                 </div>
               </div>
 
-              {/* Daftar Seluruh Kitab (Aktif + Segera Hadir) */}
+              <div className="relative group">
+                <Search className="w-4 h-4 text-slate-400 group-focus-within:text-[#800000] transition-colors pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Cari judul kitab di Peta Materi..."
+                  aria-label="Cari judul kitab di Peta Materi"
+                  className="w-full h-10 pl-9 pr-9 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:border-[#800000]/55 focus:ring-2 focus:ring-[#800000]/10 transition-all"
+                />
+                {searchQuery.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Hapus kata kunci pencarian"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-100 hover:bg-[#800000]/10 text-slate-500 hover:text-[#800000] flex items-center justify-center transition-colors"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
+
+              {searchMatchedBooks.length === 0 ? (
+                <Card className="rounded-2xl border border-dashed border-slate-300 bg-white/90 shadow-none">
+                  <CardContent className="p-6 text-center space-y-2.5">
+                    <p className="text-sm font-bold text-slate-800">Kitab tidak ditemukan</p>
+                    <p className="text-xs text-slate-500">
+                      Tidak ada kitab yang cocok dengan &ldquo;{searchQuery.trim()}&rdquo;.
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setSearchQuery('')}
+                      className="h-8 px-3.5 rounded-xl text-xs font-bold border-slate-200 text-[#800000]"
+                    >
+                      Reset Pencarian
+                    </Button>
+                  </CardContent>
+                </Card>
+              ) : (
+              /* Daftar Seluruh Kitab (Aktif + Segera Hadir) */
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {catalogBooks.map((book) => {
+                {searchMatchedBooks.map((book) => {
                   const canOpenSyllabus = book.slug === 'ajurumiyah' || book.slug === 'tanbihat';
 
                   if (canOpenSyllabus && book.isUnlocked) {
@@ -934,6 +1082,7 @@ export default function MatanDashboard() {
                   );
                 })}
               </div>
+              )}
             </div>
           )}
 
