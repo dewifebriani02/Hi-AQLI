@@ -16,9 +16,6 @@ import {
   Play,
   Pause,
   Loader2,
-  Minus,
-  Plus,
-  Type,
   Volume2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -60,7 +57,6 @@ export default function IrabSurahDetailPage() {
 
   useEffect(() => {
     setSelectedReciterId(getStoredReciterId());
-    
   }, []);
 
   useEffect(() => {
@@ -84,6 +80,11 @@ export default function IrabSurahDetailPage() {
       }
     }
   };
+
+  const activeReciter = useMemo(
+    () => RECITERS.find((r) => r.id === selectedReciterId) || RECITERS[0],
+    [selectedReciterId]
+  );
 
   const chapter = useMemo(
     () => QURAN_CHAPTERS.find((c) => String(c.id) === surahId) || null,
@@ -235,8 +236,6 @@ export default function IrabSurahDetailPage() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            
-
             {verses.length > 0 && (
               <Badge
                 className={cn(
@@ -258,20 +257,29 @@ export default function IrabSurahDetailPage() {
             <div className="flex items-center gap-2 flex-1 min-w-[200px]">
               <Volume2 className="w-3.5 h-3.5 text-[#800000] shrink-0" />
               <Select value={String(selectedReciterId)} onValueChange={selectReciter}>
-                <SelectTrigger className="h-8 text-xs font-semibold bg-white border-slate-200 rounded-lg max-w-[240px]">
-                  <SelectValue placeholder="Pilih Qari" />
+                <SelectTrigger className="h-8 text-xs font-semibold bg-white border-slate-200 rounded-lg max-w-[300px]">
+                  <span className="truncate">
+                    {activeReciter.name}
+                    {activeReciter.isEgyptian ? " (Mesir)" : ""}
+                  </span>
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-80">
                   {RECITERS.map((r) => (
-                    <SelectItem key={r.id} value={String(r.id)} className="text-xs">
-                      {r.name}
+                    <SelectItem key={r.id} value={String(r.id)} className="text-xs py-2">
+                      <div className="flex flex-col gap-0.5">
+                        <span className="font-bold">
+                          {r.name}
+                          {r.isEgyptian ? " • [Qari Mesir]" : ""}
+                        </span>
+                        <span className="text-[10px] text-muted-foreground">
+                          {r.imamLabel} • {r.qiraahPath}
+                        </span>
+                      </div>
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
-
-            
           </div>
         )}
       </div>

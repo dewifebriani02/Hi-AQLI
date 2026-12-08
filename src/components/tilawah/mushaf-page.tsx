@@ -42,10 +42,12 @@ import {
   DEFAULT_RECITER_ID,
   RECITERS,
   getStoredReciterId,
+  matchesReciterSearch,
   playAyahAudio,
   prefetchMp3QuranSurahTimings,
   setStoredReciterId,
 } from "@/lib/quran-reciters";
+import { ReciterMetaBadges } from "@/components/common/reciter-meta-badges";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
 import { SURAH_START_PAGES, getJuzForPage, getPagesForJuz } from "@/lib/quran-mapping";
 import { renderTajwidWord, TajwidLegendBar } from "@/lib/tajwid-warna";
@@ -591,18 +593,12 @@ export function MushafPage({
   const surahName = useMemo(() => getSurahNameForPage(page), [page]);
   const pageSurahRangeLabel = useMemo(() => getPageSurahRangeLabel(verses), [verses]);
   const activeReciterName = useMemo(
-    () => RECITERS.find((r) => r.id === selectedReciterId)?.name || "Syaikh Muhammad Barhaji",
+    () => RECITERS.find((r) => r.id === selectedReciterId)?.name || "Syaikh Ibrahim Al-Akhdar",
     [selectedReciterId]
   );
 
   const filteredReciters = useMemo(() => {
-    const q = reciterSearch.trim().toLowerCase();
-    if (!q) return RECITERS;
-    return RECITERS.filter(
-      (r) =>
-        r.name.toLowerCase().includes(q) ||
-        (r.style && r.style.toLowerCase().includes(q))
-    );
+    return RECITERS.filter((r) => matchesReciterSearch(r, reciterSearch));
   }, [reciterSearch]);
 
   // Susunan 15 baris standar Mushaf Madinah
@@ -785,13 +781,13 @@ export function MushafPage({
                     type="text"
                     value={reciterSearch}
                     onChange={(e) => setReciterSearch(e.target.value)}
-                    placeholder="Cari nama Qari..."
+                    placeholder="Cari Syaikh, Nabawi, Syathibiyyah, Mesir..."
                     className="w-full h-8 pl-8 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
                 {/* Daftar Pilihan Qari (Klik langsung memutar murottal dengan Qari tersebut) */}
-                <div className="max-h-56 overflow-y-auto space-y-1 pr-0.5">
+                <div className="max-h-64 overflow-y-auto space-y-1.5 pr-0.5">
                   {filteredReciters.map((r) => {
                     const isSelected = r.id === selectedReciterId;
                     return (
@@ -800,16 +796,16 @@ export function MushafPage({
                         type="button"
                         onClick={() => handleChooseReciterAndPlay(r.id, true)}
                         className={cn(
-                          "w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-colors border",
+                          "w-full flex items-start justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-colors border",
                           isSelected
                             ? "bg-primary text-white border-primary"
                             : "bg-stone-50/70 hover:bg-primary/5 text-stone-800 border-stone-200/70"
                         )}
                       >
-                        <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex items-start gap-2 min-w-0">
                           <div
                             className={cn(
-                              "w-6 h-6 rounded-full flex items-center justify-center shrink-0",
+                              "w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5",
                               isSelected
                                 ? "bg-white text-primary"
                                 : "bg-primary/10 text-primary"
@@ -822,17 +818,8 @@ export function MushafPage({
                             )}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold truncate">{r.name}</p>
-                            {r.style && (
-                              <p
-                                className={cn(
-                                  "text-[10px] truncate",
-                                  isSelected ? "text-white/80" : "text-muted-foreground"
-                                )}
-                              >
-                                {r.style}
-                              </p>
-                            )}
+                            <p className="text-xs font-bold break-words">{r.name}</p>
+                            <ReciterMetaBadges reciter={r} isSelected={isSelected} compact />
                           </div>
                         </div>
                         <span

@@ -3,6 +3,7 @@
 import { SurahList } from "@/components/tilawah/surah-list";
 import { MushafPage } from "@/components/tilawah/mushaf-page";
 import { JuzList } from "@/components/tilawah/juz-list";
+import { ReciterMetaBadges } from "@/components/common/reciter-meta-badges";
 import { Button } from "@/components/ui/button";
 import { BookOpen, Layers, ListFilter, Mic2, Check, Search, ChevronDown } from "lucide-react";
 import { Suspense, useMemo, useState, useEffect } from "react";
@@ -12,6 +13,7 @@ import {
   DEFAULT_RECITER_ID,
   RECITERS,
   getStoredReciterId,
+  matchesReciterSearch,
   setStoredReciterId,
 } from "@/lib/quran-reciters";
 import {
@@ -64,7 +66,7 @@ function TilawahPageContent() {
   };
 
   const filteredReciters = useMemo(() => {
-    return RECITERS.filter(r => r.name.toLowerCase().includes(searchReciter.toLowerCase()));
+    return RECITERS.filter((r) => matchesReciterSearch(r, searchReciter));
   }, [searchReciter]);
 
   const activeReciter = useMemo(() => {
@@ -90,11 +92,11 @@ function TilawahPageContent() {
 
       {/* Dialog Pilih Qari Terpusat */}
       <Dialog open={showReciterDialog} onOpenChange={setShowReciterDialog}>
-        <DialogContent className="max-w-md max-h-[80vh] overflow-hidden flex flex-col rounded-2xl border shadow-xl">
+        <DialogContent className="max-w-md max-h-[82vh] overflow-hidden flex flex-col rounded-2xl border shadow-xl">
           <DialogHeader>
             <DialogTitle className="font-bold text-lg text-primary">Pilih Qari Murottal</DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Pilih Qari favorit {fullSalutation} untuk mendengarkan audio tilawah Al-Qur&apos;an.
+              Dilengkapi keterangan posisi Imam, tanda Qari Mesir, serta jalur qira&apos;ah (Syathibiyyah / Thayyibah).
             </DialogDescription>
           </DialogHeader>
           <div className="py-2 flex flex-col gap-3 overflow-hidden">
@@ -102,13 +104,13 @@ function TilawahPageContent() {
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
               <input
                 type="text"
-                placeholder={`Cari Qari favorit ${fullSalutation}...`}
+                placeholder="Cari Syaikh, Nabawi, Syathibiyyah, Mesir..."
                 className="w-full h-11 pl-10 pr-4 rounded-xl bg-muted/50 border border-border/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
                 value={searchReciter}
                 onChange={(e) => setSearchReciter(e.target.value)}
               />
             </div>
-            <div className="flex-1 overflow-y-auto pr-1 space-y-1.5 custom-scrollbar max-h-[50vh]">
+            <div className="flex-1 overflow-y-auto pr-1 space-y-1.5 custom-scrollbar max-h-[52vh]">
               {filteredReciters.map((r) => {
                 const isSelected = selectedReciterId === r.id;
                 return (
@@ -117,36 +119,27 @@ function TilawahPageContent() {
                     variant={isSelected ? "default" : "outline"}
                     onClick={() => selectReciter(r.id)}
                     className={cn(
-                      "w-full justify-between font-bold h-auto py-3 px-3.5 rounded-xl transition-all text-left",
+                      "w-full justify-between font-bold h-auto py-3 px-3.5 rounded-xl transition-all text-left whitespace-normal",
                       isSelected
                         ? "bg-primary hover:bg-primary/90 text-white shadow-sm"
                         : "border-primary/15 hover:bg-primary/5 text-stone-800"
                     )}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-start gap-3 min-w-0">
                       <div
                         className={cn(
-                          "w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold",
+                          "w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold mt-0.5",
                           isSelected ? "bg-white text-primary" : "bg-primary/10 text-primary"
                         )}
                       >
                         {isSelected ? <Check className="w-4 h-4" /> : <Mic2 className="w-3.5 h-3.5" />}
                       </div>
                       <div className="flex flex-col items-start leading-tight min-w-0">
-                        <span className="text-sm truncate">{r.name}</span>
-                        {r.style && (
-                          <span
-                            className={cn(
-                              "text-[10px] font-normal mt-0.5",
-                              isSelected ? "text-white/80" : "text-muted-foreground"
-                            )}
-                          >
-                            {r.style}
-                          </span>
-                        )}
+                        <span className="text-sm font-bold break-words">{r.name}</span>
+                        <ReciterMetaBadges reciter={r} isSelected={isSelected} />
                       </div>
                     </div>
-                    {isSelected && <Check className="h-4 w-4 shrink-0" />}
+                    {isSelected && <Check className="h-4 w-4 shrink-0 ml-2" />}
                   </Button>
                 );
               })}

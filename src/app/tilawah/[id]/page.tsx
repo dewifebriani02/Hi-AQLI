@@ -23,10 +23,12 @@ import {
   DEFAULT_RECITER_ID,
   RECITERS,
   getStoredReciterId,
+  matchesReciterSearch,
   playAyahAudio,
   prefetchMp3QuranSurahTimings,
   setStoredReciterId,
 } from "@/lib/quran-reciters";
+import { ReciterMetaBadges } from "@/components/common/reciter-meta-badges";
 import {
   Tooltip,
   TooltipContent,
@@ -295,10 +297,7 @@ export default function SurahDetailPage() {
   };
 
   const filteredReciters = useMemo(
-    () =>
-      RECITERS.filter((r) =>
-        r.name.toLowerCase().includes(searchReciter.toLowerCase())
-      ),
+    () => RECITERS.filter((r) => matchesReciterSearch(r, searchReciter)),
     [searchReciter]
   );
 
@@ -369,7 +368,7 @@ export default function SurahDetailPage() {
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Cari Qari..."
+                  placeholder="Cari Syaikh, Nabawi, Syathibiyyah, Mesir..."
                   className="w-full h-11 pl-10 pr-4 rounded-xl bg-muted/50 border border-border/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
                   value={searchReciter}
                   onChange={(e) => setSearchReciter(e.target.value)}
@@ -384,14 +383,17 @@ export default function SurahDetailPage() {
                       variant={isSelected ? "default" : "outline"}
                       onClick={() => selectReciter(r.id)}
                       className={cn(
-                        "w-full justify-between font-bold h-auto py-3 px-3.5 rounded-xl transition-all text-left",
+                        "w-full justify-between font-bold h-auto py-3 px-3.5 rounded-xl transition-all text-left whitespace-normal",
                         isSelected
                           ? "bg-primary hover:bg-primary/90 text-white"
                           : "border-primary/15 hover:bg-primary/5 text-stone-800"
                       )}
                     >
-                      <span className="text-sm truncate">{r.name}</span>
-                      {isSelected && <Check className="h-4 w-4 shrink-0" />}
+                      <div className="flex flex-col items-start leading-tight min-w-0">
+                        <span className="text-sm font-bold break-words">{r.name}</span>
+                        <ReciterMetaBadges reciter={r} isSelected={isSelected} />
+                      </div>
+                      {isSelected && <Check className="h-4 w-4 shrink-0 ml-2" />}
                     </Button>
                   );
                 })}

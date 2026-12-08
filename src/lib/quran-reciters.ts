@@ -1,9 +1,27 @@
 export type ReciterProvider = "mp3quran" | "everyayah" | "quran_api";
 
+export type ReciterCategory =
+  | "nabawi"
+  | "haram"
+  | "saudi_ahlussunnah"
+  | "kuwait_syam"
+  | "mesir";
+
 export interface Reciter {
   id: number;
   name: string;
-  style?: string | null;
+  /** Ringkasan lengkap (Imam/asal + jalur qira'ah) untuk kompatibilitas seluruh komponen */
+  style: string;
+  /** Tanda posisi Imam / asal negara */
+  imamLabel: string;
+  /** Tanda Riwayat & Thariq / Jalur Qira'ah */
+  qiraahPath: string;
+  /** Kategori untuk penandaan badge visual */
+  category: ReciterCategory;
+  /** Penanda khusus Qari Mesir */
+  isEgyptian?: boolean;
+  /** Catatan tambahan gaya ada' / mushaf */
+  adaNote?: string;
   provider?: ReciterProvider;
   everyAyahFolder?: string;
   mp3QuranServer?: string;
@@ -13,204 +31,643 @@ export interface Reciter {
 }
 
 /**
- * Default Qari utama seluruh aplikasi Hi Aqli:
- * Syaikh Muhammad Barhaji (Imam Masjid Nabawi) — MP3Quran ID 21181, Timing Read ID 340.
+ * Default Qari utama (murni Jalur Syathibiyyah) sekaligus Fallback utama seluruh aplikasi Hi Aqli:
+ * Syaikh Ibrahim Al-Akhdar (Syaikhul Qurra' & Imam Masjid Nabawi — Mushaf Murattal Madinah,
+ * Riwayat Hafs 'an 'Ashim min Thariq Asy-Syathibiyyah, rujukan Kitab Tanbihat fil Ada').
  */
-export const DEFAULT_RECITER_ID = 21181;
+export const DEFAULT_RECITER_ID = 21001;
+export const FALLBACK_RECITER_ID = 21001;
+export const FALLBACK_EVERYAYAH_FOLDER = "Ibrahim_Akhdar_32kbps";
+export const FALLBACK_MP3QURAN_SERVER = "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/";
 
 /**
- * Kunci migrasi versi default qari agar perangkat lama yang sebelumnya otomatis
- * tersimpan ke qari default lama (7 / 21203) ikut berpindah ke Syaikh Muhammad Barhaji
- * satu kali, tanpa menimpa pilihan manual pengguna setelahnya.
+ * Kunci migrasi versi default qari agar perangkat yang masih menyimpan default lama
+ * berpindah satu kali ke Syaikh Ibrahim Al-Akhdar (Jalur Syathibiyyah - 21001),
+ * tanpa menimpa pilihan manual pengguna setelahnya.
  */
 const RECITER_DEFAULT_VERSION_KEY = "aqli_reciter_default_v";
-const CURRENT_RECITER_DEFAULT_VERSION = "barhaji_21181_v1";
+const CURRENT_RECITER_DEFAULT_VERSION = "ibrahim_akhdar_21001_v1";
 
 export const RECITERS: Reciter[] = [
+  // =========================================================================
+  // 1. IMAM MASJID NABAWI & MASJID QUBA MADINAH
+  // =========================================================================
+  {
+    id: 21001,
+    name: "Syaikh Ibrahim Al-Akhdar",
+    imamLabel: "Syaikhul Qurra' & Imam Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Default Utama & Fallback • Mushaf Madinah",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Jalur Syathibiyyah) • Default",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/",
+    mp3QuranTimingReadId: 1,
+    everyAyahFolder: "Ibrahim_Akhdar_32kbps",
+    tikrarFeatured: true,
+    tikrarDescription: "Syaikhul Qurra' & Imam Masjid Nabawi • Hafs Jalur Syathibiyyah (Default & Fallback)",
+  },
+  {
+    id: 21002,
+    name: "Syaikh Ali bin Abdurrahman Al-Hudhaify",
+    imamLabel: "Imam Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Ketua Lajnah Mushaf Madinah",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Hudhaify_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjid Nabawi & Ketua Lajnah Mushaf Madinah • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21003,
+    name: "Syaikh Muhammad Ayyub",
+    imamLabel: "Imam Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Mushaf Murattal Madinah",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Muhammad_Ayyoub_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjid Nabawi • Mushaf Murattal Madinah • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21004,
+    name: "Syaikh Abdul Muhsin Al-Qasim",
+    imamLabel: "Imam & Khathib Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Muhsin_Al_Qasim_192kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdulmohsen-qasim/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam & Khathib Masjid Nabawi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21009,
+    name: "Syaikh Muhammad Khalil Al-Qari",
+    imamLabel: "Imam Masjid Nabawi & Masjid Quba",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi & Quba • Hafs (Jalur Syathibiyyah)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/",
+    mp3QuranTimingReadId: 229,
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjid Nabawi & Masjid Quba • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21010,
+    name: "Syaikh Imad Zuhair Hafidz",
+    imamLabel: "Imam Masjid Quba Madinah",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Muqri' Mushaf Madinah",
+    category: "nabawi",
+    style: "Imam Masjid Quba Madinah • Hafs (Jalur Syathibiyyah)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/imad-hafez/r1/",
+    mp3QuranTimingReadId: 78,
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjid Quba Madinah • Muqri' Mushaf Madinah • Hafs Jalur Syathibiyyah",
+  },
   {
     id: 21181,
     name: "Syaikh Muhammad Barhaji",
-    style: "Imam Masjid Nabawi (Default)",
+    imamLabel: "Imam Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Thayyibah (Qashr Munfashil)",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Jalur Thayyibah / Qashr)",
     provider: "mp3quran",
     mp3QuranServer: "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/",
     mp3QuranTimingReadId: 340,
     tikrarFeatured: true,
-    tikrarDescription: "Imam Masjid Nabawi • Audio Per Ayat & Per Halaman (Default)",
+    tikrarDescription: "Imam Masjid Nabawi • Hafs Jalur Thayyibah (Qashr Munfashil 2 Harakat)",
   },
   {
-    id: 21203,
-    name: "Dr. Syaikh Ayman Rusydi Suwaid",
-    style: "Tajwid & Murottal Standar",
+    id: 21005,
+    name: "Syaikh Salah Al-Budair",
+    imamLabel: "Imam & Khathib Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Thayyibah (Qashr Munfashil)",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Jalur Thayyibah / Qashr)",
     provider: "everyayah",
-    everyAyahFolder: "Ayman_Sowaid_64kbps",
+    everyAyahFolder: "Salah_Al_Budair_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/salah-budair/r1/",
     tikrarFeatured: true,
-    tikrarDescription: "Audio Per Ayat (Tajwid & Murottal Standar • Sinkron Per Halaman)",
+    tikrarDescription: "Imam & Khathib Masjid Nabawi • Hafs Jalur Thayyibah (Qashr Munfashil)",
   },
   {
-    id: 21001,
-    name: "Syaikh Ibrahim Al-Akhdar",
-    style: "Imam Masjid Nabawi",
-    provider: "everyayah",
-    everyAyahFolder: "Ibrahim_Akhdar_32kbps",
+    id: 21006,
+    name: "Syaikh Abdul Bari Ath-Thubaity",
+    imamLabel: "Imam Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Thayyibah (Qashr Munfashil)",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Jalur Thayyibah / Qashr)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/",
+    mp3QuranTimingReadId: 49,
     tikrarFeatured: true,
-    tikrarDescription: "Imam Masjid Nabawi (Audio Per Ayat • Sinkron Per Halaman)",
+    tikrarDescription: "Imam Masjid Nabawi • Hafs Jalur Thayyibah (Qashr Munfashil)",
   },
   {
-    id: 6,
-    name: "Syaikh Mahmoud Khalil Al-Husary",
-    style: "Standar Tahfiz Internasional",
-    provider: "everyayah",
-    everyAyahFolder: "Husary_128kbps",
+    id: 21007,
+    name: "Syaikh Abdullah Al-Bu'aijan",
+    imamLabel: "Imam Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah / Thayyibah",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Syathibiyyah / Thayyibah)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/",
+    mp3QuranTimingReadId: 58,
     tikrarFeatured: true,
-    tikrarDescription: "Standar Tahfiz Internasional (Audio Per Ayat • Sinkron Per Halaman)",
+    tikrarDescription: "Imam Masjid Nabawi • Hafs (Tilawah Haramain)",
   },
   {
-    id: 12,
-    name: "Syaikh Mahmoud Khalil Al-Husary (Muallim)",
-    style: "Muallim",
-    provider: "everyayah",
-    everyAyahFolder: "Husary_Muallim_128kbps",
+    id: 21008,
+    name: "Syaikh Khalid Al-Muhanna",
+    imamLabel: "Imam Masjid Nabawi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah / Thayyibah",
+    category: "nabawi",
+    style: "Imam Masjid Nabawi • Hafs (Syathibiyyah / Thayyibah)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/khalid-mohanna/r1/",
+    mp3QuranTimingReadId: 159,
     tikrarFeatured: true,
-    tikrarDescription: "Metode Talaqqi Muallim (Audio Per Ayat • Sinkron Per Halaman)",
+    tikrarDescription: "Imam Masjid Nabawi • Hafs (Tilawah Haramain)",
   },
+
+  // =========================================================================
+  // 2. IMAM MASJIDIL HARAM MAKKAH
+  // =========================================================================
   {
-    id: 7,
-    name: "Syaikh Mishary Rashid Alafasy",
-    style: "Murattal Populer",
-    provider: "everyayah",
-    everyAyahFolder: "Alafasy_128kbps",
+    id: 21011,
+    name: "Syaikh Bandar Baleelah",
+    imamLabel: "Imam & Khathib Masjidil Haram",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "haram",
+    style: "Imam Masjidil Haram • Hafs (Jalur Syathibiyyah)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/bandar-baleela/r1/",
+    mp3QuranTimingReadId: 217,
     tikrarFeatured: true,
-    tikrarDescription: "Audio Per Ayat Populer (Sinkron Per Halaman)",
+    tikrarDescription: "Imam & Khathib Masjidil Haram • Hafs Jalur Syathibiyyah",
   },
   {
-    id: 3,
-    name: "Syaikh Abdur-Rahman As-Sudais",
-    style: "Imam Masjidil Haram",
-    provider: "everyayah",
-    everyAyahFolder: "Abdurrahmaan_As-Sudais_192kbps",
+    id: 21012,
+    name: "Syaikh Abdullah Khayyat",
+    imamLabel: "Imam Masjidil Haram",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "haram",
+    style: "Imam Masjidil Haram • Hafs (Jalur Syathibiyyah)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/",
+    mp3QuranTimingReadId: 61,
     tikrarFeatured: true,
-    tikrarDescription: "Imam Masjidil Haram (Audio Per Ayat)",
-  },
-  {
-    id: 10,
-    name: "Syaikh Sa'ud Ash-Shuraim",
-    style: "Imam Masjidil Haram",
-    provider: "everyayah",
-    everyAyahFolder: "Saood_ash-Shuraym_128kbps",
-    tikrarFeatured: true,
-    tikrarDescription: "Imam Masjidil Haram (Audio Per Ayat)",
-  },
-  {
-    id: 9,
-    name: "Syaikh Muhammad Siddiq Al-Minshawi",
-    style: "Murattal",
-    provider: "everyayah",
-    everyAyahFolder: "Minshawy_Murattal_128kbps",
-    tikrarFeatured: true,
-    tikrarDescription: "Murattal Al-Minshawi (Audio Per Ayat)",
-  },
-  {
-    id: 8,
-    name: "Syaikh Muhammad Siddiq Al-Minshawi (Mujawwad)",
-    style: "Mujawwad",
-    provider: "everyayah",
-    everyAyahFolder: "Minshawy_Mujawwad_192kbps",
-  },
-  {
-    id: 2,
-    name: "Syaikh AbdulBaset AbdulSamad",
-    style: "Murattal",
-    provider: "everyayah",
-    everyAyahFolder: "Abdul_Basit_Murattal_192kbps",
-  },
-  {
-    id: 1,
-    name: "Syaikh AbdulBaset AbdulSamad (Mujawwad)",
-    style: "Mujawwad",
-    provider: "everyayah",
-    everyAyahFolder: "Abdul_Basit_Mujawwad_128kbps",
-  },
-  {
-    id: 4,
-    name: "Syaikh Abu Bakr Ash-Shatri",
-    style: "Murattal",
-    provider: "everyayah",
-    everyAyahFolder: "Abu_Bakr_Ash-Shaatree_128kbps",
-  },
-  {
-    id: 5,
-    name: "Syaikh Hani Ar-Rifai",
-    style: "Murattal",
-    provider: "everyayah",
-    everyAyahFolder: "Hani_Rifai_192kbps",
-  },
-  {
-    id: 172,
-    name: "Syaikh Maher Al-Muaiqly",
-    style: "Imam Masjidil Haram",
-    provider: "everyayah",
-    everyAyahFolder: "MaherAlMuaiqly128kbps",
-    tikrarFeatured: true,
-    tikrarDescription: "Imam Masjidil Haram (Audio Per Ayat)",
-  },
-  {
-    id: 130,
-    name: "Syaikh Yasser Ad-Dussary",
-    style: "Imam Masjidil Haram",
-    provider: "everyayah",
-    everyAyahFolder: "Yasser_Ad-Dussary_128kbps",
-    tikrarFeatured: true,
-    tikrarDescription: "Imam Masjidil Haram (Audio Per Ayat)",
-  },
-  {
-    id: 171,
-    name: "Syaikh Nasser Al-Qatami",
-    style: "Murattal",
-    provider: "everyayah",
-    everyAyahFolder: "Nasser_Alqatami_128kbps",
-  },
-  {
-    id: 173,
-    name: "Syaikh Ahmed Al-Ajmi",
-    style: "Murattal",
-    provider: "everyayah",
-    everyAyahFolder: "ahmed_ibn_ali_al_ajamy_128kbps",
-  },
-  {
-    id: 175,
-    name: "Syaikh Abdullah Al-Juhany",
-    style: "Imam Masjidil Haram",
-    provider: "everyayah",
-    everyAyahFolder: "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
-    tikrarFeatured: true,
-    tikrarDescription: "Imam Masjidil Haram (Audio Per Ayat)",
-  },
-  {
-    id: 176,
-    name: "Syaikh Fares Abbad",
-    style: "Murattal",
-    provider: "everyayah",
-    everyAyahFolder: "Fares_Abbad_64kbps",
+    tikrarDescription: "Imam Masjidil Haram • Hafs Jalur Syathibiyyah",
   },
   {
     id: 13,
     name: "Syaikh Ali Jaber",
-    style: "Imam Masjidil Haram",
+    imamLabel: "Imam Masjidil Haram",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "haram",
+    style: "Imam Masjidil Haram • Hafs (Jalur Syathibiyyah)",
     provider: "everyayah",
     everyAyahFolder: "Ali_Jaber_64kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/ali-jaber/r1/",
     tikrarFeatured: true,
-    tikrarDescription: "Imam Masjidil Haram (Audio Per Ayat)",
+    tikrarDescription: "Imam Masjidil Haram • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 172,
+    name: "Syaikh Maher Al-Muaiqly",
+    imamLabel: "Imam & Khathib Masjidil Haram",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "haram",
+    style: "Imam Masjidil Haram • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "MaherAlMuaiqly128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/maher-muaiqly/r3/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjidil Haram • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 130,
+    name: "Syaikh Yasser Ad-Dussary",
+    imamLabel: "Imam & Khathib Masjidil Haram",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "haram",
+    style: "Imam Masjidil Haram • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Yasser_Ad-Dussary_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/yasser-dosari/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjidil Haram • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 175,
+    name: "Syaikh Abdullah Al-Juhany",
+    imamLabel: "Imam & Khathib Masjidil Haram",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "haram",
+    style: "Imam Masjidil Haram • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdullah-juhani/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjidil Haram • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 3,
+    name: "Syaikh Abdur-Rahman As-Sudais",
+    imamLabel: "Imam & Khathib Masjidil Haram",
+    qiraahPath: "Hafs • Jalur Thayyibah (Qashr Munfashil)",
+    category: "haram",
+    style: "Imam Masjidil Haram • Hafs (Jalur Thayyibah / Qashr)",
+    provider: "everyayah",
+    everyAyahFolder: "Abdurrahmaan_As-Sudais_192kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjidil Haram • Hafs Jalur Thayyibah (Qashr Munfashil)",
+  },
+  {
+    id: 10,
+    name: "Syaikh Sa'ud Ash-Shuraim",
+    imamLabel: "Imam & Khathib Masjidil Haram",
+    qiraahPath: "Hafs • Jalur Thayyibah (Qashr Munfashil)",
+    category: "haram",
+    style: "Imam Masjidil Haram • Hafs (Jalur Thayyibah / Qashr)",
+    provider: "everyayah",
+    everyAyahFolder: "Saood_ash-Shuraym_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/saud-shuraim/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjidil Haram • Hafs Jalur Thayyibah (Qashr Munfashil)",
+  },
+
+  // =========================================================================
+  // 3. IMAM & MUQRI' AHLUSSUNNAH SAUDI, YAMAN & TELUK
+  // =========================================================================
+  {
+    id: 21013,
+    name: "Syaikh Sa'ad Al-Ghamidi",
+    imamLabel: "Mantan Imam Masjid Nabawi • Dammam, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Mantan Imam Masjid Nabawi (Saudi) • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Ghamadi_40kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Mantan Imam Masjid Nabawi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21019,
+    name: "Syaikh Abdul Wadood Haneef",
+    imamLabel: "Mantan Imam Masjid Nabawi • Imam Makkah",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Mantan Imam Masjid Nabawi (Makkah) • Hafs (Jalur Syathibiyyah)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/",
+    mp3QuranTimingReadId: 71,
+    tikrarFeatured: true,
+    tikrarDescription: "Mantan Imam Masjid Nabawi • Imam Makkah • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21014,
+    name: "Syaikh Abdullah Basfar",
+    imamLabel: "Imam & Muqri' Jeddah, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Jeddah, Saudi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Abdullah_Basfar_192kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdullah-basfar/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam & Muqri' Jeddah, Saudi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 4,
+    name: "Syaikh Abu Bakr Ash-Shatri",
+    imamLabel: "Imam Masjid di Jeddah, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Jeddah, Saudi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Abu_Bakr_Ash-Shaatree_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abubakr-shatri/r1/",
+    tikrarDescription: "Imam Masjid di Jeddah, Saudi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21018,
+    name: "Syaikh Sahl Yassin",
+    imamLabel: "Imam Masjid di Jeddah, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Jeddah, Saudi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Sahl_Yassin_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/sahl-yassin/r1/",
+    tikrarDescription: "Imam Masjid di Jeddah, Saudi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21024,
+    name: "Syaikh Dr. Muhammad Abdul Kareem",
+    imamLabel: "Imam & Muqri' Jeddah / Makkah",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam & Muqri' Jeddah/Makkah • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Muhammad_AbdulKareem_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r1/",
+    tikrarDescription: "Imam & Muqri' Jeddah/Makkah • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 171,
+    name: "Syaikh Nasser Al-Qatami",
+    imamLabel: "Imam Masjid di Riyadh, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Riyadh, Saudi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Nasser_Alqatami_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/nasser-qatami/r1/",
+    tikrarDescription: "Imam Masjid di Riyadh, Saudi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21015,
+    name: "Syaikh Abdullah Al-Matroud",
+    imamLabel: "Imam Masjid di Riyadh, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah / Thayyibah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Riyadh, Saudi • Hafs (Syathibiyyah / Thayyibah)",
+    provider: "everyayah",
+    everyAyahFolder: "Abdullah_Matroud_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/",
+    tikrarDescription: "Imam Masjid di Riyadh, Saudi • Hafs",
+  },
+  {
+    id: 21016,
+    name: "Syaikh Khalid Al-Jalil",
+    imamLabel: "Imam Masjid Malik Khalid Riyadh, Saudi",
+    qiraahPath: "Hafs • Jalur Thayyibah (Qashr Munfashil)",
+    category: "saudi_ahlussunnah",
+    style: "Imam Riyadh, Saudi • Hafs (Jalur Thayyibah / Qashr)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/khalid-jalil/r1/",
+    mp3QuranTimingReadId: 20,
+    tikrarDescription: "Imam Masjid Malik Khalid Riyadh • Hafs Jalur Thayyibah (Qashr)",
+  },
+  {
+    id: 21017,
+    name: "Syaikh Khalid Al-Qahtani",
+    imamLabel: "Imam Masjid di Dammam, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Dammam, Saudi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/khalid-qahtani/r1/",
+    tikrarDescription: "Imam Masjid di Dammam, Saudi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 173,
+    name: "Syaikh Ahmed Al-Ajmi",
+    imamLabel: "Imam & Qari Khobar, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Khobar, Saudi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "ahmed_ibn_ali_al_ajamy_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/",
+    tikrarDescription: "Imam & Qari Khobar, Saudi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21020,
+    name: "Syaikh Abdul Aziz Al-Ahmad",
+    imamLabel: "Imam & Qari Qassim, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Qassim, Saudi • Hafs (Jalur Syathibiyyah)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/",
+    mp3QuranTimingReadId: 55,
+    tikrarDescription: "Imam & Qari Qassim, Saudi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21023,
+    name: "Syaikh Ahmad Diban",
+    imamLabel: "Muqri' Qira'at 'Asyr, Saudi",
+    qiraahPath: "Hafs • Jalur Thayyibah (Qashr Munfashil)",
+    category: "saudi_ahlussunnah",
+    style: "Muqri' Saudi • Hafs (Jalur Thayyibah / Qashr)",
+    provider: "mp3quran",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/ahmad-deeban/r1/",
+    mp3QuranTimingReadId: 265,
+    tikrarDescription: "Muqri' Qira'at 'Asyr Saudi • Hafs Jalur Thayyibah (Qashr)",
+  },
+  {
+    id: 176,
+    name: "Syaikh Fares Abbad",
+    imamLabel: "Qari Yaman • Imam di Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Qari Yaman (Imam di Saudi) • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Fares_Abbad_64kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/fares-abbad/r1/",
+    tikrarDescription: "Qari Yaman • Imam di Saudi • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21021,
+    name: "Syaikh Khalifah Ath-Thunaiji",
+    imamLabel: "Muqri' Mushaf Tahqiq, UEA",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Mushaf Tahqiq Tajwid",
+    category: "saudi_ahlussunnah",
+    style: "Muqri' UEA • Hafs (Jalur Syathibiyyah • Tahqiq)",
+    provider: "everyayah",
+    everyAyahFolder: "khalefa_al_tunaiji_64kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/",
+    tikrarDescription: "Muqri' Mushaf Tahqiq UEA • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21022,
+    name: "Syaikh Salah Bukhatir",
+    imamLabel: "Imam Masjid Syaikh Sa'ud Sharjah, UEA",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "saudi_ahlussunnah",
+    style: "Imam Sharjah, UEA • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Salaah_AbdulRahman_Bukhatir_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/",
+    tikrarDescription: "Imam Masjid Syaikh Sa'ud Sharjah, UEA • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 5,
+    name: "Syaikh Hani Ar-Rifai",
+    imamLabel: "Imam Masjid Anani Jeddah, Saudi",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Tilawah Shalat Khusyuk",
+    category: "saudi_ahlussunnah",
+    style: "Imam Masjid Anani Jeddah, Saudi • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Hani_Rifai_192kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/hani-rifai/r1/",
+    tikrarDescription: "Imam Masjid Anani Jeddah • Hafs Jalur Syathibiyyah",
+  },
+
+  // =========================================================================
+  // 4. QARI KUWAIT & MUQRI' SYAM
+  // =========================================================================
+  {
+    id: 7,
+    name: "Syaikh Mishary Rashid Alafasy",
+    imamLabel: "Imam Masjid Al-Kabir, Kuwait",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "kuwait_syam",
+    style: "Imam Masjid Al-Kabir Kuwait • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Alafasy_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "Imam Masjid Al-Kabir Kuwait • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 21203,
+    name: "Dr. Syaikh Ayman Rusydi Suwaid",
+    imamLabel: "Muqri' Syam (Damaskus / Jeddah)",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Tahqiq Tajwid & Talaqqi",
+    category: "kuwait_syam",
+    style: "Muqri' Syam • Hafs (Jalur Syathibiyyah • Tahqiq Tajwid)",
+    provider: "everyayah",
+    everyAyahFolder: "Ayman_Sowaid_64kbps",
+    tikrarFeatured: true,
+    tikrarDescription: "Muqri' Syam • Tahqiq Tajwid • Hafs Jalur Syathibiyyah",
+  },
+
+  // =========================================================================
+  // 5. QARI MESIR (DIBERI TANDA KHUSUS [QARI MESIR])
+  // =========================================================================
+  {
+    id: 6,
+    name: "Syaikh Mahmoud Khalil Al-Husary",
+    imamLabel: "Qari Mesir • Syaikhul Maqari' Mesir",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Murattal Tahqiq Standar",
+    category: "mesir",
+    isEgyptian: true,
+    style: "[Qari Mesir] Syaikhul Maqari' • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Husary_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "[Qari Mesir] Syaikhul Maqari' • Murattal Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 12,
+    name: "Syaikh Mahmoud Khalil Al-Husary (Muallim)",
+    imamLabel: "Qari Mesir • Mushaf Muallim",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Metode Talaqqi Muallim",
+    category: "mesir",
+    isEgyptian: true,
+    style: "[Qari Mesir] Metode Talaqqi Muallim • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Husary_Muallim_128kbps",
+    tikrarFeatured: true,
+    tikrarDescription: "[Qari Mesir] Metode Talaqqi Muallim • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 9,
+    name: "Syaikh Muhammad Siddiq Al-Minshawi",
+    imamLabel: "Qari Mesir • Murattal Klasik",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "mesir",
+    isEgyptian: true,
+    style: "[Qari Mesir] Murattal Klasik • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Minshawy_Murattal_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/",
+    tikrarFeatured: true,
+    tikrarDescription: "[Qari Mesir] Murattal Klasik • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 2,
+    name: "Syaikh AbdulBaset AbdulSamad",
+    imamLabel: "Qari Mesir • Murattal Klasik",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    category: "mesir",
+    isEgyptian: true,
+    style: "[Qari Mesir] Murattal Klasik • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Abdul_Basit_Murattal_192kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/",
+    tikrarDescription: "[Qari Mesir] Murattal Klasik • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 8,
+    name: "Syaikh Muhammad Siddiq Al-Minshawi (Mujawwad)",
+    imamLabel: "Qari Mesir • Mujawwad Haflah",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Mujawwad Maqamat Mesir",
+    category: "mesir",
+    isEgyptian: true,
+    style: "[Qari Mesir • Mujawwad] Maqamat • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Minshawy_Mujawwad_192kbps",
+    tikrarDescription: "[Qari Mesir • Mujawwad] Tilawah Maqamat • Hafs Jalur Syathibiyyah",
+  },
+  {
+    id: 1,
+    name: "Syaikh AbdulBaset AbdulSamad (Mujawwad)",
+    imamLabel: "Qari Mesir • Mujawwad Haflah",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Mujawwad Maqamat Mesir",
+    category: "mesir",
+    isEgyptian: true,
+    style: "[Qari Mesir • Mujawwad] Maqamat • Hafs (Jalur Syathibiyyah)",
+    provider: "everyayah",
+    everyAyahFolder: "Abdul_Basit_Mujawwad_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/",
+    tikrarDescription: "[Qari Mesir • Mujawwad] Tilawah Maqamat • Hafs Jalur Syathibiyyah",
   },
   {
     id: 11,
     name: "Syaikh Mohamed Al-Tablawi",
-    style: "Murattal",
+    imamLabel: "Qari Mesir • Langgam Maqamat",
+    qiraahPath: "Hafs • Jalur Syathibiyyah",
+    adaNote: "Langgam Maqamat Mesir",
+    category: "mesir",
+    isEgyptian: true,
+    style: "[Qari Mesir • Maqamat] Langgam Mesir • Hafs (Jalur Syathibiyyah)",
     provider: "everyayah",
     everyAyahFolder: "Mohammad_al_Tablaway_128kbps",
+    mp3QuranServer: "https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/",
+    tikrarDescription: "[Qari Mesir • Maqamat] Langgam Mesir • Hafs Jalur Syathibiyyah",
   },
 ];
 
 const EVERYAYAH_FOLDER_BY_ID: Record<number, string> = {
+  21001: "Ibrahim_Akhdar_32kbps",
+  21002: "Hudhaify_128kbps",
+  21003: "Muhammad_Ayyoub_128kbps",
+  21004: "Muhsin_Al_Qasim_192kbps",
+  21005: "Salah_Al_Budair_128kbps",
+  21013: "Ghamadi_40kbps",
+  21014: "Abdullah_Basfar_192kbps",
+  21015: "Abdullah_Matroud_128kbps",
+  21017: "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+  21018: "Sahl_Yassin_128kbps",
+  21021: "khalefa_al_tunaiji_64kbps",
+  21022: "Salaah_AbdulRahman_Bukhatir_128kbps",
+  21024: "Muhammad_AbdulKareem_128kbps",
   7: "Alafasy_128kbps",
   119: "Alafasy_128kbps",
   21203: "Ayman_Sowaid_64kbps",
@@ -226,7 +683,6 @@ const EVERYAYAH_FOLDER_BY_ID: Record<number, string> = {
   1: "Abdul_Basit_Mujawwad_128kbps",
   4: "Abu_Bakr_Ash-Shaatree_128kbps",
   5: "Hani_Rifai_192kbps",
-  21001: "Ibrahim_Akhdar_32kbps",
   172: "MaherAlMuaiqly128kbps",
   130: "Yasser_Ad-Dussary_128kbps",
   171: "Nasser_Alqatami_128kbps",
@@ -237,17 +693,38 @@ const EVERYAYAH_FOLDER_BY_ID: Record<number, string> = {
   11: "Mohammad_al_Tablaway_128kbps",
 };
 
+/**
+ * Pencarian fleksibel Qari berdasarkan nama, posisi Imam (Nabawi / Haram / Riyadh / Jeddah),
+ * asal (Mesir / Saudi / Kuwait / Syam / Yaman / UEA), maupun jalur qira'ah (Syathibiyyah / Thayyibah / Qashr).
+ */
+export function matchesReciterSearch(reciter: Reciter, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  const haystack = [
+    reciter.name,
+    reciter.style,
+    reciter.imamLabel,
+    reciter.qiraahPath,
+    reciter.adaNote || "",
+    reciter.tikrarDescription || "",
+    reciter.isEgyptian ? "mesir egypt" : "",
+  ]
+    .join(" ")
+    .toLowerCase();
+  return q.split(/\s+/).every((token) => haystack.includes(token));
+}
+
 export function getReciterById(reciterId: number | null | undefined): Reciter {
   if (reciterId) {
     const found = RECITERS.find((r) => r.id === reciterId);
     if (found) return found;
   }
-  return RECITERS[0];
+  return RECITERS.find((r) => r.id === DEFAULT_RECITER_ID) || RECITERS[0];
 }
 
 /**
  * Membaca pilihan qari tersimpan dari localStorage sekaligus melakukan migrasi
- * satu kali ke default baru (Syaikh Muhammad Barhaji - 21181).
+ * satu kali ke default utama Jalur Syathibiyyah (Syaikh Ibrahim Al-Akhdar - 21001).
  */
 export function getStoredReciterId(): number {
   if (typeof window === "undefined") return DEFAULT_RECITER_ID;
@@ -317,18 +794,22 @@ export async function fetchMp3QuranSurahTimings(
             const ayahNum = Number(row?.ayah);
             const startMs = Number(row?.start_time);
             const endMs = Number(row?.end_time);
-            if (ayahNum >= 1 && !isNaN(startMs) && !isNaN(endMs) && endMs > startMs) {
+            if (ayahNum >= 1 && !isNaN(startMs) && startMs >= 0) {
+              const endSec =
+                !isNaN(endMs) && endMs > startMs
+                  ? endMs / 1000
+                  : Number.POSITIVE_INFINITY;
               map.set(ayahNum, {
                 ayah: ayahNum,
                 startSec: Math.max(0, startMs / 1000),
-                endSec: endMs / 1000,
+                endSec,
               });
             }
           }
         }
       }
     } catch {
-      // Biarkan kosong agar caller bisa fallback jika offline
+      // Biarkan kosong agar caller otomatis fallback ke Syaikh Ibrahim Al-Akhdar
     }
     if (map.size > 0) {
       mp3QuranTimingCache.set(cacheKey, map);
@@ -366,15 +847,37 @@ export function getMp3QuranChapterUrl(
 }
 
 /**
+ * URL MP3 satu ayat langsung dari CDN EveryAyah (fallback universal selalu ke Syaikh Ibrahim Al-Akhdar).
+ */
+export function getEveryAyahDirectUrl(
+  folder: string | undefined,
+  verseKey: string
+): string {
+  const [surahStr, ayahStr] = (verseKey || "1:1").split(":");
+  const surahId = Math.max(1, parseInt(surahStr || "1", 10) || 1);
+  const fileKey = `${String(surahId).padStart(3, "0")}${(ayahStr || "1").padStart(3, "0")}.mp3`;
+  const targetFolder = folder || FALLBACK_EVERYAYAH_FOLDER;
+  return `https://everyayah.com/data/${targetFolder}/${fileKey}`;
+}
+
+/**
+ * URL fallback universal seluruh aplikasi: Syaikh Ibrahim Al-Akhdar (per ayat).
+ */
+export function getFallbackIbrahimAyahUrl(verseKey: string): string {
+  return getEveryAyahDirectUrl(FALLBACK_EVERYAYAH_FOLDER, verseKey);
+}
+
+/**
  * Mengembalikan URL MP3 ayat secara sinkron.
- * - Untuk Qari MP3Quran (mis. Syaikh Muhammad Barhaji), mengembalikan URL MP3 surah CDN.
+ * - Untuk Qari MP3Quran, mengembalikan URL MP3 surah CDN.
  * - Untuk Qari EveryAyah, mengembalikan URL MP3 ayat langsung dari CDN EveryAyah.
+ * - Seluruh fallback diarahkan ke Syaikh Ibrahim Al-Akhdar.
  */
 export function getDirectAyahAudioUrl(
   reciterId: number | null | undefined,
   verseKey: string
 ): string {
-  const [surahStr, ayahStr] = (verseKey || "1:1").split(":");
+  const [surahStr] = (verseKey || "1:1").split(":");
   const surahId = Math.max(1, parseInt(surahStr || "1", 10) || 1);
   const reciter = getReciterById(reciterId);
 
@@ -383,12 +886,11 @@ export function getDirectAyahAudioUrl(
     if (chapterUrl) return chapterUrl;
   }
 
-  const fileKey = `${String(surahId).padStart(3, "0")}${(ayahStr || "1").padStart(3, "0")}.mp3`;
   const folder =
     (reciterId && EVERYAYAH_FOLDER_BY_ID[reciterId]) ||
     reciter.everyAyahFolder ||
-    "Alafasy_128kbps";
-  return `https://everyayah.com/data/${folder}/${fileKey}`;
+    FALLBACK_EVERYAYAH_FOLDER;
+  return getEveryAyahDirectUrl(folder, verseKey);
 }
 
 export async function getAyahAudioUrl(
@@ -399,12 +901,12 @@ export async function getAyahAudioUrl(
   if (reciter.provider === "mp3quran") {
     const [surahStr] = (verseKey || "1:1").split(":");
     const surahId = Math.max(1, parseInt(surahStr || "1", 10) || 1);
-    return getMp3QuranChapterUrl(reciter, surahId);
+    return getMp3QuranChapterUrl(reciter, surahId) || getFallbackIbrahimAyahUrl(verseKey);
   }
 
   const folder = EVERYAYAH_FOLDER_BY_ID[reciterId] || reciter.everyAyahFolder;
   if (folder) {
-    return getDirectAyahAudioUrl(reciterId, verseKey);
+    return getEveryAyahDirectUrl(folder, verseKey);
   }
 
   try {
@@ -423,21 +925,22 @@ export async function getAyahAudioUrl(
       }
     }
   } catch {
-    // Fallback ke EveryAyah Alafasy di bawah
+    // Fallback ke Syaikh Ibrahim Al-Akhdar di bawah
   }
 
-  return getDirectAyahAudioUrl(7, verseKey);
+  return getFallbackIbrahimAyahUrl(verseKey);
 }
 
 /**
  * Mengambil URL audio 1 surah penuh (untuk tombol Play di Daftar Surat).
+ * Semua fallback diarahkan ke Syaikh Ibrahim Al-Akhdar.
  */
 export async function getChapterAudioUrl(
   reciterId: number,
   surahId: number
 ): Promise<string | null> {
   const reciter = getReciterById(reciterId);
-  if (reciter.provider === "mp3quran") {
+  if (reciter.mp3QuranServer) {
     const url = getMp3QuranChapterUrl(reciter, surahId);
     if (url) return url;
   }
@@ -458,10 +961,10 @@ export async function getChapterAudioUrl(
       }
     }
   } catch {
-    // Fallback ke ayat pertama surah di bawah
+    // Fallback ke Syaikh Ibrahim Al-Akhdar di bawah
   }
 
-  return getDirectAyahAudioUrl(reciterId, `${surahId}:1`);
+  return `${FALLBACK_MP3QURAN_SERVER}${String(surahId).padStart(3, "0")}.mp3`;
 }
 
 export interface PlayAyahAudioOptions {
@@ -473,12 +976,35 @@ export interface PlayAyahAudioOptions {
   onError?: () => void;
 }
 
+function resolveMp3QuranAyahTiming(
+  timingsMap: Map<number, Mp3QuranAyahTiming> | undefined,
+  ayahNum: number
+): Mp3QuranAyahTiming | undefined {
+  if (!timingsMap || timingsMap.size === 0) return undefined;
+  const direct = timingsMap.get(ayahNum);
+  if (direct) return direct;
+  // Jika baris ayat paling akhir tidak dicantumkan di JSON MP3Quran, mainkan dari akhir ayat sebelumnya hingga surah selesai.
+  const prev = timingsMap.get(ayahNum - 1);
+  if (prev && Number.isFinite(prev.endSec)) {
+    const maxKey = Math.max(...Array.from(timingsMap.keys()));
+    if (maxKey === ayahNum - 1) {
+      return {
+        ayah: ayahNum,
+        startSec: prev.endSec,
+        endSec: Number.POSITIVE_INFINITY,
+      };
+    }
+  }
+  return undefined;
+}
+
 /**
  * Helper universal pemutar audio 1 ayat yang sinkron pada gesture klik (aman di iOS Safari & Android Chrome)
  * dan mendukung penuh:
- * 1. Qari MP3Quran bertimestamp ayat (Syaikh Muhammad Barhaji - read=340) dengan pemotongan presisi `startSec..endSec`
+ * 1. Qari MP3Quran bertimestamp ayat dengan pemotongan presisi `startSec..endSec`
  *    serta reuse file surah yang sama tanpa re-download saat berpindah ayat berurutan.
- * 2. Qari EveryAyah per file ayat dengan fallback otomatis.
+ * 2. Qari EveryAyah per file ayat.
+ * 3. Seluruh jalur fallback otomatis diarahkan ke Syaikh Ibrahim Al-Akhdar (Jalur Syathibiyyah).
  */
 export function playAyahAudio({
   reciterId,
@@ -515,14 +1041,16 @@ export function playAyahAudio({
     audio.onplay = null;
   };
 
+  const fallbackUrl = getFallbackIbrahimAyahUrl(verseKey);
+
   const triggerFallback = () => {
     if (cancelled || fallbackAttempted) {
       if (!cancelled) onError?.();
       return;
     }
     fallbackAttempted = true;
-    const fallbackUrl = getDirectAyahAudioUrl(21203, verseKey);
     audio.ontimeupdate = null;
+    audio.muted = false;
     audio.src = fallbackUrl;
     audio.onplay = () => {
       if (!cancelled) onPlay?.();
@@ -545,7 +1073,7 @@ export function playAyahAudio({
     const chapterUrl = getMp3QuranChapterUrl(reciter, surahId)!;
     const readId = reciter.mp3QuranTimingReadId;
     const cachedMap = mp3QuranTimingCache.get(`${readId}:${surahId}`);
-    const cachedTiming = cachedMap?.get(ayahNum);
+    const cachedTiming = resolveMp3QuranAyahTiming(cachedMap, ayahNum);
 
     const isSameSrc = audio.src === chapterUrl;
     if (!isSameSrc) {
@@ -573,6 +1101,10 @@ export function playAyahAudio({
     };
 
     const attachEndWatcher = (endSec: number) => {
+      if (!Number.isFinite(endSec)) {
+        audio.ontimeupdate = null;
+        return;
+      }
       audio.ontimeupdate = () => {
         if (cancelled || finished) return;
         // Sedikit toleransi 40ms sebelum batas ayat berikutnya agar tidak terdengar huruf awal ayat selanjutnya
@@ -617,7 +1149,7 @@ export function playAyahAudio({
         playPromise.catch(() => null),
       ]).then(([timingsMap]) => {
         if (cancelled) return;
-        const timing = timingsMap.get(ayahNum);
+        const timing = resolveMp3QuranAyahTiming(timingsMap, ayahNum);
         if (!timing) {
           audio.muted = false;
           triggerFallback();
@@ -657,9 +1189,8 @@ export function playAyahAudio({
     return audio;
   }
 
-  // Jalur standar EveryAyah / direct file per ayat
+  // Jalur standar EveryAyah / direct file per ayat (semua fallback ke Syaikh Ibrahim Al-Akhdar)
   const primaryUrl = getDirectAyahAudioUrl(reciter.id, verseKey);
-  const fallbackUrl = getDirectAyahAudioUrl(7, verseKey);
   fallbackAttempted = primaryUrl === fallbackUrl;
 
   audio.muted = false;

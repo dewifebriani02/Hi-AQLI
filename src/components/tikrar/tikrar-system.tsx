@@ -37,6 +37,7 @@ import {
   Plus,
   Radio,
   RotateCcw,
+  Search,
   Send,
   Settings2,
   Sparkles,
@@ -147,10 +148,12 @@ import {
   DEFAULT_RECITER_ID,
   RECITERS,
   getStoredReciterId,
+  matchesReciterSearch,
   playAyahAudio,
   prefetchMp3QuranSurahTimings,
   setStoredReciterId,
 } from "@/lib/quran-reciters";
+import { ReciterMetaBadges } from "@/components/common/reciter-meta-badges";
 
 const PASS_THRESHOLD = 40;
 const META_PASS_THRESHOLD = 10;
@@ -384,6 +387,7 @@ export function TikrarSystem({
   const [manualVerseIdx, setManualVerseIdx] = useState(0);
   const ayahTimingRef = useRef<Record<number, { ayah: number; start_time: number }[]>>({});
   const [showReciterDialog, setShowReciterDialog] = useState(false);
+  const [tikrarReciterSearch, setTikrarReciterSearch] = useState("");
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -2182,12 +2186,24 @@ export function TikrarSystem({
       {/* Dialog Pilih Qari Murattal */}
       <Dialog open={showReciterDialog} onOpenChange={setShowReciterDialog}>
         <DialogContent className="max-w-md w-[calc(100%-2rem)] max-h-[85dvh] flex flex-col p-0 overflow-hidden rounded-2xl">
-          <DialogHeader className="p-5 pb-2 shrink-0 border-b border-stone-100">
-            <DialogTitle className="text-primary font-black">Pilih Qari Al-Qur&apos;an</DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
-              Pilih qari untuk audio simak per blok.
-            </DialogDescription>
-            <div className="flex items-center justify-between pt-2 mt-1 border-t border-stone-100">
+          <DialogHeader className="p-5 pb-3 shrink-0 border-b border-stone-100 space-y-2">
+            <div>
+              <DialogTitle className="text-primary font-black">Pilih Qari Al-Qur&apos;an</DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground mt-0.5">
+                Dilengkapi tanda Imam, penanda Qari Mesir, serta jalur qira&apos;ah (Default &amp; Fallback: Syaikh Ibrahim Al-Akhdar • Jalur Syathibiyyah).
+              </DialogDescription>
+            </div>
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={tikrarReciterSearch}
+                onChange={(e) => setTikrarReciterSearch(e.target.value)}
+                placeholder="Cari Syaikh, Nabawi, Syathibiyyah, Mesir..."
+                className="w-full h-9 pl-8 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/20"
+              />
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-stone-100">
               <span className="text-xs font-bold text-stone-700">Efek Bunyi Klik Counter</span>
               <Button
                 type="button"
@@ -2210,7 +2226,7 @@ export function TikrarSystem({
             </div>
           </DialogHeader>
           <div className="grid gap-2 p-4 overflow-y-auto flex-1">
-            {RECITERS.map((r) => {
+            {RECITERS.filter((r) => matchesReciterSearch(r, tikrarReciterSearch)).map((r) => {
               const isSelected = selectedReciterId === r.id;
               const isDefaultReciter = r.id === DEFAULT_RECITER_ID;
               return (
@@ -2225,16 +2241,16 @@ export function TikrarSystem({
                     setShowReciterDialog(false);
                   }}
                   className={cn(
-                    'justify-between items-center p-3 h-auto font-bold rounded-2xl text-left transition-all',
+                    'justify-between items-start p-3 h-auto font-bold rounded-2xl text-left transition-all whitespace-normal',
                     isSelected
                       ? 'bg-primary text-white hover:bg-[#6b0000] hover:text-white border-primary'
                       : 'border-muted-foreground/20 hover:border-primary/30 hover:bg-primary/5'
                   )}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-start gap-3 min-w-0">
                     <div
                       className={cn(
-                        'w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold',
+                        'w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold mt-0.5',
                         isSelected
                           ? 'bg-white text-primary'
                           : 'bg-primary/10 text-primary'
@@ -2243,21 +2259,14 @@ export function TikrarSystem({
                       {isSelected ? <Check className="w-4 h-4" /> : <Mic2 className="w-3.5 h-3.5" />}
                     </div>
                     <div className="min-w-0">
-                      <div className="font-bold leading-tight text-sm truncate">{r.name}</div>
-                      <div
-                        className={cn(
-                          'text-[10px] font-normal mt-0.5 truncate',
-                          isSelected ? 'text-white/80' : 'text-emerald-700'
-                        )}
-                      >
-                        {r.tikrarDescription || r.style || "Audio Per Ayat • Sinkron Otomatis"}
-                      </div>
+                      <div className="font-bold leading-tight text-sm break-words">{r.name}</div>
+                      <ReciterMetaBadges reciter={r} isSelected={isSelected} />
                     </div>
                   </div>
                   <Badge
                     variant="outline"
                     className={cn(
-                      'text-[9px] uppercase px-2 py-0.5 font-bold shrink-0 ml-2',
+                      'text-[9px] uppercase px-2 py-0.5 font-bold shrink-0 ml-2 mt-0.5',
                       isSelected
                         ? 'border-white/40 text-white'
                         : isDefaultReciter
