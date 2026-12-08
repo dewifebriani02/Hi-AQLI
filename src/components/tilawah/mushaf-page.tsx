@@ -38,7 +38,14 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { useFontSize } from "@/contexts/font-size-context";
-import { getDirectAyahAudioUrl, RECITERS } from "@/lib/quran-reciters";
+import {
+  DEFAULT_RECITER_ID,
+  RECITERS,
+  getStoredReciterId,
+  playAyahAudio,
+  prefetchMp3QuranSurahTimings,
+  setStoredReciterId,
+} from "@/lib/quran-reciters";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
 import { SURAH_START_PAGES, getJuzForPage, getPagesForJuz } from "@/lib/quran-mapping";
 import { renderTajwidWord, TajwidLegendBar } from "@/lib/tajwid-warna";
@@ -248,7 +255,7 @@ export function MushafPage({
 
   const { toast } = useToast();
   const [localReciterId, setLocalReciterId] = useState<number | null>(null);
-  const selectedReciterId = externalReciterId ?? localReciterId ?? 7;
+  const selectedReciterId = externalReciterId ?? localReciterId ?? DEFAULT_RECITER_ID;
 
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const [loadingAudioKey, setLoadingAudioKey] = useState<string | null>(null);
@@ -291,8 +298,7 @@ export function MushafPage({
     if (savedMode === "madinah" || savedMode === "per_ayat") {
       setViewMode(savedMode);
     }
-    const savedReciter = Number(localStorage.getItem("aqli_reciter_id"));
-    if (savedReciter) setLocalReciterId(savedReciter);
+    setLocalReciterId(getStoredReciterId());
   }, []);
 
   useEffect(() => {
@@ -453,6 +459,20 @@ export function MushafPage({
    * Pemutaran audio sinkron (langsung membuat HTMLAudioElement di dalam click handler)
    * dengan fallback otomatis agar tidak pernah gagal di mobile/desktop maupun saat halaman di-zoom.
    */
+  useEffect(() => {
+    if (!verses || verses.length === 0) return;
+    const surahs = Array.from(new Set(verses.map((v) => Number(v.verse_key.split(":")[0]) || 1)));
+    surahs.forEach((sId) => prefetchMp3QuranSurahTimings(selectedReciterId, sId));
+  }, [verses, selectedReciterId]);
+
+  const stopMushafAudioElement = () => {
+    if (audioRef.current) {
+      const cancelFn = (audioRef.current as any).__aqliCancel as (() => void) | undefined;
+      if (cancelFn) cancelFn();
+      audioRef.current.pause();
+    }
+  };
+
   const playVerseAudio = (
     verseKey: string,
     continueChain = true,
@@ -461,7 +481,7 @@ export function MushafPage({
     const reciterToUse = overrideReciterId ?? selectedReciterId;
 
     if (playingKey === verseKey && overrideReciterId === undefined) {
-      audioRef.current?.pause();
+      stopMushafAudioElement();
       setPlayingKey(null);
       setLoadingAudioKey(null);
       return;
@@ -470,25 +490,19 @@ export function MushafPage({
     isAutoplayEnabledRef.current = continueChain;
     setLoadingAudioKey(verseKey);
 
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
     }
 
-    const primaryUrl = getDirectAyahAudioUrl(reciterToUse, verseKey);
-    const fallbackUrl = getDirectAyahAudioUrl(7, verseKey);
-    let triedFallback = primaryUrl === fallbackUrl;
-
-    const startAudio = (url: string) => {
-      const audio = new Audio(url);
-      audioRef.current = audio;
-
-      audio.onplay = () => {
+    playAyahAudio({
+      reciterId: reciterToUse,
+      verseKey,
+      audioElement: audioRef.current,
+      onPlay: () => {
         setPlayingKey(verseKey);
         setLoadingAudioKey(null);
-      };
-
-      audio.onended = () => {
+      },
+      onEnded: () => {
         setPlayingKey(null);
         setLoadingAudioKey(null);
         if (isAutoplayEnabledRef.current) {
@@ -498,14 +512,8 @@ export function MushafPage({
             playVerseAudio(curList[currentIndex + 1].verse_key, true, reciterToUse);
           }
         }
-      };
-
-      audio.onerror = () => {
-        if (!triedFallback) {
-          triedFallback = true;
-          startAudio(fallbackUrl);
-          return;
-        }
+      },
+      onError: () => {
         setLoadingAudioKey(null);
         setPlayingKey(null);
         toast({
@@ -513,25 +521,13 @@ export function MushafPage({
           title: "Audio Gagal Diputar",
           description: "Periksa koneksi internet Anda lalu coba kembali.",
         });
-      };
-
-      audio.play().catch(() => {
-        if (!triedFallback) {
-          triedFallback = true;
-          startAudio(fallbackUrl);
-        } else {
-          setLoadingAudioKey(null);
-          setPlayingKey(null);
-        }
-      });
-    };
-
-    startAudio(primaryUrl);
+      },
+    });
   };
 
   const handleChooseReciterAndPlay = (reciterId: number, autoStart = true) => {
     setLocalReciterId(reciterId);
-    localStorage.setItem("aqli_reciter_id", String(reciterId));
+    setStoredReciterId(reciterId);
     onSelectReciter?.(reciterId);
     setMurottalPopoverOpen(false);
 
@@ -542,10 +538,7 @@ export function MushafPage({
   };
 
   const handleStopAudio = () => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
-    }
+    stopMushafAudioElement();
     setPlayingKey(null);
     setLoadingAudioKey(null);
     setMurottalPopoverOpen(false);
@@ -598,7 +591,7 @@ export function MushafPage({
   const surahName = useMemo(() => getSurahNameForPage(page), [page]);
   const pageSurahRangeLabel = useMemo(() => getPageSurahRangeLabel(verses), [verses]);
   const activeReciterName = useMemo(
-    () => RECITERS.find((r) => r.id === selectedReciterId)?.name || "Mishary Rashid",
+    () => RECITERS.find((r) => r.id === selectedReciterId)?.name || "Syaikh Muhammad Barhaji",
     [selectedReciterId]
   );
 

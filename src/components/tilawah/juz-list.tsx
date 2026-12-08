@@ -56,6 +56,7 @@ const JUZ_VERSE_COUNTS: Record<number, number> = {
 };
 
 import { isJuzFree } from "@/lib/access-control";
+import { DEFAULT_RECITER_ID, playAyahAudio } from "@/lib/quran-reciters";
 
 interface JuzListProps {
   baseUrl?: string;
@@ -73,7 +74,7 @@ export function JuzList({
   baseUrl = "/mufradat", 
   userProgress = [], 
   variant = "mufradat",
-  selectedReciterId = 7,
+  selectedReciterId = DEFAULT_RECITER_ID,
   mode = "halaman",
   unlockedJuz = [],
   isStudent = false,
@@ -194,49 +195,47 @@ export function JuzList({
     };
   }, [audio]);
 
-  const togglePlay = async (e: React.MouseEvent, jNum: number) => {
+  const togglePlay = (e: React.MouseEvent, jNum: number) => {
     e.preventDefault();
     e.stopPropagation();
 
     if (playingJuz === jNum) {
-      audio?.pause();
+      if (audio) {
+        const cancelFn = (audio as any).__aqliCancel as (() => void) | undefined;
+        if (cancelFn) cancelFn();
+        audio.pause();
+      }
       setPlayingJuz(null);
+      setLoadingAudioJuz(null);
       return;
     }
 
-    if (audio) audio.pause();
+    if (audio) {
+      const cancelFn = (audio as any).__aqliCancel as (() => void) | undefined;
+      if (cancelFn) cancelFn();
+      audio.pause();
+    }
     setLoadingAudioJuz(jNum);
 
-    try {
-      const mapping = JUZ_MAPPING[jNum];
-      const verseKey = `${mapping.surah}:${mapping.verse}`;
-      const res = await fetch(`https://api.quran.com/api/v4/recitations/${selectedReciterId}/by_ayah/${verseKey}`);
-      const data = await res.json();
-      const audioUrl = data.audio_files[0]?.url;
-
-      if (!audioUrl) throw new Error("Audio not found");
-
-      let fullUrl = audioUrl;
-      if (audioUrl.startsWith('//')) fullUrl = `https:${audioUrl}`;
-      else if (!audioUrl.startsWith('http')) fullUrl = `https://audio.qurancdn.com/${audioUrl}`;
-
-      const newAudio = new Audio(fullUrl);
-      setAudio(newAudio);
-      
-      newAudio.onplay = () => {
+    const mapping = JUZ_MAPPING[jNum];
+    const verseKey = `${mapping.surah}:${mapping.verse}`;
+    const newAudio = playAyahAudio({
+      reciterId: selectedReciterId,
+      verseKey,
+      onPlay: () => {
         setPlayingJuz(jNum);
         setLoadingAudioJuz(null);
-      };
-      newAudio.onended = () => setPlayingJuz(null);
-      newAudio.onerror = () => {
+      },
+      onEnded: () => {
+        setPlayingJuz(null);
+        setLoadingAudioJuz(null);
+      },
+      onError: () => {
         setLoadingAudioJuz(null);
         setPlayingJuz(null);
-      };
-      await newAudio.play();
-    } catch (err) {
-      console.error("Audio Playback Error:", err);
-      setLoadingAudioJuz(null);
-    }
+      },
+    });
+    setAudio(newAudio);
   };
 
   const showAudioControls = variant === "tilawah";

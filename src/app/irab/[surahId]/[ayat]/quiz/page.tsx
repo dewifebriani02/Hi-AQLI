@@ -42,7 +42,12 @@ import {
   playIrabSfx,
   unlockIrabAudio,
 } from "@/lib/irab-sound";
-import { getAyahAudioUrl } from "@/lib/quran-reciters";
+import {
+  DEFAULT_RECITER_ID,
+  getStoredReciterId,
+  playAyahAudio,
+  prefetchMp3QuranSurahTimings,
+} from "@/lib/quran-reciters";
 
 const FREE_IRAB_SURAHS = new Set(["1", "112", "113", "114"]);
 const QUESTION_SECONDS = 10;
@@ -76,7 +81,7 @@ export default function IrabQuizPage() {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [isLoadingAudio, setIsLoadingAudio] = useState(false);
-  const [selectedReciterId, setSelectedReciterId] = useState<number>(7);
+  const [selectedReciterId, setSelectedReciterId] = useState<number>(DEFAULT_RECITER_ID);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const advanceTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -168,11 +173,7 @@ export default function IrabQuizPage() {
 
   useEffect(() => {
     setSoundEnabled(isIrabSoundEnabled());
-    const savedReciter = localStorage.getItem("aqli_reciter_id");
-    if (savedReciter) {
-      const parsed = parseInt(savedReciter, 10);
-      if (!isNaN(parsed)) setSelectedReciterId(parsed);
-    }
+    setSelectedReciterId(getStoredReciterId());
   }, []);
 
   // Reset quiz state on verse change
@@ -223,33 +224,43 @@ export default function IrabQuizPage() {
     }
   };
 
-  const toggleVerseAudio = async () => {
+  useEffect(() => {
+    const sNum = Number(surahId);
+    if (sNum >= 1 && sNum <= 114) {
+      prefetchMp3QuranSurahTimings(selectedReciterId, sNum);
+    }
+  }, [surahId, selectedReciterId]);
+
+  const toggleVerseAudio = () => {
     if (isPlayingAudio) {
-      audioRef.current?.pause();
+      if (audioRef.current) {
+        const cancelFn = (audioRef.current as any).__aqliCancel as (() => void) | undefined;
+        if (cancelFn) cancelFn();
+        audioRef.current.pause();
+      }
       setIsPlayingAudio(false);
+      setIsLoadingAudio(false);
       return;
     }
 
     setIsLoadingAudio(true);
-    try {
-      const fullUrl = await getAyahAudioUrl(selectedReciterId, currentAyatKey);
-      if (!fullUrl) throw new Error("Audio tidak ditemukan");
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
+    }
 
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-
-      const audio = new Audio(fullUrl);
-      audioRef.current = audio;
-
-      audio.onplay = () => {
+    playAyahAudio({
+      reciterId: selectedReciterId,
+      verseKey: currentAyatKey,
+      audioElement: audioRef.current,
+      onPlay: () => {
         setIsPlayingAudio(true);
         setIsLoadingAudio(false);
-      };
-      audio.onended = () => {
+      },
+      onEnded: () => {
         setIsPlayingAudio(false);
-      };
-      audio.onerror = () => {
+        setIsLoadingAudio(false);
+      },
+      onError: () => {
         setIsLoadingAudio(false);
         setIsPlayingAudio(false);
         toast({
@@ -257,18 +268,8 @@ export default function IrabQuizPage() {
           title: "Audio Error",
           description: "Gagal memutar suara murottal ayat ini.",
         });
-      };
-
-      await audio.play();
-    } catch {
-      setIsLoadingAudio(false);
-      setIsPlayingAudio(false);
-      toast({
-        variant: "destructive",
-        title: "Audio Error",
-        description: "Gagal memuat murottal ayat.",
-      });
-    }
+      },
+    });
   };
 
   const saveProgress = useCallback(

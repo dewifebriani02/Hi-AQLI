@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SURAH_START_PAGES } from "@/lib/quran-mapping";
+import { DEFAULT_RECITER_ID, getChapterAudioUrl } from "@/lib/quran-reciters";
 
 import { isSurahFree } from "@/lib/access-control";
 
@@ -35,7 +36,7 @@ interface SurahListProps {
 export function SurahList({ 
   baseUrl = "/tilawah", 
   userProgress = [], 
-  selectedReciterId = 7,
+  selectedReciterId = DEFAULT_RECITER_ID,
   showAudio = true,
   isStudent = false,
   externalSearch = "",
@@ -78,19 +79,12 @@ export function SurahList({
     setLoadingAudioId(surahId);
 
     try {
-      const res = await fetch(`https://api.quran.com/api/v4/recitations/${selectedReciterId}/by_chapter/${surahId}`);
-      const data = await res.json();
-      const audioUrl = data.audio_files[0]?.url;
-
-      if (!audioUrl) throw new Error("Audio not found");
-
-      let fullUrl = audioUrl;
-      if (audioUrl.startsWith('//')) fullUrl = `https:${audioUrl}`;
-      else if (!audioUrl.startsWith('http')) fullUrl = `https://audio.qurancdn.com/${audioUrl}`;
+      const fullUrl = await getChapterAudioUrl(selectedReciterId, surahId);
+      if (!fullUrl) throw new Error("Audio not found");
 
       const newAudio = new Audio(fullUrl);
       setAudio(newAudio);
-      
+
       newAudio.onplay = () => {
         setPlayingId(surahId);
         setLoadingAudioId(null);

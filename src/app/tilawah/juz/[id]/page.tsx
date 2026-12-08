@@ -20,7 +20,14 @@ import {
 import Link from "next/link";
 import { QURAN_CHAPTERS } from "@/lib/quran-data";
 import { JUZ_PAGE_MAPPING } from "@/lib/quran-mapping";
-import { RECITERS, getDirectAyahAudioUrl } from "@/lib/quran-reciters";
+import {
+  DEFAULT_RECITER_ID,
+  RECITERS,
+  getStoredReciterId,
+  playAyahAudio,
+  prefetchMp3QuranSurahTimings,
+  setStoredReciterId,
+} from "@/lib/quran-reciters";
 import {
   Tooltip,
   TooltipContent,
@@ -93,7 +100,7 @@ export default function TilawahJuzDetailPage() {
 
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const [loadingAudioKey, setLoadingAudioKey] = useState<string | null>(null);
-  const [selectedReciterId, setSelectedReciterId] = useState<number>(7);
+  const [selectedReciterId, setSelectedReciterId] = useState<number>(DEFAULT_RECITER_ID);
   const [showReciterDialog, setShowReciterDialog] = useState(false);
   const [searchReciter, setSearchReciter] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -108,8 +115,7 @@ export default function TilawahJuzDetailPage() {
   };
 
   useEffect(() => {
-    const savedReciter = localStorage.getItem("aqli_reciter_id");
-    if (savedReciter) setSelectedReciterId(parseInt(savedReciter));
+    setSelectedReciterId(getStoredReciterId());
     const savedTajwid = localStorage.getItem("aqli_tilawah_tajwid");
     if (savedTajwid !== null) setShowTajwid(savedTajwid === "true");
   }, []);
@@ -235,52 +241,51 @@ export default function TilawahJuzDetailPage() {
 
   const selectReciter = (reciterId: number) => {
     setSelectedReciterId(reciterId);
-    localStorage.setItem("aqli_reciter_id", reciterId.toString());
+    setStoredReciterId(reciterId);
     setShowReciterDialog(false);
   };
 
+  useEffect(() => {
+    if (!verses || verses.length === 0) return;
+    const surahs = Array.from(new Set(verses.map((v) => Number(v.verse_key.split(":")[0]) || 1)));
+    surahs.slice(0, 4).forEach((sId) => prefetchMp3QuranSurahTimings(selectedReciterId, sId));
+  }, [verses, selectedReciterId]);
+
   const toggleAudio = (verseKey: string) => {
     if (playingKey === verseKey) {
-      audioRef.current?.pause();
+      if (audioRef.current) {
+        const cancelFn = (audioRef.current as any).__aqliCancel as (() => void) | undefined;
+        if (cancelFn) cancelFn();
+        audioRef.current.pause();
+      }
       setPlayingKey(null);
       setLoadingAudioKey(null);
       return;
     }
 
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
     }
-
-    const primaryUrl = getDirectAyahAudioUrl(selectedReciterId, verseKey);
-    const fallbackUrl = getDirectAyahAudioUrl(7, verseKey);
 
     setLoadingAudioKey(verseKey);
 
-    const startPlayback = (url: string, isFallback = false) => {
-      const audio = new Audio(url);
-      audio.preload = "auto";
-      audioRef.current = audio;
-
-      audio.onplay = () => {
+    playAyahAudio({
+      reciterId: selectedReciterId,
+      verseKey,
+      audioElement: audioRef.current,
+      onPlay: () => {
         setPlayingKey(verseKey);
         setLoadingAudioKey(null);
-      };
-
-      audio.onended = () => {
+      },
+      onEnded: () => {
         setPlayingKey(null);
         setLoadingAudioKey(null);
         const currentIndex = verses.findIndex((v) => v.verse_key === verseKey);
         if (currentIndex !== -1 && currentIndex < verses.length - 1) {
-          setTimeout(() => toggleAudio(verses[currentIndex + 1].verse_key), 250);
+          setTimeout(() => toggleAudio(verses[currentIndex + 1].verse_key), 200);
         }
-      };
-
-      audio.onerror = () => {
-        if (!isFallback && fallbackUrl && fallbackUrl !== url) {
-          startPlayback(fallbackUrl, true);
-          return;
-        }
+      },
+      onError: () => {
         setLoadingAudioKey(null);
         setPlayingKey(null);
         toast({
@@ -288,19 +293,8 @@ export default function TilawahJuzDetailPage() {
           title: "Gagal Memutar Audio",
           description: "Periksa koneksi internet atau pilih Qari lain.",
         });
-      };
-
-      audio.play().catch(() => {
-        if (!isFallback && fallbackUrl && fallbackUrl !== url) {
-          startPlayback(fallbackUrl, true);
-        } else {
-          setLoadingAudioKey(null);
-          setPlayingKey(null);
-        }
-      });
-    };
-
-    startPlayback(primaryUrl);
+      },
+    });
   };
 
   const filteredReciters = useMemo(

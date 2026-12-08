@@ -143,73 +143,14 @@ import {
   setTikrarSoundEnabled,
 } from '@/lib/tikrar-sound';
 
-interface ReciterOption {
-  id: number;
-  name: string;
-  provider: 'mp3quran' | 'quran_api' | 'everyayah';
-  serverUrl?: string;
-  timingReadId?: number;
-  description?: string;
-}
-
-const RECITERS: ReciterOption[] = [
-  {
-    id: 21203,
-    name: 'Dr. Syaikh Ayman Rusydi Suwaid',
-    provider: 'everyayah',
-    serverUrl: 'https://everyayah.com/data/Ayman_Sowaid_64kbps/',
-    description: "Audio Per Ayat (Tajwid & Murottal Standar • Sinkron Per Halaman)",
-  },
-  {
-    id: 21001,
-    name: 'Syaikh Ibrahim Al-Akhdar',
-    provider: 'everyayah',
-    serverUrl: 'https://everyayah.com/data/Ibrahim_Akhdar_32kbps/',
-    description: "Imam Masjid Nabawi (Audio Per Ayat • Sinkron Per Halaman)",
-  },
-  {
-    id: 6,
-    name: 'Syaikh Mahmoud Khalil Al-Husary',
-    provider: 'everyayah',
-    serverUrl: 'https://everyayah.com/data/Husary_64kbps/',
-    description: "Standar Tahfiz Internasional (Audio Per Ayat • Sinkron Per Halaman)",
-  },
-  {
-    id: 7,
-    name: 'Syaikh Mishary Rashid Alafasy',
-    provider: 'everyayah',
-    serverUrl: 'https://everyayah.com/data/Alafasy_64kbps/',
-    description: "Audio Per Ayat Populer (Sinkron Per Halaman)",
-  },
-  {
-    id: 3,
-    name: 'Syaikh Abdur-Rahman As-Sudais',
-    provider: 'everyayah',
-    serverUrl: 'https://everyayah.com/data/Abdurrahmaan_As-Sudais_64kbps/',
-    description: "Imam Masjidil Haram (Audio Per Ayat)",
-  },
-  {
-    id: 10,
-    name: "Syaikh Sa'ud Ash-Shuraim",
-    provider: 'everyayah',
-    serverUrl: 'https://everyayah.com/data/Saood_ash-Shuraym_64kbps/',
-    description: "Imam Masjidil Haram (Audio Per Ayat)",
-  },
-  {
-    id: 9,
-    name: 'Syaikh Muhammad Siddiq Al-Minshawi',
-    provider: 'everyayah',
-    serverUrl: 'https://everyayah.com/data/Minshawy_Murattal_128kbps/',
-    description: "Murattal Al-Minshawi (Audio Per Ayat)",
-  },
-  {
-    id: 21136,
-    name: 'Syaikh Abdullah Al-Qarafi',
-    provider: 'mp3quran',
-    serverUrl: 'https://cdn.mp3quran.net/audio/abdullah-qarafi/r1/',
-    description: "Streaming 1 Surah Penuh MP3Quran (Tidak sinkron per halaman)",
-  },
-];
+import {
+  DEFAULT_RECITER_ID,
+  RECITERS,
+  getStoredReciterId,
+  playAyahAudio,
+  prefetchMp3QuranSurahTimings,
+  setStoredReciterId,
+} from "@/lib/quran-reciters";
 
 const PASS_THRESHOLD = 40;
 const META_PASS_THRESHOLD = 10;
@@ -431,7 +372,7 @@ export function TikrarSystem({
   const [prepListenCount, setPrepListenCount] = useState(initialLocalProgress.prepListenCount);
   const [prepTranslationDone, setPrepTranslationDone] = useState(initialLocalProgress.prepTranslationDone);
 
-  const [selectedReciterId, setSelectedReciterId] = useState<number | null>(21203);
+  const [selectedReciterId, setSelectedReciterId] = useState<number | null>(DEFAULT_RECITER_ID);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const isAutoPlayingRef = useRef(false);
   const [playingVerseIndex, setPlayingVerseIndex] = useState<number | null>(null);
@@ -802,18 +743,7 @@ export function TikrarSystem({
     }
 
     if (typeof window !== 'undefined') {
-      const savedReciter = localStorage.getItem('aqli_reciter_id');
-      const parsed = parseInt(savedReciter || "", 10);
-      // Migrasi otomatis pengguna dari 21136 (Al-Qarafi surah utuh) ke 21203 (Ayman Suwaid per halaman)
-      if (parsed === 21136 || !parsed) {
-        setSelectedReciterId(21203);
-        localStorage.setItem('aqli_reciter_id', '21203');
-      } else if (!isNaN(parsed) && RECITERS.some((r) => r.id === parsed)) {
-        setSelectedReciterId(parsed);
-      } else {
-        setSelectedReciterId(21203);
-        localStorage.setItem('aqli_reciter_id', '21203');
-      }
+      setSelectedReciterId(getStoredReciterId());
     }
   }, [
     userData,
@@ -889,12 +819,8 @@ export function TikrarSystem({
           pageDataCache.set(page, { verses: data.verses, customPageConfig: nextConfig });
           setCustomPageConfig(nextConfig);
           setVerses(data.verses);
-          const rec = RECITERS.find((r) => r.id === selectedReciterId);
-          if (rec && rec.provider !== "mp3quran") {
-            getAudioUrlByVerseKey(data.verses[0].verse_key, rec.id).then((url) => {
-              nextAudioUrlRef.current = url;
-            });
-          }
+          const surahsOnPage = Array.from(new Set<number>(data.verses.map((v: Verse) => Number(v.verse_key.split(":")[0]) || 1)));
+          surahsOnPage.forEach((sId) => prefetchMp3QuranSurahTimings(selectedReciterId, sId));
         }
       } catch (error) {
         console.error('Tikrar Maqta Fetch Error:', error);
@@ -1338,50 +1264,29 @@ export function TikrarSystem({
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
-  const getAudioUrlByVerseKey = async (verseKey: string, reciterId: number) => {
-    try {
-      const rec = RECITERS.find((r) => r.id === reciterId);
-      if (rec?.provider === "mp3quran" && rec.serverUrl) {
-        const surahId = parseInt(verseKey.split(':')[0], 10);
-        return `${rec.serverUrl}${String(surahId).padStart(3, '0')}.mp3`;
-      }
+  
 
-      if (rec?.provider === "everyayah") {
-        const [surahStr, ayahStr] = verseKey.split(':');
-        const surahPad = String(surahStr).padStart(3, '0');
-        const ayahPad = String(ayahStr).padStart(3, '0');
-        const baseUrl = rec.serverUrl || 'https://everyayah.com/data/Ayman_Sowaid_64kbps/';
-        const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-        return `${cleanBase}${surahPad}${ayahPad}.mp3`;
-      }
+  useEffect(() => {
+    if (!verses || verses.length === 0) return;
+    const surahsOnPage = Array.from(
+      new Set<number>(verses.map((v) => Number(v.verse_key.split(':')[0]) || 1))
+    );
+    surahsOnPage.forEach((sId) => prefetchMp3QuranSurahTimings(selectedReciterId, sId));
+  }, [verses, selectedReciterId]);
 
-      const res = await fetch(
-        `https://api.quran.com/api/v4/recitations/${reciterId}/by_ayah/${verseKey}`
-      );
-      const data = await res.json();
-      const audioUrl = data.audio_files[0]?.url;
-      if (!audioUrl) return null;
-      return audioUrl.startsWith('//')
-        ? `https:${audioUrl}`
-        : audioUrl.startsWith('http')
-        ? audioUrl
-        : `https://audio.qurancdn.com/${audioUrl}`;
-    } catch {
-      return null;
-    }
-  };
-
-  const getAudioUrl = async (vIndex: number) => {
-    if (vIndex < 0 || vIndex >= verses.length || !selectedReciterId) return null;
-    return getAudioUrlByVerseKey(verses[vIndex].verse_key, selectedReciterId);
+  const cancelAudioListeners = (audio: HTMLAudioElement | null) => {
+    if (!audio) return;
+    const cancelFn = (audio as any).__aqliCancel as (() => void) | undefined;
+    if (cancelFn) cancelFn();
+    audio.pause();
+    audio.onended = null;
+    audio.ontimeupdate = null;
+    audio.onerror = null;
+    audio.onplay = null;
   };
 
   const stopAutoPlay = () => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.onended = null;
-      audioRef.current.ontimeupdate = null;
-    }
+    cancelAudioListeners(audioRef.current);
     setIsAutoPlaying(false);
     isAutoPlayingRef.current = false;
     setPlayingVerseIndex(null);
@@ -1390,7 +1295,13 @@ export function TikrarSystem({
     nextAudioUrlRef.current = null;
   };
 
-  const playTilawahVerseAt = async (vIdx: number) => {
+  const blockReciterId = currentReciter.id;
+  const blockReciterIdRef = useRef(blockReciterId);
+  blockReciterIdRef.current = blockReciterId;
+  const blockVersesRef = useRef(blockVerses);
+  blockVersesRef.current = blockVerses;
+
+  const playTilawahVerseAt = (vIdx: number) => {
     if (!isAutoPlayingRef.current) return;
     if (vIdx >= verses.length) {
       stopAutoPlay();
@@ -1399,23 +1310,26 @@ export function TikrarSystem({
     const v = verses[vIdx];
     setPlayingVerseIndex(vIdx);
     setActiveVerseKey(v.verse_key);
-    const url = await getAudioUrlByVerseKey(v.verse_key, blockReciterIdRef.current);
-    if (!isAutoPlayingRef.current) return;
-    if (!url) {
-      stopAutoPlay();
-      toast({ variant: 'destructive', title: 'Audio gagal dimuat', description: 'Coba lagi atau pilih qari lain.' });
-      return;
-    }
     if (!audioRef.current) audioRef.current = new Audio();
-    const audio = audioRef.current;
-    audio.ontimeupdate = null;
-    audio.src = url;
-    audio.onended = () => {
-      if (isAutoPlayingRef.current) {
-        playTilawahVerseAt(vIdx + 1);
-      }
-    };
-    audio.play().catch(() => stopAutoPlay());
+
+    playAyahAudio({
+      reciterId: blockReciterIdRef.current,
+      verseKey: v.verse_key,
+      audioElement: audioRef.current,
+      onEnded: () => {
+        if (isAutoPlayingRef.current) {
+          playTilawahVerseAt(vIdx + 1);
+        }
+      },
+      onError: () => {
+        stopAutoPlay();
+        toast({
+          variant: 'destructive',
+          title: 'Audio gagal dimuat',
+          description: 'Coba lagi atau pilih qari lain.',
+        });
+      },
+    });
   };
 
   const startTilawahAudio = (startIdx = 0) => {
@@ -1427,21 +1341,11 @@ export function TikrarSystem({
     playTilawahVerseAt(Math.max(0, Math.min(verses.length - 1, startIdx)));
   };
 
-  // Qari MP3Quran hanya punya audio per surah; simak per blok memakai audio per ayat
-  const blockReciterId = currentReciter.provider === 'mp3quran' ? 21203 : currentReciter.id;
-  const blockReciterIdRef = useRef(blockReciterId);
-  blockReciterIdRef.current = blockReciterId;
-  const blockVersesRef = useRef(blockVerses);
-  blockVersesRef.current = blockVerses;
-
   const stopBlockAudio = (triggerComprehensionPrompt = false) => {
     const prevBlock = blockPlaybackRef.current?.block;
     const wasPlayed = Boolean(blockPlaybackRef.current?.played);
     blockPlaybackRef.current = null;
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.onended = null;
-    }
+    cancelAudioListeners(audioRef.current);
     setBlockPlayback(null);
     if (triggerComprehensionPrompt && prevBlock && wasPlayed) {
       setSimakPromptedBlocks((prev) => ({ ...prev, [prevBlock]: true }));
@@ -1468,7 +1372,7 @@ export function TikrarSystem({
     }
   };
 
-  const playBlockVerse = async (block: 1 | 2 | 3 | 4, vIdx: number, loop: number) => {
+  const playBlockVerse = (block: 1 | 2 | 3 | 4, vIdx: number, loop: number) => {
     if (blockPlaybackRef.current?.block !== block) return;
     const list = blockVersesRef.current[block] || [];
     if (vIdx >= list.length) {
@@ -1501,22 +1405,31 @@ export function TikrarSystem({
       return;
     }
     setBlockPlayback({ block, verseIdx: vIdx, loop });
-    const url = await getAudioUrlByVerseKey(list[vIdx].verse_key, blockReciterIdRef.current);
-    if (blockPlaybackRef.current?.block !== block) return;
-    if (!url) {
-      stopBlockAudio(false);
-      toast({ variant: 'destructive', title: 'Audio gagal dimuat', description: 'Coba lagi atau pilih qari lain.' });
-      return;
-    }
+    setActiveVerseKey(list[vIdx].verse_key);
     if (!audioRef.current) audioRef.current = new Audio();
-    const audio = audioRef.current;
-    audio.ontimeupdate = null;
-    audio.src = url;
-    audio.onended = () => playBlockVerse(block, vIdx + 1, loop);
-    audio.play().catch(() => stopBlockAudio(false));
+
+    playAyahAudio({
+      reciterId: blockReciterIdRef.current,
+      verseKey: list[vIdx].verse_key,
+      audioElement: audioRef.current,
+      onEnded: () => {
+        if (blockPlaybackRef.current?.block === block) {
+          playBlockVerse(block, vIdx + 1, loop);
+        }
+      },
+      onError: () => {
+        stopBlockAudio(false);
+        toast({
+          variant: 'destructive',
+          title: 'Audio gagal dimuat',
+          description: 'Coba lagi atau pilih qari lain.',
+        });
+      },
+    });
   };
 
   const startBlockAudio = (block: 1 | 2 | 3 | 4) => {
+    stopAutoPlay();
     stopBlockAudio(false);
     setSimakPromptedBlocks((prev) => ({ ...prev, [block]: false }));
     const listened = blocks[block]?.listen?.count || 0;
@@ -2297,16 +2210,18 @@ export function TikrarSystem({
             </div>
           </DialogHeader>
           <div className="grid gap-2 p-4 overflow-y-auto flex-1">
-            {RECITERS.filter((r) => r.provider !== 'mp3quran').map((r) => {
+            {RECITERS.map((r) => {
               const isSelected = selectedReciterId === r.id;
+              const isDefaultReciter = r.id === DEFAULT_RECITER_ID;
               return (
                 <Button
                   key={r.id}
                   variant={isSelected ? 'default' : 'outline'}
                   onClick={() => {
+                    stopAutoPlay();
                     stopBlockAudio();
                     setSelectedReciterId(r.id);
-                    localStorage.setItem('aqli_reciter_id', r.id.toString());
+                    setStoredReciterId(r.id);
                     setShowReciterDialog(false);
                   }}
                   className={cn(
@@ -2316,7 +2231,7 @@ export function TikrarSystem({
                       : 'border-muted-foreground/20 hover:border-primary/30 hover:bg-primary/5'
                   )}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={cn(
                         'w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold',
@@ -2327,40 +2242,31 @@ export function TikrarSystem({
                     >
                       {isSelected ? <Check className="w-4 h-4" /> : <Mic2 className="w-3.5 h-3.5" />}
                     </div>
-                    <div>
-                      <div className="font-bold leading-tight text-sm">{r.name}</div>
-                      {r.provider === 'everyayah' ? (
-                        <div
-                          className={cn(
-                            'text-[10px] font-normal mt-0.5',
-                            isSelected ? 'text-white/80' : 'text-emerald-700'
-                          )}
-                        >
-                          {r.description || "Audio Per Ayat (EveryAyah • Sinkron Otomatis)"}
-                        </div>
-                      ) : (
-                        <div
-                          className={cn(
-                            'text-[10px] font-normal mt-0.5',
-                            isSelected ? 'text-white/80' : 'text-muted-foreground'
-                          )}
-                        >
-                          Audio Per Ayat (Quran.com)
-                        </div>
-                      )}
+                    <div className="min-w-0">
+                      <div className="font-bold leading-tight text-sm truncate">{r.name}</div>
+                      <div
+                        className={cn(
+                          'text-[10px] font-normal mt-0.5 truncate',
+                          isSelected ? 'text-white/80' : 'text-emerald-700'
+                        )}
+                      >
+                        {r.tikrarDescription || r.style || "Audio Per Ayat • Sinkron Otomatis"}
+                      </div>
                     </div>
                   </div>
-                  {r.provider === 'everyayah' && (
-                    <Badge
-                      variant="outline"
-                      className={cn(
-                        'text-[9px] uppercase px-2 py-0.5 font-bold',
-                        isSelected ? 'border-white/40 text-white' : 'border-emerald-500/50 text-emerald-800'
-                      )}
-                    >
-                      Sinkron
-                    </Badge>
-                  )}
+                  <Badge
+                    variant="outline"
+                    className={cn(
+                      'text-[9px] uppercase px-2 py-0.5 font-bold shrink-0 ml-2',
+                      isSelected
+                        ? 'border-white/40 text-white'
+                        : isDefaultReciter
+                        ? 'border-amber-500/60 bg-amber-50 text-amber-900'
+                        : 'border-emerald-500/50 text-emerald-800'
+                    )}
+                  >
+                    {isDefaultReciter ? 'Default' : 'Sinkron'}
+                  </Badge>
                 </Button>
               );
             })}

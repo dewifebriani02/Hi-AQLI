@@ -36,7 +36,12 @@ import {
   getIrabNavigation,
   getIrabFunctionMeaning,
 } from "@/lib/irab-data";
-import { getAyahAudioUrl } from "@/lib/quran-reciters";
+import {
+  DEFAULT_RECITER_ID,
+  getStoredReciterId,
+  playAyahAudio,
+  prefetchMp3QuranSurahTimings,
+} from "@/lib/quran-reciters";
 import { useUser, useCollection } from "@/db";
 import { useToast } from "@/hooks/use-toast";
 import { useFontSize } from "@/contexts/font-size-context";
@@ -53,7 +58,7 @@ export default function IrabDetailPage() {
   const [wordCounts, setWordCounts] = useState<Record<number, number>>({});
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [isLoadingAudio, setIsLoadingAudio] = useState(false);
-  const [selectedReciterId, setSelectedReciterId] = useState<number>(7);
+  const [selectedReciterId, setSelectedReciterId] = useState<number>(DEFAULT_RECITER_ID);
 
   const detailRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -72,11 +77,7 @@ export default function IrabDetailPage() {
   } = useMemo(() => getIrabNavigation(surahId, ayat), [surahId, ayat]);
 
   useEffect(() => {
-    const savedReciter = localStorage.getItem('aqli_reciter_id');
-    if (savedReciter) {
-      const parsed = parseInt(savedReciter, 10);
-      if (!isNaN(parsed)) setSelectedReciterId(parsed);
-    }
+    setSelectedReciterId(getStoredReciterId());
   }, []);
 
   // Reset selected word, repetisi counts, and stop audio when verse changes
@@ -100,34 +101,44 @@ export default function IrabDetailPage() {
     };
   }, []);
 
-  const toggleAudio = async () => {
+  useEffect(() => {
+    const sNum = Number(surahId);
+    if (sNum >= 1 && sNum <= 114) {
+      prefetchMp3QuranSurahTimings(selectedReciterId, sNum);
+    }
+  }, [surahId, selectedReciterId]);
+
+  const toggleAudio = () => {
     const verseKey = `${surahId}:${ayat}`;
     if (isPlayingAudio) {
-      audioRef.current?.pause();
+      if (audioRef.current) {
+        const cancelFn = (audioRef.current as any).__aqliCancel as (() => void) | undefined;
+        if (cancelFn) cancelFn();
+        audioRef.current.pause();
+      }
       setIsPlayingAudio(false);
+      setIsLoadingAudio(false);
       return;
     }
 
     setIsLoadingAudio(true);
-    try {
-      const fullUrl = await getAyahAudioUrl(selectedReciterId, verseKey);
-      if (!fullUrl) throw new Error("Audio tidak ditemukan");
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
+    }
 
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-
-      const audio = new Audio(fullUrl);
-      audioRef.current = audio;
-
-      audio.onplay = () => {
+    playAyahAudio({
+      reciterId: selectedReciterId,
+      verseKey,
+      audioElement: audioRef.current,
+      onPlay: () => {
         setIsPlayingAudio(true);
         setIsLoadingAudio(false);
-      };
-      audio.onended = () => {
+      },
+      onEnded: () => {
         setIsPlayingAudio(false);
-      };
-      audio.onerror = () => {
+        setIsLoadingAudio(false);
+      },
+      onError: () => {
         setIsLoadingAudio(false);
         setIsPlayingAudio(false);
         toast({
@@ -135,18 +146,8 @@ export default function IrabDetailPage() {
           title: "Audio Error",
           description: "Gagal memutar suara murottal ayat ini.",
         });
-      };
-
-      await audio.play();
-    } catch {
-      setIsLoadingAudio(false);
-      setIsPlayingAudio(false);
-      toast({
-        variant: "destructive",
-        title: "Audio Error",
-        description: "Gagal memuat audio murottal ayat.",
-      });
-    }
+      },
+    });
   };
 
   const handleSelectWord = (idx: number) => {

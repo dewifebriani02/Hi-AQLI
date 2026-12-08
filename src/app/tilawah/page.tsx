@@ -8,7 +8,12 @@ import { BookOpen, Layers, ListFilter, Mic2, Check, Search, ChevronDown } from "
 import { Suspense, useMemo, useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useUser, useDoc } from "@/db";
-import { RECITERS } from "@/lib/quran-reciters";
+import {
+  DEFAULT_RECITER_ID,
+  RECITERS,
+  getStoredReciterId,
+  setStoredReciterId,
+} from "@/lib/quran-reciters";
 import {
   Dialog,
   DialogContent,
@@ -30,7 +35,7 @@ function TilawahPageContent() {
   const isStudent = true;
 
   const [activeTab, setActiveTab] = useState<string>('mushaf');
-  const [selectedReciterId, setSelectedReciterId] = useState<number>(7);
+  const [selectedReciterId, setSelectedReciterId] = useState<number>(DEFAULT_RECITER_ID);
   const [searchReciter, setSearchReciter] = useState("");
   const [showReciterDialog, setShowReciterDialog] = useState(false);
 
@@ -49,18 +54,12 @@ function TilawahPageContent() {
   };
 
   useEffect(() => {
-    const savedReciter = Number(localStorage.getItem('aqli_reciter_id'));
-    if (savedReciter && RECITERS.some((r) => r.id === savedReciter)) {
-      setSelectedReciterId(savedReciter);
-    } else {
-      setSelectedReciterId(7);
-      localStorage.setItem('aqli_reciter_id', '7');
-    }
+    setSelectedReciterId(getStoredReciterId());
   }, []);
 
   const selectReciter = (reciterId: number) => {
     setSelectedReciterId(reciterId);
-    localStorage.setItem('aqli_reciter_id', reciterId.toString());
+    setStoredReciterId(reciterId);
     setShowReciterDialog(false);
   };
 
