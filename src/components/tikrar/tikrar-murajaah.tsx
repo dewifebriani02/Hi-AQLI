@@ -13,6 +13,13 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipPortal,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+import {
   ArrowRight,
   BookOpen,
   Check,
@@ -36,6 +43,8 @@ import {
   Sparkles,
   Volume2,
   VolumeX,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useUser } from '@/db';
@@ -54,6 +63,8 @@ import {
 import { MEMORIZED_STEP_COUNT } from '@/lib/tikrar-steps';
 import {
   formatVerseRange,
+  generateDefaultPageBlockConfig,
+  PageBlockConfig,
   splitPageInto4Blocks,
   SYAAMIL_BLOCK_THEME,
 } from '@/lib/tikrar-blocks';
@@ -77,10 +88,16 @@ import {
 } from '@/lib/quran-reciters';
 import { ReciterMetaBadges } from '@/components/common/reciter-meta-badges';
 
+type BlockId = 1 | 2 | 3 | 4;
+
 interface Word {
+  id?: number;
+  position?: number;
   text_uthmani: string;
   text_uthmani_tajweed?: string;
   char_type_name?: string;
+  line_number?: number;
+  page_number?: number;
   translation?: { text: string };
 }
 
@@ -92,6 +109,33 @@ interface Verse {
   words: Word[];
   translations?: { text: string }[];
 }
+
+type MushafLineItem =
+  | {
+      type: 'surah_header';
+      surahId: number;
+    }
+  | {
+      type: 'bismillah';
+      surahId: number;
+    }
+  | {
+      type: 'words';
+      tokens: Array<
+        | {
+            kind: 'word';
+            word: Word;
+            verseKey: string;
+            wordIndex: number;
+            wordPosition: number;
+          }
+        | {
+            kind: 'end';
+            verseKey: string;
+            ayahNumber: string;
+          }
+      >;
+    };
 
 interface MurajaahRecord {
   pageNumber: number;
@@ -113,7 +157,93 @@ export interface TikrarMurajaahProps {
 
 const TARGET_PRESETS = [3, 5, 10, 20] as const;
 const LOCAL_STORAGE_KEY = 'aqli_tikrar_murajaah_v1';
-const murajaahVerseCache = new Map<number, Verse[]>();
+const MUSHAF_CANVAS_WIDTH = 640;
+
+const murajaahPageCache = new Map<
+  number,
+  { verses: Verse[]; customPageConfig: PageBlockConfig | null }
+>();
+
+/**
+ * Palet warna ayat 4 Blok Syaamil di atas Mushaf Madinah Putih Bersih (#FFFFFF)
+ * - Blok 1 (A): Hijau
+ * - Blok 2 (B): Kuning / Emas Tua (kontras tinggi agar jelas dibaca di latar putih)
+ * - Blok 3 (C): Biru
+ * - Blok 4 (D): Merah
+ */
+const MUSHAF_BLOCK_COLOR_STYLE: Record<
+  BlockId,
+  {
+    letter: 'A' | 'B' | 'C' | 'D';
+    name: string;
+    inkClass: string;
+    wordTintClass: string;
+    tajwidUnderlineClass: string;
+    ayahBadgeClass: string;
+    startTagClass: string;
+    chipClass: string;
+    chipActiveClass: string;
+    maskedBgClass: string;
+  }
+> = {
+  1: {
+    letter: 'A',
+    name: 'Hijau',
+    inkClass: 'text-[#047857]',
+    wordTintClass: 'bg-emerald-50/75 hover:bg-emerald-100/80',
+    tajwidUnderlineClass: 'bg-emerald-50/55 border-b-2 border-emerald-400/70',
+    ayahBadgeClass:
+      'bg-emerald-50 text-[#047857] border-emerald-400 hover:bg-[#047857] hover:text-white',
+    startTagClass: 'bg-emerald-700 text-white',
+    chipClass: 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100',
+    chipActiveClass: 'bg-emerald-700 text-white border-emerald-700',
+    maskedBgClass: 'bg-emerald-100/60',
+  },
+  2: {
+    letter: 'B',
+    name: 'Kuning',
+    inkClass: 'text-[#b45309]',
+    wordTintClass: 'bg-amber-50/85 hover:bg-amber-100/85',
+    tajwidUnderlineClass: 'bg-amber-50/65 border-b-2 border-amber-400/80',
+    ayahBadgeClass:
+      'bg-amber-50 text-[#b45309] border-amber-400 hover:bg-amber-600 hover:text-white',
+    startTagClass: 'bg-amber-500 text-stone-950',
+    chipClass: 'bg-amber-50 text-amber-950 border-amber-300 hover:bg-amber-100',
+    chipActiveClass: 'bg-amber-500 text-stone-950 border-amber-600',
+    maskedBgClass: 'bg-amber-100/65',
+  },
+  3: {
+    letter: 'C',
+    name: 'Biru',
+    inkClass: 'text-[#1d4ed8]',
+    wordTintClass: 'bg-sky-50/80 hover:bg-sky-100/85',
+    tajwidUnderlineClass: 'bg-sky-50/55 border-b-2 border-sky-400/75',
+    ayahBadgeClass:
+      'bg-sky-50 text-[#1d4ed8] border-sky-400 hover:bg-[#1d4ed8] hover:text-white',
+    startTagClass: 'bg-blue-700 text-white',
+    chipClass: 'bg-sky-50 text-sky-950 border-sky-300 hover:bg-sky-100',
+    chipActiveClass: 'bg-blue-700 text-white border-blue-700',
+    maskedBgClass: 'bg-sky-100/60',
+  },
+  4: {
+    letter: 'D',
+    name: 'Merah',
+    inkClass: 'text-[#be123c]',
+    wordTintClass: 'bg-rose-50/75 hover:bg-rose-100/80',
+    tajwidUnderlineClass: 'bg-rose-50/55 border-b-2 border-rose-400/75',
+    ayahBadgeClass:
+      'bg-rose-50 text-[#be123c] border-rose-400 hover:bg-[#be123c] hover:text-white',
+    startTagClass: 'bg-rose-700 text-white',
+    chipClass: 'bg-rose-50 text-rose-950 border-rose-300 hover:bg-rose-100',
+    chipActiveClass: 'bg-rose-700 text-white border-rose-700',
+    maskedBgClass: 'bg-rose-100/60',
+  },
+};
+
+function toArabicIndicDigits(num: number | string): string {
+  const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  return String(num).replace(/\d/g, (d) => digits[Number(d)] || d);
+}
 
 function getSurahNameForPage(page: number): string {
   let surahId = 1;
@@ -121,6 +251,225 @@ function getSurahNameForPage(page: number): string {
     if (start <= page) surahId = Number(id);
   });
   return QURAN_CHAPTERS.find((c) => c.id === surahId)?.name_simple || "Al-Qur'an";
+}
+
+function getPageSurahRangeLabel(verses: Verse[]): string {
+  if (!verses || verses.length === 0) return '';
+  const first = verses[0].verse_key;
+  const last = verses[verses.length - 1].verse_key;
+  const [s1, a1] = first.split(':');
+  const [s2, a2] = last.split(':');
+  const ch1 = QURAN_CHAPTERS.find((c) => c.id === Number(s1));
+  const name1 = ch1 ? `${ch1.id}. ${ch1.name_simple}` : `QS. ${s1}`;
+  if (s1 === s2) {
+    return a1 === a2 ? `${name1}: ${a1}` : `${name1}: ${a1}–${a2}`;
+  }
+  const ch2 = QURAN_CHAPTERS.find((c) => c.id === Number(s2));
+  const name2 = ch2 ? `${ch2.id}. ${ch2.name_simple}` : `QS. ${s2}`;
+  return `${name1}: ${a1} – ${name2}: ${a2}`;
+}
+
+/**
+ * Menyusun 15 baris standar Mushaf Madinah Rasm Utsmani dari line_number setiap kata.
+ */
+function buildMushafLines(verses: Verse[]): Map<number, MushafLineItem> {
+  const wordsByLine = new Map<
+    number,
+    Array<
+      | {
+          kind: 'word';
+          word: Word;
+          verseKey: string;
+          wordIndex: number;
+          wordPosition: number;
+        }
+      | { kind: 'end'; verseKey: string; ayahNumber: string }
+    >
+  >();
+
+  const surahStartLine = new Map<number, number>();
+
+  verses.forEach((v) => {
+    const [surahStr, ayahStr] = v.verse_key.split(':');
+    const surahId = Number(surahStr);
+    const ayahNum = Number(ayahStr);
+
+    let lastWordLine = 1;
+    v.words.forEach((w, idx) => {
+      const ln = w.line_number || lastWordLine || 1;
+      lastWordLine = ln;
+
+      if (ayahNum === 1 && !surahStartLine.has(surahId)) {
+        surahStartLine.set(surahId, ln);
+      }
+
+      if (!wordsByLine.has(ln)) {
+        wordsByLine.set(ln, []);
+      }
+
+      if (w.char_type_name === 'end') {
+        wordsByLine.get(ln)!.push({
+          kind: 'end',
+          verseKey: v.verse_key,
+          ayahNumber: ayahStr,
+        });
+      } else {
+        wordsByLine.get(ln)!.push({
+          kind: 'word',
+          word: w,
+          verseKey: v.verse_key,
+          wordIndex: idx,
+          wordPosition: w.position ?? idx + 1,
+        });
+      }
+    });
+  });
+
+  const lineItems = new Map<number, MushafLineItem>();
+
+  surahStartLine.forEach((firstWordLine, surahId) => {
+    const needsBismillah = surahId !== 1 && surahId !== 9;
+    if (needsBismillah) {
+      const headerLine = firstWordLine - 2;
+      const bismillahLine = firstWordLine - 1;
+      if (headerLine >= 1 && !wordsByLine.has(headerLine)) {
+        lineItems.set(headerLine, { type: 'surah_header', surahId });
+      }
+      if (bismillahLine >= 1 && !wordsByLine.has(bismillahLine)) {
+        lineItems.set(bismillahLine, { type: 'bismillah', surahId });
+      }
+    } else {
+      const headerLine = firstWordLine - 1;
+      if (headerLine >= 1 && !wordsByLine.has(headerLine)) {
+        lineItems.set(headerLine, { type: 'surah_header', surahId });
+      }
+    }
+  });
+
+  wordsByLine.forEach((tokens, ln) => {
+    lineItems.set(ln, { type: 'words', tokens });
+  });
+
+  return lineItems;
+}
+
+/**
+ * Memetakan setiap kata (verseKey:wordPosition) dan tanda akhir ayat ke Blok 1..4 (A/B/C/D)
+ * agar selaras 100% dengan pembagian 4 Blok Syaamil di Mode Ziyadah (termasuk pemotongan tengah ayat).
+ */
+function buildWordBlockAssignment(
+  pageNumber: number,
+  verses: Verse[],
+  customConfig: PageBlockConfig | null
+): {
+  wordBlockMap: Map<string, BlockId>;
+  verseEndBlockMap: Map<string, BlockId>;
+  firstWordKeyByBlock: Record<BlockId, string | null>;
+} {
+  const wordBlockMap = new Map<string, BlockId>();
+  const verseEndBlockMap = new Map<string, BlockId>();
+  const firstWordKeyByBlock: Record<BlockId, string | null> = {
+    1: null,
+    2: null,
+    3: null,
+    4: null,
+  };
+
+  if (!verses || verses.length === 0) {
+    return { wordBlockMap, verseEndBlockMap, firstWordKeyByBlock };
+  }
+
+  // Kumpulkan seluruh kata aktual berurutan di halaman ini
+  const orderedTokens: Array<{ key: string; verseKey: string; wordPos: number }> = [];
+  const tokenIdxByKey = new Map<string, number>();
+
+  verses.forEach((v) => {
+    (v.words || []).forEach((w, idx) => {
+      if (w.char_type_name === 'end') return;
+      const wordPos = w.position ?? idx + 1;
+      const key = `${v.verse_key}:${wordPos}`;
+      tokenIdxByKey.set(key, orderedTokens.length);
+      orderedTokens.push({ key, verseKey: v.verse_key, wordPos });
+    });
+  });
+
+  // Gunakan customConfig bila ada, atau generateDefaultPageBlockConfig bila jumlah ayat < 4 (mis. ayat panjang 1 halaman)
+  const effectiveConfig: PageBlockConfig | null =
+    customConfig && customConfig[1] && customConfig[2] && customConfig[3] && customConfig[4]
+      ? customConfig
+      : verses.length < 4
+      ? generateDefaultPageBlockConfig(pageNumber, verses)
+      : null;
+
+  if (effectiveConfig) {
+    const findTokenIndex = (verseKey: string, wordIdx: number, isEnd: boolean): number => {
+      const exact = tokenIdxByKey.get(`${verseKey}:${wordIdx}`);
+      if (exact !== undefined) return exact;
+      const matching = orderedTokens
+        .map((t, i) => ({ t, i }))
+        .filter(({ t }) => t.verseKey === verseKey);
+      if (matching.length === 0) return isEnd ? orderedTokens.length - 1 : 0;
+      return isEnd ? matching[matching.length - 1].i : matching[0].i;
+    };
+
+    ([1, 2, 3, 4] as const).forEach((bId) => {
+      const cfg = effectiveConfig[bId];
+      if (!cfg?.sub_1 || !cfg?.sub_2) return;
+      const sIdx = findTokenIndex(cfg.sub_1.start_verse_key, cfg.sub_1.start_word_index || 1, false);
+      const eIdx = findTokenIndex(cfg.sub_2.end_verse_key, cfg.sub_2.end_word_index || 999, true);
+      const lo = Math.max(0, Math.min(sIdx, eIdx));
+      const hi = Math.min(orderedTokens.length - 1, Math.max(sIdx, eIdx));
+      for (let i = lo; i <= hi; i++) {
+        const tok = orderedTokens[i];
+        if (tok) {
+          wordBlockMap.set(tok.key, bId);
+          if (!firstWordKeyByBlock[bId]) {
+            firstWordKeyByBlock[bId] = tok.key;
+          }
+        }
+      }
+    });
+  } else {
+    const split = splitPageInto4Blocks(pageNumber, verses, null);
+    const verseToBlock = new Map<string, BlockId>();
+    ([1, 2, 3, 4] as const).forEach((bId) => {
+      (split[bId] || []).forEach((v) => {
+        if (!verseToBlock.has(v.verse_key)) {
+          verseToBlock.set(v.verse_key, bId);
+        }
+      });
+    });
+
+    orderedTokens.forEach((tok) => {
+      const bId = verseToBlock.get(tok.verseKey) || 1;
+      wordBlockMap.set(tok.key, bId);
+      if (!firstWordKeyByBlock[bId]) {
+        firstWordKeyByBlock[bId] = tok.key;
+      }
+    });
+  }
+
+  // Isi fallback kata yang belum terpetakan & tentukan warna blok untuk lingkaran nomor akhir ayat
+  let runningBlock: BlockId = 1;
+  verses.forEach((v) => {
+    (v.words || []).forEach((w, idx) => {
+      if (w.char_type_name === 'end') return;
+      const wordPos = w.position ?? idx + 1;
+      const key = `${v.verse_key}:${wordPos}`;
+      const assigned = wordBlockMap.get(key);
+      if (assigned) {
+        runningBlock = assigned;
+      } else {
+        wordBlockMap.set(key, runningBlock);
+        if (!firstWordKeyByBlock[runningBlock]) {
+          firstWordKeyByBlock[runningBlock] = key;
+        }
+      }
+    });
+    verseEndBlockMap.set(v.verse_key, runningBlock);
+  });
+
+  return { wordBlockMap, verseEndBlockMap, firstWordKeyByBlock };
 }
 
 function createEmptyRecord(page: number, defaultTarget = 5): MurajaahRecord {
@@ -153,7 +502,7 @@ export function TikrarMurajaah({
   const { fontSize } = useFontSize();
   const todayKey = useMemo(() => summary?.todayKey || toDateKeyWIB(), [summary?.todayKey]);
 
-  // Inventaris seluruh halaman yang sudah dihafal (Lulus Ujian 60 Soal, Lulus Tasmi', Hafalan Lama, atau Ziyadah 40x Tuntas)
+  // Inventaris seluruh halaman yang sudah dihafal
   const memorizedPages = useMemo(() => {
     const set = new Set<number>();
     (summary?.quizPassedPages || []).forEach((p) => set.add(Number(p)));
@@ -173,9 +522,7 @@ export function TikrarMurajaah({
 
   const memorizedSet = useMemo(() => new Set<number>(memorizedPages), [memorizedPages]);
 
-  // Pembagian Wird Murajaah:
-  // 1. Qaribah (Hafalan Baru): maksimal 5 halaman terakhir di inventaris (atau sekitar halaman target aktif)
-  // 2. Ba'idah (Rotasi Lama): 3 halaman/hari berputar otomatis berdasarkan tanggal hari ini
+  // Pembagian Wird Murajaah: Qaribah (5 halaman terbaru) & Ba'idah (rotasi 3 halaman/hari)
   const { qaribahPages, baidahPages } = useMemo(() => {
     if (memorizedPages.length === 0) {
       return { qaribahPages: [] as number[], baidahPages: [] as number[] };
@@ -219,15 +566,35 @@ export function TikrarMurajaah({
   );
   const [counterGranularity, setCounterGranularity] = useState<'page' | 'blocks'>('page');
 
-  // Mushaf & Audio states
-  const [verses, setVerses] = useState<Verse[]>(() => murajaahVerseCache.get(defaultStartPage) || []);
-  const [loadingVerses, setLoadingVerses] = useState<boolean>(() => !murajaahVerseCache.has(defaultStartPage));
-  const [showTajwid, setShowTajwid] = useState<boolean>(true);
+  // Mushaf Madinah 15 Baris & Pewarnaan 4 Blok states
+  const initialCached = murajaahPageCache.get(defaultStartPage);
+  const [verses, setVerses] = useState<Verse[]>(() => initialCached?.verses || []);
+  const [customPageConfig, setCustomPageConfig] = useState<PageBlockConfig | null>(
+    () => initialCached?.customPageConfig ?? null
+  );
+  const [loadingVerses, setLoadingVerses] = useState<boolean>(() => !initialCached);
+
+  // Default mode warna ayat = 'blok' (warna ayat sesuai 4 Blok Syaamil), opsi ganti ke 'tajwid'
+  const [colorMode, setColorMode] = useState<'blok' | 'tajwid'>('blok');
   const [showTranslation, setShowTranslation] = useState<boolean>(false);
   const [bilGhaibMode, setBilGhaibMode] = useState<boolean>(false);
-  const [peekedVerses, setPeekedVerses] = useState<Record<string, boolean>>({});
+  const [peekedBlocks, setPeekedBlocks] = useState<Record<number, boolean>>({});
   const [soundOn, setSoundOn] = useState<boolean>(true);
 
+  // Skala & viewport Mushaf Madinah 15 baris
+  const mushafViewportRef = useRef<HTMLDivElement | null>(null);
+  const mushafCanvasRef = useRef<HTMLDivElement | null>(null);
+  const [viewportWidth, setViewportWidth] = useState<number>(360);
+  const [canvasBaseHeight, setCanvasBaseHeight] = useState<number>(860);
+  const [pageZoomFactor, setPageZoomFactor] = useState<number>(1);
+  const prevFontSizeRef = useRef<number | null>(null);
+
+  // Tooltip arti kata
+  const [openWord, setOpenWord] = useState<string | null>(null);
+  const [pinnedWord, setPinnedWord] = useState<string | null>(null);
+  const hideWordTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Audio Qari
   const [selectedReciterId, setSelectedReciterId] = useState<number>(DEFAULT_RECITER_ID);
   const [showReciterDialog, setShowReciterDialog] = useState<boolean>(false);
   const [reciterSearch, setReciterSearch] = useState<string>('');
@@ -264,14 +631,59 @@ export function TikrarMurajaah({
     }
   }, [memorizedPages, memorizedSet, initialPage, page, qaribahPages]);
 
+  // Hubungkan tombol - / + fontSize global di header ke zoom halaman Mushaf Madinah
+  useEffect(() => {
+    if (prevFontSizeRef.current === null) {
+      prevFontSizeRef.current = fontSize;
+      return;
+    }
+    const delta = fontSize - prevFontSizeRef.current;
+    prevFontSizeRef.current = fontSize;
+    if (delta !== 0) {
+      setPageZoomFactor((prev) => {
+        const next = prev + (delta / 2) * 0.12;
+        return Math.max(0.85, Math.min(2.2, Number(next.toFixed(2))));
+      });
+    }
+  }, [fontSize]);
+
+  const adjustPageZoom = (delta: number) => {
+    setPageZoomFactor((prev) =>
+      Math.max(0.85, Math.min(2.2, Number((prev + delta).toFixed(2))))
+    );
+  };
+
+  // Pantau lebar container & tinggi asli kanvas Mushaf Madinah 15 baris
+  useEffect(() => {
+    const updateMeasurements = () => {
+      if (mushafViewportRef.current) {
+        const w = mushafViewportRef.current.clientWidth;
+        if (w > 0) setViewportWidth(w);
+      }
+      if (mushafCanvasRef.current) {
+        const h = mushafCanvasRef.current.offsetHeight;
+        if (h > 0) setCanvasBaseHeight(h);
+      }
+    };
+
+    updateMeasurements();
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateMeasurements) : null;
+    if (ro && mushafViewportRef.current) ro.observe(mushafViewportRef.current);
+    if (ro && mushafCanvasRef.current) ro.observe(mushafCanvasRef.current);
+    window.addEventListener('resize', updateMeasurements);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateMeasurements);
+    };
+  }, [verses, loadingVerses]);
+
   // Load preferences & localStorage records
   useEffect(() => {
     if (typeof window === 'undefined') return;
     setSoundOn(isTikrarSoundEnabled());
     setSelectedReciterId(getStoredReciterId());
     try {
-      const savedTajwid = localStorage.getItem('aqli_tikrar_tajwid');
-      if (savedTajwid === '0' || savedTajwid === 'false') setShowTajwid(false);
       const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -318,13 +730,27 @@ export function TikrarMurajaah({
         audioRef.current.pause();
         audioRef.current = null;
       }
+      if (hideWordTimerRef.current) clearTimeout(hideWordTimerRef.current);
       Object.values(syncTimersRef.current).forEach(clearTimeout);
     };
   }, []);
 
-  // Fetch verses for active page
+  const showWord = (wid: string) => {
+    if (hideWordTimerRef.current) clearTimeout(hideWordTimerRef.current);
+    setOpenWord(wid);
+  };
+  const hideWordLater = (wid: string) => {
+    if (hideWordTimerRef.current) clearTimeout(hideWordTimerRef.current);
+    hideWordTimerRef.current = setTimeout(() => {
+      setOpenWord((cur) => (cur === wid ? null : cur));
+    }, 120);
+  };
+
+  // Fetch verses (termasuk line_number Mushaf Madinah 15 baris) + custom 4-block config halaman
   useEffect(() => {
-    setPeekedVerses({});
+    setPeekedBlocks({});
+    setOpenWord(null);
+    setPinnedWord(null);
     if (audioRef.current) {
       const cancelFn = (audioRef.current as any).__aqliCancel as (() => void) | undefined;
       if (cancelFn) cancelFn();
@@ -333,9 +759,10 @@ export function TikrarMurajaah({
     setPlayingVerseKey(null);
     setLoadingAudioKey(null);
 
-    const cached = murajaahVerseCache.get(page);
+    const cached = murajaahPageCache.get(page);
     if (cached) {
-      setVerses(cached);
+      setVerses(cached.verses);
+      setCustomPageConfig(cached.customPageConfig);
       setLoadingVerses(false);
       return;
     }
@@ -344,21 +771,34 @@ export function TikrarMurajaah({
     setLoadingVerses(true);
     (async () => {
       try {
-        const res = await fetch(
-          `https://api.quran.com/api/v4/verses/by_page/${page}?language=id&fields=text_uthmani,text_uthmani_tajweed&words=true&word_fields=text_uthmani,text_uthmani_tajweed&word_translation_language=id&translations=33`
-        );
-        if (!res.ok) throw new Error('Gagal memuat ayat');
-        const data = await res.json();
+        const [versesRes, blocksRes] = await Promise.all([
+          fetch(
+            `https://api.quran.com/api/v4/verses/by_page/${page}?language=id&words=true&word_fields=text_uthmani,text_uthmani_tajweed,line_number,page_number&word_translation_language=id&translations=33&fields=text_uthmani,text_uthmani_tajweed`
+          ),
+          fetch(`/api/tikrar/blocks?page=${page}`).catch(() => null),
+        ]);
+
+        if (!versesRes.ok) throw new Error('Gagal memuat ayat');
+        const data = await versesRes.json();
+        const blocksJson =
+          blocksRes && blocksRes.ok ? await blocksRes.json().catch(() => null) : null;
+        const nextConfig: PageBlockConfig | null =
+          blocksJson?.success && blocksJson?.config ? blocksJson.config : null;
+
         if (active && Array.isArray(data?.verses)) {
-          murajaahVerseCache.set(page, data.verses);
+          murajaahPageCache.set(page, {
+            verses: data.verses,
+            customPageConfig: nextConfig,
+          });
           setVerses(data.verses);
+          setCustomPageConfig(nextConfig);
           const surahs = Array.from(
             new Set<number>(data.verses.map((v: Verse) => Number(v.verse_key.split(':')[0]) || 1))
           );
           surahs.forEach((sId) => prefetchMp3QuranSurahTimings(selectedReciterId, sId));
         }
       } catch (err) {
-        console.error('Gagal memuat ayat Murajaah:', err);
+        console.error('Gagal memuat ayat Mushaf Madinah Murajaah:', err);
       } finally {
         if (active) setLoadingVerses(false);
       }
@@ -427,7 +867,6 @@ export function TikrarMurajaah({
   const handleIncrementPage = () => {
     const target = currentRecord.targetReps;
     if (currentRecord.currentCount >= target) {
-      // Sudah mencapai target putaran ini -> mulai putaran baru dengan hitungan 1
       playTikrarCount(1, target);
       const next: MurajaahRecord = {
         ...currentRecord,
@@ -484,7 +923,7 @@ export function TikrarMurajaah({
     persistRecord(next, false);
   };
 
-  const handleIncrementBlock = (blockId: 1 | 2 | 3 | 4) => {
+  const handleIncrementBlock = (blockId: BlockId) => {
     const key = String(blockId);
     const target = currentRecord.targetReps;
     const curVal = Number(currentRecord.blockCounts?.[key]) || 0;
@@ -526,7 +965,7 @@ export function TikrarMurajaah({
     }
   };
 
-  const handleDecrementBlock = (blockId: 1 | 2 | 3 | 4) => {
+  const handleDecrementBlock = (blockId: BlockId) => {
     const key = String(blockId);
     const curVal = Number(currentRecord.blockCounts?.[key]) || 0;
     if (curVal <= 0) return;
@@ -611,7 +1050,41 @@ export function TikrarMurajaah({
     [reciterSearch]
   );
 
-  const blockVerses = useMemo(() => splitPageInto4Blocks(page, verses, null), [page, verses]);
+  const blockVerses = useMemo(
+    () => splitPageInto4Blocks(page, verses, customPageConfig),
+    [page, verses, customPageConfig]
+  );
+
+  // Pemetaan warna blok per kata & akhir ayat di atas 15 baris Mushaf Madinah
+  const { wordBlockMap, verseEndBlockMap, firstWordKeyByBlock } = useMemo(
+    () => buildWordBlockAssignment(page, verses, customPageConfig),
+    [page, verses, customPageConfig]
+  );
+
+  // Susunan 15 baris standar Mushaf Madinah
+  const mushafLines = useMemo(() => buildMushafLines(verses), [verses]);
+  const lineNumbers = useMemo(() => {
+    const maxLine = Math.max(15, ...Array.from(mushafLines.keys()));
+    if (page === 1 || page === 2) {
+      return Array.from(mushafLines.keys()).sort((a, b) => a - b);
+    }
+    return Array.from({ length: maxLine }, (_, i) => i + 1);
+  }, [mushafLines, page]);
+
+  const isCenteredSpecialPage = page === 1 || page === 2;
+  const surahName = useMemo(() => getSurahNameForPage(page), [page]);
+  const pageSurahRangeLabel = useMemo(() => getPageSurahRangeLabel(verses), [verses]);
+
+  const fitScale = useMemo(() => {
+    const usableWidth = Math.max(280, Math.min(viewportWidth, 780));
+    return usableWidth / MUSHAF_CANVAS_WIDTH;
+  }, [viewportWidth]);
+
+  const effectivePageScale = fitScale * pageZoomFactor;
+  const scaledWidth = Math.round(MUSHAF_CANVAS_WIDTH * effectivePageScale);
+  const scaledHeight = Math.round(canvasBaseHeight * effectivePageScale);
+  const zoomPercentage = Math.round(pageZoomFactor * 100);
+
   const juzRange = useMemo(() => getJuzPageRange(juz), [juz]);
   const juzPagesList = useMemo(() => {
     const arr: number[] = [];
@@ -645,7 +1118,7 @@ export function TikrarMurajaah({
     const idx = wirdCombined.indexOf(page);
     if (idx !== -1 && idx < wirdCombined.length - 1) return wirdCombined[idx + 1];
     return null;
-  }, [wirdCombined, page, records]);
+  }, [wirdCombined, page, records, todayKey]);
 
   const isCycleDoneNow =
     counterGranularity === 'page'
@@ -671,6 +1144,10 @@ export function TikrarMurajaah({
           )
         );
 
+  const togglePeekBlock = (bId: BlockId) => {
+    setPeekedBlocks((prev) => ({ ...prev, [bId]: !prev[bId] }));
+  };
+
   return (
     <div className="space-y-5 pb-24">
       {/* Header Ringkasan Murajaah */}
@@ -683,7 +1160,7 @@ export function TikrarMurajaah({
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 flex-wrap">
                 <Badge className="bg-[#D4AF37] text-stone-950 border-none text-[10px] font-black uppercase tracking-widest">
-                  Mode Murajaah • Counter Siklus
+                  Mode Murajaah • Mushaf Madinah 4 Blok
                 </Badge>
                 <Badge
                   variant="outline"
@@ -704,11 +1181,11 @@ export function TikrarMurajaah({
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-black font-headline">
-                Halaman {page} • QS. {getSurahNameForPage(page)}
+                Halaman {page} • QS. {surahName}
               </h3>
               <p className="text-xs text-teal-100/90 max-w-xl leading-relaxed">
-                Ulangi halaman yang sudah {salutation} hafal dengan counter siklus fleksibel (3x / 5x / 10x / 20x).
-                Progres Ziyadah 40x tetap aman dan tidak akan ter-reset.
+                Ulangi hafalan {salutation} pada Mushaf Madinah 15 baris dengan warna ayat sesuai 4 Blok Syaamil
+                (Hijau, Kuning, Biru, Merah) dan counter siklus fleksibel. Progres Ziyadah 40x tetap aman.
               </p>
             </div>
 
@@ -1121,7 +1598,7 @@ export function TikrarMurajaah({
                   </Badge>
                 </div>
                 <p className="text-xs text-stone-500">
-                  Ketuk tombol counter setiap selesai membaca 1 putaran halaman secara lancar.
+                  Ketuk tombol counter setiap selesai membaca 1 putaran halaman Mushaf Madinah secara lancar.
                 </p>
               </div>
 
@@ -1203,14 +1680,14 @@ export function TikrarMurajaah({
                       key={`m-blk-${bId}`}
                       className={cn(
                         'rounded-2xl border-2 p-3 flex flex-col justify-between gap-2 transition-all bg-white',
-                        done ? 'border-emerald-500 bg-emerald-50/40' : theme.border
+                        done ? 'border-emerald-500 bg-emerald-50/40' : theme.cardBorder
                       )}
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
                           className={cn(
-                            'text-[10.5px] font-black px-2 py-0.5 rounded-full text-white',
-                            done ? 'bg-emerald-600' : theme.badge
+                            'text-[10.5px] font-black px-2 py-0.5 rounded-full',
+                            done ? 'bg-emerald-600 text-white' : theme.badgeClass
                           )}
                         >
                           Blok {page}-{BLOCK_LETTERS[bId]}
@@ -1284,231 +1761,570 @@ export function TikrarMurajaah({
         </CardContent>
       </Card>
 
-      {/* Mushaf Putih Bersih + Mode Bil-Ghaib (Tutup Ayat / Intip) + Tajwid Warna + Audio Qari */}
-      <Card className="border border-stone-200 bg-white shadow-sm rounded-2xl">
-        <CardContent className="p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setBilGhaibMode((v) => !v);
-                  setPeekedVerses({});
-                }}
-                className={cn(
-                  'inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-[11px] font-black border transition-colors',
-                  bilGhaibMode
-                    ? 'bg-stone-900 text-white border-stone-900'
-                    : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
-                )}
-              >
-                {bilGhaibMode ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                <span>{bilGhaibMode ? 'Tampilkan Semua Ayat' : 'Tutup Ayat (Uji Bil-Ghaib)'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  const next = !showTajwid;
-                  setShowTajwid(next);
-                  try {
-                    localStorage.setItem('aqli_tikrar_tajwid', next ? '1' : '0');
-                  } catch {}
-                }}
-                className={cn(
-                  'inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border transition-colors',
-                  showTajwid
-                    ? 'bg-emerald-700 text-white border-emerald-700'
-                    : 'bg-white text-stone-700 border-stone-200'
-                )}
-              >
-                <Palette className="w-3.5 h-3.5" />
-                <span>Tajwid</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowTranslation((v) => !v)}
-                className={cn(
-                  'inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border transition-colors',
-                  showTranslation
-                    ? 'bg-primary text-white border-primary'
-                    : 'bg-white text-stone-700 border-stone-200'
-                )}
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Terjemah</span>
-              </button>
-            </div>
-
-            <div className="flex items-center gap-1.5 ml-auto">
-              {playingVerseKey ? (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="destructive"
-                  onClick={stopAudio}
-                  className="h-8 px-3 rounded-full text-[11px] font-black"
-                >
-                  <Pause className="w-3 h-3 mr-1" /> Berhenti ({playingVerseKey})
-                </Button>
-              ) : (
-                <Button
-                  type="button"
-                  size="sm"
-                  disabled={loadingVerses || verses.length === 0}
-                  onClick={() => verses[0] && playFromVerseKey(verses[0].verse_key, true)}
-                  className="h-8 px-3 rounded-full text-[11px] font-black bg-primary text-white"
-                >
-                  <Play className="w-3 h-3 mr-1" /> Putar Hal. {page}
-                </Button>
-              )}
-
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => setShowReciterDialog(true)}
-                className="h-8 px-2.5 rounded-full text-[11px] font-bold border-stone-200 max-w-[170px]"
-                title={activeReciter.name}
-              >
-                <Mic2 className="w-3 h-3 mr-1 text-primary shrink-0" />
-                <span className="truncate">{activeReciter.name}</span>
-              </Button>
-            </div>
-          </div>
-
-          {showTajwid && <TajwidLegendBar />}
-
-          {bilGhaibMode && (
-            <div className="rounded-xl bg-stone-900 text-white px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
-              <span className="font-bold">
-                Mode Uji Bil-Ghaib Aktif: Lafalkan dari hafalan, ketuk tombol &ldquo;Intip Ayat&rdquo; bila lupa.
-              </span>
-              <Sparkles className="w-4 h-4 text-[#D4AF37] shrink-0" />
-            </div>
-          )}
-
-          {loadingVerses ? (
-            <div className="py-16 flex flex-col items-center justify-center gap-2 text-muted-foreground">
-              <Loader2 className="w-6 h-6 animate-spin text-[#0f766e]" />
-              <span className="text-xs font-bold">Memuat Mushaf Halaman {page}...</span>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {verses.map((v) => {
-                const isPlayingCur = playingVerseKey === v.verse_key;
-                const isLoadingCur = loadingAudioKey === v.verse_key;
-                const ayahNo = v.verse_key.split(':')[1];
-                const isHidden = bilGhaibMode && !peekedVerses[v.verse_key];
-                const transText = v.translations?.[0]?.text?.replace(/<[^>]*>?/gm, '') || '';
-
-                return (
-                  <div
-                    key={v.verse_key}
+      {/* =====================================================================
+          MUSHAF MADINAH 15 BARIS + WARNA AYAT SESUAI 4 BLOK SYAAMIL
+          (Blok A Hijau • Blok B Kuning • Blok C Biru • Blok D Merah)
+          ===================================================================== */}
+      <div className="space-y-3.5">
+        {/* Toolbar Kontrol Mushaf Madinah Murajaah */}
+        <Card className="border border-stone-200 bg-white shadow-sm rounded-2xl">
+          <CardContent className="p-3.5 sm:p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {/* Switcher Warna Blok (Default) vs Tajwid Warna */}
+                <div className="inline-flex items-center bg-stone-100 p-0.5 rounded-full border border-stone-200">
+                  <button
+                    type="button"
+                    onClick={() => setColorMode('blok')}
                     className={cn(
-                      'rounded-2xl border p-3.5 sm:p-4 transition-colors space-y-2.5',
-                      isPlayingCur
-                        ? 'bg-amber-50/90 border-amber-400 shadow-sm'
-                        : 'bg-white border-stone-200 shadow-2xs'
+                      'inline-flex items-center gap-1.5 px-3 h-7 rounded-full text-[11px] font-black transition-all',
+                      colorMode === 'blok'
+                        ? 'bg-[#0f766e] text-white shadow-2xs'
+                        : 'text-stone-700 hover:text-stone-950'
                     )}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-black text-primary bg-stone-50 px-2.5 py-0.5 rounded-full border border-stone-200">
-                        QS {v.verse_key}
-                      </span>
+                    <Layers className="w-3 h-3" />
+                    <span>Warna 4 Blok</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setColorMode('tajwid')}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-3 h-7 rounded-full text-[11px] font-black transition-all',
+                      colorMode === 'tajwid'
+                        ? 'bg-emerald-700 text-white shadow-2xs'
+                        : 'text-stone-700 hover:text-stone-950'
+                    )}
+                  >
+                    <Palette className="w-3 h-3" />
+                    <span>Tajwid</span>
+                  </button>
+                </div>
 
-                      <div className="flex items-center gap-1.5">
-                        {bilGhaibMode && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setPeekedVerses((prev) => ({
-                                ...prev,
-                                [v.verse_key]: !prev[v.verse_key],
-                              }))
-                            }
-                            className={cn(
-                              'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-black border transition-colors',
-                              peekedVerses[v.verse_key]
-                                ? 'bg-amber-100 text-amber-900 border-amber-300'
-                                : 'bg-stone-900 text-white border-stone-900'
-                            )}
-                          >
-                            {peekedVerses[v.verse_key] ? (
-                              <>
-                                <EyeOff className="w-3 h-3" /> Tutup Kembali
-                              </>
-                            ) : (
-                              <>
-                                <Eye className="w-3 h-3" /> Intip Ayat
-                              </>
-                            )}
-                          </button>
+                {/* Toggle Uji Bil-Ghaib pada Mushaf Madinah */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBilGhaibMode((v) => !v);
+                    setPeekedBlocks({});
+                  }}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-[11px] font-black border transition-colors',
+                    bilGhaibMode
+                      ? 'bg-stone-900 text-white border-stone-900'
+                      : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+                  )}
+                >
+                  {bilGhaibMode ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                  <span>{bilGhaibMode ? 'Buka Semua Blok' : 'Tutup Ayat (Bil-Ghaib)'}</span>
+                </button>
+
+                {/* Toggle Terjemahan di Bawah Mushaf */}
+                <button
+                  type="button"
+                  onClick={() => setShowTranslation((v) => !v)}
+                  className={cn(
+                    'inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border transition-colors',
+                    showTranslation
+                      ? 'bg-primary text-white border-primary'
+                      : 'bg-white text-stone-700 border-stone-200'
+                  )}
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Terjemah</span>
+                </button>
+              </div>
+
+              {/* Kanan: Zoom Halaman Mushaf + Audio + Pilih Qari */}
+              <div className="flex flex-wrap items-center gap-1.5 ml-auto">
+                <div
+                  className="inline-flex items-center bg-stone-50 border border-stone-200 rounded-full h-8 px-1 shrink-0"
+                  title="Zoom Halaman Mushaf Madinah (Tanpa Mengubah Susunan 15 Baris)"
+                >
+                  <button
+                    type="button"
+                    onClick={() => adjustPageZoom(-0.12)}
+                    aria-label="Perkecil Halaman Mushaf"
+                    className="w-6 h-6 inline-flex items-center justify-center rounded-full text-stone-700 hover:bg-stone-200/70 transition-colors"
+                  >
+                    <ZoomOut className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPageZoomFactor(1)}
+                    title="Reset ukuran halaman ke 100%"
+                    className="px-1 text-[11px] font-black text-stone-800 hover:underline whitespace-nowrap"
+                  >
+                    {zoomPercentage}%
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => adjustPageZoom(0.12)}
+                    aria-label="Perbesar Halaman Mushaf"
+                    className="w-6 h-6 inline-flex items-center justify-center rounded-full text-stone-700 hover:bg-stone-200/70 transition-colors"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {playingVerseKey ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="destructive"
+                    onClick={stopAudio}
+                    className="h-8 px-3 rounded-full text-[11px] font-black"
+                  >
+                    <Pause className="w-3 h-3 mr-1" /> Berhenti ({playingVerseKey})
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={loadingVerses || verses.length === 0}
+                    onClick={() => verses[0] && playFromVerseKey(verses[0].verse_key, true)}
+                    className="h-8 px-3 rounded-full text-[11px] font-black bg-primary text-white"
+                  >
+                    <Play className="w-3 h-3 mr-1" /> Putar Hal. {page}
+                  </Button>
+                )}
+
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setShowReciterDialog(true)}
+                  className="h-8 px-2.5 rounded-full text-[11px] font-bold border-stone-200 max-w-[175px]"
+                  title={activeReciter.name}
+                >
+                  <Mic2 className="w-3 h-3 mr-1 text-primary shrink-0" />
+                  <span className="truncate">{activeReciter.name}</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Legenda 4 Blok Warna Syaamil (Sekaligus Tombol Intip Per Blok Saat Mode Bil-Ghaib Aktif) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-2 border-t border-stone-100">
+              {([1, 2, 3, 4] as const).map((bId) => {
+                const bStyle = MUSHAF_BLOCK_COLOR_STYLE[bId];
+                const rangeTxt = formatVerseRange(blockVerses[bId] || []);
+                const isPeeked = Boolean(peekedBlocks[bId]);
+                return (
+                  <button
+                    key={`legend-blk-${bId}`}
+                    type="button"
+                    onClick={() => {
+                      if (bilGhaibMode) {
+                        togglePeekBlock(bId);
+                      } else if (blockVerses[bId]?.[0]) {
+                        playFromVerseKey(blockVerses[bId][0].verse_key, true);
+                      }
+                    }}
+                    title={
+                      bilGhaibMode
+                        ? isPeeked
+                          ? `Tutup kembali Blok ${bStyle.letter}`
+                          : `Intip Blok ${bStyle.letter} (${bStyle.name})`
+                        : `Putar audio mulai Blok ${bStyle.letter} (${rangeTxt})`
+                    }
+                    className={cn(
+                      'flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border text-left transition-all',
+                      bilGhaibMode && isPeeked ? bStyle.chipActiveClass : bStyle.chipClass
+                    )}
+                  >
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span
+                        className={cn(
+                          'inline-flex items-center justify-center w-5 h-5 rounded-md text-[10px] font-black shrink-0',
+                          bStyle.startTagClass
                         )}
-
-                        <button
-                          type="button"
-                          onClick={() => playFromVerseKey(v.verse_key, true)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0f766e] hover:text-teal-950 px-2 py-0.5 rounded-lg hover:bg-teal-50 transition-colors"
-                        >
-                          {isLoadingCur ? (
-                            <Loader2 className="w-3 h-3 animate-spin" />
-                          ) : isPlayingCur ? (
-                            <Pause className="w-3 h-3" />
-                          ) : (
-                            <Play className="w-3 h-3" />
-                          )}
-                          <span>{isPlayingCur ? 'Berhenti' : `Putar Ayat ${ayahNo}`}</span>
-                        </button>
+                      >
+                        {bStyle.letter}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-[10.5px] font-black leading-tight truncate">
+                          Blok {bStyle.letter} • {bStyle.name}
+                        </div>
+                        <div className="text-[9.5px] font-bold opacity-80 truncate">
+                          {rangeTxt || `TM ${bId}`}
+                        </div>
                       </div>
                     </div>
-
-                    {isHidden ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPeekedVerses((prev) => ({ ...prev, [v.verse_key]: true }))
-                        }
-                        className="w-full py-5 rounded-xl border border-dashed border-stone-300 bg-stone-50/80 hover:bg-stone-100/80 flex items-center justify-center gap-2 text-xs font-bold text-stone-600 transition-colors"
-                      >
-                        <Eye className="w-4 h-4 text-stone-500" />
-                        <span>Ayat {ayahNo} Disembunyikan • Ketuk untuk Mengintip</span>
-                      </button>
+                    {bilGhaibMode ? (
+                      isPeeked ? (
+                        <EyeOff className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <Eye className="w-3.5 h-3.5 shrink-0 opacity-75" />
+                      )
                     ) : (
-                      <div
-                        className="flex flex-wrap justify-start items-start gap-x-1.5 gap-y-2"
-                        dir="rtl"
-                      >
-                        {v.words
-                          .filter((w) => w?.char_type_name !== 'end')
-                          .map((w, idx) => (
-                            <span
-                              key={`${v.verse_key}-${idx}`}
-                              style={{ fontSize: `${fontSize}px`, lineHeight: 1.85 }}
-                              className="font-arabic text-[#09090b] px-0.5"
-                            >
-                              {renderTajwidWord(w, showTajwid)}
-                            </span>
-                          ))}
-                        <span className="inline-flex items-center justify-center px-2 rounded-full border border-stone-300 text-[10px] font-bold mx-1 bg-stone-50 text-primary self-center">
-                          ({ayahNo})
-                        </span>
-                      </div>
+                      <Play className="w-3 h-3 shrink-0 opacity-65" />
                     )}
-
-                    {showTranslation && transText && !isHidden && (
-                      <p className="text-xs leading-relaxed text-stone-700 bg-stone-50/90 rounded-xl px-3 py-2 border-l-4 border-[#0f766e]/40">
-                        &ldquo;{transText}&rdquo;
-                      </p>
-                    )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
+
+            {bilGhaibMode && (
+              <div className="rounded-xl bg-stone-900 text-white px-3.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+                <span className="font-bold">
+                  Mode Bil-Ghaib Aktif di Mushaf Madinah: Posisi 15 baris &amp; zona warna 4 blok tetap terjaga.
+                  Ketuk chip Blok A/B/C/D di atas atau ketuk ayat yang buram untuk mengintip.
+                </span>
+                <Sparkles className="w-4 h-4 text-[#D4AF37] shrink-0" />
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {colorMode === 'tajwid' && <TajwidLegendBar />}
+
+        {/* Kanvas Mushaf Madinah Rasm Utsmani 15 Baris */}
+        <TooltipProvider delayDuration={0}>
+          {loadingVerses || verses.length === 0 ? (
+            <Card className="border-2 border-stone-200 bg-white shadow-sm rounded-2xl">
+              <CardContent className="py-20 flex flex-col items-center justify-center gap-3 text-muted-foreground">
+                <Loader2 className="w-6 h-6 animate-spin text-[#0f766e]" />
+                <span className="text-xs font-bold">
+                  Memuat Mushaf Madinah Halaman {page}...
+                </span>
+              </CardContent>
+            </Card>
+          ) : (
+            <div ref={mushafViewportRef} className="w-full overflow-x-auto pb-2">
+              <div
+                className="mx-auto transition-[width,height] duration-150 ease-out"
+                style={{
+                  width: `${scaledWidth}px`,
+                  height: `${scaledHeight}px`,
+                }}
+              >
+                {/* Kanvas Tetap 640px Standar Mushaf Madinah 15 Baris */}
+                <div
+                  ref={mushafCanvasRef}
+                  style={{
+                    width: `${MUSHAF_CANVAS_WIDTH}px`,
+                    transform: `scale(${effectivePageScale})`,
+                    transformOrigin: 'top left',
+                  }}
+                  className="rounded-2xl bg-white border-2 border-stone-200 shadow-md p-2.5 select-none"
+                >
+                  <div className="rounded-xl border border-stone-200/90 bg-white px-5 py-4 space-y-2.5">
+                    {/* Header Atas Mushaf */}
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-stone-200 text-xs font-black text-[#800000] whitespace-nowrap">
+                      <span className="truncate">{pageSurahRangeLabel || surahName}</span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-stone-100 text-stone-700">
+                          <span className="w-2 h-2 rounded-full bg-[#047857]" />
+                          <span className="w-2 h-2 rounded-full bg-amber-500" />
+                          <span className="w-2 h-2 rounded-full bg-[#1d4ed8]" />
+                          <span className="w-2 h-2 rounded-full bg-[#be123c]" />
+                          <span>4 Blok</span>
+                        </span>
+                        <span className="text-xs font-bold text-stone-500">
+                          Juz {juz} • Hal. {page}
+                        </span>
+                        {pageZoomFactor !== 1 && (
+                          <button
+                            type="button"
+                            onClick={() => setPageZoomFactor(1)}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#800000]/10 text-[#800000] text-[10px] font-black hover:bg-[#800000]/20"
+                          >
+                            <RotateCcw className="w-2.5 h-2.5" />
+                            <span>{zoomPercentage}%</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* 15 Baris Standar Mushaf Madinah Rasm Utsmani */}
+                    <div
+                      className={cn(
+                        'py-1 flex flex-col justify-between',
+                        isCenteredSpecialPage ? 'gap-3 py-6' : 'gap-0.5'
+                      )}
+                      dir="rtl"
+                    >
+                      {lineNumbers.map((ln) => {
+                        const item = mushafLines.get(ln);
+
+                        if (!item) {
+                          return <div key={`line-${ln}`} className="h-10" />;
+                        }
+
+                        if (item.type === 'surah_header') {
+                          const ch = QURAN_CHAPTERS.find((c) => c.id === item.surahId);
+                          return (
+                            <div
+                              key={`line-${ln}`}
+                              dir="ltr"
+                              className="my-1 py-1.5 px-4 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
+                            >
+                              <span className="text-xs font-black uppercase tracking-wider text-[#800000] truncate">
+                                {ch
+                                  ? `${ch.id}. ${ch.name_simple} (${ch.verses_count} Ayat)`
+                                  : `Surah ${item.surahId}`}
+                              </span>
+                              <span className="font-arabic text-xl font-bold text-[#800000] shrink-0">
+                                سُورَةُ {ch?.name_arabic}
+                              </span>
+                            </div>
+                          );
+                        }
+
+                        if (item.type === 'bismillah') {
+                          return (
+                            <div
+                              key={`line-${ln}`}
+                              className="py-1 text-center font-arabic text-[22px] text-stone-900 leading-relaxed select-none"
+                            >
+                              بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <div
+                            key={`line-${ln}`}
+                            className={cn(
+                              'w-full flex items-center border-b border-stone-200/45 last:border-b-0 py-0.5',
+                              isCenteredSpecialPage
+                                ? 'justify-center gap-2.5'
+                                : 'justify-between gap-0.5'
+                            )}
+                          >
+                            {item.tokens.map((tok, idx) => {
+                              if (tok.kind === 'end') {
+                                const endBlockId = verseEndBlockMap.get(tok.verseKey) || 1;
+                                const bStyle = MUSHAF_BLOCK_COLOR_STYLE[endBlockId];
+                                const isCurVerse = playingVerseKey === tok.verseKey;
+                                const isLoadingCurVerse = loadingAudioKey === tok.verseKey;
+                                return (
+                                  <button
+                                    key={`end-${ln}-${idx}`}
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      playFromVerseKey(tok.verseKey, true);
+                                    }}
+                                    title={
+                                      isCurVerse
+                                        ? `Hentikan audio QS ${tok.verseKey}`
+                                        : `Putar murottal QS ${tok.verseKey} (Blok ${bStyle.letter})`
+                                    }
+                                    className={cn(
+                                      'inline-flex items-center justify-center w-[24px] h-[24px] rounded-full border-2 text-[11px] font-arabic font-bold shrink-0 transition-all select-none cursor-pointer relative z-10',
+                                      isCurVerse
+                                        ? 'bg-primary text-white border-primary shadow-sm scale-110'
+                                        : bStyle.ayahBadgeClass
+                                    )}
+                                  >
+                                    {isLoadingCurVerse ? (
+                                      <Loader2 className="w-3 h-3 animate-spin" />
+                                    ) : (
+                                      <span className="leading-none">
+                                        {toArabicIndicDigits(tok.ayahNumber)}
+                                      </span>
+                                    )}
+                                  </button>
+                                );
+                              }
+
+                              const wordKey = `${tok.verseKey}:${tok.wordPosition}`;
+                              const blockId = wordBlockMap.get(wordKey) || 1;
+                              const bStyle = MUSHAF_BLOCK_COLOR_STYLE[blockId];
+                              const isFirstWordOfBlock = firstWordKeyByBlock[blockId] === wordKey;
+                              const isBlockHidden = bilGhaibMode && !peekedBlocks[blockId];
+                              const wid = `murajaah-p${page}-l${ln}-${tok.verseKey}-${tok.wordIndex}`;
+                              const isCurVerse = playingVerseKey === tok.verseKey;
+
+                              if (isBlockHidden) {
+                                return (
+                                  <span
+                                    key={wid}
+                                    onClick={() => togglePeekBlock(blockId)}
+                                    title={`Blok ${bStyle.letter} (${bStyle.name}) disembunyikan • Ketuk untuk mengintip Blok ${bStyle.letter}`}
+                                    className={cn(
+                                      'relative inline-flex items-center rounded px-0.5 cursor-pointer transition-all',
+                                      bStyle.maskedBgClass
+                                    )}
+                                  >
+                                    {isFirstWordOfBlock && (
+                                      <span
+                                        dir="ltr"
+                                        className={cn(
+                                          'inline-flex items-center justify-center text-[8.5px] font-sans font-black w-3.5 h-3.5 rounded-full ml-0.5 shrink-0',
+                                          bStyle.startTagClass
+                                        )}
+                                      >
+                                        {bStyle.letter}
+                                      </span>
+                                    )}
+                                    <span
+                                      style={{ fontSize: '20.5px', lineHeight: 1.85 }}
+                                      className={cn(
+                                        'font-arabic whitespace-nowrap blur-[7px] opacity-35 select-none',
+                                        bStyle.inkClass
+                                      )}
+                                    >
+                                      {tok.word.text_uthmani}
+                                    </span>
+                                  </span>
+                                );
+                              }
+
+                              return (
+                                <Tooltip
+                                  key={wid}
+                                  open={openWord === wid || pinnedWord === wid}
+                                  onOpenChange={() => {}}
+                                >
+                                  <TooltipTrigger asChild>
+                                    <span
+                                      tabIndex={0}
+                                      onMouseEnter={() => showWord(wid)}
+                                      onMouseLeave={() => hideWordLater(wid)}
+                                      onFocus={() => showWord(wid)}
+                                      onBlur={() => hideWordLater(wid)}
+                                      onClick={() => {
+                                        if (bilGhaibMode) {
+                                          togglePeekBlock(blockId);
+                                          return;
+                                        }
+                                        setPinnedWord((cur) => (cur === wid ? null : wid));
+                                        showWord(wid);
+                                      }}
+                                      style={{
+                                        fontSize: '20.5px',
+                                        lineHeight: 1.85,
+                                      }}
+                                      className={cn(
+                                        'relative inline-flex items-center font-arabic cursor-help rounded px-0.5 outline-none transition-colors select-none whitespace-nowrap',
+                                        colorMode === 'blok'
+                                          ? cn(bStyle.inkClass, bStyle.wordTintClass)
+                                          : cn('text-[#09090b]', bStyle.tajwidUnderlineClass),
+                                        isCurVerse && 'bg-amber-200/85 ring-1 ring-amber-400',
+                                        pinnedWord === wid && 'ring-2 ring-primary/40'
+                                      )}
+                                    >
+                                      {isFirstWordOfBlock && (
+                                        <span
+                                          dir="ltr"
+                                          title={`Awal Blok ${bStyle.letter} (${bStyle.name})`}
+                                          className={cn(
+                                            'inline-flex items-center justify-center text-[8px] font-sans font-black w-3.5 h-3.5 rounded-full ml-0.5 shrink-0 shadow-2xs',
+                                            bStyle.startTagClass
+                                          )}
+                                        >
+                                          {bStyle.letter}
+                                        </span>
+                                      )}
+                                      <span>
+                                        {colorMode === 'tajwid'
+                                          ? renderTajwidWord(tok.word, true)
+                                          : tok.word.text_uthmani}
+                                      </span>
+                                    </span>
+                                  </TooltipTrigger>
+                                  <TooltipPortal>
+                                    <TooltipContent className="bg-primary text-white border-none shadow-lg py-1.5 px-3 z-[100]">
+                                      <p className="text-xs font-bold font-sans">
+                                        <span className="opacity-80 mr-1">
+                                          [Blok {bStyle.letter}]
+                                        </span>
+                                        {tok.word.translation?.text || `QS ${tok.verseKey}`}
+                                      </p>
+                                    </TooltipContent>
+                                  </TooltipPortal>
+                                </Tooltip>
+                              );
+                            })}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Footer Bawah Nomor Halaman Mushaf */}
+                    <div className="pt-2 border-t border-stone-200 flex items-center justify-between text-[11px] text-stone-500 font-bold">
+                      <div className="flex items-center gap-1">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          disabled={page >= 604}
+                          onClick={() => navigateToPage(page + 1)}
+                          className="h-6 px-2 text-[10.5px] font-bold text-stone-600"
+                        >
+                          <ChevronLeft className="w-3 h-3 mr-0.5" /> Hal. {Math.min(604, page + 1)}
+                        </Button>
+                      </div>
+                      <span className="inline-flex items-center justify-center px-4 py-0.5 rounded-full bg-[#800000] text-white text-xs font-black tracking-wider shadow-sm">
+                        {page}
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          disabled={page <= 1}
+                          onClick={() => navigateToPage(page - 1)}
+                          className="h-6 px-2 text-[10.5px] font-bold text-stone-600"
+                        >
+                          Hal. {Math.max(1, page - 1)} <ChevronRight className="w-3 h-3 ml-0.5" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           )}
-        </CardContent>
-      </Card>
+        </TooltipProvider>
+
+        {/* Daftar Terjemahan Halaman di Bawah Mushaf Madinah (Saat Terjemah Diaktifkan) */}
+        {showTranslation && verses.length > 0 && (
+          <Card className="border border-stone-200 bg-white shadow-sm rounded-2xl">
+            <CardContent className="p-3.5 sm:p-5 space-y-2.5">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-xs font-black uppercase tracking-wider text-primary">
+                  Terjemahan Halaman {page} ({verses.length} Ayat)
+                </span>
+              </div>
+              <div className="grid gap-2">
+                {verses.map((v) => {
+                  const isCur = playingVerseKey === v.verse_key;
+                  const bId = verseEndBlockMap.get(v.verse_key) || 1;
+                  const bStyle = MUSHAF_BLOCK_COLOR_STYLE[bId];
+                  const transText = v.translations?.[0]?.text?.replace(/<[^>]*>?/gm, '') || '';
+                  return (
+                    <div
+                      key={`trans-${v.verse_key}`}
+                      onClick={() => playFromVerseKey(v.verse_key, true)}
+                      className={cn(
+                        'rounded-xl border px-3.5 py-2.5 transition-colors cursor-pointer space-y-1',
+                        isCur
+                          ? 'bg-amber-50 border-amber-400'
+                          : 'bg-stone-50/70 border-stone-200/80 hover:bg-stone-100/80'
+                      )}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={cn(
+                            'text-[10px] font-black px-2 py-0.5 rounded-full',
+                            bStyle.startTagClass
+                          )}
+                        >
+                          Blok {bStyle.letter} • QS {v.verse_key}
+                        </span>
+                      </div>
+                      <p className="text-xs leading-relaxed text-stone-700">{transText}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
 
       {/* Dialog Pilih Qari */}
       <Dialog open={showReciterDialog} onOpenChange={setShowReciterDialog}>
