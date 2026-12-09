@@ -1,69 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { getAuthContext } from '@/lib/auth-server';
-import { toDateKeyWIB } from '@/lib/tikrar-schedule-generator';
+import { addCalendarDays, toDateKeyWIB } from '@/lib/tikrar-schedule-generator';
+import { computeTargetStreak } from '@/lib/tikrar-steps';
+import {
+  ensureTikrarMurajaahTables,
+  mapMurajaahRow,
+  mapMurajaahSettingsRow,
+  normalizeMurajaahBlockCounts,
+  normalizeMurajaahPagesArray,
+  type MurajaahDailyLogRow,
+  type MurajaahPageRecord,
+} from '@/lib/tikrar-murajaah-server';
 
 const NO_STORE_HEADERS = {
   'Cache-Control': 'no-store, no-cache, must-revalidate',
 };
-
-let murajaahTableEnsured = false;
-
-async function ensureTikrarMurajaahTable() {
-  if (murajaahTableEnsured) return;
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS public.tikrar_murajaah_progress (
-      user_id UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
-      page_number INT NOT NULL CHECK (page_number BETWEEN 1 AND 604),
-      target_reps INT NOT NULL DEFAULT 5 CHECK (target_reps BETWEEN 1 AND 100),
-      current_count INT NOT NULL DEFAULT 0 CHECK (current_count >= 0),
-      cycle_count INT NOT NULL DEFAULT 0 CHECK (cycle_count >= 0),
-      total_reps INT NOT NULL DEFAULT 0 CHECK (total_reps >= 0),
-      block_counts JSONB NOT NULL DEFAULT '{}'::jsonb,
-      last_cycle_date DATE,
-      updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-      PRIMARY KEY (user_id, page_number)
-    );
-    CREATE INDEX IF NOT EXISTS idx_tikrar_murajaah_user
-      ON public.tikrar_murajaah_progress (user_id);
-  `);
-  murajaahTableEnsured = true;
-}
-
-export interface MurajaahPageRecord {
-  pageNumber: number;
-  targetReps: number;
-  currentCount: number;
-  cycleCount: number;
-  totalReps: number;
-  blockCounts: Record<string, number>;
-  lastCycleDate: string | null;
-  updatedAt: string;
-}
-
-function normalizeBlockCounts(raw: any): Record<string, number> {
-  const out: Record<string, number> = { '1': 0, '2': 0, '3': 0, '4': 0 };
-  if (raw && typeof raw === 'object') {
-    for (const k of ['1', '2', '3', '4']) {
-      const v = Math.max(0, Math.min(100, Math.floor(Number(raw[k]) || 0)));
-      out[k] = v;
-    }
-  }
-  return out;
-}
-
-function mapRow(r: any): MurajaahPageRecord {
-  return {
-    pageNumber: Number(r.page_number),
-    targetReps: Math.max(1, Number(r.target_reps) || 5),
-    currentCount: Math.max(0, Number(r.current_count) || 0),
-    cycleCount: Math.max(0, Number(r.cycle_count) || 0),
-    totalReps: Math.max(0, Number(r.total_reps) || 0),
-    blockCounts: normalizeBlockCounts(r.block_counts),
-    lastCycleDate: r.last_cycle_date || null,
-    updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
-  };
-}
 
 export async function GET(req: NextRequest) {
   try {
@@ -75,25 +27,43 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    await ensureTikrarMurajaahTable();
+    await ensureTikrarMurajaahTables();
     const todayKey = toDateKeyWIB();
+    const historyFromKey = addCalendarDays(todayKey, -365);
 
-    const { rows } = await pool.query(
-      `SELECT page_number, target_reps, current_count, cycle_count, total_reps, block_counts,
-              to_char(last_cycle_date, 'YYYY-MM-DD') AS last_cycle_date, updated_at
-       FROM public.tikrar_murajaah_progress
-       WHERE user_id = $1
-       ORDER BY updated_at DESC, page_number ASC`,
-      [ctx.userId]
-    );
+    const [{ rows }, { rows: settingsRows }, { rows: logRows }] = await Promise.all([
+      pool.query(
+        `SELECT page_number, target_reps, current_count, cycle_count, total_reps, block_counts,
+                to_char(last_cycle_date, 'YYYY-MM-DD') AS last_cycle_date, updated_at
+         FROM public.tikrar_murajaah_progress
+         WHERE user_id = $1
+         ORDER BY updated_at DESC, page_number ASC`,
+        [ctx.userId]
+      ),
+      pool.query(
+        `SELECT default_target_reps, daily_page_target, qaribah_quota, baidah_quota,
+                active_days_per_week, focus_juz, focus_start_page, focus_end_page, updated_at
+         FROM public.tikrar_murajaah_settings
+         WHERE user_id = $1`,
+        [ctx.userId]
+      ),
+      pool.query(
+        `SELECT to_char(log_date, 'YYYY-MM-DD') AS log_date, reps_count, cycles_completed, pages_completed
+         FROM public.tikrar_murajaah_daily_logs
+         WHERE user_id = $1 AND log_date >= $2::date
+         ORDER BY log_date DESC`,
+        [ctx.userId, historyFromKey]
+      ),
+    ]);
 
+    const settings = mapMurajaahSettingsRow(settingsRows[0]);
     const items: Record<number, MurajaahPageRecord> = {};
     let pagesCompletedToday = 0;
     let totalCycles = 0;
     let totalReps = 0;
 
     for (const r of rows) {
-      const mapped = mapRow(r);
+      const mapped = mapMurajaahRow(r);
       items[mapped.pageNumber] = mapped;
       totalCycles += mapped.cycleCount;
       totalReps += mapped.totalReps;
@@ -102,15 +72,42 @@ export async function GET(req: NextRequest) {
       }
     }
 
+    const dailyLogs: MurajaahDailyLogRow[] = logRows.map((lr: any) => ({
+      date: lr.log_date,
+      repsCount: Math.max(0, Number(lr.reps_count) || 0),
+      cyclesCompleted: Math.max(0, Number(lr.cycles_completed) || 0),
+      pagesCompleted: normalizeMurajaahPagesArray(lr.pages_completed),
+    }));
+
+    const todayLog = dailyLogs.find((l) => l.date === todayKey);
+    const effectiveTodayPages = Math.max(pagesCompletedToday, todayLog?.pagesCompleted.length || 0);
+
+    const metDates = dailyLogs
+      .filter(
+        (l) =>
+          l.pagesCompleted.length >= settings.dailyPageTarget ||
+          l.cyclesCompleted >= settings.dailyPageTarget
+      )
+      .map((l) => l.date);
+    if (effectiveTodayPages >= settings.dailyPageTarget && !metDates.includes(todayKey)) {
+      metDates.push(todayKey);
+    }
+    const streak = computeTargetStreak(metDates, settings.activeDaysPerWeek, todayKey);
+
     return NextResponse.json(
       {
         data: {
           todayKey,
           items,
+          settings,
+          dailyLogs: dailyLogs.slice(0, 60),
           stats: {
-            pagesCompletedToday,
+            pagesCompletedToday: effectiveTodayPages,
             totalCycles,
             totalReps,
+            todayReps: todayLog?.repsCount || 0,
+            todayCycles: todayLog?.cyclesCompleted || 0,
+            streak,
           },
         },
         error: null,
@@ -136,17 +133,97 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await ensureTikrarMurajaahTable();
+    await ensureTikrarMurajaahTables();
     const body = await req.json();
     const todayKey = toDateKeyWIB();
 
+    // Mode 1: Simpan Target & Jadwal Murajaah
+    if (body?.action === 'save_settings') {
+      const defaultTargetReps = Math.max(1, Math.min(100, Math.floor(Number(body.default_target_reps) || 5)));
+      const dailyPageTarget = Math.max(1, Math.min(30, Math.floor(Number(body.daily_page_target) || 3)));
+      const qaribahQuota = Math.max(1, Math.min(20, Math.floor(Number(body.qaribah_quota) || 5)));
+      const baidahQuota = Math.max(0, Math.min(20, Math.floor(Number(body.baidah_quota ?? 3))));
+      const activeDaysPerWeek = Math.max(1, Math.min(7, Math.floor(Number(body.active_days_per_week) || 5)));
+      const focusJuzRaw =
+        body.focus_juz !== null && body.focus_juz !== undefined && body.focus_juz !== ''
+          ? Math.max(1, Math.min(30, Math.floor(Number(body.focus_juz))))
+          : null;
+      const focusStartRaw =
+        body.focus_start_page !== null &&
+        body.focus_start_page !== undefined &&
+        body.focus_start_page !== ''
+          ? Math.max(1, Math.min(604, Math.floor(Number(body.focus_start_page))))
+          : null;
+      const focusEndRaw =
+        body.focus_end_page !== null &&
+        body.focus_end_page !== undefined &&
+        body.focus_end_page !== ''
+          ? Math.max(1, Math.min(604, Math.floor(Number(body.focus_end_page))))
+          : null;
+
+      const focusStartPage =
+        focusStartRaw && focusEndRaw ? Math.min(focusStartRaw, focusEndRaw) : focusStartRaw;
+      const focusEndPage =
+        focusStartRaw && focusEndRaw ? Math.max(focusStartRaw, focusEndRaw) : focusEndRaw;
+
+      const { rows: sRows } = await pool.query(
+        `INSERT INTO public.tikrar_murajaah_settings (
+           user_id, default_target_reps, daily_page_target, qaribah_quota, baidah_quota,
+           active_days_per_week, focus_juz, focus_start_page, focus_end_page, updated_at
+         )
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, now())
+         ON CONFLICT (user_id)
+         DO UPDATE SET
+           default_target_reps = EXCLUDED.default_target_reps,
+           daily_page_target = EXCLUDED.daily_page_target,
+           qaribah_quota = EXCLUDED.qaribah_quota,
+           baidah_quota = EXCLUDED.baidah_quota,
+           active_days_per_week = EXCLUDED.active_days_per_week,
+           focus_juz = EXCLUDED.focus_juz,
+           focus_start_page = EXCLUDED.focus_start_page,
+           focus_end_page = EXCLUDED.focus_end_page,
+           updated_at = now()
+         RETURNING default_target_reps, daily_page_target, qaribah_quota, baidah_quota,
+                   active_days_per_week, focus_juz, focus_start_page, focus_end_page, updated_at`,
+        [
+          ctx.userId,
+          defaultTargetReps,
+          dailyPageTarget,
+          qaribahQuota,
+          baidahQuota,
+          activeDaysPerWeek,
+          focusJuzRaw,
+          focusStartPage,
+          focusEndPage,
+        ]
+      );
+
+      return NextResponse.json({
+        data: {
+          todayKey,
+          settings: mapMurajaahSettingsRow(sRows[0]),
+        },
+        error: null,
+      });
+    }
+
+    // Mode 2: Simpan Progres Counter Halaman + Log Aktivitas Harian Murajaah
     const pageNumber = Math.max(1, Math.min(604, Math.floor(Number(body.page_number) || 582)));
     const targetReps = Math.max(1, Math.min(100, Math.floor(Number(body.target_reps) || 5)));
     const currentCount = Math.max(0, Math.min(100, Math.floor(Number(body.current_count) || 0)));
     const cycleCount = Math.max(0, Math.floor(Number(body.cycle_count) || 0));
     const totalReps = Math.max(0, Math.floor(Number(body.total_reps) || 0));
-    const blockCounts = normalizeBlockCounts(body.block_counts);
+    const blockCounts = normalizeMurajaahBlockCounts(body.block_counts);
     const markCycleToday = Boolean(body.mark_cycle_today);
+
+    const { rows: prevRows } = await pool.query(
+      `SELECT total_reps, cycle_count FROM public.tikrar_murajaah_progress WHERE user_id = $1 AND page_number = $2`,
+      [ctx.userId, pageNumber]
+    );
+    const prevTotalReps = prevRows[0] ? Number(prevRows[0].total_reps) || 0 : 0;
+    const prevCycleCount = prevRows[0] ? Number(prevRows[0].cycle_count) || 0 : 0;
+    const repsDelta = totalReps - prevTotalReps;
+    const cyclesDelta = Math.max(0, cycleCount - prevCycleCount);
 
     const { rows } = await pool.query(
       `INSERT INTO public.tikrar_murajaah_progress (
@@ -184,10 +261,45 @@ export async function POST(req: NextRequest) {
       ]
     );
 
+    if (repsDelta !== 0 || cyclesDelta > 0 || markCycleToday) {
+      const { rows: existingLogRows } = await pool.query(
+        `SELECT reps_count, cycles_completed, pages_completed
+         FROM public.tikrar_murajaah_daily_logs
+         WHERE user_id = $1 AND log_date = $2::date`,
+        [ctx.userId, todayKey]
+      );
+      const curLog = existingLogRows[0];
+      const nextReps = Math.max(0, (Number(curLog?.reps_count) || 0) + repsDelta);
+      const nextCycles = Math.max(
+        0,
+        (Number(curLog?.cycles_completed) || 0) +
+          (cyclesDelta > 0 ? cyclesDelta : markCycleToday ? 1 : 0)
+      );
+      const pagesSet = new Set<number>(normalizeMurajaahPagesArray(curLog?.pages_completed));
+      if (markCycleToday || cyclesDelta > 0) {
+        pagesSet.add(pageNumber);
+      }
+      const nextPages = Array.from(pagesSet).sort((a, b) => a - b);
+
+      await pool.query(
+        `INSERT INTO public.tikrar_murajaah_daily_logs (
+           user_id, log_date, reps_count, cycles_completed, pages_completed, updated_at
+         )
+         VALUES ($1, $2::date, $3, $4, $5::jsonb, now())
+         ON CONFLICT (user_id, log_date)
+         DO UPDATE SET
+           reps_count = EXCLUDED.reps_count,
+           cycles_completed = EXCLUDED.cycles_completed,
+           pages_completed = EXCLUDED.pages_completed,
+           updated_at = now()`,
+        [ctx.userId, todayKey, nextReps, nextCycles, JSON.stringify(nextPages)]
+      );
+    }
+
     return NextResponse.json({
       data: {
         todayKey,
-        record: mapRow(rows[0]),
+        record: mapMurajaahRow(rows[0]),
       },
       error: null,
     });

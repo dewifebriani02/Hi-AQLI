@@ -26,6 +26,7 @@ import { ChevronLeft, ChevronRight, Flame, Loader2, LogIn, ShieldCheck, Sparkles
 
 export interface TikrarGroupHeatmapProps {
   refreshSignal?: number;
+  mode?: 'ziyadah' | 'murajaah';
 }
 
 interface MemberRow {
@@ -54,6 +55,13 @@ const LEGEND: { level: HeatmapLevel; label: string }[] = [
   { level: 'active', label: 'Aktif, target belum tercapai' },
   { level: 'met', label: 'Target hari itu tercapai' },
   { level: 'tasmi', label: "Lulus setoran Tasmi'" },
+];
+
+const MURAJAAH_LEGEND: { level: HeatmapLevel; label: string }[] = [
+  { level: 'none', label: 'Belum murajaah' },
+  { level: 'active', label: 'Aktif, belum capai target hal.' },
+  { level: 'met', label: 'Target halaman harian tercapai' },
+  { level: 'tasmi', label: 'Lampaui target (≥2x target)' },
 ];
 
 function buildMockGroupMembers(shownMonthKey: string, todayKey: string): MemberRow[] {
@@ -171,7 +179,9 @@ function buildMockGroupMembers(shownMonthKey: string, todayKey: string): MemberR
   }));
 }
 
-export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProps) {
+export function TikrarGroupHeatmap({ refreshSignal = 0, mode = 'ziyadah' }: TikrarGroupHeatmapProps) {
+  const isMurajaah = mode === 'murajaah';
+  const activeLegend = isMurajaah ? MURAJAAH_LEGEND : LEGEND;
   const { user } = useUser();
 
   const halaqahOptions = useMemo(
@@ -215,8 +225,9 @@ export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProp
     }
     setIsLoading(true);
     try {
+      const endpoint = isMurajaah ? '/api/tikrar/murajaah/group-activity' : '/api/tikrar/group-activity';
       const res = await authFetch(
-        `/api/tikrar/group-activity?halaqah=${encodeURIComponent(selectedHalaqahFilter)}${month ? `&month=${month}` : ''}`
+        `${endpoint}?halaqah=${encodeURIComponent(selectedHalaqahFilter)}${month ? `&month=${month}` : ''}`
       );
       const json = await res.json();
       if (res.ok) {
@@ -230,7 +241,7 @@ export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProp
     } finally {
       setIsLoading(false);
     }
-  }, [user?.id, selectedHalaqahFilter, month]);
+  }, [user?.id, selectedHalaqahFilter, month, isMurajaah]);
 
   useEffect(() => {
     load();
@@ -268,7 +279,13 @@ export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProp
             <div className="flex items-center gap-2 flex-wrap">
               <Users className="w-5 h-5 text-primary" />
               <h3 className="text-base sm:text-lg font-black text-stone-900">
-                {isGuestMockup ? 'Contoh Pantau Progres Anggota Grup' : 'Pantau Progres Anggota Grup'}
+                {isMurajaah
+                  ? isGuestMockup
+                    ? 'Contoh Pantau Murajaah Anggota Grup'
+                    : 'Pantau Murajaah Anggota Grup'
+                  : isGuestMockup
+                  ? 'Contoh Pantau Progres Anggota Grup'
+                  : 'Pantau Progres Anggota Grup'}
               </h3>
               {!isGuestMockup && (
                 <Badge
@@ -286,13 +303,15 @@ export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProp
               )}
             </div>
             <p className="text-xs text-stone-500">
-              Keaktifan hari ini diakui bila target langkah harian tercapai. Streak dihitung dari hari aktif terjadwal.
+              {isMurajaah
+                ? 'Keaktifan murajaah hari ini diakui bila target halaman murajaah harian tercapai. Streak dihitung dari hari aktif pekanan.'
+                : 'Keaktifan hari ini diakui bila target langkah harian tercapai. Streak dihitung dari hari aktif terjadwal.'}
               {!isGuestMockup && !isAdminView && ' Nama peserta ditampilkan dalam inisial (hanya Admin/Musyrifah yang melihat nama lengkap).'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-stone-600 font-semibold">
-            {LEGEND.map((l) => (
+            {activeLegend.map((l) => (
               <span key={l.level} className="inline-flex items-center gap-1.5">
                 <span
                   className="w-3 h-3 rounded-[3px] inline-block border border-stone-300"
@@ -395,7 +414,7 @@ export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProp
                           </span>
                         )}
                       </div>
-                      <TodayProgress today={member.today} />
+                      <TodayProgress today={member.today} isMurajaah={isMurajaah} />
                     </div>
 
                     <div className="py-1 overflow-x-auto max-w-full">
@@ -406,18 +425,27 @@ export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProp
                           const isToday = d.date === todayKey;
                           const isFuture = Boolean(todayKey) && d.date > todayKey;
                           const isWeekend = dow === 0 || dow === 6;
-                          const statusText =
-                            d.level === 'tasmi'
-                              ? `★ Lulus Tasmi' ${d.tasmi?.join(', ')}`
+                          const statusText = isMurajaah
+                            ? d.level === 'tasmi'
+                              ? `★ Lampaui target • ${d.steps} hal (${d.tasmi?.join(', ') || ''})`
                               : d.level === 'met'
-                              ? `Target tercapai • ${d.steps} langkah, ${d.clicks} klik`
+                              ? `Target tercapai • ${d.steps} hal, ${d.clicks} putaran${d.tasmi?.length ? ` (${d.tasmi.join(', ')})` : ''}`
                               : d.level === 'active'
-                              ? d.clicks > 0
-                                ? `Aktif ${d.clicks} klik • ${d.steps} langkah (target belum tercapai)`
-                                : 'Aktif (laporan blok tuntas)'
+                              ? `Aktif murajaah • ${d.steps} hal, ${d.clicks} putaran`
                               : isFuture
                               ? 'Belum terjadi'
-                              : 'Tidak ada klik counter';
+                              : 'Belum ada murajaah'
+                            : d.level === 'tasmi'
+                            ? `★ Lulus Tasmi' ${d.tasmi?.join(', ')}`
+                            : d.level === 'met'
+                            ? `Target tercapai • ${d.steps} langkah, ${d.clicks} klik`
+                            : d.level === 'active'
+                            ? d.clicks > 0
+                              ? `Aktif ${d.clicks} klik • ${d.steps} langkah (target belum tercapai)`
+                              : 'Aktif (laporan blok tuntas)'
+                            : isFuture
+                            ? 'Belum terjadi'
+                            : 'Tidak ada klik counter';
                           const prettyDate = parseDateKeyUTC(d.date).toLocaleDateString('id-ID', {
                             day: 'numeric',
                             month: 'short',
@@ -460,8 +488,10 @@ export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProp
                       </div>
                     </div>
 
-                    <div className="lg:w-[88px] shrink-0 text-left lg:text-right">
-                      <span className="font-black text-xs sm:text-sm text-primary">{member.points} Poin</span>
+                    <div className="lg:w-[96px] shrink-0 text-left lg:text-right">
+                      <span className="font-black text-xs sm:text-sm text-primary">
+                        {isMurajaah ? `#${member.points} Siklus` : `${member.points} Poin`}
+                      </span>
                     </div>
                   </div>
                 );
@@ -475,20 +505,34 @@ export function TikrarGroupHeatmap({ refreshSignal = 0 }: TikrarGroupHeatmapProp
 }
 
 /** Progres klik hari ini menuju target harian (hijau pekat) */
-function TodayProgress({ today }: { today?: MemberRow['today'] }) {
+function TodayProgress({
+  today,
+  isMurajaah = false,
+}: {
+  today?: MemberRow['today'];
+  isMurajaah?: boolean;
+}) {
   if (!today) return null;
   if (!today.hasTarget) {
     return <p className="text-[11px] font-semibold text-stone-400 pt-1">Belum mengisi target</p>;
   }
   const pct = today.met
     ? 100
+    : isMurajaah
+    ? today.dailyQuota > 0
+      ? Math.min(100, Math.round((today.stepsToday / today.dailyQuota) * 100))
+      : 0
     : today.clicksTarget > 0
     ? Math.min(100, Math.round((today.clicks / today.clicksTarget) * 100))
     : 0;
   return (
     <div className="pt-1.5 space-y-1 w-full max-w-[230px]">
       <p className={cn('text-[11px] font-bold', today.met ? 'text-emerald-700' : 'text-stone-600')}>
-        {today.met
+        {isMurajaah
+          ? today.met
+            ? `✓ Target tercapai • ${today.stepsToday}/${today.dailyQuota} hal (${today.clicks} putaran)`
+            : `Hari ini: ${today.stepsToday}/${today.dailyQuota} hal • ${today.clicks} putaran`
+          : today.met
           ? `✓ Target hari ini tercapai • ${today.clicks} klik`
           : `Hari ini: ${today.clicks}/${today.clicksTarget} klik • ${today.stepsToday}/${today.dailyQuota} langkah`}
       </p>
@@ -498,9 +542,14 @@ function TodayProgress({ today }: { today?: MemberRow['today'] }) {
           style={{ width: `${pct}%`, backgroundColor: today.met ? HEATMAP_COLORS.met : '#4ade80' }}
         />
       </div>
-      {!today.met && today.clicksTarget > today.clicks && (
+      {!today.met && !isMurajaah && today.clicksTarget > today.clicks && (
         <p className="text-[10px] text-stone-500">
           ±{today.clicksTarget - today.clicks} klik lagi untuk hijau pekat
+        </p>
+      )}
+      {!today.met && isMurajaah && today.dailyQuota > today.stepsToday && (
+        <p className="text-[10px] text-stone-500">
+          Sisa {today.dailyQuota - today.stepsToday} halaman lagi untuk capai target hari ini
         </p>
       )}
     </div>

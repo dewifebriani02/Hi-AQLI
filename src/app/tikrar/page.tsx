@@ -254,6 +254,8 @@ export default function TikrarPage() {
           summary={summary}
           initialPage={murajaahTargetPage}
           salutation={fullSalutation}
+          refreshSignal={refreshSignal}
+          onDataChanged={triggerGlobalRefresh}
           onSwitchToZiyadah={(p, j) => {
             setMushafTarget({ page: p, juz: j, timestamp: Date.now() });
             setActiveTab('mushaf');
