@@ -546,9 +546,7 @@ export function TikrarMurajaah({
 
   const [page, setPage] = useState<number>(defaultStartPage);
   const [juz, setJuz] = useState<number>(() => getJuzForPage(defaultStartPage));
-  const [filterMode, setFilterMode] = useState<'wird' | 'all_hafalan' | 'free'>(() =>
-    memorizedPages.length > 0 ? 'wird' : 'free'
-  );
+  const [activeSubTab, setActiveSubTab] = useState<'mushaf' | 'wird' | 'all_hafalan' | 'free'>('mushaf');
   const [counterGranularity, setCounterGranularity] = useState<'page' | 'blocks'>('page');
 
   // Mushaf Madinah 15 Baris & Pewarnaan 4 Blok states
@@ -600,15 +598,15 @@ export function TikrarMurajaah({
     if (initialPage && initialPage >= 1 && initialPage <= 604) {
       setPage(initialPage);
       setJuz(getJuzForPage(initialPage));
+      setActiveSubTab('mushaf');
     }
   }, [initialPage]);
 
-  // Switch filterMode automatically once summary finishes loading memorized pages
+  // Pilih otomatis halaman wird/hafalan pertama saat summary selesai dimuat
   const hasAutoSwitchedFilterRef = useRef(false);
   useEffect(() => {
     if (!hasAutoSwitchedFilterRef.current && memorizedPages.length > 0) {
       hasAutoSwitchedFilterRef.current = true;
-      setFilterMode('wird');
       if (!initialPage && !memorizedSet.has(page)) {
         const nextP = qaribahPages[0] || memorizedPages[0];
         setPage(nextP);
@@ -662,7 +660,7 @@ export function TikrarMurajaah({
       ro?.disconnect();
       window.removeEventListener('resize', updateMeasurements);
     };
-  }, [verses, loadingVerses]);
+  }, [verses, loadingVerses, activeSubTab]);
 
   // Load preferences & localStorage records
   useEffect(() => {
@@ -1106,6 +1104,34 @@ export function TikrarMurajaah({
     return null;
   }, [wirdCombined, page, records, todayKey]);
 
+  const openPageInMushaf = useCallback(
+    (nextP: number) => {
+      navigateToPage(nextP);
+      setActiveSubTab('mushaf');
+    },
+    [navigateToPage]
+  );
+
+  const wirdCompletedTodayCount = useMemo(
+    () => wirdCombined.filter((p) => records[p]?.lastCycleDate === todayKey).length,
+    [wirdCombined, records, todayKey]
+  );
+
+  const groupedMemorizedByJuz = useMemo(() => {
+    const map = new Map<number, number[]>();
+    memorizedPages.forEach((p) => {
+      const j = getJuzForPage(p);
+      if (!map.has(j)) map.set(j, []);
+      map.get(j)!.push(p);
+    });
+    return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
+  }, [memorizedPages]);
+
+  const memorizedJuzSet = useMemo(
+    () => new Set<number>(groupedMemorizedByJuz.map(([j]) => j)),
+    [groupedMemorizedByJuz]
+  );
+
   const isCycleDoneNow =
     counterGranularity === 'page'
       ? currentRecord.currentCount >= currentRecord.targetReps
@@ -1136,62 +1162,613 @@ export function TikrarMurajaah({
 
   return (
     <div className="space-y-5 pb-24">
-      {/* Sub-tab Mode Murajaah — Posisi, tinggi & gaya seragam dengan sub-tab Mode Ziyadah */}
+      {/* Sub-tab Mode Murajaah (4 Tab Sejajar — Posisi, tinggi & perilaku konsisten dengan Mode Ziyadah) */}
       <div
         role="tablist"
         aria-label="Sub-tab Mode Murajaah"
-        className="grid w-full grid-cols-3 h-10 sm:h-11 bg-muted/50 p-1 rounded-xl gap-1 text-muted-foreground"
+        className="grid w-full grid-cols-4 h-10 sm:h-11 bg-muted/50 p-1 rounded-xl gap-1 text-muted-foreground"
       >
         <button
           type="button"
           role="tab"
-          aria-selected={filterMode === 'wird'}
-          onClick={() => setFilterMode('wird')}
+          aria-selected={activeSubTab === 'mushaf'}
+          onClick={() => setActiveSubTab('mushaf')}
           className={cn(
             'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
-            filterMode === 'wird'
-              ? 'bg-primary text-white shadow-sm'
-              : 'hover:text-foreground'
-          )}
-        >
-          <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-          <span className="sm:hidden">Wird ({wirdCombined.length})</span>
-          <span className="hidden sm:inline">Wird Hari Ini ({wirdCombined.length})</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={filterMode === 'all_hafalan'}
-          onClick={() => setFilterMode('all_hafalan')}
-          className={cn(
-            'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
-            filterMode === 'all_hafalan'
-              ? 'bg-primary text-white shadow-sm'
-              : 'hover:text-foreground'
-          )}
-        >
-          <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-          <span className="sm:hidden">Hafalan ({memorizedPages.length})</span>
-          <span className="hidden sm:inline">Semua Hafalan ({memorizedPages.length})</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={filterMode === 'free'}
-          onClick={() => setFilterMode('free')}
-          className={cn(
-            'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
-            filterMode === 'free'
+            activeSubTab === 'mushaf'
               ? 'bg-primary text-white shadow-sm'
               : 'hover:text-foreground'
           )}
         >
           <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-          <span className="sm:hidden">Pilih Hal.</span>
-          <span className="hidden sm:inline">Pilih Juz &amp; Halaman</span>
+          <span className="sm:hidden">Mushaf</span>
+          <span className="hidden sm:inline">Mushaf &amp; Counter</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSubTab === 'wird'}
+          onClick={() => setActiveSubTab('wird')}
+          className={cn(
+            'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
+            activeSubTab === 'wird'
+              ? 'bg-primary text-white shadow-sm'
+              : 'hover:text-foreground'
+          )}
+        >
+          <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <span className="sm:hidden">Wird</span>
+          <span className="hidden sm:inline">Wird Hari Ini</span>
+          {wirdCombined.length > 0 && (
+            <span
+              className={cn(
+                'hidden md:inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-black',
+                activeSubTab === 'wird'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-primary/10 text-primary'
+              )}
+            >
+              {wirdCompletedTodayCount}/{wirdCombined.length}
+            </span>
+          )}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSubTab === 'all_hafalan'}
+          onClick={() => setActiveSubTab('all_hafalan')}
+          className={cn(
+            'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
+            activeSubTab === 'all_hafalan'
+              ? 'bg-primary text-white shadow-sm'
+              : 'hover:text-foreground'
+          )}
+        >
+          <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <span className="sm:hidden">Hafalan</span>
+          <span className="hidden sm:inline">Semua Hafalan</span>
+          {memorizedPages.length > 0 && (
+            <span
+              className={cn(
+                'hidden md:inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-black',
+                activeSubTab === 'all_hafalan'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-stone-200/80 text-stone-700'
+              )}
+            >
+              {memorizedPages.length}
+            </span>
+          )}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSubTab === 'free'}
+          onClick={() => setActiveSubTab('free')}
+          className={cn(
+            'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
+            activeSubTab === 'free'
+              ? 'bg-primary text-white shadow-sm'
+              : 'hover:text-foreground'
+          )}
+        >
+          <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <span className="sm:hidden">30 Juz</span>
+          <span className="hidden sm:inline">Pilih 30 Juz</span>
         </button>
       </div>
 
+      {/* =====================================================================
+          SUB-TAB 2: WIRD HARI INI (QARIBAH & BA'IDAH)
+          ===================================================================== */}
+      {activeSubTab === 'wird' && (
+        <div className="space-y-4">
+          <Card className="border-2 border-primary/15 bg-white shadow-sm rounded-2xl overflow-hidden">
+            <CardContent className="p-4 sm:p-5 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <Badge className="bg-primary text-white border-none text-[10px] font-black uppercase tracking-wider">
+                      Antrean Harian
+                    </Badge>
+                    <span className="text-[11px] font-bold text-stone-500">
+                      {wirdCompletedTodayCount}/{wirdCombined.length} Halaman Tuntas Hari Ini
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-stone-900 font-headline">
+                    Wird Murajaah Hari Ini
+                  </h3>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Gabungan <strong>Qaribah</strong> (5 halaman hafalan terbaru) dan{' '}
+                    <strong>Ba&apos;idah</strong> (rotasi 3 halaman lama per hari). Ketuk halaman mana saja untuk langsung membuka Mushaf &amp; Counter.
+                  </p>
+                </div>
+                {wirdCombined.length > 0 && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => openPageInMushaf(nextWirdPage || wirdCombined[0])}
+                    className="bg-primary hover:bg-primary/90 text-white font-black text-xs h-10 px-4 rounded-xl shrink-0"
+                  >
+                    Mulai Hal. {nextWirdPage || wirdCombined[0]} <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                  </Button>
+                )}
+              </div>
+              <Progress
+                value={
+                  wirdCombined.length > 0
+                    ? Math.round((wirdCompletedTodayCount / wirdCombined.length) * 100)
+                    : 0
+                }
+                className="h-2 bg-stone-100 [&>div]:bg-primary"
+              />
+            </CardContent>
+          </Card>
+
+          {memorizedPages.length === 0 ? (
+            <Card className="border-2 border-dashed border-amber-300 bg-amber-50 rounded-2xl">
+              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-amber-200/80 text-amber-900 flex items-center justify-center">
+                  <Flame className="w-6 h-6" />
+                </div>
+                <div className="space-y-1 max-w-md">
+                  <h4 className="text-sm font-black text-amber-950">
+                    Belum Ada Halaman di Wird Murajaah Otomatis
+                  </h4>
+                  <p className="text-xs text-amber-900 leading-relaxed">
+                    Halaman yang lulus ujian Ziyadah otomatis masuk ke antrean Wird harian. Jika {salutation} sudah punya hafalan sebelumnya,
+                    catat di menu <strong>Target &amp; Jadwal</strong> atau pilih langsung dari tab <strong>Pilih 30 Juz</strong>.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  {onOpenScheduleTab && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={onOpenScheduleTab}
+                      className="h-9 px-4 text-xs font-black rounded-xl bg-primary text-white"
+                    >
+                      + Catat Hafalan Lama
+                    </Button>
+                  )}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setActiveSubTab('free')}
+                    className="h-9 px-4 text-xs font-black rounded-xl border-amber-400 bg-white text-amber-950"
+                  >
+                    Buka Pilih 30 Juz
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Qaribah */}
+              <Card className="border border-primary/20 bg-white shadow-sm rounded-2xl overflow-hidden">
+                <div className="px-4 py-3 bg-primary/[0.06] border-b border-primary/15 flex items-center justify-between gap-2">
+                  <span className="text-xs font-black text-primary flex items-center gap-1.5">
+                    <Flame className="w-4 h-4 text-primary" /> Murajaah Qaribah (Hafalan Baru)
+                  </span>
+                  <Badge className="bg-primary/10 text-primary border-none text-[10px] font-black">
+                    Saran: 5x/hari
+                  </Badge>
+                </div>
+                <CardContent className="p-3 space-y-2">
+                  {qaribahPages.map((p) => {
+                    const rec = records[p];
+                    const doneToday = rec?.lastCycleDate === todayKey;
+                    const active = p === page;
+                    const sName = getSurahNameForPage(p);
+                    const pJuz = getJuzForPage(p);
+                    const countNow = rec?.currentCount || 0;
+                    const targetNow = rec?.targetReps || 5;
+                    return (
+                      <button
+                        key={`wird-q-${p}`}
+                        type="button"
+                        onClick={() => openPageInMushaf(p)}
+                        className={cn(
+                          'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition-all',
+                          doneToday
+                            ? 'bg-amber-50/80 border-[#D4AF37] hover:bg-amber-100/70'
+                            : active
+                            ? 'bg-primary/5 border-primary/40 hover:bg-primary/10'
+                            : 'bg-stone-50/70 border-stone-200 hover:bg-white hover:border-primary/30'
+                        )}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="text-xs font-black text-stone-900">Hal. {p}</span>
+                            <span className="text-[11px] font-bold text-stone-600 truncate">• QS. {sName}</span>
+                            <span className="text-[10px] font-bold text-stone-400">Juz {pJuz}</span>
+                          </div>
+                          <div className="text-[10.5px] font-semibold text-stone-500 mt-0.5">
+                            {doneToday
+                              ? `Tuntas hari ini • Siklus #${rec?.cycleCount || 1}`
+                              : `Putaran aktif: ${countNow}/${targetNow}x${rec?.cycleCount ? ` • Siklus #${rec.cycleCount}` : ''}`}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {doneToday ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D4AF37] text-stone-950 text-[10px] font-black">
+                              <Check className="w-3 h-3" /> Tuntas
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-white text-[10.5px] font-black">
+                              Buka <ArrowRight className="w-3 h-3" />
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </CardContent>
+              </Card>
+
+              {/* Ba'idah */}
+              <Card className="border border-amber-300/80 bg-white shadow-sm rounded-2xl overflow-hidden">
+                <div className="px-4 py-3 bg-amber-50/80 border-b border-amber-200/80 flex items-center justify-between gap-2">
+                  <span className="text-xs font-black text-amber-950 flex items-center gap-1.5">
+                    <RefreshCw className="w-4 h-4 text-[#996515]" /> Murajaah Ba&apos;idah (Rotasi Harian)
+                  </span>
+                  <Badge className="bg-amber-100 text-[#996515] border-none text-[10px] font-black">
+                    Saran: 3x/putaran
+                  </Badge>
+                </div>
+                <CardContent className="p-3 space-y-2">
+                  {baidahPages.length === 0 ? (
+                    <div className="rounded-xl bg-stone-50 border border-stone-200/80 p-4 text-center">
+                      <p className="text-xs font-semibold text-stone-500 leading-relaxed">
+                        Seluruh halaman hafalan saat ini sudah tercakup di daftar <strong>Murajaah Qaribah</strong> di samping.
+                      </p>
+                    </div>
+                  ) : (
+                    baidahPages.map((p) => {
+                      const rec = records[p];
+                      const doneToday = rec?.lastCycleDate === todayKey;
+                      const active = p === page;
+                      const sName = getSurahNameForPage(p);
+                      const pJuz = getJuzForPage(p);
+                      const countNow = rec?.currentCount || 0;
+                      const targetNow = rec?.targetReps || 5;
+                      return (
+                        <button
+                          key={`wird-b-${p}`}
+                          type="button"
+                          onClick={() => openPageInMushaf(p)}
+                          className={cn(
+                            'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition-all',
+                            doneToday
+                              ? 'bg-amber-50/80 border-[#D4AF37] hover:bg-amber-100/70'
+                              : active
+                              ? 'bg-primary/5 border-primary/40 hover:bg-primary/10'
+                              : 'bg-stone-50/70 border-stone-200 hover:bg-white hover:border-amber-400/60'
+                          )}
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="text-xs font-black text-stone-900">Hal. {p}</span>
+                              <span className="text-[11px] font-bold text-stone-600 truncate">• QS. {sName}</span>
+                              <span className="text-[10px] font-bold text-stone-400">Juz {pJuz}</span>
+                            </div>
+                            <div className="text-[10.5px] font-semibold text-stone-500 mt-0.5">
+                              {doneToday
+                                ? `Tuntas hari ini • Siklus #${rec?.cycleCount || 1}`
+                                : `Putaran aktif: ${countNow}/${targetNow}x${rec?.cycleCount ? ` • Siklus #${rec.cycleCount}` : ''}`}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            {doneToday ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D4AF37] text-stone-950 text-[10px] font-black">
+                                <Check className="w-3 h-3" /> Tuntas
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-white text-[10.5px] font-black">
+                                Buka <ArrowRight className="w-3 h-3" />
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* =====================================================================
+          SUB-TAB 3: SEMUA HAFALAN & RIWAYAT SIKLUS
+          ===================================================================== */}
+      {activeSubTab === 'all_hafalan' && (
+        <div className="space-y-4">
+          <Card className="border-2 border-primary/15 bg-white shadow-sm rounded-2xl">
+            <CardContent className="p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <Badge className="bg-primary/10 text-primary border-none text-[10px] font-black uppercase tracking-wider">
+                    Inventaris Hafalan
+                  </Badge>
+                  <h3 className="text-lg sm:text-xl font-black text-stone-900 font-headline">
+                    Semua Halaman Hafalan &amp; Riwayat Siklus
+                  </h3>
+                  <p className="text-xs text-stone-600">
+                    Seluruh halaman yang sudah lulus ujian Ziyadah atau dicatat sebagai hafalan lama. Ketuk halaman mana saja untuk mulai Murajaah.
+                  </p>
+                </div>
+                {onOpenScheduleTab && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={onOpenScheduleTab}
+                    className="h-9 px-4 text-xs font-black rounded-xl bg-primary text-white shrink-0"
+                  >
+                    + Catat Hafalan Lama
+                  </Button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="rounded-xl bg-stone-50 border border-stone-200/80 p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">Total Hafalan</span>
+                  <span className="text-lg font-black text-stone-900">{memorizedPages.length} <small className="text-xs font-bold text-stone-500">Hal</small></span>
+                </div>
+                <div className="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900/70 block">Tuntas Hari Ini</span>
+                  <span className="text-lg font-black text-[#996515]">{statsSummary.completedToday} <small className="text-xs font-bold text-amber-800/70">Hal</small></span>
+                </div>
+                <div className="rounded-xl bg-primary/[0.04] border border-primary/15 p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-primary/80 block">Total Siklus</span>
+                  <span className="text-lg font-black text-primary">#{statsSummary.totalCycles}</span>
+                </div>
+                <div className="rounded-xl bg-stone-50 border border-stone-200/80 p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">Total Putaran</span>
+                  <span className="text-lg font-black text-stone-900">{statsSummary.totalReps}x</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {groupedMemorizedByJuz.length === 0 ? (
+            <Card className="border-2 border-dashed border-stone-300 bg-stone-50 rounded-2xl">
+              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
+                <p className="text-xs font-semibold text-stone-600 max-w-md leading-relaxed">
+                  Belum ada halaman yang tercatat lulus atau didaftarkan di Hafalan Lama. Mulai Ziyadah atau daftarkan hafalan lama agar otomatis terdata di sini.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {onOpenScheduleTab && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={onOpenScheduleTab}
+                      className="h-9 px-4 text-xs font-black rounded-xl bg-primary text-white"
+                    >
+                      + Catat Hafalan Lama
+                    </Button>
+                  )}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setActiveSubTab('free')}
+                    className="h-9 px-4 text-xs font-black rounded-xl border-primary/25 text-primary bg-white"
+                  >
+                    Buka Pilih 30 Juz
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-3">
+              {groupedMemorizedByJuz.map(([juzNum, pagesInJuz]) => {
+                const doneInJuz = pagesInJuz.filter((p) => records[p]?.lastCycleDate === todayKey).length;
+                return (
+                  <Card key={`mem-juz-${juzNum}`} className="border border-stone-200 bg-white shadow-sm rounded-2xl overflow-hidden">
+                    <div className="px-4 py-2.5 bg-stone-50 border-b border-stone-200/80 flex items-center justify-between gap-2">
+                      <span className="text-xs font-black text-primary">
+                        Juz {juzNum} • {pagesInJuz.length} Halaman Hafal
+                      </span>
+                      {doneInJuz > 0 && (
+                        <Badge className="bg-amber-100 text-amber-950 border border-[#D4AF37]/60 text-[10px] font-black">
+                          ✓ {doneInJuz} Tuntas Hari Ini
+                        </Badge>
+                      )}
+                    </div>
+                    <CardContent className="p-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2">
+                        {pagesInJuz.map((p) => {
+                          const rec = records[p];
+                          const doneToday = rec?.lastCycleDate === todayKey;
+                          const active = p === page;
+                          return (
+                            <button
+                              key={`all-${p}`}
+                              type="button"
+                              onClick={() => openPageInMushaf(p)}
+                              className={cn(
+                                'flex flex-col items-start gap-0.5 p-2.5 rounded-xl border text-left transition-all',
+                                active
+                                  ? 'bg-primary text-white border-primary shadow-sm'
+                                  : doneToday
+                                  ? 'bg-amber-50 text-amber-950 border-[#D4AF37] hover:bg-amber-100/70'
+                                  : 'bg-stone-50/80 text-stone-800 border-stone-200 hover:bg-white hover:border-primary/40'
+                              )}
+                            >
+                              <div className="flex items-center justify-between w-full gap-1">
+                                <span className="text-xs font-black">Hal. {p}</span>
+                                <span className="flex items-center gap-0.5 text-[10px] font-black">
+                                  {rec?.cycleCount ? `#${rec.cycleCount}` : ''}
+                                  {doneToday && <Check className="w-3 h-3" />}
+                                </span>
+                              </div>
+                              <span
+                                className={cn(
+                                  'text-[10px] font-semibold truncate w-full',
+                                  active ? 'text-amber-200' : 'text-stone-500'
+                                )}
+                              >
+                                {getSurahNameForPage(p)}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* =====================================================================
+          SUB-TAB 4: PILIH BEBAS 30 JUZ & 604 HALAMAN
+          ===================================================================== */}
+      {activeSubTab === 'free' && (
+        <div className="space-y-4">
+          <Card className="border-2 border-primary/15 bg-white shadow-sm rounded-2xl">
+            <CardContent className="p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-base sm:text-lg font-black text-stone-900 font-headline">
+                    Jelajah Bebas 30 Juz • Mushaf Madinah (Hal. 1–604)
+                  </h3>
+                  <p className="text-xs text-stone-600">
+                    Pilih Juz lalu ketuk halaman yang ingin dimurajaah untuk langsung membukanya di tab Mushaf &amp; Counter.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 text-[10.5px] font-bold text-stone-500 shrink-0">
+                  <span className="inline-flex items-center gap-1"><span className="text-amber-600">★</span> Hafal</span>
+                  <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-amber-100 border border-[#D4AF37] inline-block" /> Tuntas Hari Ini</span>
+                </div>
+              </div>
+
+              {/* Grid Pilihan 30 Juz */}
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+                {Array.from({ length: 30 }, (_, i) => i + 1).map((j) => {
+                  const isSel = j === juz;
+                  const hasMem = memorizedJuzSet.has(j);
+                  return (
+                    <button
+                      key={`pick-juz-${j}`}
+                      type="button"
+                      onClick={() => {
+                        setJuz(j);
+                        const r = getJuzPageRange(j);
+                        setPage(r.startPage);
+                      }}
+                      className={cn(
+                        'h-9 rounded-xl text-xs font-black border transition-all flex items-center justify-center gap-0.5',
+                        isSel
+                          ? 'bg-primary text-white border-primary shadow-sm'
+                          : hasMem
+                          ? 'bg-amber-50 text-amber-950 border-amber-300 hover:bg-amber-100'
+                          : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-white hover:border-primary/40'
+                      )}
+                    >
+                      <span>{j}</span>
+                      {hasMem && <span className={cn('text-[9px]', isSel ? 'text-[#D4AF37]' : 'text-amber-600')}>★</span>}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Daftar Halaman di Juz Terpilih */}
+              <div className="pt-2 border-t border-stone-100 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs sm:text-sm font-black text-primary">
+                    Juz {juz} • Halaman {juzRange.startPage}–{juzRange.endPage}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={juz <= 1}
+                      onClick={() => {
+                        const prevJ = Math.max(1, juz - 1);
+                        setJuz(prevJ);
+                        setPage(getJuzPageRange(prevJ).startPage);
+                      }}
+                      className="h-8 px-2.5 rounded-xl text-xs font-bold"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={juz >= 30}
+                      onClick={() => {
+                        const nextJ = Math.min(30, juz + 1);
+                        setJuz(nextJ);
+                        setPage(getJuzPageRange(nextJ).startPage);
+                      }}
+                      className="h-8 px-2.5 rounded-xl text-xs font-bold"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2">
+                  {juzPagesList.map((p) => {
+                    const rec = records[p];
+                    const doneToday = rec?.lastCycleDate === todayKey;
+                    const isMem = memorizedSet.has(p);
+                    const active = p === page;
+                    return (
+                      <button
+                        key={`juzp-${p}`}
+                        type="button"
+                        onClick={() => openPageInMushaf(p)}
+                        className={cn(
+                          'flex flex-col items-start gap-0.5 p-2.5 rounded-xl border text-left transition-all',
+                          active
+                            ? 'bg-primary text-white border-primary shadow-sm'
+                            : doneToday
+                            ? 'bg-amber-50 text-amber-950 border-[#D4AF37] hover:bg-amber-100/70'
+                            : isMem
+                            ? 'bg-amber-50/40 text-stone-900 border-amber-300/80 hover:bg-amber-50'
+                            : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-white hover:border-primary/40'
+                        )}
+                      >
+                        <div className="flex items-center justify-between w-full gap-1">
+                          <span className="text-xs font-black">
+                            Hal. {p} {isMem && <span className={cn('text-[10px]', active ? 'text-[#D4AF37]' : 'text-amber-600')}>★</span>}
+                          </span>
+                          <span className="flex items-center gap-0.5 text-[10px] font-black opacity-85">
+                            {rec?.cycleCount ? `#${rec.cycleCount}` : ''}
+                            {doneToday && <Check className="w-3 h-3" />}
+                          </span>
+                        </div>
+                        <span
+                          className={cn(
+                            'text-[10px] font-semibold truncate w-full',
+                            active ? 'text-amber-200' : 'text-stone-500'
+                          )}
+                        >
+                          {getSurahNameForPage(p)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* =====================================================================
+          SUB-TAB 1: MUSHAF & COUNTER (Tetap mounted agar tidak reload saat pindah sub-tab)
+          ===================================================================== */}
+      <div className={cn('space-y-5', activeSubTab !== 'mushaf' && 'hidden')}>
       {/* Header Ringkasan Murajaah */}
       <Card className="border-none bg-gradient-to-br from-[#800000] via-[#600000] to-[#3b0000] text-white shadow-xl overflow-hidden relative border-b-4 border-[#D4AF37]">
         <div className="absolute right-[-16px] top-[-16px] opacity-10 pointer-events-none">
@@ -1274,267 +1851,101 @@ export function TikrarMurajaah({
         </CardContent>
       </Card>
 
-      {/* Isi Sub-tab Pemilih Halaman Murajaah: Wird Harian / Semua Hafalan / Pilih Juz & Halaman */}
-      <Card className="border border-stone-200 bg-white shadow-sm rounded-2xl">
-        <CardContent className="p-4 space-y-3">
+      {/* Bar Navigasi Cepat Juz & Halaman (Sejajar 1 Baris seperti Mode Ziyadah) */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 bg-white p-2.5 sm:p-3.5 rounded-2xl border border-primary/10 shadow-sm">
+        <div className="flex items-center gap-1.5 flex-nowrap min-w-0">
+          <select
+            aria-label="Pilih Juz Murajaah"
+            value={juz}
+            onChange={(e) => {
+              const nextJuz = Number(e.target.value);
+              setJuz(nextJuz);
+              setPage(getJuzPageRange(nextJuz).startPage);
+            }}
+            className="h-9 rounded-xl border-2 border-primary/20 bg-white px-2.5 text-xs sm:text-sm font-black text-primary shrink-0 w-[90px] sm:w-auto"
+          >
+            {Array.from({ length: 30 }, (_, i) => i + 1).map((j) => (
+              <option key={j} value={j}>
+                Juz {j}{memorizedJuzSet.has(j) ? ' ★' : ''}
+              </option>
+            ))}
+          </select>
 
-          {filterMode === 'wird' && (
-            <div className="space-y-3">
-              {memorizedPages.length === 0 ? (
-                <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-0.5">
-                    <p className="text-xs font-black text-amber-950">
-                      Belum Ada Halaman di Inventaris Hafalan Otomatis
-                    </p>
-                    <p className="text-[11px] text-amber-900 leading-relaxed">
-                      Halaman yang lulus ujian Ziyadah otomatis masuk ke sini. Jika {salutation} sudah punya hafalan sebelumnya,
-                      catat di menu Target &amp; Jadwal atau gunakan tab <strong>Pilih Juz &amp; Halaman (1–604)</strong>.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => setFilterMode('free')}
-                      className="h-8 text-[11px] font-black rounded-xl border-amber-400 bg-white text-amber-950"
-                    >
-                      Pilih Halaman Bebas
-                    </Button>
-                    {onOpenScheduleTab && (
-                      <Button
-                        type="button"
-                        size="sm"
-                        onClick={onOpenScheduleTab}
-                        className="h-8 text-[11px] font-black rounded-xl bg-primary text-white"
-                      >
-                        + Catat Hafalan Lama
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {/* Qaribah */}
-                  <div className="rounded-xl border border-primary/20 bg-primary/[0.04] p-3 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-black text-primary flex items-center gap-1">
-                        <Flame className="w-3.5 h-3.5 text-primary" /> Murajaah Qaribah (Hafalan Baru)
-                      </span>
-                      <span className="text-[10px] font-bold text-primary/80">Saran: 5x/hari</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {qaribahPages.map((p) => {
-                        const rec = records[p];
-                        const doneToday = rec?.lastCycleDate === todayKey;
-                        const active = p === page;
-                        return (
-                          <button
-                            key={`qaribah-${p}`}
-                            type="button"
-                            onClick={() => navigateToPage(p)}
-                            className={cn(
-                              'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black border transition-all',
-                              active
-                                ? 'bg-primary text-white border-primary shadow-xs'
-                                : doneToday
-                                ? 'bg-amber-100 text-amber-950 border-[#D4AF37]'
-                                : 'bg-white text-stone-800 border-stone-200 hover:border-primary/40'
-                            )}
-                          >
-                            <span>Hal. {p}</span>
-                            {rec?.cycleCount ? (
-                              <span className="text-[9.5px] opacity-80">#{rec.cycleCount}</span>
-                            ) : null}
-                            {doneToday && <Check className="w-3 h-3" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            disabled={page <= 1}
+            onClick={() => navigateToPage(page - 1)}
+            className="rounded-xl h-9 w-9 shrink-0 border-primary/20 hover:bg-primary/5"
+            aria-label="Halaman Sebelumnya"
+          >
+            <ChevronLeft className="h-4 w-4 text-primary" />
+          </Button>
 
-                  {/* Ba'idah */}
-                  <div className="rounded-xl border border-amber-300/80 bg-amber-50/50 p-3 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-black text-amber-950 flex items-center gap-1">
-                        <RefreshCw className="w-3.5 h-3.5 text-[#996515]" /> Murajaah Ba&apos;idah (Rotasi Harian)
-                      </span>
-                      <span className="text-[10px] font-bold text-[#996515]">Saran: 3x/putaran</span>
-                    </div>
-                    {baidahPages.length === 0 ? (
-                      <p className="text-[11px] text-stone-500">
-                        Seluruh halaman hafalan saat ini sudah tercakup di Murajaah Qaribah.
-                      </p>
-                    ) : (
-                      <div className="flex flex-wrap gap-1.5">
-                        {baidahPages.map((p) => {
-                          const rec = records[p];
-                          const doneToday = rec?.lastCycleDate === todayKey;
-                          const active = p === page;
-                          return (
-                            <button
-                              key={`baidah-${p}`}
-                              type="button"
-                              onClick={() => navigateToPage(p)}
-                              className={cn(
-                                'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black border transition-all',
-                                active
-                                  ? 'bg-primary text-white border-primary shadow-xs'
-                                  : doneToday
-                                  ? 'bg-amber-100 text-amber-950 border-[#D4AF37]'
-                                  : 'bg-white text-stone-800 border-stone-200 hover:border-primary/40'
-                              )}
-                            >
-                              <span>Hal. {p}</span>
-                              {rec?.cycleCount ? (
-                                <span className="text-[9.5px] opacity-80">#{rec.cycleCount}</span>
-                              ) : null}
-                              {doneToday && <Check className="w-3 h-3" />}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
+          <select
+            aria-label="Pilih Halaman Murajaah"
+            value={page}
+            onChange={(e) => navigateToPage(Number(e.target.value))}
+            className="h-9 rounded-xl border-2 border-primary/20 bg-stone-50 px-2.5 text-xs sm:text-sm font-black text-primary flex-1 sm:w-[175px] min-w-0 truncate"
+          >
+            {juzPagesList.map((pNum) => {
+              const rec = records[pNum];
+              const doneToday = rec?.lastCycleDate === todayKey;
+              const isMem = memorizedSet.has(pNum);
+              const suffix = doneToday
+                ? ' • ✓'
+                : isMem
+                ? ' • ★'
+                : '';
+              return (
+                <option key={pNum} value={pNum}>
+                  Hal. {pNum} ({getSurahNameForPage(pNum)}){suffix}
+                </option>
+              );
+            })}
+          </select>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            disabled={page >= 604}
+            onClick={() => navigateToPage(page + 1)}
+            className="rounded-xl h-9 w-9 shrink-0 border-primary/20 hover:bg-primary/5"
+            aria-label="Halaman Berikutnya"
+          >
+            <ChevronRight className="h-4 w-4 text-primary" />
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-1.5 justify-end flex-nowrap overflow-x-auto no-scrollbar shrink-0">
+          {nextWirdPage ? (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => navigateToPage(nextWirdPage)}
+              className="h-9 px-3 rounded-xl text-[11px] font-black border-primary/25 text-primary hover:bg-primary/5 whitespace-nowrap shrink-0"
+            >
+              <Flame className="w-3.5 h-3.5 mr-1 text-primary" />
+              Lanjut Wird Hal. {nextWirdPage}
+              <ArrowRight className="w-3 h-3 ml-1" />
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setActiveSubTab('wird')}
+              className="h-9 px-3 rounded-xl text-[11px] font-black border-primary/25 text-primary hover:bg-primary/5 whitespace-nowrap shrink-0"
+            >
+              <Flame className="w-3.5 h-3.5 mr-1 text-primary" />
+              Lihat Wird Hari Ini ({wirdCombined.length})
+            </Button>
           )}
-
-          {filterMode === 'all_hafalan' && (
-            <div className="space-y-2">
-              {memorizedPages.length === 0 ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 bg-stone-50 rounded-xl p-3 border border-stone-200">
-                  <span>Belum ada halaman yang tercatat lulus atau didaftarkan di Hafalan Lama.</span>
-                  {onOpenScheduleTab && (
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={onOpenScheduleTab}
-                      className="h-8 text-[11px] font-black rounded-xl bg-primary text-white"
-                    >
-                      + Catat Hafalan Lama
-                    </Button>
-                  )}
-                </div>
-              ) : (
-                <div className="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pr-1">
-                  {memorizedPages.map((p) => {
-                    const rec = records[p];
-                    const doneToday = rec?.lastCycleDate === todayKey;
-                    const active = p === page;
-                    return (
-                      <button
-                        key={`all-${p}`}
-                        type="button"
-                        onClick={() => navigateToPage(p)}
-                        className={cn(
-                          'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black border transition-all',
-                          active
-                            ? 'bg-primary text-white border-primary'
-                            : doneToday
-                            ? 'bg-amber-100 text-amber-950 border-[#D4AF37]'
-                            : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-white hover:border-primary/40'
-                        )}
-                      >
-                        <span>Hal. {p}</span>
-                        <span className="text-[9.5px] opacity-75">(Juz {getJuzForPage(p)})</span>
-                        {rec?.cycleCount ? (
-                          <span className="text-[9.5px] px-1 rounded bg-black/10">#{rec.cycleCount}</span>
-                        ) : null}
-                        {doneToday && <Check className="w-3 h-3" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-
-          {filterMode === 'free' && (
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-1.5 flex-nowrap">
-                <div className="flex items-center gap-1.5 min-w-0 flex-1 sm:flex-initial">
-                  <label className="text-xs font-black text-stone-700 whitespace-nowrap hidden sm:inline">Pilih Juz:</label>
-                  <select
-                    value={juz}
-                    onChange={(e) => {
-                      const nextJuz = Number(e.target.value);
-                      setJuz(nextJuz);
-                      const r = getJuzPageRange(nextJuz);
-                      setPage(r.startPage);
-                    }}
-                    className="h-8 px-2 sm:px-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-primary/25 min-w-0 w-full sm:w-auto truncate"
-                  >
-                    {Array.from({ length: 30 }, (_, i) => i + 1).map((j) => (
-                      <option key={j} value={j}>
-                        Juz {j} (Hal. {getJuzPageRange(j).startPage}–{getJuzPageRange(j).endPage})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="flex items-center gap-1 shrink-0 ml-auto">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={page <= 1}
-                    onClick={() => navigateToPage(page - 1)}
-                    className="h-8 px-2 rounded-xl text-xs font-bold shrink-0"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </Button>
-                  <span className="text-[11px] sm:text-xs font-black px-1.5 text-stone-800 whitespace-nowrap">Hal. {page}/604</span>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={page >= 604}
-                    onClick={() => navigateToPage(page + 1)}
-                    className="h-8 px-2 rounded-xl text-xs font-bold shrink-0"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </Button>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {juzPagesList.map((p) => {
-                  const rec = records[p];
-                  const doneToday = rec?.lastCycleDate === todayKey;
-                  const isMem = memorizedSet.has(p);
-                  const active = p === page;
-                  return (
-                    <button
-                      key={`juzp-${p}`}
-                      type="button"
-                      onClick={() => navigateToPage(p)}
-                      className={cn(
-                        'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all',
-                        active
-                          ? 'bg-primary text-white border-primary font-black'
-                          : doneToday
-                          ? 'bg-amber-100 text-amber-950 border-[#D4AF37] font-black'
-                          : isMem
-                          ? 'bg-amber-50 text-amber-950 border-amber-300'
-                          : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-white'
-                      )}
-                    >
-                      <span>{p}</span>
-                      {isMem && <span className="text-[9px] text-amber-600">★</span>}
-                      {rec?.cycleCount ? (
-                        <span className="text-[9px] opacity-75">#{rec.cycleCount}</span>
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
+        </div>
+      </div>
       {/* Panel Counter Siklus Murajaah */}
       <Card className="border-2 border-primary/20 bg-white shadow-md rounded-2xl">
         <CardContent className="p-4 sm:p-5 space-y-4">
@@ -2468,6 +2879,7 @@ export function TikrarMurajaah({
         )}
       </div>
 
+      </div>
       {/* Dialog Pilih Qari */}
       <Dialog open={showReciterDialog} onOpenChange={setShowReciterDialog}>
         <DialogContent className="max-w-md w-[calc(100%-2rem)] max-h-[85dvh] flex flex-col p-0 overflow-hidden rounded-2xl">
