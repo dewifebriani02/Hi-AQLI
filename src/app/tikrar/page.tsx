@@ -269,35 +269,43 @@ export default function TikrarPage() {
       {/* PANEL MODE 1: ZIYADAH (40X) */}
       <div className={cn(tikrarMode !== 'ziyadah' && 'hidden')}>
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 mb-6 h-auto sm:h-12 bg-muted/50 p-1 rounded-xl gap-1">
+          <TabsList className="grid w-full grid-cols-4 mb-5 h-10 sm:h-11 bg-muted/50 p-1 rounded-xl gap-1">
             <TabsTrigger
               value="mushaf"
-              className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all"
+              className="font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate"
             >
-              <BookOpen className="w-4 h-4 shrink-0" /> Mushaf &amp; Audio
+              <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="sm:hidden">Mushaf</span>
+              <span className="hidden sm:inline">Mushaf &amp; Audio</span>
             </TabsTrigger>
             <TabsTrigger
               value="daily-report"
-              className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all"
+              className="font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate"
             >
-              <Users className="w-4 h-4 shrink-0" /> Rekap &amp; Grup
+              <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="sm:hidden">Rekap</span>
+              <span className="hidden sm:inline">Rekap &amp; Grup</span>
             </TabsTrigger>
             <TabsTrigger
               value="schedule"
-              className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all relative"
+              className="font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-[11px] sm:text-xs transition-all relative whitespace-nowrap truncate"
             >
-              <CalendarDays className="w-4 h-4 shrink-0" /> Target &amp; Jadwal
+              <CalendarDays className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="sm:hidden">Jadwal</span>
+              <span className="hidden sm:inline">Target &amp; Jadwal</span>
               {user && !hasExistingSchedule && !isInitialSummaryLoading && (
-                <span className="ml-1 px-1.5 py-0.5 text-[9px] font-black bg-amber-400 text-stone-950 rounded-full animate-pulse">
-                  Pengaturan
+                <span className="ml-0.5 px-1 sm:px-1.5 py-0.5 text-[8.5px] sm:text-[9px] font-black bg-amber-400 text-stone-950 rounded-full animate-pulse">
+                  !
                 </span>
               )}
             </TabsTrigger>
             <TabsTrigger
               value="progress"
-              className="font-bold gap-1.5 py-2 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-xs transition-all"
+              className="font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-white rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate"
             >
-              <BarChart3 className="w-4 h-4 shrink-0" /> Itqan 30 Juz
+              <BarChart3 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="sm:hidden">Itqan</span>
+              <span className="hidden sm:inline">Itqan 30 Juz</span>
             </TabsTrigger>
           </TabsList>
 

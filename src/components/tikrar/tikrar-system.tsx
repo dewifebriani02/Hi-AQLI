@@ -2410,8 +2410,8 @@ export function TikrarSystem({
             </Button>
           )}
 
-          {/* Ponsel: grid 2 kolom agar tombol Reset tidak terpotong; layar lebar: satu baris */}
-          <div className="grid grid-cols-2 gap-1.5 w-full sm:flex sm:items-center sm:justify-end sm:w-auto sm:flex-nowrap">
+          {/* 1 Baris Sejajar di Semua Ukuran Layar (Tanpa Overflow/Turun ke Bawah) */}
+          <div className="flex items-center gap-1 sm:gap-1.5 w-full sm:w-auto sm:justify-end flex-nowrap overflow-x-auto no-scrollbar">
             {!isTilawahMode && (
               <Button
                 type="button"
@@ -2422,7 +2422,7 @@ export function TikrarSystem({
                   setExamRevealSeq((s) => s + 1);
                 }}
                 className={cn(
-                  'h-9 flex-1 sm:flex-initial px-2 sm:px-3 text-[11px] sm:text-xs font-bold rounded-xl whitespace-nowrap',
+                  'h-8 sm:h-9 flex-1 sm:flex-initial px-2 sm:px-3 text-[11px] sm:text-xs font-bold rounded-xl whitespace-nowrap shrink-0',
                   globalShowVerses
                     ? 'border-primary/20 text-primary hover:bg-primary/5'
                     : 'bg-stone-900 hover:bg-stone-800 text-white border-stone-900'
@@ -2431,7 +2431,8 @@ export function TikrarSystem({
                 title={globalShowVerses ? 'Sembunyikan teks ayat saat counter' : 'Tampilkan kembali teks ayat'}
               >
                 {globalShowVerses ? <Eye className="w-3.5 h-3.5 mr-1 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 mr-1 shrink-0" />}
-                <span>Tampilkan Ayat</span>
+                <span className="hidden sm:inline">Tampilkan Ayat</span>
+                <span className="sm:hidden">Ayat</span>
               </Button>
             )}
             <Button
@@ -2440,27 +2441,28 @@ export function TikrarSystem({
               size="sm"
               onClick={toggleTajwid}
               className={cn(
-                'h-9 flex-1 sm:flex-initial px-2 sm:px-3 text-[11px] sm:text-xs font-bold rounded-xl whitespace-nowrap',
+                'h-8 sm:h-9 flex-1 sm:flex-initial px-2 sm:px-3 text-[11px] sm:text-xs font-bold rounded-xl whitespace-nowrap shrink-0',
                 showTajwid
-                  ? 'bg-emerald-700 hover:bg-emerald-800 text-white hover:text-white border-emerald-700'
+                  ? 'bg-primary hover:bg-primary/90 text-white hover:text-white border-primary'
                   : 'border-primary/20 text-primary'
               )}
               title={showTajwid ? 'Nonaktifkan warna tajwid' : 'Aktifkan warna tajwid'}
             >
               <Palette className="w-3.5 h-3.5 mr-1 shrink-0" />
-              <span>Tajwid {showTajwid ? 'On' : 'Off'}</span>
+              <span>Tajwid</span>
             </Button>
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => setShowReciterDialog(true)}
-              className="h-9 flex-1 sm:flex-initial px-2 sm:px-3 text-[11px] sm:text-xs font-bold border-primary/20 text-primary rounded-xl whitespace-nowrap shrink-0"
+              className="h-8 sm:h-9 flex-1 sm:flex-initial px-2 sm:px-3 text-[11px] sm:text-xs font-bold border-primary/20 text-primary rounded-xl whitespace-nowrap shrink-0"
               title={`Pilih Qari Murattal (${currentReciter.name} • [${currentReciter.originTag}] • ${currentReciter.qiraahPath})`}
             >
               <Mic2 className="w-3.5 h-3.5 mr-1 shrink-0 text-primary" />
-              <span>Pilih Qari</span>
-              <ChevronDown className="w-3 h-3 ml-1 shrink-0 opacity-70" />
+              <span className="hidden sm:inline">Pilih Qari</span>
+              <span className="sm:hidden">Qari</span>
+              <ChevronDown className="w-3 h-3 ml-0.5 sm:ml-1 shrink-0 opacity-70" />
             </Button>
             {onOpenScheduleTab && (
               <Button
@@ -2468,7 +2470,7 @@ export function TikrarSystem({
                 variant="outline"
                 size="sm"
                 onClick={onOpenScheduleTab}
-                className="h-9 text-xs font-bold border-primary/20 text-primary rounded-xl hidden sm:inline-flex whitespace-nowrap"
+                className="h-8 sm:h-9 text-xs font-bold border-primary/20 text-primary rounded-xl hidden lg:inline-flex whitespace-nowrap shrink-0"
               >
                 <Settings2 className="w-3.5 h-3.5 mr-1.5" /> Atur Target
               </Button>
@@ -2480,7 +2482,7 @@ export function TikrarSystem({
                   variant="outline"
                   size="sm"
                   disabled={isResetting}
-                  className="h-9 w-full sm:w-auto px-2 sm:px-2.5 text-[11px] sm:text-xs font-bold border-rose-200 text-rose-700 hover:bg-rose-50 hover:text-rose-800 rounded-xl shrink-0 whitespace-nowrap"
+                  className="h-8 sm:h-9 flex-1 sm:flex-initial px-2 sm:px-2.5 text-[11px] sm:text-xs font-bold border-rose-200 text-rose-700 hover:bg-rose-50 hover:text-rose-800 rounded-xl shrink-0 whitespace-nowrap"
                   title="Pilihan Reset Counter"
                 >
                   {isResetting ? (
@@ -4695,7 +4697,7 @@ function MaqtaCard({
             )}
           >
             {/* Kontrol tampilan Tajwid, Per Kata & Terjemahan di dalam kotak atas */}
-            <div className="flex items-center justify-between gap-1.5 flex-wrap sm:flex-nowrap">
+            <div className="flex items-center justify-between gap-1.5 flex-nowrap">
               <span className="text-[10px] font-bold text-stone-600 truncate min-w-0 hidden sm:inline">
                 Ketuk kata untuk arti
               </span>

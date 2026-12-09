@@ -645,7 +645,7 @@ export function MushafPage({
         />
 
         {/* Baris 2: Mode Tampilan • Zoom Halaman • Murottal (dengan Pilihan Qari) • Pengaturan */}
-        <div className="flex items-center justify-between gap-1.5 pt-0.5 flex-wrap sm:flex-nowrap">
+        <div className="flex items-center justify-between gap-1 sm:gap-1.5 pt-0.5 flex-nowrap overflow-x-auto no-scrollbar">
           {/* Switcher Mode Tampilan */}
           <div className="inline-flex items-center bg-muted/60 p-0.5 rounded-xl border border-primary/15 shrink-0">
             <button

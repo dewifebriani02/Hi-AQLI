@@ -24,6 +24,7 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -1208,43 +1209,43 @@ export function TikrarMurajaah({
       {/* Pemilih Halaman Murajaah: Wird Harian (Qaribah & Ba'idah) / Semua Hafalan / Pilih Bebas */}
       <Card className="border border-stone-200 bg-white shadow-sm rounded-2xl">
         <CardContent className="p-4 space-y-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex flex-wrap items-center bg-stone-100 p-1 rounded-xl gap-1">
+          <div className="flex items-center justify-between gap-1.5 flex-nowrap overflow-x-auto no-scrollbar">
+            <div className="inline-flex items-center flex-nowrap shrink-0 bg-stone-100 p-1 rounded-xl gap-1">
               <button
                 type="button"
                 onClick={() => setFilterMode('wird')}
                 className={cn(
-                  'px-3 py-1.5 rounded-lg text-xs font-black transition-all',
+                  'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all whitespace-nowrap shrink-0',
                   filterMode === 'wird'
                     ? 'bg-primary text-white shadow-xs'
                     : 'text-stone-600 hover:text-stone-900'
                 )}
               >
-                🔥 Wird Hari Ini ({wirdCombined.length})
+                🔥 <span className="hidden sm:inline">Wird Hari Ini</span><span className="sm:hidden">Wird</span> ({wirdCombined.length})
               </button>
               <button
                 type="button"
                 onClick={() => setFilterMode('all_hafalan')}
                 className={cn(
-                  'px-3 py-1.5 rounded-lg text-xs font-black transition-all',
+                  'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all whitespace-nowrap shrink-0',
                   filterMode === 'all_hafalan'
                     ? 'bg-primary text-white shadow-xs'
                     : 'text-stone-600 hover:text-stone-900'
                 )}
               >
-                📚 Semua Hafalan ({memorizedPages.length})
+                📚 <span className="hidden sm:inline">Semua Hafalan</span><span className="sm:hidden">Hafalan</span> ({memorizedPages.length})
               </button>
               <button
                 type="button"
                 onClick={() => setFilterMode('free')}
                 className={cn(
-                  'px-3 py-1.5 rounded-lg text-xs font-black transition-all',
+                  'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all whitespace-nowrap shrink-0',
                   filterMode === 'free'
                     ? 'bg-primary text-white shadow-xs'
                     : 'text-stone-600 hover:text-stone-900'
                 )}
               >
-                📖 Pilih Juz &amp; Halaman (1–604)
+                📖 <span className="hidden md:inline">Pilih Juz &amp; Halaman (1–604)</span><span className="md:hidden">Pilih Hal.</span>
               </button>
             </div>
 
@@ -1254,9 +1255,9 @@ export function TikrarMurajaah({
                 variant="outline"
                 size="sm"
                 onClick={() => onSwitchToZiyadah(page, juz)}
-                className="h-8 rounded-xl text-[11px] font-bold border-primary/25 text-primary hover:bg-primary/5"
+                className="h-8 px-2.5 sm:px-3 rounded-xl text-[11px] font-bold border-primary/25 text-primary hover:bg-primary/5 whitespace-nowrap shrink-0"
               >
-                🌱 Buka Hal. {page} di Ziyadah 40x
+                🌱 <span className="hidden sm:inline ml-1">Buka Hal. {page} di Ziyadah</span><span className="sm:hidden ml-1">Ziyadah</span>
               </Button>
             )}
           </div>
@@ -1436,44 +1437,46 @@ export function TikrarMurajaah({
 
           {filterMode === 'free' && (
             <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <label className="text-xs font-black text-stone-700">Pilih Juz:</label>
-                <select
-                  value={juz}
-                  onChange={(e) => {
-                    const nextJuz = Number(e.target.value);
-                    setJuz(nextJuz);
-                    const r = getJuzPageRange(nextJuz);
-                    setPage(r.startPage);
-                  }}
-                  className="h-8 px-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-primary/25"
-                >
-                  {Array.from({ length: 30 }, (_, i) => i + 1).map((j) => (
-                    <option key={j} value={j}>
-                      Juz {j} (Hal. {getJuzPageRange(j).startPage}–{getJuzPageRange(j).endPage})
-                    </option>
-                  ))}
-                </select>
+              <div className="flex items-center justify-between gap-1.5 flex-nowrap">
+                <div className="flex items-center gap-1.5 min-w-0 flex-1 sm:flex-initial">
+                  <label className="text-xs font-black text-stone-700 whitespace-nowrap hidden sm:inline">Pilih Juz:</label>
+                  <select
+                    value={juz}
+                    onChange={(e) => {
+                      const nextJuz = Number(e.target.value);
+                      setJuz(nextJuz);
+                      const r = getJuzPageRange(nextJuz);
+                      setPage(r.startPage);
+                    }}
+                    className="h-8 px-2 sm:px-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-primary/25 min-w-0 w-full sm:w-auto truncate"
+                  >
+                    {Array.from({ length: 30 }, (_, i) => i + 1).map((j) => (
+                      <option key={j} value={j}>
+                        Juz {j} (Hal. {getJuzPageRange(j).startPage}–{getJuzPageRange(j).endPage})
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-                <div className="flex items-center gap-1 ml-auto">
+                <div className="flex items-center gap-1 shrink-0 ml-auto">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     disabled={page <= 1}
                     onClick={() => navigateToPage(page - 1)}
-                    className="h-8 px-2.5 rounded-xl text-xs font-bold"
+                    className="h-8 px-2 rounded-xl text-xs font-bold shrink-0"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </Button>
-                  <span className="text-xs font-black px-2 text-stone-800">Hal. {page} / 604</span>
+                  <span className="text-[11px] sm:text-xs font-black px-1.5 text-stone-800 whitespace-nowrap">Hal. {page}/604</span>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     disabled={page >= 604}
                     onClick={() => navigateToPage(page + 1)}
-                    className="h-8 px-2.5 rounded-xl text-xs font-bold"
+                    className="h-8 px-2 rounded-xl text-xs font-bold shrink-0"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </Button>
@@ -1519,16 +1522,16 @@ export function TikrarMurajaah({
       {/* Panel Counter Siklus Murajaah */}
       <Card className="border-2 border-primary/20 bg-white shadow-md rounded-2xl">
         <CardContent className="p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-black text-stone-700 mr-1">Target Putaran:</span>
+          <div className="flex items-center justify-between gap-1.5 pb-3 border-b border-stone-100 flex-nowrap overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-1 flex-nowrap shrink-0">
+              <span className="text-xs font-black text-stone-700 mr-0.5 whitespace-nowrap hidden sm:inline">Target Putaran:</span>
               {TARGET_PRESETS.map((preset) => (
                 <button
                   key={preset}
                   type="button"
                   onClick={() => handleTargetChange(preset)}
                   className={cn(
-                    'px-2.5 py-1 rounded-lg text-xs font-black border transition-all',
+                    'px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black border transition-all whitespace-nowrap shrink-0',
                     currentRecord.targetReps === preset
                       ? 'bg-primary text-white border-primary shadow-2xs'
                       : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-primary/40'
@@ -1539,30 +1542,33 @@ export function TikrarMurajaah({
               ))}
             </div>
 
-            <div className="inline-flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200">
+            <div className="inline-flex items-center flex-nowrap shrink-0 bg-stone-100 p-0.5 rounded-xl border border-stone-200">
               <button
                 type="button"
                 onClick={() => setCounterGranularity('page')}
                 className={cn(
-                  'px-2.5 py-1 rounded-lg text-[11px] font-black transition-all',
+                  'px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-black transition-all whitespace-nowrap shrink-0',
                   counterGranularity === 'page'
                     ? 'bg-white text-primary shadow-2xs'
                     : 'text-stone-600'
                 )}
               >
-                1 Halaman Utuh
+                <span className="hidden sm:inline">1 Halaman Utuh</span>
+                <span className="sm:hidden">1 Hal.</span>
               </button>
               <button
                 type="button"
                 onClick={() => setCounterGranularity('blocks')}
                 className={cn(
-                  'px-2.5 py-1 rounded-lg text-[11px] font-black transition-all inline-flex items-center gap-1',
+                  'px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-black transition-all inline-flex items-center gap-1 whitespace-nowrap shrink-0',
                   counterGranularity === 'blocks'
                     ? 'bg-white text-primary shadow-2xs'
                     : 'text-stone-600'
                 )}
               >
-                <Layers className="w-3 h-3" /> Per 4 Blok
+                <Layers className="w-3 h-3 shrink-0" />
+                <span className="hidden sm:inline">Per 4 Blok</span>
+                <span className="sm:hidden">4 Blok</span>
               </button>
             </div>
           </div>
@@ -1750,92 +1756,96 @@ export function TikrarMurajaah({
           (Blok A Hijau • Blok B Kuning • Blok C Biru • Blok D Merah)
           ===================================================================== */}
       <div className="space-y-3.5">
-        {/* Toolbar Kontrol Mushaf Madinah Murajaah */}
+        {/* Toolbar Kontrol Mushaf Madinah Murajaah (1 Baris Sejajar Tanpa Overflow ke Bawah) */}
         <Card className="border border-stone-200 bg-white shadow-sm rounded-2xl">
-          <CardContent className="p-3.5 sm:p-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {/* Toggle Latar 4 Blok (Default ON) & Tajwid Warna (Opsional) */}
+          <CardContent className="p-2.5 sm:p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-1 sm:gap-1.5 flex-nowrap overflow-x-auto no-scrollbar">
+              {/* Kiri: Latar 4 Blok, Tajwid, Bil-Ghaib, Terjemah */}
+              <div className="flex items-center gap-1 sm:gap-1.5 flex-nowrap shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowBlockBg((v) => !v)}
+                  title="Tampilkan / Sembunyikan Latar Warna 4 Blok"
                   className={cn(
-                    'inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-[11px] font-black border transition-colors',
+                    'inline-flex items-center gap-1 px-2 sm:px-2.5 h-8 rounded-full text-[10.5px] sm:text-[11px] font-black border transition-colors whitespace-nowrap shrink-0',
                     showBlockBg
                       ? 'bg-primary text-white border-primary shadow-2xs'
                       : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                   )}
                 >
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>Latar 4 Blok</span>
+                  <Layers className="w-3 h-3 shrink-0" />
+                  <span>4 Blok</span>
                 </button>
+
                 <button
                   type="button"
                   onClick={() => setShowTajwid((v) => !v)}
+                  title="Tampilkan / Sembunyikan Warna Tajwid"
                   className={cn(
-                    'inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-[11px] font-black border transition-colors',
+                    'inline-flex items-center gap-1 px-2 sm:px-2.5 h-8 rounded-full text-[10.5px] sm:text-[11px] font-black border transition-colors whitespace-nowrap shrink-0',
                     showTajwid
                       ? 'bg-primary text-white border-primary shadow-2xs'
                       : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                   )}
                 >
-                  <Palette className="w-3.5 h-3.5" />
+                  <Palette className="w-3 h-3 shrink-0" />
                   <span>Tajwid</span>
                 </button>
 
-                {/* Toggle Uji Bil-Ghaib pada Mushaf Madinah */}
                 <button
                   type="button"
                   onClick={() => {
                     setBilGhaibMode((v) => !v);
                     setPeekedBlocks({});
                   }}
+                  title={bilGhaibMode ? 'Buka Semua Blok Ayat' : 'Tutup Ayat untuk Uji Bil-Ghaib'}
                   className={cn(
-                    'inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-[11px] font-black border transition-colors',
+                    'inline-flex items-center gap-1 px-2 sm:px-2.5 h-8 rounded-full text-[10.5px] sm:text-[11px] font-black border transition-colors whitespace-nowrap shrink-0',
                     bilGhaibMode
                       ? 'bg-stone-900 text-white border-stone-900'
                       : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
                   )}
                 >
-                  {bilGhaibMode ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                  <span>{bilGhaibMode ? 'Buka Semua Blok' : 'Tutup Ayat (Bil-Ghaib)'}</span>
+                  {bilGhaibMode ? <Eye className="w-3 h-3 shrink-0" /> : <EyeOff className="w-3 h-3 shrink-0" />}
+                  <span className="hidden md:inline">{bilGhaibMode ? 'Buka Blok' : 'Tutup Ayat'}</span>
+                  <span className="md:hidden">{bilGhaibMode ? 'Buka' : 'Ghaib'}</span>
                 </button>
 
-                {/* Toggle Terjemahan di Bawah Mushaf */}
                 <button
                   type="button"
                   onClick={() => setShowTranslation((v) => !v)}
+                  title="Tampilkan / Sembunyikan Terjemahan"
                   className={cn(
-                    'inline-flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-black border transition-colors',
+                    'inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 h-8 rounded-full text-[10.5px] sm:text-[11px] font-black border transition-colors whitespace-nowrap shrink-0',
                     showTranslation
                       ? 'bg-primary text-white border-primary'
-                      : 'bg-white text-stone-700 border-stone-200'
+                      : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                   )}
                 >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Terjemah</span>
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden md:inline">Terjemah</span>
                 </button>
               </div>
 
-              {/* Kanan: Zoom Halaman Mushaf + Audio + Pilih Qari */}
-              <div className="flex flex-wrap items-center gap-1.5 ml-auto">
+              {/* Kanan: Zoom Halaman + Pill Gabungan [Putar | Pilih Qari] */}
+              <div className="flex items-center gap-1 sm:gap-1.5 flex-nowrap shrink-0 ml-auto">
                 <div
-                  className="inline-flex items-center bg-stone-50 border border-stone-200 rounded-full h-8 px-1 shrink-0"
+                  className="inline-flex items-center bg-stone-50 border border-stone-200 rounded-full h-8 px-0.5 shrink-0"
                   title="Zoom Halaman Mushaf Madinah (Tanpa Mengubah Susunan 15 Baris)"
                 >
                   <button
                     type="button"
                     onClick={() => adjustPageZoom(-0.12)}
                     aria-label="Perkecil Halaman Mushaf"
-                    className="w-6 h-6 inline-flex items-center justify-center rounded-full text-stone-700 hover:bg-stone-200/70 transition-colors"
+                    className="w-5 h-6 inline-flex items-center justify-center rounded-full text-stone-700 hover:bg-stone-200/70 transition-colors"
                   >
-                    <ZoomOut className="w-3.5 h-3.5" />
+                    <ZoomOut className="w-3 h-3" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setPageZoomFactor(1)}
                     title="Reset ukuran halaman ke 100%"
-                    className="px-1 text-[11px] font-black text-stone-800 hover:underline whitespace-nowrap"
+                    className="px-0.5 text-[10px] sm:text-[11px] font-black text-stone-800 hover:underline whitespace-nowrap"
                   >
                     {zoomPercentage}%
                   </button>
@@ -1843,50 +1853,55 @@ export function TikrarMurajaah({
                     type="button"
                     onClick={() => adjustPageZoom(0.12)}
                     aria-label="Perbesar Halaman Mushaf"
-                    className="w-6 h-6 inline-flex items-center justify-center rounded-full text-stone-700 hover:bg-stone-200/70 transition-colors"
+                    className="w-5 h-6 inline-flex items-center justify-center rounded-full text-stone-700 hover:bg-stone-200/70 transition-colors"
                   >
-                    <ZoomIn className="w-3.5 h-3.5" />
+                    <ZoomIn className="w-3 h-3" />
                   </button>
                 </div>
 
-                {playingVerseKey ? (
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="destructive"
-                    onClick={stopAudio}
-                    className="h-8 px-3 rounded-full text-[11px] font-black"
-                  >
-                    <Pause className="w-3 h-3 mr-1" /> Berhenti ({playingVerseKey})
-                  </Button>
-                ) : (
-                  <Button
-                    type="button"
-                    size="sm"
-                    disabled={loadingVerses || verses.length === 0}
-                    onClick={() => verses[0] && playFromVerseKey(verses[0].verse_key, true)}
-                    className="h-8 px-3 rounded-full text-[11px] font-black bg-primary text-white"
-                  >
-                    <Play className="w-3 h-3 mr-1" /> Putar Hal. {page}
-                  </Button>
-                )}
+                {/* Split Pill: Kiri Putar/Stop Audio • Kanan Pilih Qari */}
+                <div className="inline-flex items-center h-8 rounded-full border border-primary/25 overflow-hidden shrink-0 shadow-2xs bg-white">
+                  {playingVerseKey ? (
+                    <button
+                      type="button"
+                      onClick={stopAudio}
+                      title={`Hentikan audio (${playingVerseKey})`}
+                      className="inline-flex items-center gap-1 h-full px-2.5 bg-rose-700 hover:bg-rose-800 text-white text-[10.5px] sm:text-[11px] font-black whitespace-nowrap transition-colors"
+                    >
+                      <Pause className="w-3 h-3 shrink-0" />
+                      <span className="hidden sm:inline">Stop ({playingVerseKey})</span>
+                      <span className="sm:hidden">Stop</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={loadingVerses || verses.length === 0}
+                      onClick={() => verses[0] && playFromVerseKey(verses[0].verse_key, true)}
+                      title={`Putar murottal Halaman ${page}`}
+                      className="inline-flex items-center gap-1 h-full px-2.5 bg-primary hover:bg-primary/90 text-white text-[10.5px] sm:text-[11px] font-black whitespace-nowrap transition-colors disabled:opacity-50"
+                    >
+                      <Play className="w-3 h-3 shrink-0" />
+                      <span className="hidden sm:inline">Putar Hal. {page}</span>
+                      <span className="sm:hidden">Putar</span>
+                    </button>
+                  )}
 
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setShowReciterDialog(true)}
-                  className="h-8 px-2.5 rounded-full text-[11px] font-bold border-stone-200 max-w-[175px]"
-                  title={activeReciter.name}
-                >
-                  <Mic2 className="w-3 h-3 mr-1 text-primary shrink-0" />
-                  <span className="truncate">{activeReciter.name}</span>
-                </Button>
+                  <button
+                    type="button"
+                    onClick={() => setShowReciterDialog(true)}
+                    title={`Pilih Qari (Aktif: ${activeReciter.name})`}
+                    className="inline-flex items-center gap-1 h-full px-2 sm:px-2.5 bg-stone-50 hover:bg-stone-100 text-stone-800 border-l border-stone-200 text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition-colors"
+                  >
+                    <Mic2 className="w-3 h-3 text-primary shrink-0" />
+                    <span className="hidden lg:inline max-w-[115px] truncate">{activeReciter.name}</span>
+                    <ChevronDown className="w-3 h-3 text-stone-500 shrink-0" />
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Legenda 4 Blok Warna Syaamil (Sekaligus Tombol Intip Per Blok Saat Mode Bil-Ghaib Aktif) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-2 border-t border-stone-100">
+            {/* Legenda 4 Blok Warna Syaamil (1 Baris Sejajar 4 Kolom) */}
+            <div className="grid grid-cols-4 gap-1 sm:gap-1.5 pt-2 border-t border-stone-100">
               {([1, 2, 3, 4] as const).map((bId) => {
                 const bStyle = MUSHAF_BLOCK_COLOR_STYLE[bId];
                 const rangeTxt = formatVerseRange(blockVerses[bId] || []);
@@ -1910,36 +1925,36 @@ export function TikrarMurajaah({
                         : `Putar audio mulai Blok ${bStyle.letter} (${rangeTxt})`
                     }
                     className={cn(
-                      'flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border text-left transition-all',
+                      'flex items-center justify-between gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-xl border text-left transition-all min-w-0',
                       bilGhaibMode && isPeeked ? bStyle.chipActiveClass : bStyle.chipClass
                     )}
                   >
-                    <div className="flex items-center gap-1.5 min-w-0">
+                    <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                       <span
                         className={cn(
-                          'inline-flex items-center justify-center w-5 h-5 rounded-md text-[10px] font-black shrink-0',
+                          'inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-md text-[9.5px] sm:text-[10px] font-black shrink-0',
                           bStyle.startTagClass
                         )}
                       >
                         {bStyle.letter}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-[10.5px] font-black leading-tight truncate">
-                          Blok {bStyle.letter} • {bStyle.name}
+                        <div className="text-[10px] sm:text-[10.5px] font-black leading-tight truncate">
+                          <span className="hidden sm:inline">Blok {bStyle.letter} • </span>{bStyle.name}
                         </div>
-                        <div className="text-[9.5px] font-bold opacity-80 truncate">
+                        <div className="text-[9px] sm:text-[9.5px] font-bold opacity-80 truncate">
                           {rangeTxt || `TM ${bId}`}
                         </div>
                       </div>
                     </div>
                     {bilGhaibMode ? (
                       isPeeked ? (
-                        <EyeOff className="w-3.5 h-3.5 shrink-0" />
+                        <EyeOff className="w-3 h-3 shrink-0 hidden sm:block" />
                       ) : (
-                        <Eye className="w-3.5 h-3.5 shrink-0 opacity-75" />
+                        <Eye className="w-3 h-3 shrink-0 opacity-75 hidden sm:block" />
                       )
                     ) : (
-                      <Play className="w-3 h-3 shrink-0 opacity-65" />
+                      <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 opacity-65 hidden sm:block" />
                     )}
                   </button>
                 );
