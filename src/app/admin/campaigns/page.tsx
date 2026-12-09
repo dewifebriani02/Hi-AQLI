@@ -34,9 +34,16 @@ import {
   Filter,
   Sparkles,
   ChevronLeft,
-  Send
+  Send,
+  Paperclip
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  ATTACHMENT_LABEL,
+  parseAttachments,
+  type AttachmentKind,
+  type DisbursementAttachment,
+} from "@/lib/disbursement-attachments";
 import { useToast } from "@/hooks/use-toast";
 import {
   AlertDialog,
@@ -78,6 +85,9 @@ export default function AdminCampaignsPage() {
   const [disburseDate, setDisburseDate] = useState(new Date().toISOString().split('T')[0]);
   const [disburseNote, setDisburseNote] = useState("");
   const [disburseSaving, setDisburseSaving] = useState(false);
+  const [disburseBukti, setDisburseBukti] = useState<File | null>(null);
+  const [disburseDocs, setDisburseDocs] = useState<File[]>([]);
+  const [attachingId, setAttachingId] = useState<string | null>(null);
 
   // Form state
   const [title, setTitle] = useState("");
@@ -259,6 +269,17 @@ export default function AdminCampaignsPage() {
     setDisburseAmount("");
     setDisburseDate(new Date().toISOString().split('T')[0]);
     setDisburseNote("");
+    setDisburseBukti(null);
+    setDisburseDocs([]);
+  };
+
+  /** Unggah satu lampiran ke /uploads/disbursements/ lalu kembalikan entrinya. */
+  const uploadAttachment = async (file: File, kind: AttachmentKind): Promise<DisbursementAttachment> => {
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    const path = `disbursements/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+    const { data, error } = await db.storage.from('disbursements').upload(path, file);
+    if (error || !data?.url) throw error || new Error('Upload lampiran gagal');
+    return { url: data.url, kind, name: file.name };
   };
 
   const handleSaveDisbursement = async () => {
@@ -270,22 +291,50 @@ export default function AdminCampaignsPage() {
     }
     setDisburseSaving(true);
     try {
+      const attachments: DisbursementAttachment[] = [];
+      if (disburseBukti) attachments.push(await uploadAttachment(disburseBukti, 'bukti'));
+      for (const f of disburseDocs) attachments.push(await uploadAttachment(f, 'dokumentasi'));
+
       const { error } = await db.from("campaign_disbursements").insert({
         campaign_id: disburseCampaign.id,
         campaign_title: disburseCampaign.title,
         amount: amountNum,
         disbursed_at: disburseDate,
         note: disburseNote.trim() || null,
+        attachments,
       });
       if (error) throw error;
       toast({ title: "Penyaluran Dicatat", description: `Rp ${amountNum.toLocaleString('id-ID')} untuk "${disburseCampaign.title}".` });
       setDisburseAmount("");
       setDisburseNote("");
+      setDisburseBukti(null);
+      setDisburseDocs([]);
       refreshDisbursements();
     } catch (e: any) {
       toast({ variant: "destructive", title: "Gagal mencatat penyaluran.", description: e.message });
     } finally {
       setDisburseSaving(false);
+    }
+  };
+
+  /** Tambah lampiran ke penyaluran yang sudah tercatat (mis. foto dokumentasi yang menyusul). */
+  const handleAddAttachments = async (d: any, files: FileList | null, kind: AttachmentKind) => {
+    if (!files || files.length === 0) return;
+    setAttachingId(d.id);
+    try {
+      const added: DisbursementAttachment[] = [];
+      for (const f of Array.from(files)) added.push(await uploadAttachment(f, kind));
+      const { error } = await db
+        .from("campaign_disbursements")
+        .update({ attachments: [...parseAttachments(d.attachments), ...added] })
+        .eq("id", d.id);
+      if (error) throw error;
+      toast({ title: "Lampiran Ditambahkan", description: `${added.length} file ${ATTACHMENT_LABEL[kind].toLowerCase()}.` });
+      refreshDisbursements();
+    } catch (e: any) {
+      toast({ variant: "destructive", title: "Gagal menambah lampiran.", description: e.message });
+    } finally {
+      setAttachingId(null);
     }
   };
 
@@ -821,23 +870,72 @@ export default function AdminCampaignsPage() {
               <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Keterangan</Label>
               <Textarea value={disburseNote} onChange={(e) => setDisburseNote(e.target.value)} placeholder="Contoh: Beasiswa bulan November untuk 3 mu'allimah" className="border-2 rounded-xl text-sm" rows={2} />
             </div>
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Bukti Transfer</Label>
+              <Input
+                type="file"
+                accept="image/*,application/pdf"
+                onChange={(e) => setDisburseBukti(e.target.files?.[0] || null)}
+                className="h-11 border-2 rounded-xl text-xs file:mr-2 file:font-bold"
+              />
+              <p className="text-[10px] text-muted-foreground">Tampil publik di Hi Berbagi. Samarkan nomor rekening penerima sebelum diunggah.</p>
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Foto Dokumentasi</Label>
+              <Input
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={(e) => setDisburseDocs(Array.from(e.target.files || []))}
+                className="h-11 border-2 rounded-xl text-xs file:mr-2 file:font-bold"
+              />
+              <p className="text-[10px] text-muted-foreground">
+                {disburseDocs.length > 0 ? `${disburseDocs.length} foto dipilih. ` : ''}Bisa juga ditambahkan nanti dari riwayat penyaluran.
+              </p>
+            </div>
             {(disbursements || []).filter((d: any) => d.campaign_id === disburseCampaign?.id).length > 0 && (
               <div className="space-y-1.5 pt-2 border-t">
                 <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Riwayat Penyaluran</p>
-                {(disbursements || []).filter((d: any) => d.campaign_id === disburseCampaign?.id).map((d: any) => (
-                  <div key={d.id} className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
-                    <div className="min-w-0">
-                      <p className="text-xs font-black text-primary">Rp {Number(d.amount || 0).toLocaleString('id-ID')}</p>
-                      <p className="text-[10px] text-muted-foreground truncate">
-                        {new Date(d.disbursed_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
-                        {d.note ? ` • ${d.note}` : ''}
-                      </p>
+                {(disbursements || []).filter((d: any) => d.campaign_id === disburseCampaign?.id).map((d: any) => {
+                  const att = parseAttachments(d.attachments);
+                  const nBukti = att.filter((a) => a.kind === 'bukti').length;
+                  const nDocs = att.filter((a) => a.kind === 'dokumentasi').length;
+                  return (
+                    <div key={d.id} className="rounded-xl bg-slate-50 px-3 py-2 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-xs font-black text-primary">Rp {Number(d.amount || 0).toLocaleString('id-ID')}</p>
+                          <p className="text-[10px] text-muted-foreground truncate">
+                            {new Date(d.disbursed_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+                            {d.note ? ` • ${d.note}` : ''}
+                          </p>
+                        </div>
+                        <Button variant="ghost" size="icon" className="h-7 w-7 text-rose-500 hover:bg-rose-50 shrink-0" onClick={() => handleDeleteDisbursement(d.id)}>
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
+                        <span className="inline-flex items-center gap-1 text-muted-foreground">
+                          <Paperclip className="w-3 h-3" /> {nBukti} bukti · {nDocs} foto
+                        </span>
+                        {attachingId === d.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+                        ) : (
+                          <>
+                            <label className="cursor-pointer rounded-full border border-primary/20 px-2 py-0.5 text-primary hover:bg-primary/5">
+                              + Bukti
+                              <input type="file" accept="image/*,application/pdf" className="sr-only" onChange={(e) => { handleAddAttachments(d, e.target.files, 'bukti'); e.target.value = ''; }} />
+                            </label>
+                            <label className="cursor-pointer rounded-full border border-primary/20 px-2 py-0.5 text-primary hover:bg-primary/5">
+                              + Foto
+                              <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { handleAddAttachments(d, e.target.files, 'dokumentasi'); e.target.value = ''; }} />
+                            </label>
+                          </>
+                        )}
+                      </div>
                     </div>
-                    <Button variant="ghost" size="icon" className="h-7 w-7 text-rose-500 hover:bg-rose-50 shrink-0" onClick={() => handleDeleteDisbursement(d.id)}>
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

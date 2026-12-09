@@ -36,6 +36,7 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
+import { ATTACHMENT_LABEL, isPdf, parseAttachments } from "@/lib/disbursement-attachments";
 
 /** Catatan penyaluran; tautan (mis. dokumen laporan) dibuat bisa diklik. */
 function NoteText({ text, className }: { text: string; className?: string }) {
@@ -99,7 +100,47 @@ type Disbursement = {
   disbursed_at: string;
   note?: string | null;
   created_at?: string;
+  attachments?: unknown;
 };
+
+/** Bukti transfer & foto dokumentasi penyaluran; klik untuk membuka ukuran penuh. */
+function AttachmentGallery({ raw }: { raw: unknown }) {
+  const items = parseAttachments(raw);
+  if (items.length === 0) return null;
+  const groups = (['bukti', 'dokumentasi'] as const)
+    .map((kind) => ({ kind, list: items.filter((a) => a.kind === kind) }))
+    .filter((g) => g.list.length > 0);
+  return (
+    <div className="space-y-2">
+      {groups.map(({ kind, list }) => (
+        <div key={kind} className="space-y-1">
+          <p className="text-[9px] font-black uppercase tracking-widest text-stone-500">
+            {ATTACHMENT_LABEL[kind]} ({list.length})
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {list.map((a, i) => (
+              <a
+                key={a.url + i}
+                href={a.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block h-16 w-16 overflow-hidden rounded-lg border border-stone-200 bg-stone-50 hover:ring-2 hover:ring-amber-400"
+                aria-label={`${ATTACHMENT_LABEL[kind]} ${i + 1}`}
+              >
+                {isPdf(a.url) ? (
+                  <span className="flex h-full w-full items-center justify-center text-[10px] font-black text-[#800000]">PDF</span>
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={a.url} alt={`${ATTACHMENT_LABEL[kind]} ${i + 1}`} loading="lazy" className="h-full w-full object-cover" />
+                )}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 const paymentMethods = [
   { id: 'transfer', label: 'Transfer Bank (BSI)', icon: Landmark, detail: 'Bank Syariah Indonesia (Detail rekening muncul di tahap berikutnya)' },
@@ -645,6 +686,7 @@ export default function BerbagiPage() {
                             <span className="text-amber-700 font-black">Rp {Number(d.amount || 0).toLocaleString('id-ID')}</span>
                           </div>
                           {d.note && <NoteText text={d.note} className="text-[11px] text-stone-600 leading-relaxed" />}
+                          <AttachmentGallery raw={d.attachments} />
                         </div>
                       ))}
                     </div>
@@ -921,6 +963,7 @@ export default function BerbagiPage() {
                           className="text-xs text-stone-600 leading-relaxed bg-stone-50 border border-stone-100 rounded-xl px-3 py-2"
                         />
                       )}
+                      <AttachmentGallery raw={item.attachments} />
                     </div>
                   );
                 })}
