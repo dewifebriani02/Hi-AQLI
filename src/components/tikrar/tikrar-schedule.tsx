@@ -452,93 +452,50 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
               </div>
             </div>
           </CardHeader>
-          <CardContent className="p-5 sm:p-6 space-y-5">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
-                <p className="text-[10px] font-black uppercase text-stone-500">Target Hari Ini</p>
-                <p className="text-sm font-black text-stone-900">
-                  {target.quotaToday === 0
-                    ? 'Hari Murajaah'
-                    : `${summary?.today.stepsToday || 0} / ${target.quotaToday} Langkah`}
-                </p>
-                <p className="text-[11px] text-stone-600 font-bold">
-                  Porsi: {targetPace?.portionLabel} ({formatQuotaRange(target)} langkah/hari)
-                </p>
-                {target.quotaToday > 0 && (
-                  <p className="text-[10px] text-primary font-extrabold">
-                    ⚖️ Koefisien: {formatCoef(target.quotaToday)} Hal hari ini ({target.quotaToday}/{STEPS_PER_PAGE} langkah)
-                  </p>
-                )}
-                <p className="text-[10px] text-stone-600 font-bold">
-                  📄 {targetPerPageLabel}
-                </p>
-                <p className={cn('text-[11px] font-bold', summary?.today.targetMet ? 'text-emerald-700' : 'text-amber-700')}>
-                  {summary?.today.targetMet ? '✓ Tercapai' : 'Belum tercapai'}
-                </p>
-              </div>
-              <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
-                <p className="text-[10px] font-black uppercase text-stone-500">Progres Target</p>
-                <p className="text-sm font-black text-primary">
-                  {target.completedSteps} / {target.totalSteps} Langkah
-                </p>
-                <p className="text-[10px] text-stone-600 font-bold">
-                  Setara {formatCoef(target.completedSteps)} / {formatCoef(target.totalSteps)} Halaman
-                </p>
-                <Progress value={(target.completedSteps / Math.max(1, target.totalSteps)) * 100} className="h-1.5" />
-              </div>
-              <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
-                <p className="text-[10px] font-black uppercase text-stone-500">Halaman Lulus Ujian</p>
-                <p className="text-sm font-black text-stone-900">
-                  {target.clearedPagesInTarget.length} / {target.endPage - target.startPage + 1} Hal.
-                </p>
-                <p className="text-[11px] text-stone-500">Halaman aktif: {target.unlockedPage}</p>
-              </div>
-              <div className="bg-[#fdfbf7] border border-stone-200 rounded-xl p-3.5 space-y-1">
-                <p className="text-[10px] font-black uppercase text-stone-500">Posisi Jadwal</p>
-                <p
+          <CardContent className="p-4 sm:p-5 space-y-3.5">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-black text-primary">
+                  Progres Target: {target.completedSteps}/{target.totalSteps} Langkah ({formatCoef(target.completedSteps)}/{formatCoef(target.totalSteps)} Hal.)
+                </span>
+                <span
                   className={cn(
-                    'text-sm font-black',
+                    'font-black',
                     target.completedSteps >= target.expectedStepsToday ? 'text-emerald-700' : 'text-amber-700'
                   )}
                 >
                   {target.completedSteps >= target.expectedStepsToday
-                    ? 'Sesuai jadwal'
+                    ? '✓ Sesuai jadwal'
                     : `Tertinggal ${target.expectedStepsToday - target.completedSteps} langkah`}
-                </p>
-                <p className="text-[11px] text-stone-500">
-                  Seharusnya: {target.expectedStepsToday} langkah ({formatCoef(target.expectedStepsToday)} hal)
-                </p>
+                  {' • '}
+                  Lulus {target.clearedPagesInTarget.length}/{target.endPage - target.startPage + 1} hal.
+                </span>
               </div>
+              <Progress value={(target.completedSteps / Math.max(1, target.totalSteps)) * 100} className="h-2" />
             </div>
 
-            <div className="bg-amber-50/70 border border-amber-200/90 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
-                  <BookOpen className="w-5 h-5 text-[#D4AF37]" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-black text-stone-900">
-                    Lanjutkan Halaman {target.unlockedPage}
-                  </h4>
-                  <p className="text-xs text-stone-600">
-                    {target.todaySchedule
-                      ? target.todaySchedule.isMurajaah
-                        ? `Hari ini murajaah Hal. ${target.todaySchedule.page} — porsi langkah halaman ini sudah habis.`
-                        : `Jadwal hari ini: ${target.todaySchedule.items
-                            .map((i) => `Hal. ${i.page} ${i.shortLabel}`)
-                            .join(', ')}`
-                      : target.nextSchedule && target.completedSteps === 0 && target.nextSchedule.date > todayKey
-                      ? `Halaman ${target.nextSchedule.page} dijadwalkan mulai ${formatDate(target.nextSchedule.date, false, true)}. Boleh mencicil lebih awal.`
-                      : 'Hari ini tidak terjadwal — boleh murajaah atau mencicil langkah berikutnya.'}
-                  </p>
-                </div>
+            <div className="bg-amber-50/70 border border-amber-200/90 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <p className="text-xs font-black text-stone-900">
+                  Jadwal Hari Ini • Halaman Aktif: Hal. {target.unlockedPage}
+                </p>
+                <p className="text-[11px] text-stone-600 leading-relaxed">
+                  {target.todaySchedule
+                    ? target.todaySchedule.isMurajaah
+                      ? `Hari ini murajaah Hal. ${target.todaySchedule.page} — porsi langkah halaman ini sudah habis.`
+                      : target.todaySchedule.items.map((i) => `Hal. ${i.page} ${i.shortLabel}`).join(', ')
+                    : target.nextSchedule && target.completedSteps === 0 && target.nextSchedule.date > todayKey
+                    ? `Hal. ${target.nextSchedule.page} mulai ${formatDate(target.nextSchedule.date, false, true)} (boleh mencicil lebih awal).`
+                    : 'Hari ini tidak terjadwal — boleh murajaah atau mencicil langkah berikutnya.'}
+                </p>
               </div>
               <Button
                 type="button"
+                size="sm"
                 onClick={() => onOpenMushafTarget?.({ page: target.unlockedPage, juz: target.juz })}
-                className="bg-primary hover:bg-primary/90 text-white font-black text-xs h-10 px-5 rounded-xl gap-2 shrink-0"
+                className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white font-black text-xs h-9 px-4 rounded-xl gap-1.5 shrink-0 whitespace-nowrap"
               >
-                <BookOpen className="w-4 h-4 text-[#D4AF37]" /> Buka Mushaf <ArrowRight className="w-3.5 h-3.5" />
+                <BookOpen className="w-3.5 h-3.5 text-[#D4AF37]" /> Buka Hal. {target.unlockedPage} <ArrowRight className="w-3.5 h-3.5" />
               </Button>
             </div>
           </CardContent>

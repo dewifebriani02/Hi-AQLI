@@ -51,6 +51,7 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   Clock,
   ExternalLink,
@@ -111,6 +112,7 @@ export function TikrarDailyReport({
   const [selectedResetPage, setSelectedResetPage] = useState<number>(582);
   const [selectedResetJuz, setSelectedResetJuz] = useState<number>(30);
   const [isResetting, setIsResetting] = useState(false);
+  const [activeDetail, setActiveDetail] = useState<'activity' | 'tasmi' | 'exam' | null>(null);
   const { data: userData, refresh: refreshUser } = useDoc<any>(user?.id ? 'users' : null, user?.id);
 
   const halaqahOptions = useMemo(
@@ -1040,415 +1042,431 @@ export function TikrarDailyReport({
           </div>
         </div>
 
-        {/* Status Blok Halaman Aktif (Read-Only Summary dengan Progres Repetisi Real-Time) */}
-        <div className="bg-white border border-stone-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <span className="text-[10px] font-black uppercase tracking-wider text-stone-500">
-              Status Halaman Aktif (Hal. {recommendedPage})
-            </span>
-            <p className="text-xs text-stone-600">
-              Pengisian repetisi sub-blok (40x), penggabungan antar blok (10x), dan pengiriman
-              laporan dilakukan langsung di tab <strong>Mushaf &amp; Audio</strong>.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap shrink-0">
-            {([1, 2, 3, 4] as const).map((b) => {
-              const letter = BLOCK_LETTERS[b];
-              const isTuntas = juzRecap.activePageBlocks.has(b);
-              const bData = activeStageInfo?.pageNumber === recommendedPage ? activeStageInfo?.blocksObj?.[b] : null;
-              const repCount = Math.max(
-                Number(bData?.combined?.count) || 0,
-                Number(bData?.b?.count) || 0,
-                Number(bData?.a?.count) || 0
-              );
-              const inProgress = !isTuntas && repCount > 0;
-
+        {/* Navigasi Detail Ringkas (Terlipat secara bawaan agar Tab Rekap & Grup tetap rapi) */}
+        <div className="space-y-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {([
+              {
+                key: 'activity' as const,
+                icon: CalendarDays,
+                title: 'Aktivitas & Log',
+                meta: `${isGuestMockup ? recentLogs.length : (userLogs || []).length} laporan`,
+                accent: false,
+              },
+              {
+                key: 'tasmi' as const,
+                icon: Award,
+                title: "Antrean & Tasmi'",
+                meta: `${tasmiQueue.length} antrean • ${isGuestMockup ? recentSubmissions.length : (userSubmissions || []).length} setoran`,
+                accent: tasmiQueue.length > 0,
+              },
+              {
+                key: 'exam' as const,
+                icon: ClipboardCheck,
+                title: 'Ujian 60 Soal',
+                meta: `${summary?.pendingQuizPages?.length || 0} belum • ${summary?.quizPassedPages?.length || 0} lulus`,
+                accent: (summary?.pendingQuizPages?.length || 0) > 0,
+              },
+            ]).map((item) => {
+              const Icon = item.icon;
+              const isOpen = activeDetail === item.key;
               return (
-                <Badge
-                  key={b}
-                  variant="outline"
+                <button
+                  key={item.key}
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setActiveDetail((cur) => (cur === item.key ? null : item.key))}
                   className={cn(
-                    'px-2.5 py-1 text-xs font-black transition-all',
-                    isTuntas
-                      ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                      : inProgress
-                      ? 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300/50'
-                      : 'bg-stone-50 border-stone-200 text-stone-500'
+                    'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left transition-all',
+                    isOpen
+                      ? 'bg-primary text-white border-primary shadow-sm'
+                      : 'bg-white text-stone-800 border-stone-200 hover:border-primary/40 hover:bg-primary/[0.02]'
                   )}
                 >
-                  {isTuntas ? (
-                    <CheckCircle2 className="w-3 h-3 mr-1 text-emerald-600" />
-                  ) : inProgress ? (
-                    <span className="w-2 h-2 rounded-full bg-amber-500 inline-block mr-1.5 animate-pulse" />
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Icon
+                      className={cn(
+                        'w-4 h-4 shrink-0',
+                        isOpen ? 'text-[#D4AF37]' : 'text-primary'
+                      )}
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs font-black truncate">{item.title}</p>
+                      <p
+                        className={cn(
+                          'text-[10.5px] font-semibold truncate',
+                          isOpen
+                            ? 'text-white/80'
+                            : item.accent
+                            ? 'text-amber-800'
+                            : 'text-stone-500'
+                        )}
+                      >
+                        {item.meta}
+                      </p>
+                    </div>
+                  </div>
+                  {isOpen ? (
+                    <ChevronUp className="w-4 h-4 shrink-0 opacity-80" />
                   ) : (
-                    <Lock className="w-3 h-3 mr-1 opacity-50" />
+                    <ChevronDown className="w-4 h-4 shrink-0 opacity-60" />
                   )}
-                  TM {b} ({letter})
-                  {inProgress && (
-                    <span className="ml-1 text-[10px] font-extrabold text-amber-700">
-                      ({repCount}/40)
-                    </span>
-                  )}
-                </Badge>
+                </button>
               );
             })}
           </div>
-        </div>
 
-        {/* Dua Kolom Riwayat: Laporan Harian Terakhir & Status Setoran Live Zoom */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {/* Kolom 1: Riwayat Laporan Harian & Aktivitas Berjalan */}
-          <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-3.5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-                <CalendarDays className="w-4 h-4 text-primary" /> Riwayat Laporan Harian Terakhir
-              </h3>
-              <span className="text-[11px] font-bold text-stone-500">
-                {isGuestMockup ? recentLogs.length : (userLogs || []).length} Laporan Tuntas
-              </span>
-            </div>
-
-            {/* KARTU AKTIVITAS BERJALAN (SUB-BLOK TERKINI) */}
-            {activeStageInfo && (
-              <div className="p-3.5 rounded-xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-stone-50 border-2 border-[#D4AF37]/60 shadow-sm space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
-                    </span>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-primary">
-                      {isGuestMockup ? 'Contoh Aktivitas Sedang Berjalan' : 'Aktivitas Sedang Berjalan (Real-Time)'}
-                    </span>
-                  </div>
-                  <Badge className="bg-primary text-white hover:bg-primary text-[10px] font-black px-2 py-0.5">
-                    Hal. {activeStageInfo.pageNumber}
-                  </Badge>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="text-sm font-black text-stone-900 flex items-start gap-1.5 leading-snug">
-                      <Activity className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                      <span>{activeStageInfo.stageName}</span>
-                    </div>
-                    <div className="text-[11px] text-stone-600 font-medium">
-                      Hitungan: <strong className="text-stone-900">{activeStageInfo.currentCount}</strong> dari{' '}
-                      {activeStageInfo.targetCount} repetisi ({activeStageInfo.percent}%)
-                    </div>
-                  </div>
-                  {onOpenMushafTab && (
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => onOpenMushafTab(activeStageInfo.pageNumber, activeStageInfo.juz)}
-                      className="w-full sm:w-auto h-9 sm:h-8 bg-primary hover:bg-primary/90 text-white text-[11px] font-bold px-3.5 rounded-xl shadow-sm shrink-0 whitespace-nowrap"
-                    >
-                      Lanjutkan
-                    </Button>
-                  )}
-                </div>
-
-                {/* Progress Bar Repetisi Sub-Blok */}
-                <div className="space-y-1">
-                  <div className="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
-                    <div
-                      className="bg-emerald-600 h-2 rounded-full transition-all duration-300"
-                      style={{ width: `${Math.max(4, activeStageInfo.percent)}%` }}
-                    />
-                  </div>
-                  <div className="flex justify-between items-center text-[10px] text-stone-500 font-medium">
-                    <span>{isGuestMockup ? 'Contoh Simulasi Progres' : 'Tersimpan di Cloud Database'}</span>
-                    <span>Total Progres Halaman: {activeStageInfo.totalProgress}%</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {recentActivity.length > 0 && (
-              <div className="space-y-1.5">
-                {recentActivity.map((a) => (
-                  <div
-                    key={a.date}
-                    className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs p-2.5 rounded-lg bg-stone-50 border border-stone-200/80"
-                  >
-                    <span className="font-bold text-stone-800">
-                      {formatDateID(a.date, { withDay: true, withYear: false })}
-                    </span>
-                    <div className="flex items-center gap-2 ml-auto">
-                      <span className="text-[11px] text-stone-600">
-                        {a.clicks} klik • {a.stepsToday} langkah
-                      </span>
-                      <Badge
-                        className={cn(
-                          'text-[10px] font-black border-none shrink-0',
-                          a.targetMet ? 'bg-emerald-700 text-white hover:bg-emerald-700' : 'bg-lime-100 text-lime-900 hover:bg-lime-100'
-                        )}
-                      >
-                        {a.targetMet ? 'Target Tercapai' : 'Aktif'}
-                      </Badge>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Sub-header untuk Log Blok Tuntas */}
-            <div className="pt-1">
-              <span className="text-[10px] font-black uppercase tracking-wider text-stone-500">
-                Laporan Blok Tuntas • Juz {activeJuz} (Hal. {startPage}–{endPage})
-              </span>
-            </div>
-
-            {recentLogs.length === 0 ? (
-              <div className="py-5 text-center text-xs text-stone-500 bg-stone-50 rounded-lg border border-dashed border-stone-200">
-                Belum ada blok yang tuntas 40x. Terus lakukan repetisi di tab{' '}
-                <strong>Mushaf &amp; Audio</strong>.
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {recentLogs.map((log: any) => {
-                  const dk = toDateKeyWIB(log.log_date);
-                  const prettyDate = formatDateID(dk, { withDay: true, shortYear: false });
-                  const blocksArr: number[] = Array.isArray(log.blocks_completed)
-                    ? log.blocks_completed
-                    : [];
-                  const letters = blocksArr
-                    .map((n) => BLOCK_LETTERS[Number(n)])
-                    .filter(Boolean)
-                    .join(', ');
-
-                  return (
-                    <div
-                      key={log.id || `${dk}-${log.page_number}`}
-                      className="p-2.5 rounded-lg bg-stone-50 border border-stone-200/80 flex items-center justify-between gap-2 text-xs"
-                    >
-                      <div className="min-w-0 flex-1 space-y-0.5">
-                        <div className="font-black text-stone-900 leading-snug">
-                          Hal. {log.page_number} • Blok {letters || 'A'}
-                        </div>
-                        <div className="text-[11px] text-stone-500">
-                          {prettyDate} • {log.duration_minutes || 30} menit
-                        </div>
-                      </div>
-                      <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100 border-none text-[10px] font-black shrink-0">
-                        ✓ Tuntas
-                      </Badge>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Kolom 2: Riwayat Antrean & Hasil Verifikasi Setoran Live Zoom */}
-          <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-primary" /> Status Setoran Tasmi&apos; (Diisi Muallimah)
-              </h3>
-              <span className="text-[11px] font-bold text-stone-500">
-                {isGuestMockup ? recentSubmissions.length : (userSubmissions || []).length} Setoran
-              </span>
-            </div>
-
-            <div className="rounded-lg bg-amber-50/80 border border-amber-200 p-3 space-y-2">
+          {/* Panel Detail 1: Aktivitas Berjalan & Riwayat Laporan Harian */}
+          {activeDetail === 'activity' && (
+            <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-amber-700" /> Antrean Tasmi&apos; Berjalan
+                <h3 className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+                  <CalendarDays className="w-4 h-4 text-primary" /> Aktivitas Berjalan &amp; Riwayat Harian
+                </h3>
+                <span className="text-[11px] font-bold text-stone-500">
+                  {isGuestMockup ? recentLogs.length : (userLogs || []).length} Laporan Tuntas
                 </span>
-                <Badge className="bg-amber-200 text-amber-950 hover:bg-amber-200 border-none text-[10px] font-black">
-                  {tasmiQueue.length} Menunggu
-                </Badge>
               </div>
-              {tasmiQueue.length === 0 ? (
-                <p className="text-[11px] text-amber-900/80">
-                  Belum ada thalibah yang sedang mengantri setoran tasmi&apos;.
-                </p>
-              ) : (
-                <div className="space-y-1 max-h-40 overflow-y-auto pr-1">
-                  {tasmiQueue.map((q) => (
+
+              {activeStageInfo && (
+                <div className="p-3.5 rounded-xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-stone-50 border-2 border-[#D4AF37]/60 shadow-sm space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
+                      </span>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-primary">
+                        {isGuestMockup ? 'Contoh Aktivitas Sedang Berjalan' : 'Aktivitas Sedang Berjalan (Real-Time)'}
+                      </span>
+                    </div>
+                    <Badge className="bg-primary text-white hover:bg-primary text-[10px] font-black px-2 py-0.5">
+                      Hal. {activeStageInfo.pageNumber}
+                    </Badge>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="text-sm font-black text-stone-900 flex items-start gap-1.5 leading-snug">
+                        <Activity className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                        <span>{activeStageInfo.stageName}</span>
+                      </div>
+                      <div className="text-[11px] text-stone-600 font-medium">
+                        Hitungan: <strong className="text-stone-900">{activeStageInfo.currentCount}</strong> dari{' '}
+                        {activeStageInfo.targetCount} repetisi ({activeStageInfo.percent}%)
+                      </div>
+                    </div>
+                    {onOpenMushafTab && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        onClick={() => onOpenMushafTab(activeStageInfo.pageNumber, activeStageInfo.juz)}
+                        className="w-full sm:w-auto h-9 sm:h-8 bg-primary hover:bg-primary/90 text-white text-[11px] font-bold px-3.5 rounded-xl shadow-sm shrink-0 whitespace-nowrap"
+                      >
+                        Lanjutkan
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
+                      <div
+                        className="bg-emerald-600 h-2 rounded-full transition-all duration-300"
+                        style={{ width: `${Math.max(4, activeStageInfo.percent)}%` }}
+                      />
+                    </div>
+                    <div className="flex justify-between items-center text-[10px] text-stone-500 font-medium">
+                      <span>{isGuestMockup ? 'Contoh Simulasi Progres' : 'Tersimpan di Cloud Database'}</span>
+                      <span>Total Progres Halaman: {activeStageInfo.totalProgress}%</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {recentActivity.length > 0 && (
+                <div className="space-y-1.5">
+                  {recentActivity.map((a) => (
                     <div
-                      key={q.id}
-                      className={cn(
-                        'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border text-[11px]',
-                        q.isMe ? 'bg-white border-primary/40 font-bold' : 'bg-white/70 border-amber-200/80'
-                      )}
+                      key={a.date}
+                      className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs p-2.5 rounded-lg bg-stone-50 border border-stone-200/80"
                     >
-                      <span className="truncate text-stone-900">
-                        <strong className="text-primary">#{q.queueNumber}</strong> {q.name}
-                        {q.isMe ? (isGuestMockup ? ' (Simulasi Anda)' : ' (Anda)') : ''} • Juz {q.juz} Hal. {q.pageNumber}
+                      <span className="font-bold text-stone-800">
+                        {formatDateID(a.date, { withDay: true, withYear: false })}
                       </span>
-                      <span className="text-[10px] text-stone-500 shrink-0">
-                        {new Date(q.submittedAt).toLocaleTimeString('id-ID', {
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })}
-                      </span>
+                      <div className="flex items-center gap-2 ml-auto">
+                        <span className="text-[11px] text-stone-600">
+                          {a.clicks} klik • {a.stepsToday} langkah
+                        </span>
+                        <Badge
+                          className={cn(
+                            'text-[10px] font-black border-none shrink-0',
+                            a.targetMet ? 'bg-emerald-700 text-white hover:bg-emerald-700' : 'bg-lime-100 text-lime-900 hover:bg-lime-100'
+                          )}
+                        >
+                          {a.targetMet ? 'Target Tercapai' : 'Aktif'}
+                        </Badge>
+                      </div>
                     </div>
                   ))}
                 </div>
               )}
-            </div>
 
-            {recentSubmissions.length === 0 ? (
-              <div className="py-6 text-center text-xs text-stone-500 bg-stone-50 rounded-lg border border-dashed border-stone-200">
-                Belum ada riwayat setoran. Hasil setoran Tasmi&apos; diisi langsung oleh muallimah/admin
-                setelah Ukhti menyetorkan hafalan.
+              <div className="pt-1">
+                <span className="text-[10px] font-black uppercase tracking-wider text-stone-500">
+                  Laporan Blok Tuntas • Juz {activeJuz} (Hal. {startPage}–{endPage})
+                </span>
               </div>
-            ) : (
-              <div className="space-y-2">
-                {recentSubmissions.map((sub: any) => {
-                  const isPassed = sub.status === 'passed';
-                  const isRevision = sub.status === 'needs_revision';
-                  return (
-                    <div
-                      key={sub.id}
-                      className="p-2.5 rounded-lg bg-stone-50 border border-stone-200/80 space-y-1.5 text-xs"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                        <span className="min-w-0 flex-1 font-black text-stone-900 leading-snug">
-                          Hal. {sub.page_number} • {formatRangeLabel(sub.blocks_range)}
+
+              {recentLogs.length === 0 ? (
+                <div className="py-5 text-center text-xs text-stone-500 bg-stone-50 rounded-lg border border-dashed border-stone-200">
+                  Belum ada blok yang tuntas 40x. Terus lakukan repetisi di tab{' '}
+                  <strong>Mushaf &amp; Audio</strong>.
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {recentLogs.map((log: any) => {
+                    const dk = toDateKeyWIB(log.log_date);
+                    const prettyDate = formatDateID(dk, { withDay: true, shortYear: false });
+                    const blocksArr: number[] = Array.isArray(log.blocks_completed)
+                      ? log.blocks_completed
+                      : [];
+                    const letters = blocksArr
+                      .map((n) => BLOCK_LETTERS[Number(n)])
+                      .filter(Boolean)
+                      .join(', ');
+
+                    return (
+                      <div
+                        key={log.id || `${dk}-${log.page_number}`}
+                        className="p-2.5 rounded-lg bg-stone-50 border border-stone-200/80 flex items-center justify-between gap-2 text-xs"
+                      >
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="font-black text-stone-900 leading-snug">
+                            Hal. {log.page_number} • Blok {letters || 'A'}
+                          </div>
+                          <div className="text-[11px] text-stone-500">
+                            {prettyDate} • {log.duration_minutes || 30} menit
+                          </div>
+                        </div>
+                        <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100 border-none text-[10px] font-black shrink-0">
+                          ✓ Tuntas
+                        </Badge>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Panel Detail 2: Antrean & Hasil Verifikasi Setoran Tasmi' */}
+          {activeDetail === 'tasmi' && (
+            <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-primary" /> Status Setoran Tasmi&apos; (Diisi Muallimah)
+                </h3>
+                <span className="text-[11px] font-bold text-stone-500">
+                  {isGuestMockup ? recentSubmissions.length : (userSubmissions || []).length} Setoran
+                </span>
+              </div>
+
+              <div className="rounded-lg bg-amber-50/80 border border-amber-200 p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-amber-700" /> Antrean Tasmi&apos; Berjalan
+                  </span>
+                  <Badge className="bg-amber-200 text-amber-950 hover:bg-amber-200 border-none text-[10px] font-black">
+                    {tasmiQueue.length} Menunggu
+                  </Badge>
+                </div>
+                {tasmiQueue.length === 0 ? (
+                  <p className="text-[11px] text-amber-900/80">
+                    Belum ada thalibah yang sedang mengantri setoran tasmi&apos;.
+                  </p>
+                ) : (
+                  <div className="space-y-1 max-h-48 overflow-y-auto pr-1">
+                    {tasmiQueue.map((q) => (
+                      <div
+                        key={q.id}
+                        className={cn(
+                          'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border text-[11px]',
+                          q.isMe ? 'bg-white border-primary/40 font-bold' : 'bg-white/70 border-amber-200/80'
+                        )}
+                      >
+                        <span className="truncate text-stone-900">
+                          <strong className="text-primary">#{q.queueNumber}</strong> {q.name}
+                          {q.isMe ? (isGuestMockup ? ' (Simulasi Anda)' : ' (Anda)') : ''} • Juz {q.juz} Hal. {q.pageNumber}
                         </span>
-                        {isPassed ? (
-                          <Badge className="self-start sm:self-center shrink-0 bg-amber-400 text-black hover:bg-amber-400 text-[10px] font-black">
-                            <Sparkles className="w-3 h-3 mr-1" />
-                            {TIKRAR_GRADE_LABELS[sub.grade] || sub.grade || 'Mumtaz'}
-                          </Badge>
-                        ) : isRevision ? (
-                          <Badge className="self-start sm:self-center shrink-0 bg-rose-100 text-rose-800 hover:bg-rose-100 text-[10px] font-black">
-                            Perlu Perbaikan
-                          </Badge>
-                        ) : (
-                          <Badge className="self-start sm:self-center shrink-0 bg-amber-100 text-amber-900 hover:bg-amber-100 text-[10px] font-black">
-                            <Clock className="w-3 h-3 mr-1" /> Antrean Zoom
-                          </Badge>
+                        <span className="text-[10px] text-stone-500 shrink-0">
+                          {new Date(q.submittedAt).toLocaleTimeString('id-ID', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {recentSubmissions.length === 0 ? (
+                <div className="py-6 text-center text-xs text-stone-500 bg-stone-50 rounded-lg border border-dashed border-stone-200">
+                  Belum ada riwayat setoran. Hasil setoran Tasmi&apos; diisi langsung oleh muallimah/admin
+                  setelah Ukhti menyetorkan hafalan.
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {recentSubmissions.map((sub: any) => {
+                    const isPassed = sub.status === 'passed';
+                    const isRevision = sub.status === 'needs_revision';
+                    return (
+                      <div
+                        key={sub.id}
+                        className="p-2.5 rounded-lg bg-stone-50 border border-stone-200/80 space-y-1.5 text-xs"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                          <span className="min-w-0 flex-1 font-black text-stone-900 leading-snug">
+                            Hal. {sub.page_number} • {formatRangeLabel(sub.blocks_range)}
+                          </span>
+                          {isPassed ? (
+                            <Badge className="self-start sm:self-center shrink-0 bg-amber-400 text-black hover:bg-amber-400 text-[10px] font-black">
+                              <Sparkles className="w-3 h-3 mr-1" />
+                              {TIKRAR_GRADE_LABELS[sub.grade] || sub.grade || 'Mumtaz'}
+                            </Badge>
+                          ) : isRevision ? (
+                            <Badge className="self-start sm:self-center shrink-0 bg-rose-100 text-rose-800 hover:bg-rose-100 text-[10px] font-black">
+                              Perlu Perbaikan
+                            </Badge>
+                          ) : (
+                            <Badge className="self-start sm:self-center shrink-0 bg-amber-100 text-amber-900 hover:bg-amber-100 text-[10px] font-black">
+                              <Clock className="w-3 h-3 mr-1" /> Antrean Zoom
+                            </Badge>
+                          )}
+                        </div>
+                        {sub.feedback && (
+                          <p className="text-[11px] text-stone-600 italic bg-white px-2.5 py-1.5 rounded border border-stone-200">
+                            &ldquo;{sub.feedback}&rdquo; —{' '}
+                            <strong>{sub.musyrifah_name || 'Musyrifah'}</strong>
+                          </p>
                         )}
                       </div>
-                      {sub.feedback && (
-                        <p className="text-[11px] text-stone-600 italic bg-white px-2.5 py-1.5 rounded border border-stone-200">
-                          &ldquo;{sub.feedback}&rdquo; —{' '}
-                          <strong>{sub.musyrifah_name || 'Musyrifah'}</strong>
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
 
-        {/* Ujian Halaman 60 Soal (30 Hafalan + 30 Terjemah Per Kata): Daftar Halaman Belum Ujian & Riwayat Skor */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-                <ClipboardCheck className="w-4 h-4 text-primary" /> Belum Ujian Halaman (60 Soal)
-              </h3>
-              <Badge
-                className={cn(
-                  'text-[10px] font-black border-none',
-                  (summary?.pendingQuizPages?.length || 0) > 0
-                    ? 'bg-amber-100 text-amber-900'
-                    : 'bg-emerald-100 text-emerald-800'
+          {/* Panel Detail 3: Ujian Halaman 60 Soal (Belum Ujian & Riwayat Skor) */}
+          {activeDetail === 'exam' && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+                    <ClipboardCheck className="w-4 h-4 text-primary" /> Belum Ujian Halaman (60 Soal)
+                  </h3>
+                  <Badge
+                    className={cn(
+                      'text-[10px] font-black border-none',
+                      (summary?.pendingQuizPages?.length || 0) > 0
+                        ? 'bg-amber-100 text-amber-900'
+                        : 'bg-emerald-100 text-emerald-800'
+                    )}
+                  >
+                    {summary?.pendingQuizPages?.length || 0} Halaman
+                  </Badge>
+                </div>
+                {(summary?.pendingQuizPages || []).length === 0 ? (
+                  <div className="py-5 text-center text-xs text-emerald-700 font-bold bg-emerald-50/70 rounded-lg border border-emerald-200">
+                    Semua halaman yang sudah dihafal sudah lulus ujian pilihan ganda!
+                  </div>
+                ) : (
+                  <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                    {(summary?.pendingQuizPages || []).map((item) => (
+                      <div
+                        key={item.page}
+                        className="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
+                      >
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <p className="font-black text-stone-900 leading-snug">
+                            Hal. {item.page} • {getSurahNameForPage(item.page)} (Juz {item.juz})
+                          </p>
+                          <p className="text-[11px] text-stone-600 leading-relaxed">
+                            {item.source === 'prior' ? 'Hafalan luar / sebelum jadwal' : 'Hafalan di aplikasi'}
+                            {item.lastScore !== null && item.lastScore !== undefined
+                              ? ` • Skor terakhir: ${item.lastScore}% (${item.lastCorrect}/${item.lastTotal})`
+                              : ' • Belum ada skor ujian'}
+                          </p>
+                        </div>
+                        <Button
+                          asChild
+                          size="sm"
+                          className="w-full sm:w-auto h-9 sm:h-8 px-3.5 bg-primary hover:bg-primary/90 text-white text-[11px] font-black rounded-lg shrink-0 whitespace-nowrap"
+                        >
+                          <Link href={`/tikrar/ujian?page=${item.page}`}>
+                            {item.lastScore !== null && item.lastScore !== undefined ? 'Ulangi Ujian' : 'Ujian 60 Soal'}
+                          </Link>
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
                 )}
-              >
-                {summary?.pendingQuizPages?.length || 0} Halaman
-              </Badge>
-            </div>
-            <p className="text-[11px] text-stone-600 leading-relaxed">
-              Halaman yang sudah dihafal (termasuk hafalan di luar aplikasi / sebelum jadwal) tetapi belum
-              memiliki skor lulus ujian pilihan ganda di aplikasi.
-            </p>
-            {(summary?.pendingQuizPages || []).length === 0 ? (
-              <div className="py-5 text-center text-xs text-emerald-700 font-bold bg-emerald-50/70 rounded-lg border border-emerald-200">
-                Semua halaman yang sudah dihafal sudah lulus ujian pilihan ganda!
               </div>
-            ) : (
-              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
-                {(summary?.pendingQuizPages || []).map((item) => (
-                  <div
-                    key={item.page}
-                    className="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
-                  >
-                    <div className="min-w-0 flex-1 space-y-0.5">
-                      <p className="font-black text-stone-900 leading-snug">
-                        Hal. {item.page} • {getSurahNameForPage(item.page)} (Juz {item.juz})
-                      </p>
-                      <p className="text-[11px] text-stone-600 leading-relaxed">
-                        {item.source === 'prior' ? 'Hafalan luar / sebelum jadwal' : 'Hafalan di aplikasi'}
-                        {item.lastScore !== null && item.lastScore !== undefined
-                          ? ` • Skor terakhir: ${item.lastScore}% (${item.lastCorrect}/${item.lastTotal})`
-                          : ' • Belum ada skor ujian'}
-                      </p>
-                    </div>
-                    <Button
-                      asChild
-                      size="sm"
-                      className="w-full sm:w-auto h-9 sm:h-8 px-3.5 bg-primary hover:bg-primary/90 text-white text-[11px] font-black rounded-lg shrink-0 whitespace-nowrap"
-                    >
-                      <Link href={`/tikrar/ujian?page=${item.page}`}>
-                        {item.lastScore !== null && item.lastScore !== undefined ? 'Ulangi Ujian' : 'Ujian 60 Soal'}
-                      </Link>
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
 
-          <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-                <Trophy className="w-4 h-4 text-[#D4AF37]" /> Riwayat Skor Ujian Pilihan Ganda
-              </h3>
-              <span className="text-[11px] font-bold text-stone-500">
-                {summary?.quizPassedPages?.length || 0} Hal. Lulus
-              </span>
-            </div>
-            {(summary?.recentQuizzes || []).length === 0 ? (
-              <div className="py-6 text-center text-xs text-stone-500 bg-stone-50 rounded-lg border border-dashed border-stone-200">
-                Belum ada skor ujian halaman 60 soal yang tersimpan di database.
-              </div>
-            ) : (
-              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
-                {(summary?.recentQuizzes || []).slice(0, 20).map((q, idx) => (
-                  <div
-                    key={`${q.page}-${q.createdAt}-${idx}`}
-                    className="p-3 rounded-xl bg-stone-50 border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-                  >
-                    <div className="min-w-0 flex-1 space-y-0.5">
-                      <p className="font-black text-stone-900 leading-snug">
-                        Hal. {q.page} • {getSurahNameForPage(q.page)}
-                      </p>
-                      <p className="text-[11px] text-stone-500 leading-relaxed">
-                        {q.correct}/{q.total} benar
-                        {q.part1Correct !== null && q.part1Correct !== undefined && q.part2Correct !== null && q.part2Correct !== undefined
-                          ? ` (Hafalan ${q.part1Correct}/${q.part1Total ?? 30} • Kata ${q.part2Correct}/${q.part2Total ?? 30})`
-                          : ''} •{' '}
-                        {new Date(q.createdAt).toLocaleDateString('id-ID', {
-                          day: 'numeric',
-                          month: 'short',
-                          year: 'numeric',
-                        })}
-                      </p>
-                    </div>
-                    <Badge
-                      className={cn(
-                        'self-start sm:self-center text-[10px] font-black border-none shrink-0',
-                        q.passed
-                          ? 'bg-emerald-600 text-white hover:bg-emerald-600'
-                          : 'bg-rose-100 text-rose-800 hover:bg-rose-100'
-                      )}
-                    >
-                      {q.score}% • {q.passed ? 'LULUS' : 'Belum Lulus'}
-                    </Badge>
+              <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+                    <Trophy className="w-4 h-4 text-[#D4AF37]" /> Riwayat Skor Ujian Pilihan Ganda
+                  </h3>
+                  <span className="text-[11px] font-bold text-stone-500">
+                    {summary?.quizPassedPages?.length || 0} Hal. Lulus
+                  </span>
+                </div>
+                {(summary?.recentQuizzes || []).length === 0 ? (
+                  <div className="py-6 text-center text-xs text-stone-500 bg-stone-50 rounded-lg border border-dashed border-stone-200">
+                    Belum ada skor ujian halaman 60 soal yang tersimpan di database.
                   </div>
-                ))}
+                ) : (
+                  <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                    {(summary?.recentQuizzes || []).slice(0, 20).map((q, idx) => (
+                      <div
+                        key={`${q.page}-${q.createdAt}-${idx}`}
+                        className="p-3 rounded-xl bg-stone-50 border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                      >
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <p className="font-black text-stone-900 leading-snug">
+                            Hal. {q.page} • {getSurahNameForPage(q.page)}
+                          </p>
+                          <p className="text-[11px] text-stone-500 leading-relaxed">
+                            {q.correct}/{q.total} benar
+                            {q.part1Correct !== null && q.part1Correct !== undefined && q.part2Correct !== null && q.part2Correct !== undefined
+                              ? ` (Hafalan ${q.part1Correct}/${q.part1Total ?? 30} • Kata ${q.part2Correct}/${q.part2Total ?? 30})`
+                              : ''} •{' '}
+                            {new Date(q.createdAt).toLocaleDateString('id-ID', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric',
+                            })}
+                          </p>
+                        </div>
+                        <Badge
+                          className={cn(
+                            'self-start sm:self-center text-[10px] font-black border-none shrink-0',
+                            q.passed
+                              ? 'bg-emerald-600 text-white hover:bg-emerald-600'
+                              : 'bg-rose-100 text-rose-800 hover:bg-rose-100'
+                          )}
+                        >
+                          {q.score}% • {q.passed ? 'LULUS' : 'Belum Lulus'}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </CardContent>
       <AlertDialog open={resetDialogOpen} onOpenChange={(open) => { if (!open && !isResetting) setResetDialogOpen(false); }}>

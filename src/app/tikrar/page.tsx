@@ -401,6 +401,7 @@ export default function TikrarPage() {
                 </Button>
               </div>
             )}
+            <TikrarGroupHeatmap refreshSignal={refreshSignal} />
             <TikrarDailyReport
               refreshSignal={refreshSignal}
               summary={summary}
@@ -411,7 +412,6 @@ export default function TikrarPage() {
                 setActiveTab('mushaf');
               }}
             />
-            <TikrarGroupHeatmap refreshSignal={refreshSignal} />
           </TabsContent>
 
           {/* Tab 3: Pemilihan Target Mandiri & Generator Jadwal (Fase 2) */}

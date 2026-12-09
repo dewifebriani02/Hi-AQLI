@@ -3640,78 +3640,38 @@ export function TikrarSystem({
                 </div>
               )}
 
-              {/* Daftar Antrean Setoran Tasmi' Saat Ini */}
-              <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-primary" />
-                    <h5 className="text-xs font-black uppercase tracking-wider text-stone-900">
-                      Antrean Setoran Tasmi&apos; Saat Ini
-                    </h5>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100 border-none text-[10px] font-black">
-                      {tasmiQueue.length} Thalibah Menunggu
-                    </Badge>
+              {/* Ringkasan Antrean Tasmi' (Daftar lengkap ada di Tab Rekap & Grup) */}
+              <div className="bg-white border border-stone-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Clock className="w-4 h-4 text-primary shrink-0" />
+                  <span className="text-xs font-black text-stone-900">Antrean Setoran Tasmi&apos;</span>
+                  <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100 border-none text-[10px] font-black">
+                    {tasmiQueue.length} Menunggu
+                  </Badge>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={fetchTasmiQueue}
+                    disabled={loadingTasmiQueue}
+                    className="h-8 px-2 text-[11px] font-bold text-stone-600"
+                  >
+                    {loadingTasmiQueue ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Segarkan'}
+                  </Button>
+                  {onOpenGroupRecapTab && (
                     <Button
                       type="button"
                       size="sm"
-                      variant="ghost"
-                      onClick={fetchTasmiQueue}
-                      disabled={loadingTasmiQueue}
-                      className="h-7 px-2 text-[11px] font-bold text-primary"
+                      variant="outline"
+                      onClick={onOpenGroupRecapTab}
+                      className="h-8 px-3 rounded-xl text-[11px] font-black border-primary/25 text-primary hover:bg-primary/5"
                     >
-                      {loadingTasmiQueue ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Segarkan'}
+                      Lihat di Rekap &amp; Grup <ArrowRight className="w-3 h-3 ml-1" />
                     </Button>
-                  </div>
+                  )}
                 </div>
-                {tasmiQueue.length === 0 ? (
-                  <p className="text-xs text-stone-500 bg-stone-50 border border-dashed border-stone-200 rounded-xl p-3 text-center">
-                    Belum ada thalibah yang sedang menunggu di antrean tasmi&apos; saat ini.
-                  </p>
-                ) : (
-                  <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
-                    {tasmiQueue.map((q) => (
-                      <div
-                        key={q.id}
-                        className={cn(
-                          'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs',
-                          q.isMe
-                            ? 'bg-amber-50 border-[#D4AF37]'
-                            : 'bg-stone-50 border-stone-200/80'
-                        )}
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-6 h-6 rounded-lg bg-primary text-white font-black text-[11px] flex items-center justify-center shrink-0">
-                            #{q.queueNumber}
-                          </span>
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-black text-stone-900 truncate">{q.name}</span>
-                              {q.isMe && (
-                                <Badge className="bg-primary text-white text-[9px] font-black h-4 px-1.5">
-                                  Anda
-                                </Badge>
-                              )}
-                            </div>
-                            <p className="text-[11px] text-stone-600 truncate">
-                              Juz {q.juz} • Hal. {q.pageNumber} (QS. {q.surahName})
-                              {q.halaqahTitle ? ` • ${String(q.halaqahTitle).replace('Hi Tikrar - ', '')}` : ''}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="text-[10px] font-bold text-stone-500 shrink-0">
-                          {new Date(q.submittedAt).toLocaleString('id-ID', {
-                            day: 'numeric',
-                            month: 'short',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                          })}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
             </div>
           )}
