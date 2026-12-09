@@ -42,6 +42,7 @@ import {
   RotateCcw,
   Search,
   Sparkles,
+  Sprout,
   Volume2,
   VolumeX,
   ZoomIn,
@@ -1135,6 +1136,62 @@ export function TikrarMurajaah({
 
   return (
     <div className="space-y-5 pb-24">
+      {/* Sub-tab Mode Murajaah — Posisi, tinggi & gaya seragam dengan sub-tab Mode Ziyadah */}
+      <div
+        role="tablist"
+        aria-label="Sub-tab Mode Murajaah"
+        className="grid w-full grid-cols-3 h-10 sm:h-11 bg-muted/50 p-1 rounded-xl gap-1 text-muted-foreground"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={filterMode === 'wird'}
+          onClick={() => setFilterMode('wird')}
+          className={cn(
+            'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
+            filterMode === 'wird'
+              ? 'bg-primary text-white shadow-sm'
+              : 'hover:text-foreground'
+          )}
+        >
+          <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <span className="sm:hidden">Wird ({wirdCombined.length})</span>
+          <span className="hidden sm:inline">Wird Hari Ini ({wirdCombined.length})</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={filterMode === 'all_hafalan'}
+          onClick={() => setFilterMode('all_hafalan')}
+          className={cn(
+            'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
+            filterMode === 'all_hafalan'
+              ? 'bg-primary text-white shadow-sm'
+              : 'hover:text-foreground'
+          )}
+        >
+          <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <span className="sm:hidden">Hafalan ({memorizedPages.length})</span>
+          <span className="hidden sm:inline">Semua Hafalan ({memorizedPages.length})</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={filterMode === 'free'}
+          onClick={() => setFilterMode('free')}
+          className={cn(
+            'inline-flex items-center justify-center font-bold gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs transition-all whitespace-nowrap truncate',
+            filterMode === 'free'
+              ? 'bg-primary text-white shadow-sm'
+              : 'hover:text-foreground'
+          )}
+        >
+          <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <span className="sm:hidden">Pilih Hal.</span>
+          <span className="hidden sm:inline">Pilih Juz &amp; Halaman</span>
+        </button>
+      </div>
+
       {/* Header Ringkasan Murajaah */}
       <Card className="border-none bg-gradient-to-br from-[#800000] via-[#600000] to-[#3b0000] text-white shadow-xl overflow-hidden relative border-b-4 border-[#D4AF37]">
         <div className="absolute right-[-16px] top-[-16px] opacity-10 pointer-events-none">
@@ -1143,7 +1200,7 @@ export function TikrarMurajaah({
         <CardContent className="p-5 sm:p-6 relative z-10 space-y-4">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <Badge className="bg-[#D4AF37] text-stone-950 border-none text-[10px] font-black uppercase tracking-widest">
                   Mode Murajaah • Mushaf Madinah 4 Blok
                 </Badge>
@@ -1162,6 +1219,17 @@ export function TikrarMurajaah({
                   <Badge className="bg-white text-[#800000] border-none text-[10px] font-black">
                     ✓ Tuntas Hari Ini
                   </Badge>
+                )}
+                {onSwitchToZiyadah && (
+                  <button
+                    type="button"
+                    onClick={() => onSwitchToZiyadah(page, juz)}
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black transition-all touch-manipulation cursor-pointer bg-white/15 text-white border border-white/25 hover:bg-white/25"
+                    title="Buka halaman ini di Mode Ziyadah (40x)"
+                  >
+                    <Sprout className="w-3 h-3 text-[#D4AF37]" />
+                    Buka Hal. {page} di Ziyadah
+                  </button>
                 )}
               </div>
 
@@ -1206,61 +1274,9 @@ export function TikrarMurajaah({
         </CardContent>
       </Card>
 
-      {/* Pemilih Halaman Murajaah: Wird Harian (Qaribah & Ba'idah) / Semua Hafalan / Pilih Bebas */}
+      {/* Isi Sub-tab Pemilih Halaman Murajaah: Wird Harian / Semua Hafalan / Pilih Juz & Halaman */}
       <Card className="border border-stone-200 bg-white shadow-sm rounded-2xl">
-        <CardContent className="p-4 space-y-3.5">
-          <div className="flex items-center justify-between gap-1.5 flex-nowrap overflow-x-auto no-scrollbar">
-            <div className="inline-flex items-center flex-nowrap shrink-0 bg-stone-100 p-1 rounded-xl gap-1">
-              <button
-                type="button"
-                onClick={() => setFilterMode('wird')}
-                className={cn(
-                  'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all whitespace-nowrap shrink-0',
-                  filterMode === 'wird'
-                    ? 'bg-primary text-white shadow-xs'
-                    : 'text-stone-600 hover:text-stone-900'
-                )}
-              >
-                🔥 <span className="hidden sm:inline">Wird Hari Ini</span><span className="sm:hidden">Wird</span> ({wirdCombined.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterMode('all_hafalan')}
-                className={cn(
-                  'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all whitespace-nowrap shrink-0',
-                  filterMode === 'all_hafalan'
-                    ? 'bg-primary text-white shadow-xs'
-                    : 'text-stone-600 hover:text-stone-900'
-                )}
-              >
-                📚 <span className="hidden sm:inline">Semua Hafalan</span><span className="sm:hidden">Hafalan</span> ({memorizedPages.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterMode('free')}
-                className={cn(
-                  'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all whitespace-nowrap shrink-0',
-                  filterMode === 'free'
-                    ? 'bg-primary text-white shadow-xs'
-                    : 'text-stone-600 hover:text-stone-900'
-                )}
-              >
-                📖 <span className="hidden md:inline">Pilih Juz &amp; Halaman (1–604)</span><span className="md:hidden">Pilih Hal.</span>
-              </button>
-            </div>
-
-            {onSwitchToZiyadah && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => onSwitchToZiyadah(page, juz)}
-                className="h-8 px-2.5 sm:px-3 rounded-xl text-[11px] font-bold border-primary/25 text-primary hover:bg-primary/5 whitespace-nowrap shrink-0"
-              >
-                🌱 <span className="hidden sm:inline ml-1">Buka Hal. {page} di Ziyadah</span><span className="sm:hidden ml-1">Ziyadah</span>
-              </Button>
-            )}
-          </div>
+        <CardContent className="p-4 space-y-3">
 
           {filterMode === 'wird' && (
             <div className="space-y-3">

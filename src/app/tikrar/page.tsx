@@ -314,7 +314,7 @@ export default function TikrarPage() {
           <TabsContent
             value="mushaf"
             forceMount
-            className={cn('outline-none space-y-4', activeTab !== 'mushaf' && 'hidden')}
+            className={cn('mt-0 outline-none space-y-4', activeTab !== 'mushaf' && 'hidden')}
           >
             {user && (isInitialSummaryLoading || waitingInitialRoute) ? (
               <div className="flex justify-center py-20">
@@ -374,7 +374,7 @@ export default function TikrarPage() {
           </TabsContent>
 
           {/* Tab 2: Rekap Pribadi Ringkas & Leaderboard/Heatmap Grup 30 Hari */}
-          <TabsContent value="daily-report" className="space-y-6 outline-none">
+          <TabsContent value="daily-report" className="mt-0 space-y-6 outline-none">
             {user && !hasExistingSchedule && !isSchedulesLoading && (
               <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
                 <div className="flex items-center gap-3">
@@ -413,7 +413,7 @@ export default function TikrarPage() {
           </TabsContent>
 
           {/* Tab 3: Pemilihan Target Mandiri & Generator Jadwal (Fase 2) */}
-          <TabsContent value="schedule" className="outline-none">
+          <TabsContent value="schedule" className="mt-0 outline-none">
             {user && !hasExistingSchedule && !isSchedulesLoading && (
               <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 p-4 sm:p-5 rounded-2xl shadow-md flex items-center gap-3.5 mb-6">
                 <div className="w-10 h-10 rounded-xl bg-black/10 flex items-center justify-center shrink-0">
@@ -458,7 +458,7 @@ export default function TikrarPage() {
           </TabsContent>
 
           {/* Tab 4: Progres 30 Juz & Kuis Teori Tajwid */}
-          <TabsContent value="progress" className="space-y-8 outline-none">
+          <TabsContent value="progress" className="mt-0 space-y-8 outline-none">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
               <div className="md:col-span-8 space-y-8">
                 <Card className="border-none shadow-xl bg-card overflow-hidden">
