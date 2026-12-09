@@ -37,6 +37,30 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 
+/** Catatan penyaluran; tautan (mis. dokumen laporan) dibuat bisa diklik. */
+function NoteText({ text, className }: { text: string; className?: string }) {
+  const parts = text.split(/(https?:\/\/[^\s]+)/g);
+  return (
+    <p className={cn("whitespace-pre-line break-words", className)}>
+      {parts.map((part, i) =>
+        /^https?:\/\//.test(part) ? (
+          <a
+            key={i}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#800000] underline underline-offset-2 break-all"
+          >
+            Lihat laporan
+          </a>
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </p>
+  );
+}
+
 type Campaign = {
   id: string;
   title: string;
@@ -50,6 +74,10 @@ type Campaign = {
   is_active: boolean;
   beneficiaries_count?: number;
   created_at?: string;
+  bank_name?: string | null;
+  bank_account_number?: string | null;
+  bank_account_holder?: string | null;
+  contact_person?: string | null;
 };
 
 type Donation = {
@@ -96,9 +124,8 @@ export default function BerbagiPage() {
   const { user } = useUser();
   const { toast } = useToast();
 
-  // Fetch campaigns from database
+  // Fetch campaigns from database (aktif + selesai; yang selesai tetap tampil beserta laporannya)
   const campaignOptions = useMemo(() => ({
-    filters: [{ column: 'is_active', operator: '==', value: true }],
     orderBy: { column: 'created_at', ascending: false }
   }), []);
   const { data: campaignsRaw, isLoading: isCampaignsLoading } = useCollection("campaigns", campaignOptions);
@@ -180,10 +207,9 @@ export default function BerbagiPage() {
 
   const totalDonors = totalDonorsCount || 0;
 
-  const { totalBeneficiaries, enrichedCampaigns } = useMemo(() => {
+  const { totalBeneficiaries, enrichedCampaigns, completedCampaigns } = useMemo(() => {
     let manualBeneficiaries = 0;
-    const enriched = campaigns?.map(camp => {
-      manualBeneficiaries += (camp.beneficiaries_count || 0);
+    const all = campaigns?.map(camp => {
       let realDaysLeft = camp.days_left;
       if (camp.created_at && camp.days_left > 0) {
         const created = new Date(camp.created_at).getTime();
@@ -203,9 +229,16 @@ export default function BerbagiPage() {
       };
     }) || [];
 
-    return { 
+    // Aktif = masih menerima infaq. Selesai = dinonaktifkan dan sudah ada penyaluran.
+    // Nonaktif tanpa penyaluran disembunyikan.
+    const enriched = all.filter(camp => camp.is_active);
+    const completed = all.filter(camp => !camp.is_active && camp.disbursed > 0);
+    [...enriched, ...completed].forEach(camp => { manualBeneficiaries += (camp.beneficiaries_count || 0); });
+
+    return {
       totalBeneficiaries: manualBeneficiaries + (learnersCount || 0),
-      enrichedCampaigns: enriched 
+      enrichedCampaigns: enriched,
+      completedCampaigns: completed
     };
   }, [campaigns, donationStats, disbursedByCampaign, learnersCount]);
 
@@ -541,6 +574,88 @@ export default function BerbagiPage() {
         </div>
       )}
 
+      {step === 1 && completedCampaigns.length > 0 && (
+        <div className="mt-12 space-y-6 px-1">
+          <div className="flex items-center justify-between gap-2 border-b-2 border-dashed pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-lg">
+                <CheckCircle2 className="w-5 h-5 text-emerald-700" />
+              </div>
+              <div>
+                <h2 className="text-xl font-black font-headline text-[#800000] uppercase tracking-tight">Kampanye Selesai</h2>
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none">Dana telah disalurkan kepada penerima</p>
+              </div>
+            </div>
+            <Badge className="bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[9px] uppercase tracking-tighter hover:bg-emerald-50 shrink-0">
+              {completedCampaigns.length} Selesai
+            </Badge>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {completedCampaigns.map((camp) => {
+              const progress = camp.goal > 0 ? Math.min(100, (camp.current / camp.goal) * 100) : 0;
+              const campDisbursements = disbursements.filter((d) => d.campaign_id === camp.id);
+              return (
+                <Card key={camp.id} className="overflow-hidden border border-emerald-100 shadow-md bg-white flex flex-col">
+                  <div className="relative h-36 w-full bg-gradient-to-br from-[#800000] to-[#5a0000]">
+                    {camp.image_url ? (
+                      <Image
+                        src={camp.image_url}
+                        alt={camp.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="flex items-center justify-center h-full">
+                        <HeartHandshake className="w-14 h-14 text-white/20" />
+                      </div>
+                    )}
+                    <Badge className="absolute top-3 left-3 bg-emerald-600 text-white font-black text-[9px] px-2 py-0.5 tracking-widest border-none gap-1 hover:bg-emerald-600">
+                      <CheckCircle2 className="w-3 h-3" /> SELESAI
+                    </Badge>
+                  </div>
+                  <CardContent className="p-5 flex-1 flex flex-col gap-4">
+                    <h3 className="font-black text-sm uppercase leading-tight text-[#800000]">{camp.title}</h3>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="rounded-xl bg-stone-50 border border-stone-100 p-3">
+                        <p className="text-[9px] font-bold text-muted-foreground uppercase">Terkumpul</p>
+                        <p className="text-sm font-black text-[#800000] break-words">Rp {Number(camp.current || 0).toLocaleString('id-ID')}</p>
+                        <p className="text-[9px] font-bold text-muted-foreground">{Math.round(progress)}% dari Rp {Number(camp.goal || 0).toLocaleString('id-ID')}</p>
+                      </div>
+                      <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-3">
+                        <p className="text-[9px] font-bold text-emerald-800/70 uppercase">Tersalurkan</p>
+                        <p className="text-sm font-black text-emerald-700 break-words">Rp {camp.disbursed.toLocaleString('id-ID')}</p>
+                        <p className="text-[9px] font-bold text-emerald-800/70">{campDisbursements.length}× penyaluran</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-stone-500">Laporan Penyaluran</p>
+                      {campDisbursements.map((d) => (
+                        <div key={d.id} className="rounded-xl border border-amber-200/80 bg-amber-50/40 px-3 py-2 space-y-1">
+                          <div className="flex items-center justify-between gap-2 text-[10px] font-bold">
+                            <span className="flex items-center gap-1 text-stone-500">
+                              <Calendar className="w-3 h-3 text-amber-600 shrink-0" />
+                              {d.disbursed_at
+                                ? new Date(d.disbursed_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+                                : '-'}
+                            </span>
+                            <span className="text-amber-700 font-black">Rp {Number(d.amount || 0).toLocaleString('id-ID')}</span>
+                          </div>
+                          {d.note && <NoteText text={d.note} className="text-[11px] text-stone-600 leading-relaxed" />}
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {step === 2 && selectedCampaign && (
         <div className="max-w-lg mx-auto w-full px-1">
           <Card className="border-none shadow-2xl overflow-hidden bg-white">
@@ -801,9 +916,10 @@ export default function BerbagiPage() {
                         </div>
                       </div>
                       {item.note && (
-                        <p className="text-xs text-stone-600 leading-relaxed bg-stone-50 border border-stone-100 rounded-xl px-3 py-2">
-                          {item.note}
-                        </p>
+                        <NoteText
+                          text={item.note}
+                          className="text-xs text-stone-600 leading-relaxed bg-stone-50 border border-stone-100 rounded-xl px-3 py-2"
+                        />
                       )}
                     </div>
                   );

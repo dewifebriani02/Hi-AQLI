@@ -705,17 +705,30 @@ export default function AdminCampaignsPage() {
                           </span>
                         </TableCell>
                         <TableCell>
-                          <Badge
-                            onClick={() => handleToggleActive(camp.id, camp.is_active)}
-                            className={cn(
-                              "text-[8px] font-black border-none cursor-pointer px-2 py-0.5 transition-all",
-                              camp.is_active
-                                ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
-                                : "bg-slate-200 text-slate-600 hover:bg-slate-300"
-                            )}
-                          >
-                            {camp.is_active ? "AKTIF" : "NONAKTIF"}
-                          </Badge>
+                          {(() => {
+                            // Selesai = dinonaktifkan dan sudah ada penyaluran (tetap tampil di /berbagi beserta laporannya).
+                            const selesai = !camp.is_active && (disbursedByCampaign[camp.id] || 0) > 0;
+                            return (
+                              <Badge
+                                onClick={() => handleToggleActive(camp.id, camp.is_active)}
+                                title={
+                                  camp.is_active
+                                    ? "Klik untuk menutup kampanye. Bila sudah ada penyaluran, status menjadi Selesai."
+                                    : "Klik untuk membuka kembali kampanye."
+                                }
+                                className={cn(
+                                  "text-[8px] font-black border-none cursor-pointer px-2 py-0.5 transition-all",
+                                  camp.is_active
+                                    ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
+                                    : selesai
+                                      ? "bg-sky-100 text-sky-800 hover:bg-sky-200"
+                                      : "bg-slate-200 text-slate-600 hover:bg-slate-300"
+                                )}
+                              >
+                                {camp.is_active ? "AKTIF" : selesai ? "SELESAI" : "NONAKTIF"}
+                              </Badge>
+                            );
+                          })()}
                         </TableCell>
                         <TableCell className="text-right pr-6">
                           <div className="flex gap-1.5 justify-end">
