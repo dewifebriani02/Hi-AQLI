@@ -158,7 +158,7 @@ export interface TikrarMurajaahProps {
 
 const TARGET_PRESETS = [3, 5, 10, 20] as const;
 const LOCAL_STORAGE_KEY = 'aqli_tikrar_murajaah_v1';
-const MUSHAF_CANVAS_WIDTH = 640;
+const MUSHAF_CANVAS_WIDTH = 560;
 
 const murajaahPageCache = new Map<
   number,
@@ -570,7 +570,7 @@ export function TikrarMurajaah({
   const mushafViewportRef = useRef<HTMLDivElement | null>(null);
   const mushafCanvasRef = useRef<HTMLDivElement | null>(null);
   const [viewportWidth, setViewportWidth] = useState<number>(360);
-  const [canvasBaseHeight, setCanvasBaseHeight] = useState<number>(860);
+  const [canvasBaseHeight, setCanvasBaseHeight] = useState<number>(912);
   const [pageZoomFactor, setPageZoomFactor] = useState<number>(1);
   const prevFontSizeRef = useRef<number | null>(null);
 
@@ -1061,7 +1061,7 @@ export function TikrarMurajaah({
   const pageSurahRangeLabel = useMemo(() => getPageSurahRangeLabel(verses), [verses]);
 
   const fitScale = useMemo(() => {
-    const usableWidth = Math.max(280, Math.min(viewportWidth, 780));
+    const usableWidth = Math.max(280, Math.min(viewportWidth, 600));
     return usableWidth / MUSHAF_CANVAS_WIDTH;
   }, [viewportWidth]);
 
@@ -2005,7 +2005,7 @@ export function TikrarMurajaah({
                   }}
                   className="rounded-2xl bg-white border-2 border-stone-200 shadow-md p-2.5 select-none"
                 >
-                  <div className="rounded-xl border border-stone-200/90 bg-white px-5 py-4 space-y-2.5">
+                  <div className="rounded-xl border border-stone-200/90 bg-white px-4 py-4 space-y-3">
                     {/* Header Atas Mushaf */}
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-stone-200 text-xs font-black text-[#800000] whitespace-nowrap">
                       <span className="truncate">{pageSurahRangeLabel || surahName}</span>
@@ -2036,8 +2036,10 @@ export function TikrarMurajaah({
                     {/* 15 Baris Standar Mushaf Madinah Rasm Utsmani dengan Latar Blok Menyatu */}
                     <div
                       className={cn(
-                        '-mx-2.5 flex flex-col justify-between rounded-lg overflow-hidden',
-                        isCenteredSpecialPage ? 'gap-2.5 py-5 px-2.5' : 'gap-0'
+                        '-mx-1.5 flex flex-col rounded-lg overflow-hidden',
+                        isCenteredSpecialPage
+                          ? 'min-h-[760px] justify-center gap-4 py-6 px-2'
+                          : 'justify-between gap-0'
                       )}
                       dir="rtl"
                     >
@@ -2045,7 +2047,7 @@ export function TikrarMurajaah({
                         const item = mushafLines.get(ln);
 
                         if (!item) {
-                          return <div key={`line-${ln}`} className="h-10 bg-white" />;
+                          return <div key={`line-${ln}`} className="h-[52px] bg-white" />;
                         }
 
                         if (item.type === 'surah_header') {
@@ -2054,7 +2056,7 @@ export function TikrarMurajaah({
                             <div
                               key={`line-${ln}`}
                               dir="ltr"
-                              className="mx-2.5 my-1 py-1.5 px-4 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
+                              className="mx-1.5 my-0.5 min-h-[48px] py-1.5 px-4 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
                             >
                               <span className="text-xs font-black uppercase tracking-wider text-[#800000] truncate">
                                 {ch
@@ -2072,7 +2074,7 @@ export function TikrarMurajaah({
                           return (
                             <div
                               key={`line-${ln}`}
-                              className="mx-2.5 py-1 bg-white text-center font-arabic text-[22px] text-[#09090b] leading-relaxed select-none"
+                              className="mx-1.5 min-h-[52px] flex items-center justify-center bg-white text-center font-arabic text-[22px] text-[#09090b] leading-relaxed select-none"
                             >
                               بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
                             </div>
@@ -2149,7 +2151,7 @@ export function TikrarMurajaah({
                                     : `Putar murottal QS ${tok.verseKey} (Blok ${bStyle.letter})`
                                 }
                                 className={cn(
-                                  'inline-flex items-center justify-center w-[24px] h-[24px] rounded-full border-2 text-[11px] font-arabic font-bold shrink-0 transition-all select-none cursor-pointer relative z-10',
+                                  'inline-flex items-center justify-center w-[23px] h-[23px] rounded-full border-2 text-[10.5px] font-arabic font-bold shrink-0 transition-all select-none cursor-pointer relative z-10',
                                   isCurVerse
                                     ? 'bg-primary text-white border-primary shadow-sm scale-110'
                                     : showBlockBg
@@ -2194,7 +2196,7 @@ export function TikrarMurajaah({
                                   </span>
                                 )}
                                 <span
-                                  style={{ fontSize: '20.5px', lineHeight: 1.85 }}
+                                  style={{ fontSize: '19.5px', lineHeight: 2.25 }}
                                   className="font-arabic whitespace-nowrap text-[#09090b] blur-[7px] opacity-25 select-none"
                                 >
                                   {tok.word.text_uthmani}
@@ -2225,8 +2227,8 @@ export function TikrarMurajaah({
                                     showWord(wid);
                                   }}
                                   style={{
-                                    fontSize: '20.5px',
-                                    lineHeight: 1.85,
+                                    fontSize: '19.5px',
+                                    lineHeight: 2.25,
                                   }}
                                   className={cn(
                                     'relative inline-flex items-center font-arabic text-[#09090b] cursor-help rounded px-0.5 hover:bg-black/[0.06] outline-none transition-colors select-none whitespace-nowrap',
@@ -2308,7 +2310,7 @@ export function TikrarMurajaah({
                             <div
                               key={`line-${ln}`}
                               className={cn(
-                                'w-full flex items-center px-2.5 py-0.5 border-b border-stone-900/[0.06] last:border-b-0',
+                                'w-full min-h-[52px] flex items-center px-2.5 py-1 border-b border-stone-900/[0.06] last:border-b-0',
                                 totalTokens <= 1 ? 'justify-center' : 'justify-between',
                                 showBlockBg || bilGhaibMode ? rStyle.blockBgClass : 'bg-white'
                               )}
@@ -2322,7 +2324,7 @@ export function TikrarMurajaah({
                         return (
                           <div
                             key={`line-${ln}`}
-                            className="w-full flex items-stretch border-b border-stone-900/[0.06] last:border-b-0"
+                            className="w-full min-h-[52px] flex items-stretch border-b border-stone-900/[0.06] last:border-b-0"
                           >
                             {runs.map((run, rIdx) => {
                               const rStyle = MUSHAF_BLOCK_COLOR_STYLE[run.blockId];
@@ -2337,7 +2339,7 @@ export function TikrarMurajaah({
                                     flexBasis: 'auto',
                                   }}
                                   className={cn(
-                                    'flex items-center py-0.5',
+                                    'flex items-center py-1',
                                     showBlockBg || bilGhaibMode ? rStyle.blockBgClass : 'bg-white',
                                     isFirstRun && 'pr-2.5',
                                     isLastRun && 'pl-2.5',

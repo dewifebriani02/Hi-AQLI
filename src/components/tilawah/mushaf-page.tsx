@@ -213,7 +213,7 @@ function buildMushafLines(verses: Verse[], page: number): Map<number, MushafLine
   return lineItems;
 }
 
-const MUSHAF_CANVAS_WIDTH = 640;
+const MUSHAF_CANVAS_WIDTH = 560;
 
 export function MushafPage({
   isStudent = false,
@@ -275,7 +275,7 @@ export function MushafPage({
   const mushafViewportRef = useRef<HTMLDivElement | null>(null);
   const mushafCanvasRef = useRef<HTMLDivElement | null>(null);
   const [viewportWidth, setViewportWidth] = useState<number>(360);
-  const [canvasBaseHeight, setCanvasBaseHeight] = useState<number>(860);
+  const [canvasBaseHeight, setCanvasBaseHeight] = useState<number>(912);
 
   useEffect(() => {
     const urlPage =
@@ -614,7 +614,7 @@ export function MushafPage({
   const isCenteredSpecialPage = page === 1 || page === 2;
 
   const fitScale = useMemo(() => {
-    const usableWidth = Math.max(280, Math.min(viewportWidth, 780));
+    const usableWidth = Math.max(280, Math.min(viewportWidth, 600));
     return usableWidth / MUSHAF_CANVAS_WIDTH;
   }, [viewportWidth]);
 
@@ -1030,7 +1030,7 @@ export function MushafPage({
                   }}
                   className="rounded-2xl bg-white border-2 border-stone-200 shadow-md p-2.5 select-none"
                 >
-                  <div className="rounded-xl border border-stone-200/90 bg-white px-5 py-4 space-y-2.5">
+                  <div className="rounded-xl border border-stone-200/90 bg-white px-4 py-4 space-y-3">
                     {/* Header Atas Mushaf — 1 Baris Standar */}
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-stone-200 text-xs font-black text-[#800000] whitespace-nowrap">
                       <span className="truncate">{pageSurahRangeLabel || surahName}</span>
@@ -1054,8 +1054,10 @@ export function MushafPage({
                     {/* 15 Baris Standar Mushaf Madinah Rasm Utsmani */}
                     <div
                       className={cn(
-                        "py-1 flex flex-col justify-between",
-                        isCenteredSpecialPage ? "gap-3 py-6" : "gap-0.5"
+                        "py-1 flex flex-col",
+                        isCenteredSpecialPage
+                          ? "min-h-[760px] justify-center gap-4 py-6"
+                          : "justify-between gap-0"
                       )}
                       dir="rtl"
                     >
@@ -1063,7 +1065,7 @@ export function MushafPage({
                         const item = mushafLines.get(ln);
 
                         if (!item) {
-                          return <div key={`line-${ln}`} className="h-10" />;
+                          return <div key={`line-${ln}`} className="h-[52px]" />;
                         }
 
                         if (item.type === "surah_header") {
@@ -1072,7 +1074,7 @@ export function MushafPage({
                             <div
                               key={`line-${ln}`}
                               dir="ltr"
-                              className="my-1 py-1.5 px-4 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
+                              className="my-0.5 min-h-[48px] py-1.5 px-4 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2"
                             >
                               <span className="text-xs font-black uppercase tracking-wider text-[#800000] truncate">
                                 {ch
@@ -1090,7 +1092,7 @@ export function MushafPage({
                           return (
                             <div
                               key={`line-${ln}`}
-                              className="py-1 text-center font-arabic text-[22px] text-stone-900 leading-relaxed select-none"
+                              className="min-h-[52px] flex items-center justify-center text-center font-arabic text-[22px] text-stone-900 leading-relaxed select-none"
                             >
                               بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
                             </div>
@@ -1101,7 +1103,7 @@ export function MushafPage({
                           <div
                             key={`line-${ln}`}
                             className={cn(
-                              "w-full flex items-center border-b border-stone-200/40 last:border-b-0 py-0.5",
+                              "w-full min-h-[52px] flex items-center border-b border-stone-200/40 last:border-b-0 py-1",
                               isCenteredSpecialPage
                                 ? "justify-center gap-2.5"
                                 : "justify-between gap-0.5"
@@ -1174,8 +1176,8 @@ export function MushafPage({
                                         showWord(wid);
                                       }}
                                       style={{
-                                        fontSize: "20.5px",
-                                        lineHeight: 1.85,
+                                        fontSize: "19.5px",
+                                        lineHeight: 2.25,
                                       }}
                                       className={cn(
                                         "font-arabic text-[#09090b] cursor-help rounded px-0.5 outline-none transition-colors select-none whitespace-nowrap",
