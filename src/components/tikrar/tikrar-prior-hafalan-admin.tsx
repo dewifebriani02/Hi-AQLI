@@ -183,20 +183,20 @@ export function TikrarPriorHafalanAdmin({
                   </span>
                 </span>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {u.ranges.map((r) => {
                   const done = r.untestedPages.length === 0;
                   return (
                     <div
                       key={`${r.start}-${r.status}`}
                       className={cn(
-                        'flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs',
+                        'flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs',
                         done ? 'bg-emerald-50' : 'bg-slate-50'
                       )}
                     >
-                      <div className="space-y-0.5">
-                        <p className="font-black text-slate-900">{rangeLabel(r.start, r.end)}</p>
-                        <p className="text-[11px] text-slate-600">
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <p className="font-black text-slate-900 leading-snug">{rangeLabel(r.start, r.end)}</p>
+                        <p className="text-[11px] text-slate-600 leading-relaxed">
                           {r.status === 'tested_external'
                             ? `Diuji di luar AQLI${r.testedBy ? ` • ${r.testedBy}` : ''}`
                             : 'Belum pernah diuji'}{' '}
@@ -229,9 +229,9 @@ export function TikrarPriorHafalanAdmin({
                           type="button"
                           size="sm"
                           onClick={() => onTestPage(u.userId, r.untestedPages[0], u.name)}
-                          className="h-9 bg-primary hover:bg-primary/90 text-white text-xs font-black rounded-lg shrink-0"
+                          className="w-full sm:w-auto h-9 px-3.5 bg-primary hover:bg-primary/90 text-white text-xs font-black rounded-xl shrink-0 whitespace-nowrap"
                         >
-                          <ClipboardCheck className="w-3.5 h-3.5 mr-1.5" /> Uji Tasmi&apos; Hal. {r.untestedPages[0]}
+                          <ClipboardCheck className="w-3.5 h-3.5 mr-1.5 shrink-0" /> Uji Tasmi&apos; Hal. {r.untestedPages[0]}
                         </Button>
                       )}
                     </div>

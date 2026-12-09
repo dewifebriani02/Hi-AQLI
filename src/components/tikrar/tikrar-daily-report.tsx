@@ -813,7 +813,7 @@ export function TikrarDailyReport({
       <CardContent className="p-5 sm:p-6 space-y-6">
         {isGuestMockup && (
           <div className="rounded-xl border border-amber-300 bg-amber-50/90 px-3.5 py-2.5 space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <Badge className="bg-amber-700 text-white hover:bg-amber-700 text-[10px] font-black shrink-0">
                 <Sparkles className="w-3 h-3 mr-1" /> CONTOH REKAP PRIBADI (SIMULASI)
               </Badge>
@@ -1126,10 +1126,10 @@ export function TikrarDailyReport({
                   </Badge>
                 </div>
 
-                <div className="flex items-start justify-between gap-2">
-                  <div className="space-y-0.5">
-                    <div className="text-sm font-black text-stone-900 flex items-center gap-1.5">
-                      <Activity className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="text-sm font-black text-stone-900 flex items-start gap-1.5 leading-snug">
+                      <Activity className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                       <span>{activeStageInfo.stageName}</span>
                     </div>
                     <div className="text-[11px] text-stone-600 font-medium">
@@ -1142,7 +1142,7 @@ export function TikrarDailyReport({
                       type="button"
                       size="sm"
                       onClick={() => onOpenMushafTab(activeStageInfo.pageNumber, activeStageInfo.juz)}
-                      className="h-8 bg-primary hover:bg-primary/90 text-white text-[11px] font-bold px-3 rounded-xl shadow-sm shrink-0"
+                      className="w-full sm:w-auto h-9 sm:h-8 bg-primary hover:bg-primary/90 text-white text-[11px] font-bold px-3.5 rounded-xl shadow-sm shrink-0 whitespace-nowrap"
                     >
                       Lanjutkan
                     </Button>
@@ -1170,22 +1170,24 @@ export function TikrarDailyReport({
                 {recentActivity.map((a) => (
                   <div
                     key={a.date}
-                    className="flex items-center justify-between gap-2 text-xs p-2 rounded-lg bg-stone-50 border border-stone-200/80"
+                    className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs p-2.5 rounded-lg bg-stone-50 border border-stone-200/80"
                   >
                     <span className="font-bold text-stone-800">
                       {formatDateID(a.date, { withDay: true, withYear: false })}
                     </span>
-                    <span className="text-[11px] text-stone-600">
-                      {a.clicks} klik • {a.stepsToday} langkah
-                    </span>
-                    <Badge
-                      className={cn(
-                        'text-[10px] font-black border-none',
-                        a.targetMet ? 'bg-emerald-700 text-white hover:bg-emerald-700' : 'bg-lime-100 text-lime-900 hover:bg-lime-100'
-                      )}
-                    >
-                      {a.targetMet ? 'Target Tercapai' : 'Aktif'}
-                    </Badge>
+                    <div className="flex items-center gap-2 ml-auto">
+                      <span className="text-[11px] text-stone-600">
+                        {a.clicks} klik • {a.stepsToday} langkah
+                      </span>
+                      <Badge
+                        className={cn(
+                          'text-[10px] font-black border-none shrink-0',
+                          a.targetMet ? 'bg-emerald-700 text-white hover:bg-emerald-700' : 'bg-lime-100 text-lime-900 hover:bg-lime-100'
+                        )}
+                      >
+                        {a.targetMet ? 'Target Tercapai' : 'Aktif'}
+                      </Badge>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1221,15 +1223,15 @@ export function TikrarDailyReport({
                       key={log.id || `${dk}-${log.page_number}`}
                       className="p-2.5 rounded-lg bg-stone-50 border border-stone-200/80 flex items-center justify-between gap-2 text-xs"
                     >
-                      <div>
-                        <div className="font-black text-stone-900">
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="font-black text-stone-900 leading-snug">
                           Hal. {log.page_number} • Blok {letters || 'A'}
                         </div>
                         <div className="text-[11px] text-stone-500">
                           {prettyDate} • {log.duration_minutes || 30} menit
                         </div>
                       </div>
-                      <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100 border-none text-[10px] font-black">
+                      <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100 border-none text-[10px] font-black shrink-0">
                         ✓ Tuntas
                       </Badge>
                     </div>
@@ -1304,21 +1306,21 @@ export function TikrarDailyReport({
                       key={sub.id}
                       className="p-2.5 rounded-lg bg-stone-50 border border-stone-200/80 space-y-1.5 text-xs"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-black text-stone-900">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                        <span className="min-w-0 flex-1 font-black text-stone-900 leading-snug">
                           Hal. {sub.page_number} • {formatRangeLabel(sub.blocks_range)}
                         </span>
                         {isPassed ? (
-                          <Badge className="bg-amber-400 text-black hover:bg-amber-400 text-[10px] font-black">
+                          <Badge className="self-start sm:self-center shrink-0 bg-amber-400 text-black hover:bg-amber-400 text-[10px] font-black">
                             <Sparkles className="w-3 h-3 mr-1" />
                             {TIKRAR_GRADE_LABELS[sub.grade] || sub.grade || 'Mumtaz'}
                           </Badge>
                         ) : isRevision ? (
-                          <Badge className="bg-rose-100 text-rose-800 hover:bg-rose-100 text-[10px] font-black">
+                          <Badge className="self-start sm:self-center shrink-0 bg-rose-100 text-rose-800 hover:bg-rose-100 text-[10px] font-black">
                             Perlu Perbaikan
                           </Badge>
                         ) : (
-                          <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100 text-[10px] font-black">
+                          <Badge className="self-start sm:self-center shrink-0 bg-amber-100 text-amber-900 hover:bg-amber-100 text-[10px] font-black">
                             <Clock className="w-3 h-3 mr-1" /> Antrean Zoom
                           </Badge>
                         )}
@@ -1368,13 +1370,13 @@ export function TikrarDailyReport({
                 {(summary?.pendingQuizPages || []).map((item) => (
                   <div
                     key={item.page}
-                    className="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-2 text-xs"
+                    className="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
                   >
-                    <div>
-                      <p className="font-black text-stone-900">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <p className="font-black text-stone-900 leading-snug">
                         Hal. {item.page} • {getSurahNameForPage(item.page)} (Juz {item.juz})
                       </p>
-                      <p className="text-[11px] text-stone-600">
+                      <p className="text-[11px] text-stone-600 leading-relaxed">
                         {item.source === 'prior' ? 'Hafalan luar / sebelum jadwal' : 'Hafalan di aplikasi'}
                         {item.lastScore !== null && item.lastScore !== undefined
                           ? ` • Skor terakhir: ${item.lastScore}% (${item.lastCorrect}/${item.lastTotal})`
@@ -1384,7 +1386,7 @@ export function TikrarDailyReport({
                     <Button
                       asChild
                       size="sm"
-                      className="h-8 bg-primary hover:bg-primary/90 text-white text-[11px] font-black rounded-lg shrink-0"
+                      className="w-full sm:w-auto h-9 sm:h-8 px-3.5 bg-primary hover:bg-primary/90 text-white text-[11px] font-black rounded-lg shrink-0 whitespace-nowrap"
                     >
                       <Link href={`/tikrar/ujian?page=${item.page}`}>
                         {item.lastScore !== null && item.lastScore !== undefined ? 'Ulangi Ujian' : 'Ujian 60 Soal'}
@@ -1414,13 +1416,13 @@ export function TikrarDailyReport({
                 {(summary?.recentQuizzes || []).slice(0, 20).map((q, idx) => (
                   <div
                     key={`${q.page}-${q.createdAt}-${idx}`}
-                    className="p-2.5 rounded-lg bg-stone-50 border border-stone-200/80 flex items-center justify-between gap-2 text-xs"
+                    className="p-3 rounded-xl bg-stone-50 border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                   >
-                    <div>
-                      <p className="font-black text-stone-900">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <p className="font-black text-stone-900 leading-snug">
                         Hal. {q.page} • {getSurahNameForPage(q.page)}
                       </p>
-                      <p className="text-[11px] text-stone-500">
+                      <p className="text-[11px] text-stone-500 leading-relaxed">
                         {q.correct}/{q.total} benar
                         {q.part1Correct !== null && q.part1Correct !== undefined && q.part2Correct !== null && q.part2Correct !== undefined
                           ? ` (Hafalan ${q.part1Correct}/${q.part1Total ?? 30} • Kata ${q.part2Correct}/${q.part2Total ?? 30})`
@@ -1434,7 +1436,7 @@ export function TikrarDailyReport({
                     </div>
                     <Badge
                       className={cn(
-                        'text-[10px] font-black border-none shrink-0',
+                        'self-start sm:self-center text-[10px] font-black border-none shrink-0',
                         q.passed
                           ? 'bg-emerald-600 text-white hover:bg-emerald-600'
                           : 'bg-rose-100 text-rose-800 hover:bg-rose-100'

@@ -1584,10 +1584,10 @@ export function TikrarMurajaah({
                         return (
                           <div
                             key={`dlog-${dl.date}`}
-                            className="flex items-center justify-between gap-2 text-xs bg-white px-2.5 py-1.5 rounded-lg border border-stone-200/80"
+                            className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs bg-white px-2.5 py-2 rounded-lg border border-stone-200/80"
                           >
                             <span className="font-bold text-stone-700">{formatDateID(dl.date)}</span>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 ml-auto shrink-0">
                               <span className="text-[11px] font-semibold text-stone-500">
                                 {dl.pagesCompleted.length} hal • {dl.repsCount}x
                               </span>

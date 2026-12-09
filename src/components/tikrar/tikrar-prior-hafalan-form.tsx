@@ -261,7 +261,7 @@ export function TikrarPriorHafalanForm({ onSaved }: { onSaved?: () => void }) {
         {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Simpan Hafalan Lama'}
       </Button>
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <p className="text-[11px] font-black uppercase text-stone-500">Tersimpan</p>
         {loading ? (
           <Loader2 className="w-4 h-4 animate-spin text-primary" />
@@ -271,55 +271,71 @@ export function TikrarPriorHafalanForm({ onSaved }: { onSaved?: () => void }) {
           ranges.map((r) => (
             <div
               key={`${r.start}-${r.status}`}
-              className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-2.5"
+              className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-3"
             >
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <p className="font-black text-stone-900">{rangeLabel(r.start, r.end)}</p>
-                  <p className="text-[11px] text-stone-500">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <p className="text-sm font-black text-stone-900 leading-snug">
+                      {rangeLabel(r.start, r.end)}
+                    </p>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-700 text-[10px] font-black shrink-0">
+                      {r.end - r.start + 1} hal.
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-stone-500 leading-relaxed">
                     {STATUS_LABEL[r.status]}
-                    {r.testedBy ? ` • ${r.testedBy}` : ''} • {r.end - r.start + 1} hal.
+                    {r.testedBy ? ` • ${r.testedBy}` : ''}
                   </p>
-                  <p className={cn('text-[11px] font-bold', r.nextQuizPage ? 'text-amber-800' : 'text-emerald-700')}>
+                  <p
+                    className={cn(
+                      'text-[11px] font-bold leading-snug',
+                      r.nextQuizPage ? 'text-amber-800' : 'text-emerald-700'
+                    )}
+                  >
                     Lulus ujian halaman 60 soal: {r.quizPassedCount}/{r.end - r.start + 1} hal.
                   </p>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
-                  {r.nextQuizPage && (
-                    <Button
-                      asChild
-                      size="sm"
-                      className="h-9 bg-primary hover:bg-primary/90 text-white text-[11px] font-black rounded-xl"
-                    >
-                      <Link href={`/tikrar/ujian?page=${r.nextQuizPage}`}>
-                        <ClipboardCheck className="w-3.5 h-3.5 mr-1" /> Ujian Hal. {r.nextQuizPage}
-                      </Link>
-                    </Button>
-                  )}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  disabled={saving}
+                  onClick={() => send('DELETE', { start: r.start, end: r.end })}
+                  className="h-8 w-8 shrink-0 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                  title="Hapus"
+                  aria-label="Hapus hafalan lama"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {r.nextQuizPage && (
                   <Button
                     asChild
                     size="sm"
-                    variant="outline"
-                    className="h-9 border-primary/30 text-primary hover:bg-primary/5 text-[11px] font-black rounded-xl"
+                    className="flex-1 sm:flex-initial h-9 px-3.5 bg-primary hover:bg-primary/90 text-white text-xs font-black rounded-xl whitespace-nowrap"
                   >
-                    <Link href={`/tikrar?page=${r.start}`}>Setor Tasmi&apos;</Link>
+                    <Link href={`/tikrar/ujian?page=${r.nextQuizPage}`}>
+                      <ClipboardCheck className="w-3.5 h-3.5 mr-1.5 shrink-0" />
+                      Ujian Hal. {r.nextQuizPage}
+                    </Link>
                   </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    disabled={saving}
-                    onClick={() => send('DELETE', { start: r.start, end: r.end })}
-                    className="h-9 w-9 text-stone-500 hover:text-red-600"
-                    title="Hapus"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
-                </div>
+                )}
+                <Button
+                  asChild
+                  size="sm"
+                  variant="outline"
+                  className="flex-1 sm:flex-initial h-9 px-3.5 border-primary/30 text-primary hover:bg-primary/5 text-xs font-black rounded-xl whitespace-nowrap bg-white"
+                >
+                  <Link href={`/tikrar?page=${r.start}`}>Setor Tasmi&apos;</Link>
+                </Button>
               </div>
+
               {r.unquizzedPages.length > 0 && (
-                <div className="pt-2 border-t border-stone-200/80 space-y-1.5">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-amber-900">
+                <div className="pt-2.5 border-t border-stone-200/80 space-y-1.5">
+                  <p className="text-[10px] font-black uppercase tracking-wider text-amber-900 leading-relaxed">
                     Daftar Halaman Belum Lulus Ujian Pilihan Ganda ({r.unquizzedPages.length} hal.) — Klik untuk langsung ujian:
                   </p>
                   <div className="flex flex-wrap gap-1.5">

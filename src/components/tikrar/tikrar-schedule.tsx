@@ -1065,18 +1065,18 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
             )}
 
             <div className={cn(
-              "rounded-2xl border p-4 flex items-center justify-between gap-3 transition-colors",
+              "rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors",
               waReminderEnabled ? "bg-emerald-50/70 border-emerald-200" : "bg-stone-50 border-stone-200"
             )}>
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3 min-w-0 flex-1">
                 <div className={cn(
                   "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5",
                   waReminderEnabled ? "bg-emerald-600 text-white" : "bg-stone-200 text-stone-500"
                 )}>
                   {waReminderEnabled ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
                 </div>
-                <div>
-                  <p className="text-xs sm:text-sm font-black text-stone-900">
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs sm:text-sm font-black text-stone-900 leading-snug">
                     Pengingat Jadwal & Target Hi Tikrar via WhatsApp
                   </p>
                   <p className="text-[11px] text-stone-600 leading-relaxed mt-0.5">
@@ -1086,7 +1086,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
                 <span className={cn(
                   "text-[10px] font-black uppercase px-2 py-0.5 rounded-full",
                   waReminderEnabled ? "bg-emerald-100 text-emerald-800" : "bg-stone-200 text-stone-600"
