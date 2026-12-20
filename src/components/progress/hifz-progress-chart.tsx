@@ -47,7 +47,13 @@ const TOTAL_PAGES = 604;
  *  - lingkar tengah: halaman sudah diuji (Tasmi' muallimah AQLI + diuji di luar AQLI)
  *  - lingkar dalam: halaman mutqin (lulus ujian 60 soal dan lulus Tasmi')
  */
-export function HifzProgressChart({ refreshSignal = 0 }: { refreshSignal?: number }) {
+export function HifzProgressChart({
+  refreshSignal = 0,
+  onPriorSaved,
+}: {
+  refreshSignal?: number;
+  onPriorSaved?: () => void;
+}) {
   const { user } = useUser();
   const [data, setData] = useState<ItqanData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -204,7 +210,7 @@ export function HifzProgressChart({ refreshSignal = 0 }: { refreshSignal?: numbe
             <p className="text-sm text-black/70 leading-relaxed font-medium">
               <strong>Dihafal</strong> (lingkar luar) = semua langkah klik counter sampai Gabung Seluruh Halaman (A–D)
               tuntas (emas), ditambah hafalan sebelum bergabung (emas muda). <strong>Diuji</strong> (lingkar tengah) =
-              lulus setoran Tasmi&apos; oleh muallimah AQLI (marun), ditambah yang diuji di luar AQLI (cokelat muda).{' '}
+              lulus setoran Tasmi&apos; oleh muallimah AQLI (marun), ditambah yang diuji di luar AQLI (cokelat muda).{" "}
               <strong>Mutqin</strong> (lingkar dalam, hijau) = lulus ujian 60 soal <em>dan</em> lulus Tasmi&apos;.
             </p>
           </div>
@@ -269,7 +275,12 @@ export function HifzProgressChart({ refreshSignal = 0 }: { refreshSignal?: numbe
         </div>
       </div>
 
-      <TikrarPriorHafalanForm onSaved={() => setReloadKey((k) => k + 1)} />
+      <TikrarPriorHafalanForm
+        onSaved={() => {
+          setReloadKey((k) => k + 1);
+          onPriorSaved?.();
+        }}
+      />
     </div>
   );
 }

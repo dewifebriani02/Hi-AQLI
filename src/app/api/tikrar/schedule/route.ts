@@ -50,6 +50,86 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
+
+    // Dukungan mengaktifkan kembali jadwal sebelumnya yang sudah ada di database tanpa menghapus data
+    if (typeof body.reactivate_target_id === 'string' && UUID_RE.test(body.reactivate_target_id)) {
+      await ensureTikrarPaceColumn(client);
+      await client.query('BEGIN');
+      const { rows: targetCheck } = await client.query(
+        `SELECT id, juz, start_page, end_page, to_char(start_date, 'YYYY-MM-DD') AS start_date,
+                duration_months, pace_code, active_days_per_week, halaqah_id
+         FROM public.tikrar_targets
+         WHERE id = $1 AND user_id = $2
+         LIMIT 1`,
+        [body.reactivate_target_id, ctx.userId]
+      );
+      const targetRow = targetCheck[0];
+      if (!targetRow) {
+        await client.query('ROLLBACK');
+        return NextResponse.json(
+          { error: { message: 'Jadwal sebelumnya tidak ditemukan.' } },
+          { status: 404 }
+        );
+      }
+
+      await client.query(
+        `UPDATE public.tikrar_targets SET is_active = false, ended_at = COALESCE(ended_at, now()) WHERE user_id = $1 AND is_active`,
+        [ctx.userId]
+      );
+      await client.query(
+        `UPDATE public.tikrar_targets SET is_active = true, ended_at = NULL WHERE id = $1 AND user_id = $2`,
+        [targetRow.id, ctx.userId]
+      );
+
+      const resolvedPace = resolveTikrarPaceCode(targetRow.pace_code, Number(targetRow.duration_months) || 2);
+      const paceOpt = getTikrarPaceOption(resolvedPace);
+      const sched = generateTikrarStepSchedule({
+        juz: Number(targetRow.juz),
+        startPage: Number(targetRow.start_page),
+        endPage: Number(targetRow.end_page),
+        startDate: targetRow.start_date,
+        paceCode: resolvedPace,
+        durationMonths: Number(targetRow.duration_months),
+        activeDaysPerWeek: Number(targetRow.active_days_per_week) || 5,
+      });
+
+      await client.query(
+        `UPDATE public.users
+         SET "paidJuz" = $1,
+             tikrar_level = $2,
+             tikrar_target_duration_months = $3,
+             tikrar_active_days_per_week = $4,
+             tikrar_start_date = $5::date,
+             tikrar_current_page = $6,
+             updated_at = now()
+         WHERE id = $7`,
+        [
+          Number(targetRow.juz),
+          paceOpt.tikrarLevel,
+          Number(targetRow.duration_months),
+          Number(targetRow.active_days_per_week) || 5,
+          targetRow.start_date,
+          Number(targetRow.start_page),
+          ctx.userId,
+        ]
+      );
+
+      await replacePendingBlockSchedules(
+        client,
+        ctx.userId,
+        targetRow.halaqah_id || null,
+        Number(targetRow.juz),
+        sched
+      );
+
+      await client.query('COMMIT');
+      const fresh = await buildTikrarSummary(ctx.userId);
+      return NextResponse.json({
+        data: { targetId: targetRow.id, summary: fresh, whatsappSent: false, reactivated: true },
+        error: null,
+      });
+    }
+
     const { juz, startPage, endPage } = normalizeTargetRange(
       Number(body.juz),
       Number(body.start_page ?? body.start_from_page),

@@ -220,6 +220,8 @@ const MUSHAF_BLOCK_COLOR_STYLE: Record<
   BlockId,
   {
     letter: 'A' | 'B' | 'C' | 'D';
+    tmLabel: 'TM1' | 'TM2' | 'TM3' | 'TM4';
+    tmWithBlock: 'TM1 (Blok A)' | 'TM2 (Blok B)' | 'TM3 (Blok C)' | 'TM4 (Blok D)';
     name: string;
     blockBgClass: string;
     ayahBadgeClass: string;
@@ -230,6 +232,8 @@ const MUSHAF_BLOCK_COLOR_STYLE: Record<
 > = {
   1: {
     letter: 'A',
+    tmLabel: 'TM1',
+    tmWithBlock: 'TM1 (Blok A)',
     name: 'Hijau',
     blockBgClass: 'bg-[#dcfce7]/80',
     ayahBadgeClass:
@@ -240,6 +244,8 @@ const MUSHAF_BLOCK_COLOR_STYLE: Record<
   },
   2: {
     letter: 'B',
+    tmLabel: 'TM2',
+    tmWithBlock: 'TM2 (Blok B)',
     name: 'Kuning',
     blockBgClass: 'bg-[#fef3c7]/85',
     ayahBadgeClass:
@@ -250,6 +256,8 @@ const MUSHAF_BLOCK_COLOR_STYLE: Record<
   },
   3: {
     letter: 'C',
+    tmLabel: 'TM3',
+    tmWithBlock: 'TM3 (Blok C)',
     name: 'Biru',
     blockBgClass: 'bg-[#dbeafe]/80',
     ayahBadgeClass:
@@ -260,6 +268,8 @@ const MUSHAF_BLOCK_COLOR_STYLE: Record<
   },
   4: {
     letter: 'D',
+    tmLabel: 'TM4',
+    tmWithBlock: 'TM4 (Blok D)',
     name: 'Merah',
     blockBgClass: 'bg-[#ffe4e6]/80',
     ayahBadgeClass:
@@ -1113,7 +1123,7 @@ export function TikrarMurajaah({
 
     if (allBlocksDone) {
       toast({
-        title: `Masya Allah! 4 Blok Halaman ${page} Tuntas (Siklus #${nextCycleCount})`,
+        title: `Masya Allah! 4 TM (Blok A–D) Halaman ${page} Tuntas (Siklus #${nextCycleCount})`,
         description: `Seluruh 4 blok telah di-murajaah masing-masing ${target}x.`,
       });
     }
@@ -1675,7 +1685,7 @@ export function TikrarMurajaah({
                     </CardTitle>
                   </div>
                   <p className="text-xs text-stone-600">
-                    Tentukan target halaman per hari, jumlah putaran default, porsi Qaribah &amp; Ba&apos;idah, serta fokus Juz. Target ini digunakan untuk jadwal Wird dan rekap grup Murajaah.
+                    Tentukan target halaman per hari, jumlah putaran default, porsi Qaribah &amp; Ba&apos;idah, serta fokus Juz. Target ini digunakan untuk jadwal Muraja'ah dan rekap grup Muraja'ah.
                   </p>
                 </div>
                 <Badge className="bg-[#D4AF37] text-stone-950 border-none text-[10px] font-black self-start sm:self-center shrink-0">
@@ -1742,7 +1752,7 @@ export function TikrarMurajaah({
                 {/* Porsi Wird Qaribah & Ba'idah */}
                 <div className="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 space-y-3">
                   <label className="text-xs font-black text-stone-800 block">
-                    3. Komposisi Jadwal Wird Harian
+                    3. Komposisi Jadwal Muraja'ah Harian
                   </label>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1934,7 +1944,7 @@ export function TikrarMurajaah({
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h4 className="text-sm sm:text-base font-black text-stone-900">
-                      Jadwal Wird Hari Ini ({wirdCompletedTodayCount}/{wirdCombined.length} Tuntas)
+                      Jadwal Muraja'ah Hari Ini ({wirdCompletedTodayCount}/{wirdCombined.length} Tuntas)
                     </h4>
                     {settings.focusJuz && (
                       <Badge className="bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-black">
@@ -1961,7 +1971,7 @@ export function TikrarMurajaah({
               {wirdCombined.length === 0 ? (
                 <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 leading-relaxed">
                   Belum ada halaman di inventaris hafalan otomatis. Daftarkan hafalan lama {salutation} pada formulir di bawah, atau pilih{' '}
-                  <strong>Fokus Juz</strong> di atas untuk langsung menyusun jadwal Wird harian.
+                  <strong>Fokus Juz</strong> di atas untuk langsung menyusun jadwal Muraja'ah harian.
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -2090,7 +2100,7 @@ export function TikrarMurajaah({
           {/* Pintasan ke Tab Itqan 30 Juz untuk mengelola Hafalan Lama (tanpa duplikasi form) */}
           <div className="rounded-2xl border border-stone-200 bg-stone-50/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <span className="text-stone-600 font-medium">
-              Punya hafalan lama sebelum bergabung di HI AQLI? Catat di tab <strong>Itqan 30 Juz</strong> agar otomatis masuk ke Jadwal Wird.
+              Punya hafalan lama sebelum bergabung di HI AQLI? Catat di tab <strong>Itqan 30 Juz</strong> agar otomatis masuk ke Jadwal Muraja'ah.
             </span>
             <Button
               type="button"
@@ -2278,7 +2288,7 @@ export function TikrarMurajaah({
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <Badge className="bg-[#D4AF37] text-stone-950 border-none text-[10px] font-black uppercase tracking-widest">
-                  Mode Murajaah • Mushaf Madinah 4 Blok
+                  Mode Murajaah • Mushaf Madinah 4 TM (Blok A–D)
                 </Badge>
                 <Badge
                   variant="outline"
@@ -2429,7 +2439,7 @@ export function TikrarMurajaah({
               className="h-9 px-3 rounded-xl text-[11px] font-black border-primary/25 text-primary hover:bg-primary/5 whitespace-nowrap shrink-0"
             >
               <Flame className="w-3.5 h-3.5 mr-1 text-primary" />
-              Lanjut Wird Hal. {nextWirdPage}
+              Lanjut Muraja&apos;ah Hal. {nextWirdPage}
               <ArrowRight className="w-3 h-3 ml-1" />
             </Button>
           ) : (
@@ -2494,8 +2504,8 @@ export function TikrarMurajaah({
                 )}
               >
                 <Layers className="w-3 h-3 shrink-0" />
-                <span className="hidden sm:inline">Per 4 Blok</span>
-                <span className="sm:hidden">4 Blok</span>
+                <span className="hidden sm:inline">Per 4 TM</span>
+                <span className="sm:hidden">4 TM</span>
               </button>
             </div>
           </div>
@@ -2568,7 +2578,7 @@ export function TikrarMurajaah({
             <div className="space-y-3">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <span className="text-xs font-black text-stone-800">
-                  Counter Murajaah 4 Blok • Halaman {page} (Masing-masing {currentRecord.targetReps}x)
+                  Counter Murajaah 4 TM (Blok A–D) • Halaman {page} (Masing-masing {currentRecord.targetReps}x)
                 </span>
                 <div className="flex items-center gap-2">
                   <Badge className="bg-amber-100 text-amber-950 border border-amber-300/70 text-[10px] font-black">
@@ -2581,7 +2591,7 @@ export function TikrarMurajaah({
                     onClick={handleStartNextCycle}
                     className="h-7 px-2 text-[11px] font-bold text-stone-600"
                   >
-                    <RotateCcw className="w-3 h-3 mr-1" /> Reset Putaran Blok
+                    <RotateCcw className="w-3 h-3 mr-1" /> Reset Putaran TM
                   </Button>
                 </div>
               </div>
@@ -2607,7 +2617,7 @@ export function TikrarMurajaah({
                             done ? 'bg-[#D4AF37] text-stone-950' : theme.badgeClass
                           )}
                         >
-                          Blok {page}-{BLOCK_LETTERS[bId]}
+                          TM{bId} (Blok {BLOCK_LETTERS[bId]})
                         </span>
                         <span className="text-[10px] font-bold text-stone-500 truncate">
                           {rangeTxt}
@@ -2649,7 +2659,7 @@ export function TikrarMurajaah({
               <div className="flex items-center gap-2 text-amber-950">
                 <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                 <span className="text-xs font-bold">
-                  Putaran Murajaah Halaman {page} selesai! Siap lanjut siklus berikutnya atau pindah halaman wird.
+                  Putaran Murajaah Halaman {page} selesai! Siap lanjut siklus berikutnya atau pindah halaman Muraja'ah.
                 </span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -2692,7 +2702,7 @@ export function TikrarMurajaah({
                 <button
                   type="button"
                   onClick={() => setShowBlockBg((v) => !v)}
-                  title="Tampilkan / Sembunyikan Latar Warna 4 Blok"
+                  title="Tampilkan / Sembunyikan Latar Warna 4 TM (Blok A–D)"
                   className={cn(
                     'inline-flex items-center gap-1 px-2 sm:px-2.5 h-8 rounded-full text-[10.5px] sm:text-[11px] font-black border transition-colors whitespace-nowrap shrink-0',
                     showBlockBg
@@ -2701,7 +2711,7 @@ export function TikrarMurajaah({
                   )}
                 >
                   <Layers className="w-3 h-3 shrink-0" />
-                  <span>4 Blok</span>
+                  <span>4 TM</span>
                 </button>
 
                 <button
@@ -2734,7 +2744,7 @@ export function TikrarMurajaah({
                   )}
                 >
                   {bilGhaibMode ? <Eye className="w-3 h-3 shrink-0" /> : <EyeOff className="w-3 h-3 shrink-0" />}
-                  <span className="hidden md:inline">{bilGhaibMode ? 'Buka Blok' : 'Tutup Ayat'}</span>
+                  <span className="hidden md:inline">{bilGhaibMode ? 'Buka TM' : 'Tutup Ayat'}</span>
                   <span className="md:hidden">{bilGhaibMode ? 'Buka' : 'Ghaib'}</span>
                 </button>
 
@@ -2847,9 +2857,9 @@ export function TikrarMurajaah({
                     title={
                       bilGhaibMode
                         ? isPeeked
-                          ? `Tutup kembali Blok ${bStyle.letter}`
-                          : `Intip Blok ${bStyle.letter} (${bStyle.name})`
-                        : `Putar audio mulai Blok ${bStyle.letter} (${rangeTxt})`
+                          ? `Tutup kembali ${bStyle.tmWithBlock}`
+                          : `Intip ${bStyle.tmWithBlock} (${bStyle.name})`
+                        : `Putar audio mulai ${bStyle.tmWithBlock} (${rangeTxt})`
                     }
                     className={cn(
                       'flex items-center justify-between gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-xl border text-left transition-all min-w-0',
@@ -2859,15 +2869,15 @@ export function TikrarMurajaah({
                     <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                       <span
                         className={cn(
-                          'inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-md text-[9.5px] sm:text-[10px] font-black shrink-0',
+                          'inline-flex items-center justify-center px-1.5 h-4 sm:h-5 rounded-md text-[9px] sm:text-[9.5px] font-black shrink-0',
                           bStyle.startTagClass
                         )}
                       >
-                        {bStyle.letter}
+                        {bStyle.tmLabel}
                       </span>
                       <div className="min-w-0">
                         <div className="text-[10px] sm:text-[10.5px] font-black leading-tight truncate">
-                          <span className="hidden sm:inline">Blok {bStyle.letter} • </span>{bStyle.name}
+                          <span className="hidden sm:inline">(Blok {bStyle.letter}) • </span>{bStyle.name}
                         </div>
                         <div className="text-[9px] sm:text-[9.5px] font-bold opacity-80 truncate">
                           {rangeTxt || `TM ${bId}`}
@@ -2892,7 +2902,7 @@ export function TikrarMurajaah({
               <div className="rounded-xl bg-stone-900 text-white px-3.5 py-2 flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-bold">
                   Mode Bil-Ghaib Aktif di Mushaf Madinah: Posisi 15 baris &amp; zona warna 4 blok tetap terjaga.
-                  Ketuk chip Blok A/B/C/D di atas atau ketuk ayat yang buram untuk mengintip.
+                  Ketuk chip TM1–TM4 (Blok A–D) di atas atau ketuk ayat yang buram untuk mengintip.
                 </span>
                 <Sparkles className="w-4 h-4 text-[#D4AF37] shrink-0" />
               </div>
@@ -2942,7 +2952,7 @@ export function TikrarMurajaah({
                           <span className="w-2 h-2 rounded-full bg-amber-500" />
                           <span className="w-2 h-2 rounded-full bg-[#1d4ed8]" />
                           <span className="w-2 h-2 rounded-full bg-[#be123c]" />
-                          <span>4 Blok</span>
+                          <span>TM1–TM4</span>
                         </span>
                         <span className="text-xs font-bold text-stone-500">
                           Juz {juz} • Hal. {page}
@@ -3075,7 +3085,7 @@ export function TikrarMurajaah({
                                 title={
                                   isCurVerse
                                     ? `Hentikan audio QS ${tok.verseKey}`
-                                    : `Putar murottal QS ${tok.verseKey} (Blok ${bStyle.letter})`
+                                    : `Putar murottal QS ${tok.verseKey} (${bStyle.tmWithBlock})`
                                 }
                                 className={cn(
                                   'inline-flex items-center justify-center w-[23px] h-[23px] rounded-full border-2 text-[10.5px] font-arabic font-bold shrink-0 transition-all select-none cursor-pointer relative z-10',
@@ -3108,18 +3118,18 @@ export function TikrarMurajaah({
                               <span
                                 key={wid}
                                 onClick={() => togglePeekBlock(blockId)}
-                                title={`Blok ${bStyle.letter} (${bStyle.name}) disembunyikan • Ketuk untuk mengintip Blok ${bStyle.letter}`}
+                                title={`${bStyle.tmWithBlock} (${bStyle.name}) disembunyikan • Ketuk untuk mengintip ${bStyle.tmLabel}`}
                                 className="relative inline-flex items-center cursor-pointer transition-all"
                               >
                                 {isFirstWordOfBlock && (
                                   <span
                                     dir="ltr"
                                     className={cn(
-                                      'inline-flex items-center justify-center text-[8.5px] font-sans font-black w-3.5 h-3.5 rounded-full ml-0.5 shrink-0',
+                                      'inline-flex items-center justify-center text-[7.5px] font-sans font-black px-1 h-3.5 rounded ml-0.5 shrink-0',
                                       bStyle.startTagClass
                                     )}
                                   >
-                                    {bStyle.letter}
+                                    {bStyle.tmLabel}
                                   </span>
                                 )}
                                 <span
@@ -3166,13 +3176,13 @@ export function TikrarMurajaah({
                                   {isFirstWordOfBlock && (
                                     <span
                                       dir="ltr"
-                                      title={`Awal Blok ${bStyle.letter} (${bStyle.name})`}
+                                      title={`Awal ${bStyle.tmWithBlock} (${bStyle.name})`}
                                       className={cn(
-                                        'inline-flex items-center justify-center text-[8px] font-sans font-black w-3.5 h-3.5 rounded-full ml-0.5 shrink-0 shadow-2xs',
+                                        'inline-flex items-center justify-center text-[7.5px] font-sans font-black px-1 h-3.5 rounded ml-0.5 shrink-0 shadow-2xs',
                                         bStyle.startTagClass
                                       )}
                                     >
-                                      {bStyle.letter}
+                                      {bStyle.tmLabel}
                                     </span>
                                   )}
                                   <span>
@@ -3186,7 +3196,7 @@ export function TikrarMurajaah({
                                 <TooltipContent className="bg-primary text-white border-none shadow-lg py-1.5 px-3 z-[100]">
                                   <p className="text-xs font-bold font-sans">
                                     <span className="opacity-80 mr-1">
-                                      [Blok {bStyle.letter}]
+                                      [{bStyle.tmWithBlock}]
                                     </span>
                                     {tok.word.translation?.text || `QS ${tok.verseKey}`}
                                   </p>
@@ -3366,7 +3376,7 @@ export function TikrarMurajaah({
                             bStyle.startTagClass
                           )}
                         >
-                          Blok {bStyle.letter} • QS {v.verse_key}
+                          {bStyle.tmWithBlock} • QS {v.verse_key}
                         </span>
                       </div>
                       <p className="text-xs leading-relaxed text-stone-700">{transText}</p>
