@@ -3,6 +3,7 @@ import { pool } from '@/lib/db';
 import {
   addCalendarDays,
   getJuzForPage,
+  getJuzPageRange,
   toDateKeyWIB,
   type TikrarPaceCode,
 } from '@/lib/tikrar-schedule-generator';
@@ -102,43 +103,126 @@ export interface ActiveTikrarTarget {
   schedule: TikrarStepSchedule;
 }
 
+export interface HistoricalTikrarTarget {
+  id: string;
+  juz: number;
+  startPage: number;
+  endPage: number;
+  startDate: string;
+  endDate: string;
+  durationMonths: number;
+  paceCode: TikrarPaceCode;
+  activeDaysPerWeek: number;
+  halaqahId: string | null;
+  createdAt: string;
+  endedAt: string | null;
+  isLegacy: boolean;
+  totalSteps: number;
+  completedSteps: number;
+  clearedPagesCount: number;
+}
+
+export interface SavedBlockScheduleItem {
+  pageNumber: number;
+  blockNumber: number;
+  scheduledDate: string;
+  status: string;
+}
+
+export interface SavedBlockScheduleGroup {
+  juz: number;
+  startPage: number;
+  endPage: number;
+  firstDate: string;
+  lastDate: string;
+  totalBlocks: number;
+  completedBlocks: number;
+  items: SavedBlockScheduleItem[];
+}
+
 export async function loadActiveTarget(db: Db, userId: string): Promise<ActiveTikrarTarget | null> {
   await ensureTikrarPaceColumn(db);
   const { rows } = await db.query(
     `SELECT id, juz, start_page, end_page, to_char(start_date, 'YYYY-MM-DD') AS start_date,
             duration_months, pace_code, active_days_per_week, halaqah_id, created_at, is_legacy
      FROM public.tikrar_targets
-     WHERE user_id = $1 AND is_active
+     WHERE user_id = $1
+     ORDER BY is_active DESC, created_at DESC
      LIMIT 1`,
     [userId]
   );
   const r = rows[0];
-  if (!r) return null;
+  if (r) {
+    const params = {
+      juz: Number(r.juz),
+      startPage: Number(r.start_page),
+      endPage: Number(r.end_page),
+      startDate: r.start_date,
+      durationMonths: Number(r.duration_months),
+      paceCode: r.pace_code as string | null,
+      activeDaysPerWeek: Number(r.active_days_per_week),
+    };
+    const schedule = generateTikrarStepSchedule(params);
+    return {
+      id: r.id,
+      ...params,
+      paceCode: schedule.paceCode,
+      halaqahId: r.halaqah_id || null,
+      createdAt: new Date(r.created_at).toISOString(),
+      isLegacy: Boolean(r.is_legacy),
+      schedule,
+    };
+  }
+
+  // Fallback untuk jadwal lama yang hanya tersimpan di tikrar_user_schedules tanpa baris tikrar_targets
+  const { rows: legacyRows } = await db.query(
+    `SELECT s.juz,
+            MIN(s.page_number)::int AS start_page,
+            MAX(s.page_number)::int AS end_page,
+            MIN(to_char(s.scheduled_date, 'YYYY-MM-DD')) AS start_date,
+            MAX(s.halaqah_id::text) AS halaqah_id,
+            MIN(s.created_at) AS created_at,
+            COALESCE(MAX(u.tikrar_target_duration_months), 3)::int AS duration_months,
+            COALESCE(MAX(u.tikrar_active_days_per_week), 5)::int AS active_days_per_week
+     FROM public.tikrar_user_schedules s
+     LEFT JOIN public.users u ON u.id = s.user_id
+     WHERE s.user_id = $1
+     GROUP BY s.juz
+     ORDER BY MAX(s.scheduled_date) DESC
+     LIMIT 1`,
+    [userId]
+  );
+  const leg = legacyRows[0];
+  if (!leg) return null;
+
+  const juzNum = Number(leg.juz) || 30;
+  const juzRange = getJuzPageRange(juzNum);
   const params = {
-    juz: Number(r.juz),
-    startPage: Number(r.start_page),
-    endPage: Number(r.end_page),
-    startDate: r.start_date,
-    durationMonths: Number(r.duration_months),
-    paceCode: r.pace_code as string | null,
-    activeDaysPerWeek: Number(r.active_days_per_week),
+    juz: juzNum,
+    startPage: Number(leg.start_page) || juzRange.startPage,
+    endPage: Number(leg.end_page) || juzRange.endPage,
+    startDate: leg.start_date || toDateKeyWIB(),
+    durationMonths: Math.max(1, Number(leg.duration_months) || 3),
+    paceCode: null as string | null,
+    activeDaysPerWeek: Math.max(1, Math.min(7, Number(leg.active_days_per_week) || 5)),
   };
   const schedule = generateTikrarStepSchedule(params);
   return {
-    id: r.id,
+    id: `legacy-sched-${juzNum}`,
     ...params,
     paceCode: schedule.paceCode,
-    halaqahId: r.halaqah_id || null,
-    createdAt: new Date(r.created_at).toISOString(),
-    isLegacy: Boolean(r.is_legacy),
+    halaqahId: leg.halaqah_id || null,
+    createdAt: leg.created_at ? new Date(leg.created_at).toISOString() : new Date().toISOString(),
+    isLegacy: true,
     schedule,
   };
 }
 
 /**
- * Tulis ulang tanggal blok (tikrar_user_schedules) dari jadwal per langkah: satu baris per blok,
- * bertanggal hari langkah "Gabung TM n" blok itu. Baris yang sudah `completed` tidak diubah.
- * Dipakai saat menyimpan target dan saat menyelaraskan ulang akad lama. Mengembalikan jumlah baris blok.
+ * Selaraskan tanggal blok (tikrar_user_schedules) dari jadwal per langkah: satu baris per blok,
+ * bertanggal hari langkah "Gabung TM n" blok itu.
+ * PENTING: Jadwal yang sudah ada di database (baik status 'completed' maupun jadwal Juz/halaman sebelumnya)
+ * TIDAK dihapus agar seluruh riwayat jadwal tetap utuh.
  */
 export async function replacePendingBlockSchedules(
   client: PoolClient,
@@ -147,7 +231,6 @@ export async function replacePendingBlockSchedules(
   juz: number,
   schedule: TikrarStepSchedule
 ): Promise<number> {
-  await client.query(`DELETE FROM public.tikrar_user_schedules WHERE user_id = $1 AND status <> 'completed'`, [userId]);
   let written = 0;
   for (const day of schedule.days) {
     for (const item of day.items) {
@@ -380,40 +463,69 @@ export async function buildTikrarSummary(userId: string) {
   const target = await loadActiveTarget(pool, userId);
   const { cleared, quizPassed, tasmiPassed } = await loadClearedPages(pool, userId);
 
-  const [{ rows: progressRows }, { rows: activityRows }, { rows: userRows }, { rows: quizRows }, { rows: targetHistory }, { rows: priorRows }] =
-    await Promise.all([
-      pool.query(
-        `SELECT page_number, juz, prep_listen_count, prep_translation_done, blocks, meta_counts, updated_at
-         FROM public.tikrar_user_progress WHERE user_id = $1 ORDER BY updated_at DESC`,
-        [userId]
-      ),
-      pool.query(
-        `SELECT to_char(activity_date, 'YYYY-MM-DD') AS date, clicks, steps_start, steps_now, daily_quota, target_met, points_awarded
-         FROM public.tikrar_daily_activity
-         WHERE user_id = $1 AND activity_date >= $2::date
-         ORDER BY activity_date DESC`,
-        [userId, addCalendarDays(todayKey, -400)]
-      ),
-      pool.query(`SELECT points FROM public.users WHERE id = $1`, [userId]),
-      pool.query(
-        `SELECT page_number, juz, score, correct_answers, total_questions, passed, question_types, created_at
-         FROM public.tikrar_page_quizzes
-         WHERE user_id = $1 AND COALESCE(question_types->>'source', '') <> 'prior_hafalan'
-         ORDER BY created_at DESC LIMIT 200`,
-        [userId]
-      ),
-      pool.query(
-        `SELECT COUNT(*)::int AS n,
-                COUNT(*) FILTER (WHERE created_at >= now() - INTERVAL '30 days' AND NOT is_legacy)::int AS recent
-         FROM public.tikrar_targets WHERE user_id = $1`,
-        [userId]
-      ),
-      pool.query(
-        `SELECT page_number, status, tested_by
-         FROM public.tikrar_prior_hafalan WHERE user_id = $1 ORDER BY page_number ASC`,
-        [userId]
-      ),
-    ]);
+  const [
+    { rows: progressRows },
+    { rows: activityRows },
+    { rows: userRows },
+    { rows: quizRows },
+    { rows: targetHistory },
+    { rows: priorRows },
+    { rows: pastTargetRows },
+    { rows: scheduleRows },
+  ] = await Promise.all([
+    pool.query(
+      `SELECT page_number, juz, prep_listen_count, prep_translation_done, blocks, meta_counts, updated_at
+       FROM public.tikrar_user_progress WHERE user_id = $1 ORDER BY updated_at DESC`,
+      [userId]
+    ),
+    pool.query(
+      `SELECT to_char(activity_date, 'YYYY-MM-DD') AS date, clicks, steps_start, steps_now, daily_quota, target_met, points_awarded
+       FROM public.tikrar_daily_activity
+       WHERE user_id = $1 AND activity_date >= $2::date
+       ORDER BY activity_date DESC`,
+      [userId, addCalendarDays(todayKey, -400)]
+    ),
+    pool.query(`SELECT points FROM public.users WHERE id = $1`, [userId]),
+    pool.query(
+      `SELECT page_number, juz, score, correct_answers, total_questions, passed, question_types, created_at
+       FROM public.tikrar_page_quizzes
+       WHERE user_id = $1 AND COALESCE(question_types->>'source', '') <> 'prior_hafalan'
+       ORDER BY created_at DESC LIMIT 200`,
+      [userId]
+    ),
+    pool.query(
+      `SELECT COUNT(*)::int AS n,
+              COUNT(*) FILTER (WHERE created_at >= now() - INTERVAL '30 days' AND NOT is_legacy)::int AS recent
+       FROM public.tikrar_targets WHERE user_id = $1`,
+      [userId]
+    ),
+    pool.query(
+      `SELECT page_number, status, tested_by
+       FROM public.tikrar_prior_hafalan WHERE user_id = $1 ORDER BY page_number ASC`,
+      [userId]
+    ),
+    pool.query(
+      `SELECT id, juz, start_page, end_page, to_char(start_date, 'YYYY-MM-DD') AS start_date,
+              duration_months, pace_code, active_days_per_week, halaqah_id, is_active, is_legacy,
+              created_at, ended_at
+       FROM public.tikrar_targets
+       WHERE user_id = $1
+       ORDER BY created_at DESC
+       LIMIT 30`,
+      [userId]
+    ),
+    pool.query(
+      `SELECT juz,
+              page_number::int AS page_number,
+              block_number::int AS block_number,
+              to_char(scheduled_date, 'YYYY-MM-DD') AS scheduled_date,
+              status
+       FROM public.tikrar_user_schedules
+       WHERE user_id = $1
+       ORDER BY juz ASC, page_number ASC, block_number ASC`,
+      [userId]
+    ),
+  ]);
 
   const stepsByPage: Record<number, number> = {};
   for (const r of progressRows) {
@@ -480,6 +592,84 @@ export async function buildTikrarSummary(userId: string) {
     };
   }
 
+  const previousTargets: HistoricalTikrarTarget[] = pastTargetRows
+    .filter((r) => r.id !== target?.id)
+    .map((r) => {
+      const sPage = Number(r.start_page);
+      const ePage = Number(r.end_page);
+      const sched = generateTikrarStepSchedule({
+        juz: Number(r.juz),
+        startPage: sPage,
+        endPage: ePage,
+        startDate: r.start_date,
+        durationMonths: Number(r.duration_months),
+        paceCode: r.pace_code as string | null,
+        activeDaysPerWeek: Number(r.active_days_per_week),
+      });
+      let compSteps = 0;
+      let clrCount = 0;
+      for (let p = sPage; p <= ePage; p++) {
+        compSteps += stepsByPage[p] || 0;
+        if (cleared.has(p)) clrCount += 1;
+      }
+      return {
+        id: r.id,
+        juz: Number(r.juz),
+        startPage: sPage,
+        endPage: ePage,
+        startDate: r.start_date,
+        endDate: sched.endDate,
+        durationMonths: Number(r.duration_months),
+        paceCode: sched.paceCode,
+        activeDaysPerWeek: Number(r.active_days_per_week),
+        halaqahId: r.halaqah_id || null,
+        createdAt: new Date(r.created_at).toISOString(),
+        endedAt: r.ended_at ? new Date(r.ended_at).toISOString() : null,
+        isLegacy: Boolean(r.is_legacy),
+        totalSteps: sched.totalSteps,
+        completedSteps: compSteps,
+        clearedPagesCount: clrCount,
+      };
+    });
+
+  const groupMap = new Map<number, SavedBlockScheduleGroup>();
+  for (const r of scheduleRows) {
+    const j = Number(r.juz);
+    const p = Number(r.page_number);
+    const b = Number(r.block_number);
+    const d = String(r.scheduled_date || '');
+    const st = String(r.status || 'pending');
+    let grp = groupMap.get(j);
+    if (!grp) {
+      grp = {
+        juz: j,
+        startPage: p,
+        endPage: p,
+        firstDate: d,
+        lastDate: d,
+        totalBlocks: 0,
+        completedBlocks: 0,
+        items: [],
+      };
+      groupMap.set(j, grp);
+    }
+    if (p < grp.startPage) grp.startPage = p;
+    if (p > grp.endPage) grp.endPage = p;
+    if (d && (!grp.firstDate || d < grp.firstDate)) grp.firstDate = d;
+    if (d && (!grp.lastDate || d > grp.lastDate)) grp.lastDate = d;
+    grp.totalBlocks += 1;
+    if (st === 'completed') grp.completedBlocks += 1;
+    grp.items.push({
+      pageNumber: p,
+      blockNumber: b,
+      scheduledDate: d,
+      status: st,
+    });
+  }
+  const savedBlockScheduleGroups: SavedBlockScheduleGroup[] = Array.from(groupMap.values()).sort(
+    (a, b) => (b.lastDate || '').localeCompare(a.lastDate || '') || b.juz - a.juz
+  );
+
   const priorByPage = new Map<number, { status: string; testedBy: string | null }>();
   for (const r of priorRows) {
     priorByPage.set(Number(r.page_number), {
@@ -533,7 +723,9 @@ export async function buildTikrarSummary(userId: string) {
   return {
     todayKey,
     target: targetInfo,
-    hasEverHadTarget: (targetHistory[0]?.n || 0) > 0,
+    previousTargets,
+    savedBlockScheduleGroups,
+    hasEverHadTarget: (targetHistory[0]?.n || 0) > 0 || savedBlockScheduleGroups.length > 0,
     // Jumlah target yang dibuat thalibah dalam 30 hari terakhir (untuk pengingat istiqomah)
     targetChangesLast30Days: Number(targetHistory[0]?.recent) || 0,
     points: Number(userRows[0]?.points) || 0,
