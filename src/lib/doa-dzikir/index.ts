@@ -19,6 +19,24 @@ export const DOA_DZIKIR_PUBLIC = false;
 /** Tombol "Hafalkan" & rute /hafalan aktif. Dinyalakan oleh tiket mode Hafalan (T5). */
 export const HAFALAN_ENABLED = false;
 
+/** Butir draft hanya terlihat oleh admin dan superadmin (bukan musyrifah/thalibah). */
+export function canPreviewDoaDzikirDraft(roles: {
+  isAdmin?: boolean;
+  isSuperAdmin?: boolean;
+  isMusyrifah?: boolean;
+}): boolean {
+  return Boolean(roles.isAdmin || roles.isSuperAdmin);
+}
+
+/** Apakah menu & tautan Hi Doa / Hi Dzikir boleh ditampilkan bagi pengguna saat ini. */
+export function canAccessDoaDzikirMenu(roles: {
+  isAdmin?: boolean;
+  isSuperAdmin?: boolean;
+  isMusyrifah?: boolean;
+}): boolean {
+  return DOA_DZIKIR_PUBLIC || canPreviewDoaDzikirDraft(roles);
+}
+
 export const DZIKIR_ITEMS: DzikirItem[] = [...QURAN_SEED_ITEMS];
 export { DZIKIR_SESI, DOA_KATEGORI };
 
@@ -99,12 +117,23 @@ export interface HasilCari {
 
 /** Cari doa lintas kategori pada judul, latin, dan terjemah. */
 export function searchDoa(query: string, isAdmin: boolean): HasilCari[] {
+  return cariDalam(
+    query,
+    DOA_KATEGORI.map((kategori) => ({ kategori, items: itemsForKategori(kategori, isAdmin) }))
+  );
+}
+
+/** Inti pencarian (murni, dapat diuji dengan data sintetis). */
+export function cariDalam(
+  query: string,
+  daftar: { kategori: DoaKategori; items: DzikirItem[] }[]
+): HasilCari[] {
   const q = normalizeSearch(query);
   if (!q) return [];
   const seen = new Set<string>();
   const out: HasilCari[] = [];
-  for (const kategori of DOA_KATEGORI) {
-    for (const item of itemsForKategori(kategori, isAdmin)) {
+  for (const { kategori, items } of daftar) {
+    for (const item of items) {
       if (seen.has(item.id)) continue;
       const t = teksUtuh(item);
       const hay = normalizeSearch(`${item.judul} ${t.latin} ${t.terjemah}`);
@@ -127,4 +156,16 @@ export function labelSumber(item: DzikirItem): string {
   const base = `${s.kitab} no. ${s.nomor}`;
   const p = item.penilaian;
   return p ? `${base} · Dishahihkan Al-Albani (${p.kitab} no. ${p.nomor})` : base;
+}
+
+/** Teks untuk Salin & Bagikan: judul, Arab, latin, terjemah, dan baris sumber. */
+export function teksSalin(item: DzikirItem, varian: Varian = 'pagi'): string {
+  const t = teksUtuh(item, varian);
+  return [item.judul, '', t.arab, '', t.latin, '', `"${t.terjemah}"`, '', `(${labelSumber(item)})`].join('\n');
+}
+
+/** Label derajat singkat untuk lencana. */
+export function labelDerajat(item: DzikirItem): string {
+  if (item.derajat === 'quran') return "Al-Qur'an";
+  return item.penilaian ? 'Shahih (Al-Albani)' : 'Shahih';
 }

@@ -126,8 +126,12 @@ test('validasi silang: id ganda, butir sesi/kategori hilang, id Mutabaah tak dik
   assert.ok(errors.some((e) => e.includes('kategori k: butir "juga-tidak-ada"')));
 });
 
-test('non-admin tidak melihat butir draft; admin melihat semua', () => {
+test('non-admin (termasuk musyrifah) tidak melihat butir draft; hanya admin & superadmin melihat draft', () => {
   const pagi = dd.getSesi('pagi');
+  assert.equal(dd.canPreviewDoaDzikirDraft({ isAdmin: true }), true);
+  assert.equal(dd.canPreviewDoaDzikirDraft({ isSuperAdmin: true }), true);
+  assert.equal(dd.canPreviewDoaDzikirDraft({ isMusyrifah: true }), false);
+  assert.equal(dd.canPreviewDoaDzikirDraft({}), false);
   assert.equal(dd.itemsForSesi(pagi, false).length, 0);
   assert.equal(dd.itemsForSesi(pagi, true).length, pagi.itemIds.length);
   assert.equal(dd.searchDoa('dunia', false).length, 0);
@@ -177,4 +181,40 @@ test('getAyahWords(112, 1) mengembalikan 4 kata berarti bahasa Indonesia', async
   }
   assert.equal(words.length, 4);
   assert.equal(words[0].arti.toLowerCase(), 'katakanlah');
+});
+
+test('cariDalam: "hujan" dan "makan" menemukan doa dari judul/terjemah, lintas kategori', () => {
+  // Data uji: hanya judul & terjemah yang diganti; lafaz Arab dipinjam dari seed (tidak mengetik lafaz hadits).
+  const hujan = { ...clone(seed), id: 'uji-hujan', judul: 'Doa Ketika Turun Hujan' };
+  const makan = { ...clone(seed), id: 'uji-makan', judul: 'Doa Sebelum Makan' };
+  const daftar = [
+    { kategori: { id: 'cuaca', judul: 'Cuaca', ikon: 'CloudRain', itemIds: ['uji-hujan'] }, items: [hujan] },
+    { kategori: { id: 'makan-minum', judul: 'Makan & Minum', ikon: 'Utensils', itemIds: ['uji-makan'] }, items: [makan] },
+  ];
+  const cari = (q) => dd.cariDalam(q, daftar).map((h) => `${h.kategori.id}/${h.item.id}`);
+  assert.deepEqual(cari('hujan'), ['cuaca/uji-hujan']);
+  assert.deepEqual(cari('MAKAN'), ['makan-minum/uji-makan']);
+  assert.deepEqual(cari('turun-hujan'), [], 'tanda hubung dihapus, bukan dijadikan spasi');
+  assert.deepEqual(cari('turun hujan'), ['cuaca/uji-hujan']);
+});
+
+test('teksSalin memuat judul, Arab, latin, terjemah, dan sumber', () => {
+  const t = dd.teksSalin(seed);
+  const u = dd.teksUtuh(seed);
+  [seed.judul, u.arab, u.latin, u.terjemah, 'QS. Al-Baqarah: 201'].forEach((part) => assert.ok(t.includes(part), part));
+});
+
+test('progres dzikir: hitungan dibatasi target, indeks tak valid kembali ke 0', () => {
+  const pr = require('../src/lib/doa-dzikir/progress.ts');
+  const sesi = dd.getSesi('pagi');
+  const entries = dd.itemsForSesi(sesi, true);
+  const p = pr.parseProgress(JSON.stringify({ index: 99, counts: { 'surah-al-ikhlas': 10, 'surah-an-nas': -1 } }), entries);
+  assert.equal(p.index, 0);
+  assert.equal(p.counts['surah-al-ikhlas'], 3);
+  assert.equal(p.counts['surah-an-nas'], 0);
+  assert.equal(pr.completedCount(p, entries), 1);
+  assert.deepEqual(pr.parseProgress('rusak{', entries), { index: 0, counts: {} });
+  assert.equal(pr.highlightedSession(new Date(2026, 0, 1, 6, 0)), 'pagi');
+  assert.equal(pr.highlightedSession(new Date(2026, 0, 1, 16, 0)), 'petang');
+  assert.equal(pr.highlightedSession(new Date(2026, 0, 1, 21, 0)), undefined);
 });
