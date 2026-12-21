@@ -26,7 +26,7 @@ import {
   toDateKeyWIB,
   type SubmissionGateRecord,
   type TikrarPaceCode,
-} from '@/lib/tikrar-schedule-generator';
+} from './tikrar-schedule-generator';
 
 export const PASS_THRESHOLD = 40;
 export const META_2_BLOCKS_THRESHOLD = 10;

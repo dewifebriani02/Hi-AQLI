@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, ChevronRight, Loader2, Sparkles } from 'lucide-react';
+import { CheckCircle2, ChevronRight, GraduationCap, Loader2, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { DZIKIR_SESI, itemsForSesi } from '@/lib/doa-dzikir';
+import { DZIKIR_SESI, HAFALAN_ENABLED, itemsForSesi } from '@/lib/doa-dzikir';
 import { readLocal } from '@/lib/doa-dzikir/local-store';
 import {
   cleanOldProgress,
@@ -71,7 +71,23 @@ export function SesiList() {
 
   return (
     <>
-      <PageHeader title="Hi Dzikir" subtitle="Dzikir harian dari Al-Qur'an dan sunnah yang shahih" backHref="/" backLabel="Kembali ke beranda" />
+      <PageHeader
+        title="Hi Dzikir"
+        subtitle="Dzikir harian dari Al-Qur'an dan sunnah yang shahih"
+        backHref="/"
+        backLabel="Kembali ke beranda"
+        right={
+          HAFALAN_ENABLED ? (
+            <Link
+              href="/hafalan"
+              className="mt-0.5 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#800000]/20 bg-white px-3 text-xs font-semibold text-[#800000] shadow-sm hover:bg-[#800000]/5"
+            >
+              <GraduationCap className="h-3.5 w-3.5" />
+              Hafalanku
+            </Link>
+          ) : undefined
+        }
+      />
       {isLoading ? (
         <div className="flex min-h-[40vh] items-center justify-center text-slate-500">
           <Loader2 className="h-6 w-6 animate-spin" />

@@ -4,6 +4,7 @@ import { QURAN_SEED_ITEMS } from './quran-seed';
 import type { DoaKategori, DzikirItem, DzikirSesi, Penggalan, SesiId, TeksUtuh, Varian } from './types';
 
 export * from './types';
+export * from './hafalan';
 export { getAyahWords } from './quran-words';
 export {
   validateDataset,
@@ -17,7 +18,7 @@ export {
 export const DOA_DZIKIR_PUBLIC = false;
 
 /** Tombol "Hafalkan" & rute /hafalan aktif. Dinyalakan oleh tiket mode Hafalan (T5). */
-export const HAFALAN_ENABLED = false;
+export const HAFALAN_ENABLED = true;
 
 /** Butir draft hanya terlihat oleh admin dan superadmin (bukan musyrifah/thalibah). */
 export function canPreviewDoaDzikirDraft(roles: {
@@ -102,7 +103,7 @@ export function teksUtuh(item: DzikirItem, varian: Varian = 'pagi'): TeksUtuh {
 export function normalizeSearch(s: string): string {
   return s
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/['’‘`ʿʾ\-]/g, '')
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
