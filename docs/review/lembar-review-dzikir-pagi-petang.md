@@ -1,4 +1,4 @@
-# Lembar Review Kurasi Hi Dzikir — Dzikir Pagi & Dzikir Petang
+# Lembar Review Kurasi Hi Dzikir — Dzikir Pagi, Dzikir Petang
 
 > **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — belum tampil ke thalibah/musyrifah).
 > **Standar Derajat:** Hanya ayat Al-Qur'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha'if*, atau *maudhu'* tidak dimasukkan.
@@ -62,10 +62,10 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 ### 1. Ayat Kursi
 
 - **ID:** `ayat-kursi` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#1, 1×) · Dzikir Petang (#1, 1×) · Dzikir Setelah Shalat Fardhu (#1, 1×)
+- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#1, 1×) · Dzikir Petang (#1, 1×) · Dzikir Setelah Shalat Fardhu (#10, 1×) · Dzikir Sebelum Tidur (#1, 1×)
 - **Sumber Induk:** QS. Al-Baqarah: 255
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
-- **Keutamaan (Fadhilah):** Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972).
+- **Keutamaan (Fadhilah):** Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972) serta sebelum tidur agar senantiasa dijaga penjaga dari Allah dan tidak didekati setan hingga pagi (HR. Al-Bukhari no. 2311 & 5010).
 - **Catatan Kurasi untuk Pemeriksa:** Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Pemotongan 8 penggalan mengikuti tanda waqaf mushaf (4–8 kata per penggalan). Catatan untuk pemeriksa: hadits Ubay bin Ka‘b tentang Ayat Kursi pagi/petang dishahihkan Al-Albani dalam Shahih At-Targhib no. 662 (ed. Al-Ma‘arif; no. 658 ed. lama) dan Tamamul Minnah hlm. 289, namun dalam As-Silsilah Ash-Shahihah no. 3245 beliau memberi catatan kritis atas jalur Abu Basyir; mohon konfirmasi pemeriksa.
 
 #### Penggalan 1 (7 kata)
@@ -202,11 +202,11 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 ### 2. Surah Al-Ikhlas
 
 - **ID:** `surah-al-ikhlas` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#2, 3×) · Dzikir Petang (#2, 3×) · Dzikir Setelah Shalat Fardhu (#2, 1×) | Doa Tidur & Bangun (#1)
+- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#2, 3×) · Dzikir Petang (#2, 3×) · Dzikir Setelah Shalat Fardhu (#11, 1×) · Dzikir Sebelum Tidur (#4, 3×) | Doa Tidur & Bangun (#10)
 - **Sumber Induk:** QS. Al-Ikhlas: 1–4
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
-- **Keutamaan (Fadhilah):** Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).
-- **Catatan Kurasi untuk Pemeriksa:** Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.
+- **Keutamaan (Fadhilah):** Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).
+- **Catatan Kurasi untuk Pemeriksa:** Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.
 
 #### Penggalan 1 (4 kata)
 
@@ -271,11 +271,11 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 ### 3. Surah Al-Falaq
 
 - **ID:** `surah-al-falaq` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#3, 3×) · Dzikir Petang (#3, 3×) · Dzikir Setelah Shalat Fardhu (#3, 1×) | Doa Tidur & Bangun (#2)
+- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#3, 3×) · Dzikir Petang (#3, 3×) · Dzikir Setelah Shalat Fardhu (#12, 1×) · Dzikir Sebelum Tidur (#5, 3×) | Doa Tidur & Bangun (#11)
 - **Sumber Induk:** QS. Al-Falaq: 1–5
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
-- **Keutamaan (Fadhilah):** Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).
-- **Catatan Kurasi untuk Pemeriksa:** Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.
+- **Keutamaan (Fadhilah):** Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).
+- **Catatan Kurasi untuk Pemeriksa:** Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.
 
 #### Penggalan 1 (4 kata)
 
@@ -357,11 +357,11 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 ### 4. Surah An-Nas
 
 - **ID:** `surah-an-nas` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#4, 3×) · Dzikir Petang (#4, 3×) · Dzikir Setelah Shalat Fardhu (#4, 1×) | Doa Tidur & Bangun (#3)
+- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#4, 3×) · Dzikir Petang (#4, 3×) · Dzikir Setelah Shalat Fardhu (#13, 1×) · Dzikir Sebelum Tidur (#6, 3×) | Doa Tidur & Bangun (#12)
 - **Sumber Induk:** QS. An-Nas: 1–6
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
-- **Keutamaan (Fadhilah):** Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).
-- **Catatan Kurasi untuk Pemeriksa:** Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.
+- **Keutamaan (Fadhilah):** Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).
+- **Catatan Kurasi untuk Pemeriksa:** Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.
 
 #### Penggalan 1 (4 kata)
 
@@ -949,7 +949,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 ### 9. Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah)
 
 - **ID:** `doa-alimal-ghaybi` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#9, 1×) · Dzikir Petang (#9, 1×)
+- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#9, 1×) · Dzikir Petang (#9, 1×) · Dzikir Sebelum Tidur (#15, 1×)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) (Perawi: Abu Hurairah & Abdullah bin Amr)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21)
 - **Catatan Kurasi untuk Pemeriksa:** Penggalan 1–4 dari Sunan At-Tirmidzi no. 3392 (juga HR. Abu Dawud no. 5067; dishahihkan Al-Albani), sedangkan penggalan 5 ("wa an aqtarifa...") dari Sunan At-Tirmidzi no. 3529 & Al-Adabul Mufrad no. 1202 (juga dishahihkan Al-Albani dalam Shahih Sunan At-Tirmidzi no. 3529 & Shahih Al-Kalim Ath-Thayyib no. 21). Catatan untuk pemeriksa: bila ingin memisahkan atau mencukupkan 4 penggalan awal saja, penggalan ke-5 dapat dilepas.
@@ -1167,7 +1167,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 ### 12. Tasbih dan Tahmid (Subhānallāhi wa Bihamdih)
 
 - **ID:** `tasbih-wa-bihamdih-100` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#12, 100×) · Dzikir Petang (#11, 100×)
+- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#12, 100×) · Dzikir Petang (#11, 100×) · Dzikir Mutlak (#1, 100×)
 - **Sumber Induk:** Shahih Muslim no. 2692 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2692)
 - **Keutamaan (Fadhilah):** Barang siapa mengucapkan ketika pagi dan ketika petang "Subhānallāhi wa bihamdih" seratus kali, maka pada hari kiamat tidak ada seorang pun yang datang membawa amalan lebih utama darinya kecuali orang yang mengucapkan seperti itu atau menambahnya; dan diampuni kesalahan-kesalahannya walaupun sebanyak buih di lautan (HR. Muslim no. 2691 & 2692, Al-Bukhari no. 6405).
@@ -1196,7 +1196,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 ### 13. Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah)
 
 - **ID:** `tahlil-wahdahu-la-syarikalah` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#13, 10×) · Dzikir Petang (#12, 10×)
+- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#13, 10×) · Dzikir Petang (#12, 10×) · Dzikir Setelah Shalat Fardhu (#8, 1×) · Dzikir Mutlak (#7, 100×)
 - **Sumber Induk:** Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) (Perawi: Abu Ayyasy Az-Zuraqi & Abu Ayyub Al-Anshari)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih At-Targhib wat-Tarhib no. 660)
 - **Keutamaan (Fadhilah):** Dibaca 10× pagi dan petang (dishahihkan Al-Albani dalam Shahih At-Targhib no. 660 & Silsilah Ash-Shahihah no. 113/114), atau 1× pagi dan petang dengan keutamaan senilai memerdekakan budak dari keturunan Isma‘il, dicatat 10 kebaikan, dihapus 10 kesalahan, diangkat 10 derajat, dan dijaga dari setan (HR. Abu Dawud no. 5077; dishahihkan Al-Albani), serta 100× dalam sehari (HR. Al-Bukhari no. 3293 & Muslim no. 2691).
@@ -1340,7 +1340,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 ### 16. Istighfar dan Taubat Harian (Astaghfirullāha wa Atūbu Ilayh)
 
 - **ID:** `istighfar-wa-atubu-ilaih-100` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#16, 100×)
+- **Penempatan & Jumlah Ulang:** Dzikir Pagi (#16, 100×) · Dzikir Mutlak (#9, 100×)
 - **Sumber Induk:** Shahih Muslim no. 2702 (Perawi: Al-Agharr Al-Muzani & Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2702)
 - **Keutamaan (Fadhilah):** Rasulullah ﷺ bersabda: "Wahai manusia, bertaubatlah kepada Allah, karena sesungguhnya aku bertaubat kepada-Nya dalam sehari seratus kali" (HR. Muslim no. 2702; lihat pula HR. Al-Bukhari no. 6307 dan Silsilah Al-Ahadits Ash-Shahihah no. 1600).
@@ -1403,7 +1403,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ---
 
-## Lampiran Transparansi Kurasi: Riwayat Masyhur di *Hisnul Muslim* Bab 27 yang Tidak Dimasukkan
+## Lampiran Transparansi Kurasi: Riwayat Masyhur di *Hisnul Muslim* Bab 27 (Pagi & Petang) yang Tidak Dimasukkan
 
 Sesuai aturan T6 (*"Hadits yang dinilai Al-Albani hasan saja, dha'if, atau maudhu' tidak dimasukkan, walaupun masyhur"*), berikut 8 butir dalam *Hisnul Muslim* Bab Dzikir Pagi & Petang yang sengaja tidak dimasukkan beserta rujukan penilaian Syaikh Al-Albani untuk ditinjau pemeriksa:
 

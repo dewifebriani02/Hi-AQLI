@@ -5,6 +5,7 @@
  * Contoh pemakaian:
  *   node scripts/doa-dzikir-review-sheet.mjs
  *   node scripts/doa-dzikir-review-sheet.mjs --sesi=pagi,petang --out=docs/review/lembar-review-dzikir-pagi-petang
+ *   node scripts/doa-dzikir-review-sheet.mjs --sesi=setelah-shalat,sebelum-tidur,bangun-tidur,mutlak --out=docs/review/lembar-review-dzikir-sesi-lainnya
  *   node scripts/doa-dzikir-review-sheet.mjs --all --out=docs/review/lembar-review-doa-dzikir
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -135,7 +136,7 @@ const EXCLUDED_PAGI_PETANG = [
   },
   {
     noHm: '#7 (no. 80)',
-    lafaz: "Allāhumma mā ashbaha bī min ni‘matin aw bi-ahadin min khalqika… (1×)",
+    lafaz: 'Allāhumma mā ashbaha bī min ni‘matin aw bi-ahadin min khalqika… (1×)',
     sumber: 'Sunan Abi Dawud no. 5073',
     hukumAlbani: "Dha'if — Dha'if Sunan Abi Dawud & Dha'if Al-Kalim Ath-Thayyib no. 26",
   },
@@ -143,7 +144,8 @@ const EXCLUDED_PAGI_PETANG = [
     noHm: '#8 (no. 81)',
     lafaz: 'Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī… (3×)',
     sumber: 'Sunan Abi Dawud no. 5090',
-    hukumAlbani: 'Hasan saja (Hasan al-Isnad) — tidak masuk karena kriteria Hi AQLI mensyaratkan minimal Hasan Shahih / Shahih',
+    hukumAlbani:
+      'Hasan saja (Hasan al-Isnad) — tidak masuk karena kriteria Hi AQLI mensyaratkan minimal Hasan Shahih / Shahih',
   },
   {
     noHm: '#9 (no. 83)',
@@ -155,17 +157,20 @@ const EXCLUDED_PAGI_PETANG = [
     noHm: '#13 (no. 87)',
     lafaz: 'Radhītu billāhi Rabban wa bil-Islāmi dīnan wa bi-Muhammadin nabiyyan (3× pagi & petang)',
     sumber: 'Sunan At-Tirmidzi no. 3389 & Sunan Ibni Majah no. 3870',
-    hukumAlbani: "Dha'if — Dha'if Sunan At-Tirmidzi no. 3389, Dha'if Ibni Majah no. 3870 & Silsilah Adh-Dha'ifah no. 5020",
+    hukumAlbani:
+      "Dha'if — Dha'if Sunan At-Tirmidzi no. 3389, Dha'if Ibni Majah no. 3870 & Silsilah Adh-Dha'ifah no. 5020",
   },
   {
     noHm: '#14 (no. 88)',
     lafaz: 'Yā Hayyu yā Qayyūm birahmatika astaghīts, ashlih lī sya’nī kullah… (1×)',
     sumber: "Al-Mustadrak Al-Hakim 1/545 & As-Sunan Al-Kubra An-Nasa'i no. 10405",
-    hukumAlbani: 'Hasan saja — Shahih At-Targhib no. 661 & Silsilah Ash-Shahihah no. 227 (dikecualikan sesuai batas minimal Hasan Shahih / Shahih)',
+    hukumAlbani:
+      'Hasan saja — Shahih At-Targhib no. 661 & Silsilah Ash-Shahihah no. 227 (dikecualikan sesuai batas minimal Hasan Shahih / Shahih)',
   },
   {
     noHm: '#15 (no. 89)',
-    lafaz: "Ashbahnā wa ashbahal-mulku lillāhi Rabbil-‘ālamīn, Allāhumma innī as’aluka khayra hādzal-yawmi fathahū wa nashrahū… (1×)",
+    lafaz:
+      'Ashbahnā wa ashbahal-mulku lillāhi Rabbil-‘ālamīn, Allāhumma innī as’aluka khayra hādzal-yawmi fathahū wa nashrahū… (1×)',
     sumber: 'Sunan Abi Dawud no. 5084',
     hukumAlbani: "Dha'if — Dha'if Sunan Abi Dawud no. 5084 & Silsilah Adh-Dha'ifah no. 5606",
   },
@@ -173,7 +178,74 @@ const EXCLUDED_PAGI_PETANG = [
     noHm: '#24 (no. 98)',
     lafaz: 'Allāhumma shalli wa sallim ‘alā nabiyyinā Muhammad (10× pagi & petang)',
     sumber: "Al-Mu'jam Al-Kabir Ath-Thabarani (dari Abu Ad-Darda')",
-    hukumAlbani: "Dha'if (diralat beliau) — Dha'if At-Targhib wat-Tarhib no. 396 & Silsilah Adh-Dha'ifah no. 5788",
+    hukumAlbani:
+      "Dha'if (diralat beliau) — Dha'if At-Targhib wat-Tarhib no. 396 & Silsilah Adh-Dha'ifah no. 5788",
+  },
+];
+
+const EXCLUDED_SESI_LAINNYA = [
+  {
+    sesi: 'Setelah Shalat',
+    noHm: 'Bab 25 #7 (no. 72)',
+    lafaz:
+      'Lā ilāha illallāhu wahdahū lā syarīka lah, lahul-mulku wa lahul-hamdu yuhyī wa yumītu… (10× seusai Maghrib & Subuh)',
+    sumber: 'Sunan At-Tirmidzi no. 3474 & Musnad Ahmad',
+    hukumAlbani:
+      "Dha'if pada sanad At-Tirmidzi (Dha'if Sunan At-Tirmidzi no. 3474) dan hanya mencapai derajat Hasan Lighairihi dalam Shahih At-Targhib no. 472–477 — tidak masuk batas minimal Hasan Shahih / Shahih",
+  },
+  {
+    sesi: 'Setelah Shalat',
+    noHm: '(Di luar Hisnul Muslim)',
+    lafaz: 'Allāhumma ajirnī minan-nār (7× setelah shalat Subuh & Maghrib)',
+    sumber: 'Sunan Abi Dawud no. 5079',
+    hukumAlbani: "Dha'if — Dha'if Sunan Abi Dawud no. 5079 & Silsilah Al-Ahadits Adh-Dha'ifah no. 1624",
+  },
+  {
+    sesi: 'Sebelum Tidur',
+    noHm: 'Bab 28 #12 (no. 109)',
+    lafaz: 'Membaca Surah As-Sajdah dan Surah Al-Mulk sebelum tidur',
+    sumber: 'Sunan At-Tirmidzi no. 2892',
+    hukumAlbani:
+      'Shahih (Silsilah Ash-Shahihah no. 585) — tidak dijadikan kartu wirid pendek karena berupa tilawah dua surah penuh di mushaf (mohon konfirmasi pemeriksa)',
+  },
+  {
+    sesi: 'Sebelum Tidur',
+    noHm: '(Di luar Hisnul Muslim)',
+    lafaz: 'Allāhumma ghāratin-nujūm wa hada’atil-‘uyūn… (doa sulit tidur)',
+    sumber: "‘Amalul Yaum wal Lailah Ibnu Sunni no. 752",
+    hukumAlbani: "Dha'if Jiddan / Maudhu' — Silsilah Al-Ahadits Adh-Dha'ifah no. 4178",
+  },
+  {
+    sesi: 'Bangun Tidur',
+    noHm: 'Bab 1 #3 (no. 3)',
+    lafaz: 'Al-hamdulillāhilladzī ‘āfānī fī jasadī, wa radda ‘alayya rūhī, wa adzina lī bidzikrih',
+    sumber: 'Sunan At-Tirmidzi no. 3401',
+    hukumAlbani:
+      'Hasan saja — Shahih Sunan At-Tirmidzi no. 3401 & Shahih Al-Kalim Ath-Thayyib no. 35 (dikecualikan sesuai batas minimal Hasan Shahih / Shahih)',
+  },
+  {
+    sesi: 'Bangun Tidur',
+    noHm: 'Bab 1 #4 (no. 4)',
+    lafaz: "Membaca 11 ayat penutup Surah Ali ‘Imran (QS. Ali ‘Imran: 190–200) saat bangun malam",
+    sumber: 'Shahih Al-Bukhari no. 4569 & Shahih Muslim no. 763',
+    hukumAlbani:
+      'Shahih (Muttafaq ‘Alaih) — berupa tilawah 11 ayat panjang saat bangun malam untuk tahajud sehingga tidak dimasukkan sebagai kartu ringkas Bangun Tidur (mohon konfirmasi pemeriksa)',
+  },
+  {
+    sesi: 'Dzikir Mutlak',
+    noHm: 'Bab 129 #11 (no. 259)',
+    lafaz: 'Inna afdhalad-du‘ā’i al-hamdulillāh, wa afdhaladz-dzikri lā ilāha illallāh',
+    sumber: 'Sunan At-Tirmidzi no. 3383 & Sunan Ibni Majah no. 3800',
+    hukumAlbani:
+      'Hasan saja — Shahih Sunan At-Tirmidzi no. 3383 & Shahih Sunan Ibni Majah no. 3081 (dikecualikan sesuai batas minimal Hasan Shahih / Shahih)',
+  },
+  {
+    sesi: 'Dzikir Mutlak',
+    noHm: '(Pengkhususan hari/bilangan)',
+    lafaz: 'Mengkhususkan Astaghfirullāhal-‘Azhīmalladzī… 3× setiap pagi hari Jumat sebelum Subuh',
+    sumber: "‘Amalul Yaum wal Lailah Ibnu Sunni no. 83",
+    hukumAlbani:
+      "Dha'if pengkhususan waktunya (Tamamul Minnah hlm. 234) — lafaznya hanya dimasukkan sebagai Dzikir Mutlak tanpa batasan hari/bilangan berdasarkan HR. At-Tirmidzi no. 3577 & Abu Dawud no. 1517 yang shahih",
   },
 ];
 
@@ -226,12 +298,16 @@ function renderPenggalanMarkdown(penggalanList, headingPrefix = 'Penggalan') {
 const mdLines = [];
 const judulDokumen = isAll
   ? 'Lembar Review Kurasi Hi Doa & Hi Dzikir (Seluruh Dataset)'
-  : `Lembar Review Kurasi Hi Dzikir — ${selectedSesi.map((s) => s.judul).join(' & ')}`;
+  : `Lembar Review Kurasi Hi Dzikir — ${selectedSesi.map((s) => s.judul).join(', ')}`;
 
 mdLines.push(`# ${judulDokumen}`);
 mdLines.push('');
-mdLines.push('> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — belum tampil ke thalibah/musyrifah).');
-mdLines.push('> **Standar Derajat:** Hanya ayat Al-Qur\'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha\'if*, atau *maudhu\'* tidak dimasukkan.');
+mdLines.push(
+  '> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — belum tampil ke thalibah/musyrifah).'
+);
+mdLines.push(
+  '> **Standar Derajat:** Hanya ayat Al-Qur\'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha\'if*, atau *maudhu\'* tidak dimasukkan.'
+);
 mdLines.push('');
 mdLines.push('## Lembar Pengesahan Pemeriksa');
 mdLines.push('');
@@ -330,7 +406,7 @@ orderedItems.forEach((item, index) => {
 });
 
 if (requestedSesiIds.includes('pagi') || requestedSesiIds.includes('petang') || isAll) {
-  mdLines.push('## Lampiran Transparansi Kurasi: Riwayat Masyhur di *Hisnul Muslim* Bab 27 yang Tidak Dimasukkan');
+  mdLines.push('## Lampiran Transparansi Kurasi: Riwayat Masyhur di *Hisnul Muslim* Bab 27 (Pagi & Petang) yang Tidak Dimasukkan');
   mdLines.push('');
   mdLines.push(
     'Sesuai aturan T6 (*"Hadits yang dinilai Al-Albani hasan saja, dha\'if, atau maudhu\' tidak dimasukkan, walaupun masyhur"*), berikut 8 butir dalam *Hisnul Muslim* Bab Dzikir Pagi & Petang yang sengaja tidak dimasukkan beserta rujukan penilaian Syaikh Al-Albani untuk ditinjau pemeriksa:'
@@ -341,6 +417,28 @@ if (requestedSesiIds.includes('pagi') || requestedSesiIds.includes('petang') || 
   for (const ex of EXCLUDED_PAGI_PETANG) {
     mdLines.push(
       `| ${mdEscape(ex.noHm)} | ${mdEscape(ex.lafaz)} | ${mdEscape(ex.sumber)} | ${mdEscape(ex.hukumAlbani)} |`
+    );
+  }
+  mdLines.push('');
+}
+
+const hasOtherSesi = ['setelah-shalat', 'sebelum-tidur', 'bangun-tidur', 'mutlak'].some((id) =>
+  requestedSesiIds.includes(id)
+);
+if (hasOtherSesi || isAll) {
+  mdLines.push(
+    '## Lampiran Transparansi Kurasi: Riwayat pada Sesi Setelah Shalat, Sebelum Tidur, Bangun Tidur, & Dzikir Mutlak yang Tidak Dimasukkan'
+  );
+  mdLines.push('');
+  mdLines.push(
+    'Berikut daftar riwayat di *Hisnul Muslim* maupun amalan masyhur terkait keempat sesi ini yang disaring menurut kriteria ketat Syaikh Al-Albani (atau berupa tilawah panjang mushaf) untuk ditinjau pemeriksa:'
+  );
+  mdLines.push('');
+  mdLines.push('| Sesi | Rujukan Awal | Ringkasan Lafaz / Amalan | Sumber Induk | Penilaian Syaikh Al-Albani & Keterangan |');
+  mdLines.push('| --- | --- | --- | --- | --- |');
+  for (const ex of EXCLUDED_SESI_LAINNYA) {
+    mdLines.push(
+      `| ${mdEscape(ex.sesi)} | ${mdEscape(ex.noHm)} | ${mdEscape(ex.lafaz)} | ${mdEscape(ex.sumber)} | ${mdEscape(ex.hukumAlbani)} |`
     );
   }
   mdLines.push('');

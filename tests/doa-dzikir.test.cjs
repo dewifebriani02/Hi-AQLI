@@ -44,16 +44,23 @@ function haditsSintetis(overrides = {}) {
   };
 }
 
-test('dataset seed lolos seluruh aturan validasi', () => {
+test('dataset seed lolos seluruh aturan validasi untuk seluruh 6 sesi dzikir', () => {
   assert.deepEqual(validateDataset(DZIKIR_ITEMS, DZIKIR_SESI, DOA_KATEGORI), []);
-  assert.ok(DZIKIR_ITEMS.length >= 19);
+  assert.equal(DZIKIR_ITEMS.length, 45);
+  assert.deepEqual(
+    DZIKIR_SESI.map((s) => s.id),
+    ['pagi', 'petang', 'setelah-shalat', 'sebelum-tidur', 'bangun-tidur', 'mutlak']
+  );
   assert.equal(dd.getSesi('pagi').itemIds.length, 16);
   assert.equal(dd.getSesi('petang').itemIds.length, 13);
-  assert.ok(DZIKIR_SESI.some((s) => s.id === 'pagi') && DZIKIR_SESI.some((s) => s.id === 'setelah-shalat'));
+  assert.equal(dd.getSesi('setelah-shalat').itemIds.length, 13);
+  assert.equal(dd.getSesi('sebelum-tidur').itemIds.length, 17);
+  assert.equal(dd.getSesi('bangun-tidur').itemIds.length, 2);
+  assert.equal(dd.getSesi('mutlak').itemIds.length, 11);
   assert.ok(DOA_KATEGORI.length >= 2);
 });
 
-test('seluruh butir ayat & hadits pagi/petang: gabungan kata sama dengan lafaz, masih draft, dan siap reviewed bila diberi reviewedBy', () => {
+test('seluruh butir ayat & hadits semua sesi: gabungan kata sama dengan lafaz, masih draft, dan siap reviewed bila diberi reviewedBy', () => {
   DZIKIR_ITEMS.forEach((it) => {
     assert.equal(it.status, 'draft', `${it.id} harus draft sebelum direview`);
     it.penggalan.forEach((p, idx) => {
@@ -152,26 +159,49 @@ test('non-admin (termasuk musyrifah) tidak melihat butir draft maupun menu selam
   assert.equal(dd.canAccessDoaDzikirMenu({ isSuperAdmin: true }), true);
   assert.equal(dd.canAccessDoaDzikirMenu({ isMusyrifah: true }), false);
   assert.equal(dd.canAccessDoaDzikirMenu({}), false);
-  assert.equal(dd.itemsForSesi(pagi, false).length, 0);
-  assert.equal(dd.itemsForSesi(pagi, true).length, pagi.itemIds.length);
+  DZIKIR_SESI.forEach((s) => {
+    assert.equal(dd.itemsForSesi(s, false).length, 0);
+    assert.equal(dd.itemsForSesi(s, true).length, s.itemIds.length);
+  });
   assert.equal(dd.searchDoa('dunia', false).length, 0);
   assert.equal(dd.DOA_DZIKIR_PUBLIC, false);
 });
 
-test('ulang khusus sesi dan varian petang', () => {
+test('ulang khusus lintas 6 sesi dan varian petang', () => {
   const pagi = dd.itemsForSesi(dd.getSesi('pagi'), true);
   const petang = dd.itemsForSesi(dd.getSesi('petang'), true);
   const setelahShalat = dd.itemsForSesi(dd.getSesi('setelah-shalat'), true);
+  const sebelumTidur = dd.itemsForSesi(dd.getSesi('sebelum-tidur'), true);
+  const bangunTidur = dd.itemsForSesi(dd.getSesi('bangun-tidur'), true);
+  const mutlak = dd.itemsForSesi(dd.getSesi('mutlak'), true);
 
   const muawwidzat = ['surah-al-ikhlas', 'surah-al-falaq', 'surah-an-nas'];
   muawwidzat.forEach((id) => {
     assert.equal(pagi.find((e) => e.item.id === id).ulang, 3);
     assert.equal(petang.find((e) => e.item.id === id).ulang, 3);
     assert.equal(setelahShalat.find((e) => e.item.id === id).ulang, 1);
+    assert.equal(sebelumTidur.find((e) => e.item.id === id).ulang, 3);
   });
   assert.equal(pagi.find((e) => e.item.id === 'ayat-kursi').ulang, 1);
   assert.equal(pagi.find((e) => e.item.id === 'tasbih-wa-bihamdih-100').ulang, 100);
   assert.equal(pagi.find((e) => e.item.id === 'tahlil-wahdahu-la-syarikalah').ulang, 10);
+  assert.equal(setelahShalat.find((e) => e.item.id === 'istighfar-setelah-shalat').ulang, 3);
+  assert.equal(setelahShalat.find((e) => e.item.id === 'dzikir-tasbih').ulang, 33);
+  assert.equal(setelahShalat.find((e) => e.item.id === 'dzikir-tahmid').ulang, 33);
+  assert.equal(setelahShalat.find((e) => e.item.id === 'dzikir-takbir').ulang, 33);
+  assert.equal(setelahShalat.find((e) => e.item.id === 'tahlil-wahdahu-la-syarikalah').ulang, 1);
+
+  // Sebelum tidur: tasbih 33x, tahmid 33x, takbir 34x, qini 'adzabak 3x, penutup aslamtu nafsi
+  assert.equal(sebelumTidur.find((e) => e.item.id === 'dzikir-tasbih').ulang, 33);
+  assert.equal(sebelumTidur.find((e) => e.item.id === 'dzikir-tahmid').ulang, 33);
+  assert.equal(sebelumTidur.find((e) => e.item.id === 'dzikir-takbir').ulang, 34);
+  assert.equal(sebelumTidur.find((e) => e.item.id === 'doa-tidur-qini-adzabak').ulang, 3);
+  assert.equal(sebelumTidur[sebelumTidur.length - 1].item.id, 'doa-tidur-aslamtu-nafsi');
+
+  // Bangun tidur & Dzikir Mutlak
+  assert.equal(bangunTidur[0].item.id, 'doa-bangun-tidur');
+  assert.equal(mutlak.find((e) => e.item.id === 'dzikir-tasbih').ulang, 100);
+  assert.equal(mutlak.find((e) => e.item.id === 'tahlil-wahdahu-la-syarikalah').ulang, 100);
 
   // Varian lafaz pagi vs petang pada butir nyata
   const mulkPagi = pagi.find((e) => e.item.id === 'dzikir-pagi-petang-mulk');
@@ -185,20 +215,41 @@ test('ulang khusus sesi dan varian petang', () => {
   assert.ok(bikaPetang.penggalan[1].latin.includes('mashīr'));
 });
 
-test('skrip lembar review menghasilkan berkas Markdown dan CSV lengkap untuk pemeriksa', () => {
-  const tmpBase = path.join(os.tmpdir(), `lembar-review-uji-${Date.now()}`);
-  execFileSync(process.execPath, [path.resolve(__dirname, '../scripts/doa-dzikir-review-sheet.mjs'), `--out=${tmpBase}`]);
-  const md = fs.readFileSync(`${tmpBase}.md`, 'utf8');
-  const csv = fs.readFileSync(`${tmpBase}.csv`, 'utf8');
-  fs.unlinkSync(`${tmpBase}.md`);
-  fs.unlinkSync(`${tmpBase}.csv`);
+test('skrip lembar review menghasilkan berkas Markdown dan CSV lengkap untuk Pagi/Petang maupun 4 sesi lainnya', () => {
+  const scriptPath = path.resolve(__dirname, '../scripts/doa-dzikir-review-sheet.mjs');
+  const tmpBase1 = path.join(os.tmpdir(), `lembar-review-pp-${Date.now()}`);
+  execFileSync(process.execPath, [scriptPath, `--out=${tmpBase1}`]);
+  const md1 = fs.readFileSync(`${tmpBase1}.md`, 'utf8');
+  const csv1 = fs.readFileSync(`${tmpBase1}.csv`, 'utf8');
+  fs.unlinkSync(`${tmpBase1}.md`);
+  fs.unlinkSync(`${tmpBase1}.csv`);
 
-  assert.ok(md.includes('Sayyidul Istighfar'));
-  assert.ok(md.includes('Ayat Kursi'));
-  assert.ok(md.includes('Lampiran Transparansi Kurasi'));
-  assert.ok(csv.startsWith('\uFEFFno_butir,item_id,judul,status'));
-  assert.ok(csv.includes('sayyidul-istighfar'));
-  assert.ok(csv.includes('dzikir-pagi-petang-mulk'));
+  assert.ok(md1.includes('Sayyidul Istighfar'));
+  assert.ok(md1.includes('Ayat Kursi'));
+  assert.ok(md1.includes('Lampiran Transparansi Kurasi'));
+  assert.ok(csv1.startsWith('\uFEFFno_butir,item_id,judul,status'));
+  assert.ok(csv1.includes('sayyidul-istighfar'));
+  assert.ok(csv1.includes('dzikir-pagi-petang-mulk'));
+
+  const tmpBase2 = path.join(os.tmpdir(), `lembar-review-sesi-lain-${Date.now()}`);
+  execFileSync(process.execPath, [
+    scriptPath,
+    '--sesi=setelah-shalat,sebelum-tidur,bangun-tidur,mutlak',
+    `--out=${tmpBase2}`,
+  ]);
+  const md2 = fs.readFileSync(`${tmpBase2}.md`, 'utf8');
+  const csv2 = fs.readFileSync(`${tmpBase2}.csv`, 'utf8');
+  fs.unlinkSync(`${tmpBase2}.md`);
+  fs.unlinkSync(`${tmpBase2}.csv`);
+
+  assert.ok(md2.includes('Dzikir Setelah Shalat Fardhu'));
+  assert.ok(md2.includes('Dzikir Sebelum Tidur'));
+  assert.ok(md2.includes('Dzikir Bangun Tidur'));
+  assert.ok(md2.includes('Dzikir Mutlak'));
+  assert.ok(md2.includes('Shalawat Ibrahimiyah'));
+  assert.ok(md2.includes('Sunan At-Tirmidzi no. 3401'));
+  assert.ok(csv2.includes('doa-tidur-aslamtu-nafsi'));
+  assert.ok(csv2.includes('doa-bangun-tidur'));
 });
 
 test('pencarian doa tidak peka huruf besar, diakritik, dan apostrof', () => {
@@ -207,11 +258,13 @@ test('pencarian doa tidak peka huruf besar, diakritik, dan apostrof', () => {
   assert.ok(ids('rabbana atina').includes('doa-kebaikan-dunia-akhirat'), 'latin "rabbanā ātinā" cocok tanpa diakritik');
   assert.ok(ids('keteguhan').includes('doa-keteguhan-hati'));
   assert.ok(ids('berlindung').includes('surah-al-falaq'));
+  assert.ok(ids('bangun tidur').includes('doa-bangun-tidur'));
   assert.deepEqual(ids('   '), []);
 });
 
 test('label sumber ayat dan hadits', () => {
   assert.equal(dd.labelSumber(dd.getItem('surah-al-ikhlas')), 'QS. Al-Ikhlas: 1–4');
+  assert.equal(dd.labelSumber(dd.getItem('akhir-al-baqarah')), 'QS. Al-Baqarah: 285–286');
   assert.equal(dd.labelSumber(seed), 'QS. Al-Baqarah: 201');
   assert.equal(
     dd.labelSumber(haditsSintetis({ sumber: { jenis: 'hadits', kitab: 'Sunan Abi Dawud', nomor: '5088' } })),
@@ -406,8 +459,8 @@ test('markGuestMutabaahDone & saveToGuestHistory: idempoten per hari dan memangk
 test('getMutabaahReadHref: menautkan 5 item Mutabaah ke rute Hi Dzikir / Hi Doa yang valid', () => {
   assert.equal(mutabaah.getMutabaahReadHref('dzikir_pagi'), '/dzikir/pagi');
   assert.equal(mutabaah.getMutabaahReadHref('dzikir_petang'), '/dzikir/petang');
-  assert.equal(mutabaah.getMutabaahReadHref('doa_tidur'), '/doa?k=tidur-bangun');
-  assert.equal(mutabaah.getMutabaahReadHref('bangun'), '/doa?k=tidur-bangun');
+  assert.equal(mutabaah.getMutabaahReadHref('doa_tidur'), '/dzikir/sebelum-tidur');
+  assert.equal(mutabaah.getMutabaahReadHref('bangun'), '/dzikir/bangun-tidur');
   assert.equal(mutabaah.getMutabaahReadHref('doa_harian'), '/doa');
   assert.equal(mutabaah.getMutabaahReadHref('subuh'), null);
 });

@@ -20,7 +20,7 @@ const CATATAN =
   'Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.';
 
 const FADHILAH_MUAWWIDZAT =
-  'Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).';
+  'Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).';
 
 /**
  * penggalan: 'per-ayat' → satu penggalan per ayat, terjemah = terjemah ayat.
@@ -79,10 +79,96 @@ const SPEC = [
       },
     ],
     fadhilah:
-      'Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972).',
+      'Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972) serta sebelum tidur agar senantiasa dijaga penjaga dari Allah dan tidak didekati setan hingga pagi (HR. Al-Bukhari no. 2311 & 5010).',
     catatan:
       `${CATATAN} Pemotongan 8 penggalan mengikuti tanda waqaf mushaf (4–8 kata per penggalan). ` +
       'Catatan untuk pemeriksa: hadits Ubay bin Ka‘b tentang Ayat Kursi pagi/petang dishahihkan Al-Albani dalam Shahih At-Targhib no. 662 (ed. Al-Ma‘arif; no. 658 ed. lama) dan Tamamul Minnah hlm. 289, namun dalam As-Silsilah Ash-Shahihah no. 3245 beliau memberi catatan kritis atas jalur Abu Basyir; mohon konfirmasi pemeriksa.',
+  },
+  {
+    id: 'akhir-al-baqarah',
+    judul: 'Dua Ayat Terakhir Surah Al-Baqarah',
+    surah: 2,
+    namaSurah: 'Al-Baqarah',
+    ayatAwal: 285,
+    ayatAkhir: 286,
+    ulang: 1,
+    penggalan: [
+      {
+        ayat: 285,
+        kata: [1, 8],
+        terjemah:
+          'Rasul (Muhammad) beriman kepada apa yang diturunkan kepadanya (Alquran) dari Tuhannya, demikian pula orang-orang yang beriman.',
+      },
+      {
+        ayat: 285,
+        kata: [9, 14],
+        terjemah: 'Semua beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, dan rasul-rasul-Nya.',
+      },
+      {
+        ayat: 285,
+        kata: [15, 20],
+        terjemah: '(Mereka berkata), "Kami tidak membeda-bedakan seorang pun dari rasul-rasul-Nya."',
+      },
+      {
+        ayat: 285,
+        kata: [21, 27],
+        terjemah:
+          'Dan mereka berkata, "Kami dengar dan kami taat. Ampunilah kami Ya Tuhan kami, dan kepada-Mu tempat (kami) kembali."',
+      },
+      {
+        ayat: 286,
+        kata: [1, 6],
+        terjemah: 'Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.',
+      },
+      {
+        ayat: 286,
+        kata: [7, 12],
+        terjemah:
+          'Dia mendapat (pahala) dari kebajikan yang dikerjakannya dan dia mendapat (siksa) dari (kejahatan) yang diperbuatnya.',
+      },
+      {
+        ayat: 286,
+        kata: [13, 19],
+        terjemah: '(Mereka berdoa), "Ya Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau kami melakukan kesalahan.',
+      },
+      {
+        ayat: 286,
+        kata: [20, 30],
+        terjemah:
+          'Ya Tuhan kami, janganlah Engkau bebani kami dengan beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami.',
+      },
+      {
+        ayat: 286,
+        kata: [31, 38],
+        terjemah: 'Ya Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tidak sanggup kami memikulnya.',
+      },
+      {
+        ayat: 286,
+        kata: [39, 43],
+        terjemah: 'Maafkanlah kami, ampunilah kami, dan rahmatilah kami.',
+      },
+      {
+        ayat: 286,
+        kata: [44, 49],
+        terjemah: 'Engkaulah pelindung kami, maka tolonglah kami menghadapi orang-orang kafir."',
+      },
+    ],
+    fadhilah:
+      'Barang siapa membaca dua ayat dari akhir Surah Al-Baqarah pada malam hari, maka keduanya telah mencukupinya (dari keburukan dan gangguan malam itu) (HR. Al-Bukhari no. 5009 & Muslim no. 808).',
+    catatan: `${CATATAN} Pemotongan 11 penggalan mengikuti tanda waqaf mushaf pada QS. Al-Baqarah: 285–286 (5–11 kata per penggalan) agar nyaman dibaca maupun dihafal dengan Tikrar.`,
+  },
+  {
+    id: 'surah-al-kafirun',
+    judul: 'Surah Al-Kafirun',
+    surah: 109,
+    namaSurah: 'Al-Kafirun',
+    ayatAwal: 1,
+    ayatAkhir: 6,
+    ulang: 1,
+    penggalan: 'per-ayat',
+    fadhilah:
+      'Rasulullah ﷺ bersabda kepada Naufal Al-Asyja‘i: "Bacalah Qul yā ayyuhal-kāfirūn, kemudian tidurlah setelah selesai membacanya, karena sesungguhnya surah itu adalah pembebas dari kesyirikan" (HR. Abu Dawud no. 5055 & At-Tirmidzi no. 3403; dishahihkan Al-Albani dalam Shahih Sunan Abi Dawud no. 5055 & Shahih Al-Kalim Ath-Thayyib no. 31).',
+    catatan: `${CATATAN} Dibaca 1× sebelum tidur berdasarkan HR. Abu Dawud no. 5055 (dishahihkan Al-Albani).`,
   },
   {
     id: 'surah-al-ikhlas',
@@ -94,7 +180,7 @@ const SPEC = [
     ulang: 1,
     penggalan: 'per-ayat',
     fadhilah: FADHILAH_MUAWWIDZAT,
-    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.`,
+    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.`,
   },
   {
     id: 'surah-al-falaq',
@@ -106,7 +192,7 @@ const SPEC = [
     ulang: 1,
     penggalan: 'per-ayat',
     fadhilah: FADHILAH_MUAWWIDZAT,
-    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.`,
+    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.`,
   },
   {
     id: 'surah-an-nas',
@@ -118,7 +204,7 @@ const SPEC = [
     ulang: 1,
     penggalan: 'per-ayat',
     fadhilah: FADHILAH_MUAWWIDZAT,
-    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.`,
+    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.`,
   },
   {
     id: 'doa-kebaikan-dunia-akhirat',

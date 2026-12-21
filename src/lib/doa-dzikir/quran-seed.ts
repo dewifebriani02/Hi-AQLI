@@ -275,8 +275,571 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "ayatAkhir": 255
     },
     "derajat": "quran",
-    "fadhilah": "Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972).",
+    "fadhilah": "Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972) serta sebelum tidur agar senantiasa dijaga penjaga dari Allah dan tidak didekati setan hingga pagi (HR. Al-Bukhari no. 2311 & 5010).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Pemotongan 8 penggalan mengikuti tanda waqaf mushaf (4–8 kata per penggalan). Catatan untuk pemeriksa: hadits Ubay bin Ka‘b tentang Ayat Kursi pagi/petang dishahihkan Al-Albani dalam Shahih At-Targhib no. 662 (ed. Al-Ma‘arif; no. 658 ed. lama) dan Tamamul Minnah hlm. 289, namun dalam As-Silsilah Ash-Shahihah no. 3245 beliau memberi catatan kritis atas jalur Abu Basyir; mohon konfirmasi pemeriksa.",
+    "status": "draft"
+  },
+  {
+    "id": "akhir-al-baqarah",
+    "judul": "Dua Ayat Terakhir Surah Al-Baqarah",
+    "penggalan": [
+      {
+        "arab": "ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ",
+        "latin": "āmana l-rasūlu bimā unzila ilayhi min rabbihi wal-mu'minūna",
+        "terjemah": "Rasul (Muhammad) beriman kepada apa yang diturunkan kepadanya (Alquran) dari Tuhannya, demikian pula orang-orang yang beriman.",
+        "kata": [
+          {
+            "ar": "ءَامَنَ",
+            "arti": "telah beriman"
+          },
+          {
+            "ar": "ٱلرَّسُولُ",
+            "arti": "Rasul-Rasul"
+          },
+          {
+            "ar": "بِمَآ",
+            "arti": "kepada apa"
+          },
+          {
+            "ar": "أُنزِلَ",
+            "arti": "diturunkan"
+          },
+          {
+            "ar": "إِلَيْهِ",
+            "arti": "kepadanya"
+          },
+          {
+            "ar": "مِن",
+            "arti": "dari"
+          },
+          {
+            "ar": "رَّبِّهِۦ",
+            "arti": "Tuhannya"
+          },
+          {
+            "ar": "وَٱلْمُؤْمِنُونَ ۚ",
+            "arti": "dan orang-orang mukmin"
+          }
+        ]
+      },
+      {
+        "arab": "كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ",
+        "latin": "kullun āmana bil-lahi wamalāikatihi wakutubihi warusulihi",
+        "terjemah": "Semua beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, dan rasul-rasul-Nya.",
+        "kata": [
+          {
+            "ar": "كُلٌّ",
+            "arti": "semuanya"
+          },
+          {
+            "ar": "ءَامَنَ",
+            "arti": "beriman"
+          },
+          {
+            "ar": "بِٱللَّهِ",
+            "arti": "kepada Allah"
+          },
+          {
+            "ar": "وَمَلَـٰٓئِكَتِهِۦ",
+            "arti": "dan Malaikat-MalaikatNya"
+          },
+          {
+            "ar": "وَكُتُبِهِۦ",
+            "arti": "dan Kitab-KitabNya"
+          },
+          {
+            "ar": "وَرُسُلِهِۦ",
+            "arti": "dan Rasul-RasulNya"
+          }
+        ]
+      },
+      {
+        "arab": "لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّن رُّسُلِهِۦ ۚ",
+        "latin": "lā nufarriqu bayna aḥadin min rusulihi",
+        "terjemah": "(Mereka berkata), \"Kami tidak membeda-bedakan seorang pun dari rasul-rasul-Nya.\"",
+        "kata": [
+          {
+            "ar": "لَا",
+            "arti": "tidak"
+          },
+          {
+            "ar": "نُفَرِّقُ",
+            "arti": "kami membeda-bedakan"
+          },
+          {
+            "ar": "بَيْنَ",
+            "arti": "diantara"
+          },
+          {
+            "ar": "أَحَدٍۢ",
+            "arti": "seorang"
+          },
+          {
+            "ar": "مِّن",
+            "arti": "dari"
+          },
+          {
+            "ar": "رُّسُلِهِۦ ۚ",
+            "arti": "rasul-rasulNya"
+          }
+        ]
+      },
+      {
+        "arab": "وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ",
+        "latin": "waqālū samiʿ'nā wa-aṭaʿnā ghuf'rānaka rabbanā wa-ilayka l-maṣīru",
+        "terjemah": "Dan mereka berkata, \"Kami dengar dan kami taat. Ampunilah kami Ya Tuhan kami, dan kepada-Mu tempat (kami) kembali.\"",
+        "kata": [
+          {
+            "ar": "وَقَالُوا۟",
+            "arti": "dan mereka berkata"
+          },
+          {
+            "ar": "سَمِعْنَا",
+            "arti": "kami dengar"
+          },
+          {
+            "ar": "وَأَطَعْنَا ۖ",
+            "arti": "dan kami taat"
+          },
+          {
+            "ar": "غُفْرَانَكَ",
+            "arti": "ampunan-Mu"
+          },
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "وَإِلَيْكَ",
+            "arti": "dan kepada Engkau"
+          },
+          {
+            "ar": "ٱلْمَصِيرُ",
+            "arti": "tempat kembali"
+          }
+        ]
+      },
+      {
+        "arab": "لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ",
+        "latin": "lā yukallifu l-lahu nafsan illā wus'ʿahā",
+        "terjemah": "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.",
+        "kata": [
+          {
+            "ar": "لَا",
+            "arti": "tidak"
+          },
+          {
+            "ar": "يُكَلِّفُ",
+            "arti": "membebani"
+          },
+          {
+            "ar": "ٱللَّهُ",
+            "arti": "Allah"
+          },
+          {
+            "ar": "نَفْسًا",
+            "arti": "seseorang"
+          },
+          {
+            "ar": "إِلَّا",
+            "arti": "melainkan"
+          },
+          {
+            "ar": "وُسْعَهَا ۚ",
+            "arti": "kesanggupannya"
+          }
+        ]
+      },
+      {
+        "arab": "لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ",
+        "latin": "lahā mā kasabat waʿalayhā mā ik'tasabat",
+        "terjemah": "Dia mendapat (pahala) dari kebajikan yang dikerjakannya dan dia mendapat (siksa) dari (kejahatan) yang diperbuatnya.",
+        "kata": [
+          {
+            "ar": "لَهَا",
+            "arti": "baginya"
+          },
+          {
+            "ar": "مَا",
+            "arti": "apa"
+          },
+          {
+            "ar": "كَسَبَتْ",
+            "arti": "usahakan"
+          },
+          {
+            "ar": "وَعَلَيْهَا",
+            "arti": "dan atasnya"
+          },
+          {
+            "ar": "مَا",
+            "arti": "apa"
+          },
+          {
+            "ar": "ٱكْتَسَبَتْ ۗ",
+            "arti": "kerjakan"
+          }
+        ]
+      },
+      {
+        "arab": "رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ",
+        "latin": "rabbanā lā tuākhidh'nā in nasīnā aw akhṭanā",
+        "terjemah": "(Mereka berdoa), \"Ya Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau kami melakukan kesalahan.",
+        "kata": [
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "لَا",
+            "arti": "janganlah"
+          },
+          {
+            "ar": "تُؤَاخِذْنَآ",
+            "arti": "Engkau hukum kami"
+          },
+          {
+            "ar": "إِن",
+            "arti": "jika"
+          },
+          {
+            "ar": "نَّسِينَآ",
+            "arti": "kami lupa"
+          },
+          {
+            "ar": "أَوْ",
+            "arti": "atau"
+          },
+          {
+            "ar": "أَخْطَأْنَا ۚ",
+            "arti": "kami bersalah"
+          }
+        ]
+      },
+      {
+        "arab": "رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ",
+        "latin": "rabbanā walā taḥmil ʿalaynā iṣ'ran kamā ḥamaltahu ʿalā alladhīna min qablinā",
+        "terjemah": "Ya Tuhan kami, janganlah Engkau bebani kami dengan beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami.",
+        "kata": [
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "وَلَا",
+            "arti": "dan janganlah"
+          },
+          {
+            "ar": "تَحْمِلْ",
+            "arti": "Engkau bebankan"
+          },
+          {
+            "ar": "عَلَيْنَآ",
+            "arti": "atas kami"
+          },
+          {
+            "ar": "إِصْرًۭا",
+            "arti": "yang berat"
+          },
+          {
+            "ar": "كَمَا",
+            "arti": "sebagaimana"
+          },
+          {
+            "ar": "حَمَلْتَهُۥ",
+            "arti": "Engkau bebankannya"
+          },
+          {
+            "ar": "عَلَى",
+            "arti": "atas"
+          },
+          {
+            "ar": "ٱلَّذِينَ",
+            "arti": "orang-orang yang"
+          },
+          {
+            "ar": "مِن",
+            "arti": "dari"
+          },
+          {
+            "ar": "قَبْلِنَا ۚ",
+            "arti": "sebelum kami"
+          }
+        ]
+      },
+      {
+        "arab": "رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ",
+        "latin": "rabbanā walā tuḥammil'nā mā lā ṭāqata lanā bihi",
+        "terjemah": "Ya Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tidak sanggup kami memikulnya.",
+        "kata": [
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "وَلَا",
+            "arti": "dan jangan"
+          },
+          {
+            "ar": "تُحَمِّلْنَا",
+            "arti": "Engkau pikulkan pada kami"
+          },
+          {
+            "ar": "مَا",
+            "arti": "apa"
+          },
+          {
+            "ar": "لَا",
+            "arti": "tidak"
+          },
+          {
+            "ar": "طَاقَةَ",
+            "arti": "sanggup"
+          },
+          {
+            "ar": "لَنَا",
+            "arti": "bagi kami"
+          },
+          {
+            "ar": "بِهِۦ ۖ",
+            "arti": "dengannya"
+          }
+        ]
+      },
+      {
+        "arab": "وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ",
+        "latin": "wa-uʿ'fu ʿannā wa-igh'fir lanā wa-ir'ḥamnā",
+        "terjemah": "Maafkanlah kami, ampunilah kami, dan rahmatilah kami.",
+        "kata": [
+          {
+            "ar": "وَٱعْفُ",
+            "arti": "dan maafkanlah"
+          },
+          {
+            "ar": "عَنَّا",
+            "arti": "dari kami"
+          },
+          {
+            "ar": "وَٱغْفِرْ",
+            "arti": "dan ampunilah"
+          },
+          {
+            "ar": "لَنَا",
+            "arti": "bagi kami"
+          },
+          {
+            "ar": "وَٱرْحَمْنَآ ۚ",
+            "arti": "dan rahmatilah kami"
+          }
+        ]
+      },
+      {
+        "arab": "أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ",
+        "latin": "anta mawlānā fa-unṣur'nā ʿalā l-qawmi l-kāfirīna",
+        "terjemah": "Engkaulah pelindung kami, maka tolonglah kami menghadapi orang-orang kafir.\"",
+        "kata": [
+          {
+            "ar": "أَنتَ",
+            "arti": "Engkau"
+          },
+          {
+            "ar": "مَوْلَىٰنَا",
+            "arti": "penolong kami"
+          },
+          {
+            "ar": "فَٱنصُرْنَا",
+            "arti": "maka tolonglah kami"
+          },
+          {
+            "ar": "عَلَى",
+            "arti": "atas/terhadap"
+          },
+          {
+            "ar": "ٱلْقَوْمِ",
+            "arti": "kaum"
+          },
+          {
+            "ar": "ٱلْكَـٰفِرِينَ",
+            "arti": "orang-orang kafir"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 2,
+      "namaSurah": "Al-Baqarah",
+      "ayatAwal": 285,
+      "ayatAkhir": 286
+    },
+    "derajat": "quran",
+    "fadhilah": "Barang siapa membaca dua ayat dari akhir Surah Al-Baqarah pada malam hari, maka keduanya telah mencukupinya (dari keburukan dan gangguan malam itu) (HR. Al-Bukhari no. 5009 & Muslim no. 808).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Pemotongan 11 penggalan mengikuti tanda waqaf mushaf pada QS. Al-Baqarah: 285–286 (5–11 kata per penggalan) agar nyaman dibaca maupun dihafal dengan Tikrar.",
+    "status": "draft"
+  },
+  {
+    "id": "surah-al-kafirun",
+    "judul": "Surah Al-Kafirun",
+    "penggalan": [
+      {
+        "arab": "قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ",
+        "latin": "qul yāayyuhā l-kāfirūna",
+        "terjemah": "Katakanlah (Muhammad), \"Wahai orang-orang kafir!",
+        "kata": [
+          {
+            "ar": "قُلْ",
+            "arti": "katakanlah"
+          },
+          {
+            "ar": "يَـٰٓأَيُّهَا",
+            "arti": "wahai"
+          },
+          {
+            "ar": "ٱلْكَـٰفِرُونَ",
+            "arti": "orang-orang kafir"
+          }
+        ]
+      },
+      {
+        "arab": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+        "latin": "lā aʿbudu mā taʿbudūna",
+        "terjemah": "aku tidak akan menyembah apa yang kamu sembah,",
+        "kata": [
+          {
+            "ar": "لَآ",
+            "arti": "tidak"
+          },
+          {
+            "ar": "أَعْبُدُ",
+            "arti": "aku menyembah"
+          },
+          {
+            "ar": "مَا",
+            "arti": "apa"
+          },
+          {
+            "ar": "تَعْبُدُونَ",
+            "arti": "kamu sembah"
+          }
+        ]
+      },
+      {
+        "arab": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+        "latin": "walā antum ʿābidūna mā aʿbudu",
+        "terjemah": "dan kamu bukan penyembah apa yang aku sembah,",
+        "kata": [
+          {
+            "ar": "وَلَآ",
+            "arti": "dan tidak"
+          },
+          {
+            "ar": "أَنتُمْ",
+            "arti": "kamu"
+          },
+          {
+            "ar": "عَـٰبِدُونَ",
+            "arti": "menyembah"
+          },
+          {
+            "ar": "مَآ",
+            "arti": "apa"
+          },
+          {
+            "ar": "أَعْبُدُ",
+            "arti": "aku sembah"
+          }
+        ]
+      },
+      {
+        "arab": "وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ",
+        "latin": "walā anā ʿābidun mā ʿabadttum",
+        "terjemah": "dan aku tidak pernah menjadi penyembah apa yang kamu sembah,",
+        "kata": [
+          {
+            "ar": "وَلَآ",
+            "arti": "dan bukanlah"
+          },
+          {
+            "ar": "أَنَا۠",
+            "arti": "aku"
+          },
+          {
+            "ar": "عَابِدٌۭ",
+            "arti": "menjadi penyembah"
+          },
+          {
+            "ar": "مَّا",
+            "arti": "apa"
+          },
+          {
+            "ar": "عَبَدتُّمْ",
+            "arti": "kamu sembah"
+          }
+        ]
+      },
+      {
+        "arab": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+        "latin": "walā antum ʿābidūna mā aʿbudu",
+        "terjemah": "dan kamu tidak pernah (pula) menjadi penyembah apa yang aku sembah.",
+        "kata": [
+          {
+            "ar": "وَلَآ",
+            "arti": "dan bukanlah"
+          },
+          {
+            "ar": "أَنتُمْ",
+            "arti": "kamu"
+          },
+          {
+            "ar": "عَـٰبِدُونَ",
+            "arti": "menyembah"
+          },
+          {
+            "ar": "مَآ",
+            "arti": "apa"
+          },
+          {
+            "ar": "أَعْبُدُ",
+            "arti": "aku sembah"
+          }
+        ]
+      },
+      {
+        "arab": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+        "latin": "lakum dīnukum waliya dīni",
+        "terjemah": "Untukmu agamamu, dan untukku agamaku.\"",
+        "kata": [
+          {
+            "ar": "لَكُمْ",
+            "arti": "bagi kalian"
+          },
+          {
+            "ar": "دِينُكُمْ",
+            "arti": "agamamu"
+          },
+          {
+            "ar": "وَلِىَ",
+            "arti": "bagiku"
+          },
+          {
+            "ar": "دِينِ",
+            "arti": "agamaku"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 109,
+      "namaSurah": "Al-Kafirun",
+      "ayatAwal": 1,
+      "ayatAkhir": 6
+    },
+    "derajat": "quran",
+    "fadhilah": "Rasulullah ﷺ bersabda kepada Naufal Al-Asyja‘i: \"Bacalah Qul yā ayyuhal-kāfirūn, kemudian tidurlah setelah selesai membacanya, karena sesungguhnya surah itu adalah pembebas dari kesyirikan\" (HR. Abu Dawud no. 5055 & At-Tirmidzi no. 3403; dishahihkan Al-Albani dalam Shahih Sunan Abi Dawud no. 5055 & Shahih Al-Kalim Ath-Thayyib no. 31).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 1× sebelum tidur berdasarkan HR. Abu Dawud no. 5055 (dishahihkan Al-Albani).",
     "status": "draft"
   },
   {
@@ -381,8 +944,8 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "ayatAkhir": 4
     },
     "derajat": "quran",
-    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).",
-    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.",
+    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.",
     "status": "draft"
   },
   {
@@ -526,8 +1089,8 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "ayatAkhir": 5
     },
     "derajat": "quran",
-    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).",
-    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.",
+    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.",
     "status": "draft"
   },
   {
@@ -666,8 +1229,8 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "ayatAkhir": 6
     },
     "derajat": "quran",
-    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).",
-    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.",
+    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.",
     "status": "draft"
   },
   {
