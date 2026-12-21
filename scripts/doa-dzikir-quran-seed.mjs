@@ -19,15 +19,107 @@ const CATATAN =
   'Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). ' +
   'Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.';
 
+const FADHILAH_MUAWWIDZAT =
+  'Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).';
+
 /**
  * penggalan: 'per-ayat' → satu penggalan per ayat, terjemah = terjemah ayat.
  * Atau daftar { ayat, kata: [awal, akhir] (posisi kata 1-based), terjemah } —
  * terjemah wajib potongan persis dari terjemah Kemenag ayat tersebut.
  */
 const SPEC = [
-  { id: 'surah-al-ikhlas', judul: 'Surah Al-Ikhlas', surah: 112, namaSurah: 'Al-Ikhlas', ayatAwal: 1, ayatAkhir: 4, ulang: 1, penggalan: 'per-ayat' },
-  { id: 'surah-al-falaq', judul: 'Surah Al-Falaq', surah: 113, namaSurah: 'Al-Falaq', ayatAwal: 1, ayatAkhir: 5, ulang: 1, penggalan: 'per-ayat' },
-  { id: 'surah-an-nas', judul: 'Surah An-Nas', surah: 114, namaSurah: 'An-Nas', ayatAwal: 1, ayatAkhir: 6, ulang: 1, penggalan: 'per-ayat' },
+  {
+    id: 'ayat-kursi',
+    judul: 'Ayat Kursi',
+    surah: 2,
+    namaSurah: 'Al-Baqarah',
+    ayatAwal: 255,
+    ayatAkhir: 255,
+    ulang: 1,
+    penggalan: [
+      {
+        ayat: 255,
+        kata: [1, 7],
+        terjemah: 'Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya),',
+      },
+      {
+        ayat: 255,
+        kata: [8, 12],
+        terjemah: 'tidak mengantuk dan tidak tidur.',
+      },
+      {
+        ayat: 255,
+        kata: [13, 19],
+        terjemah: 'Milik-Nya apa yang ada di langit dan apa yang ada di bumi.',
+      },
+      {
+        ayat: 255,
+        kata: [20, 26],
+        terjemah: 'Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya.',
+      },
+      {
+        ayat: 255,
+        kata: [27, 32],
+        terjemah: 'Dia mengetahui apa yang dihadapan mereka dan apa yang di belakang mereka,',
+      },
+      {
+        ayat: 255,
+        kata: [33, 40],
+        terjemah: 'dan mereka tidak mengetahui sesuatu apa pun tentang ilmu-Nya melainkan apa yang Dia kehendaki.',
+      },
+      {
+        ayat: 255,
+        kata: [41, 44],
+        terjemah: 'Kursi-Nya meliputi langit dan bumi.',
+      },
+      {
+        ayat: 255,
+        kata: [45, 50],
+        terjemah: 'Dan Dia tidak merasa berat memelihara keduanya, dan Dia Mahatinggi, Mahabesar.',
+      },
+    ],
+    fadhilah:
+      'Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972).',
+    catatan:
+      `${CATATAN} Pemotongan 8 penggalan mengikuti tanda waqaf mushaf (4–8 kata per penggalan). ` +
+      'Catatan untuk pemeriksa: hadits Ubay bin Ka‘b tentang Ayat Kursi pagi/petang dishahihkan Al-Albani dalam Shahih At-Targhib no. 662 (ed. Al-Ma‘arif; no. 658 ed. lama) dan Tamamul Minnah hlm. 289, namun dalam As-Silsilah Ash-Shahihah no. 3245 beliau memberi catatan kritis atas jalur Abu Basyir; mohon konfirmasi pemeriksa.',
+  },
+  {
+    id: 'surah-al-ikhlas',
+    judul: 'Surah Al-Ikhlas',
+    surah: 112,
+    namaSurah: 'Al-Ikhlas',
+    ayatAwal: 1,
+    ayatAkhir: 4,
+    ulang: 1,
+    penggalan: 'per-ayat',
+    fadhilah: FADHILAH_MUAWWIDZAT,
+    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.`,
+  },
+  {
+    id: 'surah-al-falaq',
+    judul: 'Surah Al-Falaq',
+    surah: 113,
+    namaSurah: 'Al-Falaq',
+    ayatAwal: 1,
+    ayatAkhir: 5,
+    ulang: 1,
+    penggalan: 'per-ayat',
+    fadhilah: FADHILAH_MUAWWIDZAT,
+    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.`,
+  },
+  {
+    id: 'surah-an-nas',
+    judul: 'Surah An-Nas',
+    surah: 114,
+    namaSurah: 'An-Nas',
+    ayatAwal: 1,
+    ayatAkhir: 6,
+    ulang: 1,
+    penggalan: 'per-ayat',
+    fadhilah: FADHILAH_MUAWWIDZAT,
+    catatan: `${CATATAN} Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.`,
+  },
   {
     id: 'doa-kebaikan-dunia-akhirat',
     judul: 'Doa Kebaikan Dunia dan Akhirat',
@@ -107,7 +199,8 @@ async function buildItem(spec) {
     ulang: spec.ulang,
     sumber: { jenis: 'quran', surah: spec.surah, namaSurah: spec.namaSurah, ayatAwal: spec.ayatAwal, ayatAkhir: spec.ayatAkhir },
     derajat: 'quran',
-    catatan: CATATAN,
+    ...(spec.fadhilah ? { fadhilah: spec.fadhilah } : {}),
+    catatan: spec.catatan || CATATAN,
     status: 'draft',
   };
 }

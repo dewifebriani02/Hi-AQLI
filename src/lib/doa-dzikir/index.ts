@@ -1,11 +1,13 @@
 import { DOA_KATEGORI } from './doa';
 import { DZIKIR_SESI } from './dzikir';
+import { HADITS_PAGI_PETANG_ITEMS } from './hadits-pagi-petang';
 import { QURAN_SEED_ITEMS } from './quran-seed';
 import type { DoaKategori, DzikirItem, DzikirSesi, Penggalan, SesiId, TeksUtuh, Varian } from './types';
 
 export * from './types';
 export * from './hafalan';
 export { getAyahWords } from './quran-words';
+export { QURAN_SEED_ITEMS, HADITS_PAGI_PETANG_ITEMS };
 export {
   validateDataset,
   validateItem,
@@ -38,7 +40,7 @@ export function canAccessDoaDzikirMenu(roles: {
   return DOA_DZIKIR_PUBLIC || canPreviewDoaDzikirDraft(roles);
 }
 
-export const DZIKIR_ITEMS: DzikirItem[] = [...QURAN_SEED_ITEMS];
+export const DZIKIR_ITEMS: DzikirItem[] = [...QURAN_SEED_ITEMS, ...HADITS_PAGI_PETANG_ITEMS];
 export { DZIKIR_SESI, DOA_KATEGORI };
 
 const ITEM_BY_ID = new Map(DZIKIR_ITEMS.map((it) => [it.id, it]));

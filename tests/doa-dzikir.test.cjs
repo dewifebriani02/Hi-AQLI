@@ -1,5 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const ts = require('typescript');
 
 // Use the project's installed TypeScript compiler; no additional test dependency.
@@ -42,18 +46,29 @@ function haditsSintetis(overrides = {}) {
 
 test('dataset seed lolos seluruh aturan validasi', () => {
   assert.deepEqual(validateDataset(DZIKIR_ITEMS, DZIKIR_SESI, DOA_KATEGORI), []);
-  assert.ok(DZIKIR_ITEMS.length >= 5);
+  assert.ok(DZIKIR_ITEMS.length >= 19);
+  assert.equal(dd.getSesi('pagi').itemIds.length, 16);
+  assert.equal(dd.getSesi('petang').itemIds.length, 13);
   assert.ok(DZIKIR_SESI.some((s) => s.id === 'pagi') && DZIKIR_SESI.some((s) => s.id === 'setelah-shalat'));
   assert.ok(DOA_KATEGORI.length >= 2);
 });
 
-test('seed ayat: gabungan kata sama dengan lafaz dan semua butir masih draft', () => {
+test('seluruh butir ayat & hadits pagi/petang: gabungan kata sama dengan lafaz, masih draft, dan siap reviewed bila diberi reviewedBy', () => {
   DZIKIR_ITEMS.forEach((it) => {
     assert.equal(it.status, 'draft', `${it.id} harus draft sebelum direview`);
-    it.penggalan.forEach((p) => {
-      assert.ok(p.kata && p.kata.length > 0);
-      assert.equal(p.kata.map((k) => k.ar).join(' '), p.arab);
+    it.penggalan.forEach((p, idx) => {
+      assert.ok(p.kata && p.kata.length > 0, `${it.id} penggalan #${idx + 1} wajib punya kata[]`);
+      assert.equal(p.kata.map((k) => k.ar).join(' '), p.arab, `${it.id} penggalan #${idx + 1}`);
     });
+    if (it.penggalanPetang) {
+      assert.equal(it.penggalanPetang.length, it.penggalan.length);
+      it.penggalanPetang.forEach((pp, idx) => {
+        assert.ok(pp.kata && pp.kata.length > 0, `${it.id} penggalanPetang #${idx + 1} wajib punya kata[]`);
+        assert.equal(pp.kata.map((k) => k.ar).join(' '), pp.arab, `${it.id} penggalanPetang #${idx + 1}`);
+      });
+    }
+    const simulatedReviewed = { ...clone(it), status: 'reviewed', reviewedBy: 'Ustadzah Pemeriksa' };
+    assert.deepEqual(validateItem(simulatedReviewed), [], `${it.id} harus siap lolos validasi reviewed`);
   });
 });
 
@@ -145,14 +160,45 @@ test('non-admin (termasuk musyrifah) tidak melihat butir draft maupun menu selam
 
 test('ulang khusus sesi dan varian petang', () => {
   const pagi = dd.itemsForSesi(dd.getSesi('pagi'), true);
-  assert.ok(pagi.every((e) => e.ulang === 3));
+  const petang = dd.itemsForSesi(dd.getSesi('petang'), true);
   const setelahShalat = dd.itemsForSesi(dd.getSesi('setelah-shalat'), true);
-  assert.ok(setelahShalat.every((e) => e.ulang === 1));
 
-  const it = clone(seed);
-  it.penggalanPetang = clone(it.penggalan).map((p) => ({ ...p, terjemah: `${p.terjemah} (petang)` }));
-  assert.ok(dd.teksUtuh(it, 'petang').terjemah.includes('(petang)'));
-  assert.ok(!dd.teksUtuh(it, 'pagi').terjemah.includes('(petang)'));
+  const muawwidzat = ['surah-al-ikhlas', 'surah-al-falaq', 'surah-an-nas'];
+  muawwidzat.forEach((id) => {
+    assert.equal(pagi.find((e) => e.item.id === id).ulang, 3);
+    assert.equal(petang.find((e) => e.item.id === id).ulang, 3);
+    assert.equal(setelahShalat.find((e) => e.item.id === id).ulang, 1);
+  });
+  assert.equal(pagi.find((e) => e.item.id === 'ayat-kursi').ulang, 1);
+  assert.equal(pagi.find((e) => e.item.id === 'tasbih-wa-bihamdih-100').ulang, 100);
+  assert.equal(pagi.find((e) => e.item.id === 'tahlil-wahdahu-la-syarikalah').ulang, 10);
+
+  // Varian lafaz pagi vs petang pada butir nyata
+  const mulkPagi = pagi.find((e) => e.item.id === 'dzikir-pagi-petang-mulk');
+  const mulkPetang = petang.find((e) => e.item.id === 'dzikir-pagi-petang-mulk');
+  assert.ok(mulkPagi.penggalan[0].latin.startsWith('Ashbahnā'));
+  assert.ok(mulkPetang.penggalan[0].latin.startsWith('Amsaynā'));
+
+  const bikaPagi = pagi.find((e) => e.item.id === 'dzikir-bika-ashbahna');
+  const bikaPetang = petang.find((e) => e.item.id === 'dzikir-bika-ashbahna');
+  assert.ok(bikaPagi.penggalan[1].latin.includes('nusyūr'));
+  assert.ok(bikaPetang.penggalan[1].latin.includes('mashīr'));
+});
+
+test('skrip lembar review menghasilkan berkas Markdown dan CSV lengkap untuk pemeriksa', () => {
+  const tmpBase = path.join(os.tmpdir(), `lembar-review-uji-${Date.now()}`);
+  execFileSync(process.execPath, [path.resolve(__dirname, '../scripts/doa-dzikir-review-sheet.mjs'), `--out=${tmpBase}`]);
+  const md = fs.readFileSync(`${tmpBase}.md`, 'utf8');
+  const csv = fs.readFileSync(`${tmpBase}.csv`, 'utf8');
+  fs.unlinkSync(`${tmpBase}.md`);
+  fs.unlinkSync(`${tmpBase}.csv`);
+
+  assert.ok(md.includes('Sayyidul Istighfar'));
+  assert.ok(md.includes('Ayat Kursi'));
+  assert.ok(md.includes('Lampiran Transparansi Kurasi'));
+  assert.ok(csv.startsWith('\uFEFFno_butir,item_id,judul,status'));
+  assert.ok(csv.includes('sayyidul-istighfar'));
+  assert.ok(csv.includes('dzikir-pagi-petang-mulk'));
 });
 
 test('pencarian doa tidak peka huruf besar, diakritik, dan apostrof', () => {
@@ -366,9 +412,9 @@ test('getMutabaahReadHref: menautkan 5 item Mutabaah ke rute Hi Dzikir / Hi Doa 
   assert.equal(mutabaah.getMutabaahReadHref('subuh'), null);
 });
 
-test("normalizeMutabaahDateStr: menormalisasi DATE Postgres baik pada server WIB maupun UTC", () => {
-  assert.equal(mutabaah.normalizeMutabaahDateStr("2026-12-20"), "2026-12-20");
-  assert.equal(mutabaah.normalizeMutabaahDateStr("2026-12-20T00:00:00.000Z"), "2026-12-20");
-  assert.equal(mutabaah.normalizeMutabaahDateStr("2026-12-19T17:00:00.000Z"), "2026-12-20");
-  assert.equal(mutabaah.normalizeMutabaahDateStr(new Date("2026-12-19T17:00:00.000Z")), "2026-12-20");
+test('normalizeMutabaahDateStr: menormalisasi DATE Postgres baik pada server WIB maupun UTC', () => {
+  assert.equal(mutabaah.normalizeMutabaahDateStr('2026-12-20'), '2026-12-20');
+  assert.equal(mutabaah.normalizeMutabaahDateStr('2026-12-20T00:00:00.000Z'), '2026-12-20');
+  assert.equal(mutabaah.normalizeMutabaahDateStr('2026-12-19T17:00:00.000Z'), '2026-12-20');
+  assert.equal(mutabaah.normalizeMutabaahDateStr(new Date('2026-12-19T17:00:00.000Z')), '2026-12-20');
 });

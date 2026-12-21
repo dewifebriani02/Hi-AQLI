@@ -6,6 +6,280 @@ import type { DzikirItem } from './types';
 
 export const QURAN_SEED_ITEMS: DzikirItem[] = [
   {
+    "id": "ayat-kursi",
+    "judul": "Ayat Kursi",
+    "penggalan": [
+      {
+        "arab": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ",
+        "latin": "al-lahu lā ilāha illā huwa l-ḥayu l-qayūmu",
+        "terjemah": "Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya),",
+        "kata": [
+          {
+            "ar": "ٱللَّهُ",
+            "arti": "Allah"
+          },
+          {
+            "ar": "لَآ",
+            "arti": "tidak"
+          },
+          {
+            "ar": "إِلَـٰهَ",
+            "arti": "tuhan"
+          },
+          {
+            "ar": "إِلَّا",
+            "arti": "melainkan"
+          },
+          {
+            "ar": "هُوَ",
+            "arti": "Dia"
+          },
+          {
+            "ar": "ٱلْحَىُّ",
+            "arti": "yang hidup"
+          },
+          {
+            "ar": "ٱلْقَيُّومُ ۚ",
+            "arti": "terus menerus mengurus"
+          }
+        ]
+      },
+      {
+        "arab": "لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ",
+        "latin": "lā takhudhuhu sinatun walā nawmun",
+        "terjemah": "tidak mengantuk dan tidak tidur.",
+        "kata": [
+          {
+            "ar": "لَا",
+            "arti": "tidak"
+          },
+          {
+            "ar": "تَأْخُذُهُۥ",
+            "arti": "menimpaNya"
+          },
+          {
+            "ar": "سِنَةٌۭ",
+            "arti": "kantuk"
+          },
+          {
+            "ar": "وَلَا",
+            "arti": "dan tidak"
+          },
+          {
+            "ar": "نَوْمٌۭ ۚ",
+            "arti": "tidur"
+          }
+        ]
+      },
+      {
+        "arab": "لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ",
+        "latin": "lahu mā fī l-samāwāti wamā fī l-arḍi",
+        "terjemah": "Milik-Nya apa yang ada di langit dan apa yang ada di bumi.",
+        "kata": [
+          {
+            "ar": "لَّهُۥ",
+            "arti": "kepunyaanNya"
+          },
+          {
+            "ar": "مَا",
+            "arti": "apa"
+          },
+          {
+            "ar": "فِى",
+            "arti": "didalam"
+          },
+          {
+            "ar": "ٱلسَّمَـٰوَٰتِ",
+            "arti": "langit(jamak)"
+          },
+          {
+            "ar": "وَمَا",
+            "arti": "dan apa"
+          },
+          {
+            "ar": "فِى",
+            "arti": "di"
+          },
+          {
+            "ar": "ٱلْأَرْضِ ۗ",
+            "arti": "bumi"
+          }
+        ]
+      },
+      {
+        "arab": "مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ",
+        "latin": "man dhā alladhī yashfaʿu ʿindahu illā bi-idh'nihi",
+        "terjemah": "Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya.",
+        "kata": [
+          {
+            "ar": "مَن",
+            "arti": "siapakah"
+          },
+          {
+            "ar": "ذَا",
+            "arti": "orang"
+          },
+          {
+            "ar": "ٱلَّذِى",
+            "arti": "yang"
+          },
+          {
+            "ar": "يَشْفَعُ",
+            "arti": "memberi syafa'at"
+          },
+          {
+            "ar": "عِندَهُۥٓ",
+            "arti": "disisiNya"
+          },
+          {
+            "ar": "إِلَّا",
+            "arti": "kecuali"
+          },
+          {
+            "ar": "بِإِذْنِهِۦ ۚ",
+            "arti": "dengan izinnya"
+          }
+        ]
+      },
+      {
+        "arab": "يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ",
+        "latin": "yaʿlamu mā bayna aydīhim wamā khalfahum",
+        "terjemah": "Dia mengetahui apa yang dihadapan mereka dan apa yang di belakang mereka,",
+        "kata": [
+          {
+            "ar": "يَعْلَمُ",
+            "arti": "Dia mengetahui"
+          },
+          {
+            "ar": "مَا",
+            "arti": "apa"
+          },
+          {
+            "ar": "بَيْنَ",
+            "arti": "diantara"
+          },
+          {
+            "ar": "أَيْدِيهِمْ",
+            "arti": "tangan/hadapan mereka"
+          },
+          {
+            "ar": "وَمَا",
+            "arti": "dan apa"
+          },
+          {
+            "ar": "خَلْفَهُمْ ۖ",
+            "arti": "dibelakang mereka"
+          }
+        ]
+      },
+      {
+        "arab": "وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ",
+        "latin": "walā yuḥīṭūna bishayin min ʿil'mihi illā bimā shāa",
+        "terjemah": "dan mereka tidak mengetahui sesuatu apa pun tentang ilmu-Nya melainkan apa yang Dia kehendaki.",
+        "kata": [
+          {
+            "ar": "وَلَا",
+            "arti": "dan tidak"
+          },
+          {
+            "ar": "يُحِيطُونَ",
+            "arti": "mereka mengetahui"
+          },
+          {
+            "ar": "بِشَىْءٍۢ",
+            "arti": "dengan sesuatu"
+          },
+          {
+            "ar": "مِّنْ",
+            "arti": "dari"
+          },
+          {
+            "ar": "عِلْمِهِۦٓ",
+            "arti": "ilmu Allah"
+          },
+          {
+            "ar": "إِلَّا",
+            "arti": "kecuali"
+          },
+          {
+            "ar": "بِمَا",
+            "arti": "dengan apa"
+          },
+          {
+            "ar": "شَآءَ ۚ",
+            "arti": "Dia kehendaki"
+          }
+        ]
+      },
+      {
+        "arab": "وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ",
+        "latin": "wasiʿa kur'siyyuhu l-samāwāti wal-arḍa",
+        "terjemah": "Kursi-Nya meliputi langit dan bumi.",
+        "kata": [
+          {
+            "ar": "وَسِعَ",
+            "arti": "luas/meliputi"
+          },
+          {
+            "ar": "كُرْسِيُّهُ",
+            "arti": "kekuasaanNya"
+          },
+          {
+            "ar": "ٱلسَّمَـٰوَٰتِ",
+            "arti": "langit(jamak)"
+          },
+          {
+            "ar": "وَٱلْأَرْضَ ۖ",
+            "arti": "dan bumi"
+          }
+        ]
+      },
+      {
+        "arab": "وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+        "latin": "walā yaūduhu ḥif'ẓuhumā wahuwa l-ʿaliyu l-ʿaẓīmu",
+        "terjemah": "Dan Dia tidak merasa berat memelihara keduanya, dan Dia Mahatinggi, Mahabesar.",
+        "kata": [
+          {
+            "ar": "وَلَا",
+            "arti": "dan tidak"
+          },
+          {
+            "ar": "يَـُٔودُهُۥ",
+            "arti": "Dia merasa berat"
+          },
+          {
+            "ar": "حِفْظُهُمَا ۚ",
+            "arti": "memelihara keduanya"
+          },
+          {
+            "ar": "وَهُوَ",
+            "arti": "dan Dia"
+          },
+          {
+            "ar": "ٱلْعَلِىُّ",
+            "arti": "Maha Tinggi"
+          },
+          {
+            "ar": "ٱلْعَظِيمُ",
+            "arti": "Maha Besar"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 2,
+      "namaSurah": "Al-Baqarah",
+      "ayatAwal": 255,
+      "ayatAkhir": 255
+    },
+    "derajat": "quran",
+    "fadhilah": "Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Pemotongan 8 penggalan mengikuti tanda waqaf mushaf (4–8 kata per penggalan). Catatan untuk pemeriksa: hadits Ubay bin Ka‘b tentang Ayat Kursi pagi/petang dishahihkan Al-Albani dalam Shahih At-Targhib no. 662 (ed. Al-Ma‘arif; no. 658 ed. lama) dan Tamamul Minnah hlm. 289, namun dalam As-Silsilah Ash-Shahihah no. 3245 beliau memberi catatan kritis atas jalur Abu Basyir; mohon konfirmasi pemeriksa.",
+    "status": "draft"
+  },
+  {
     "id": "surah-al-ikhlas",
     "judul": "Surah Al-Ikhlas",
     "penggalan": [
@@ -107,7 +381,8 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "ayatAkhir": 4
     },
     "derajat": "quran",
-    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.",
     "status": "draft"
   },
   {
@@ -251,7 +526,8 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "ayatAkhir": 5
     },
     "derajat": "quran",
-    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.",
     "status": "draft"
   },
   {
@@ -390,7 +666,8 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "ayatAkhir": 6
     },
     "derajat": "quran",
-    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi & Petang (HR. Abu Dawud no. 5082, At-Tirmidzi no. 3575; hasan shahih menurut Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18), serta 1× setelah shalat fardhu.",
     "status": "draft"
   },
   {

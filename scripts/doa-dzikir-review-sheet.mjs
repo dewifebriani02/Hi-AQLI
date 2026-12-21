@@ -1,0 +1,458 @@
+#!/usr/bin/env node
+/**
+ * Menghasilkan lembar review (Markdown & CSV ramah Excel/Google Sheets) untuk pemeriksa (asatidzah).
+ *
+ * Contoh pemakaian:
+ *   node scripts/doa-dzikir-review-sheet.mjs
+ *   node scripts/doa-dzikir-review-sheet.mjs --sesi=pagi,petang --out=docs/review/lembar-review-dzikir-pagi-petang
+ *   node scripts/doa-dzikir-review-sheet.mjs --all --out=docs/review/lembar-review-doa-dzikir
+ */
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+
+// Transpile modul .ts langsung memakai TypeScript proyek tanpa dependensi tambahan
+require.extensions['.ts'] = (mod, filename) => {
+  const source = readFileSync(filename, 'utf8');
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2020,
+    },
+  });
+  mod._compile(outputText, filename);
+};
+
+const dd = require(path.join(ROOT, 'src/lib/doa-dzikir/index.ts'));
+const {
+  DZIKIR_ITEMS,
+  DZIKIR_SESI,
+  DOA_KATEGORI,
+  validateDataset,
+  labelSumber,
+  labelDerajat,
+} = dd;
+
+// 1. Pastikan seluruh dataset valid sebelum mencetak lembar review
+const validationErrors = validateDataset(DZIKIR_ITEMS, DZIKIR_SESI, DOA_KATEGORI);
+if (validationErrors.length > 0) {
+  console.error('Validasi dataset gagal:');
+  validationErrors.forEach((err) => console.error(`  - ${err}`));
+  process.exit(1);
+}
+
+// 2. Baca argumen CLI
+const args = process.argv.slice(2);
+const getArg = (prefix) => {
+  const found = args.find((a) => a.startsWith(`${prefix}=`));
+  return found ? found.slice(prefix.length + 1) : undefined;
+};
+const isAll = args.includes('--all');
+const sesiFilterRaw = getArg('--sesi') ?? (isAll ? '' : 'pagi,petang');
+const requestedSesiIds = sesiFilterRaw
+  ? sesiFilterRaw
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  : DZIKIR_SESI.map((s) => s.id);
+
+const defaultBase = isAll
+  ? 'docs/review/lembar-review-doa-dzikir'
+  : `docs/review/lembar-review-dzikir-${requestedSesiIds.join('-')}`;
+const outBase = path.resolve(ROOT, getArg('--out') ?? defaultBase);
+
+const selectedSesi = DZIKIR_SESI.filter((s) => requestedSesiIds.includes(s.id));
+if (!isAll && selectedSesi.length === 0) {
+  console.error(`Sesi tidak ditemukan untuk --sesi=${sesiFilterRaw}`);
+  process.exit(1);
+}
+
+// Petakan setiap item ke daftar sesi & kategori tempat ia muncul
+const itemPlacements = new Map();
+for (const item of DZIKIR_ITEMS) {
+  itemPlacements.set(item.id, { sesi: [], kategori: [] });
+}
+for (const s of DZIKIR_SESI) {
+  s.itemIds.forEach((id, idx) => {
+    const u = s.ulang?.[id] ?? dd.getItem(id)?.ulang ?? 1;
+    itemPlacements.get(id)?.sesi.push({ id: s.id, judul: s.judul, urutan: idx + 1, ulang: u });
+  });
+}
+for (const k of DOA_KATEGORI) {
+  k.itemIds.forEach((id, idx) => {
+    itemPlacements.get(id)?.kategori.push({ id: k.id, judul: k.judul, urutan: idx + 1 });
+  });
+}
+
+// Tentukan daftar butir unik yang akan dicetak sesuai urutan kemunculan
+const orderedItems = [];
+const seenIds = new Set();
+if (isAll) {
+  for (const s of DZIKIR_SESI) {
+    for (const id of s.itemIds) {
+      if (!seenIds.has(id)) {
+        seenIds.add(id);
+        orderedItems.push(dd.getItem(id));
+      }
+    }
+  }
+  for (const k of DOA_KATEGORI) {
+    for (const id of k.itemIds) {
+      if (!seenIds.has(id)) {
+        seenIds.add(id);
+        orderedItems.push(dd.getItem(id));
+      }
+    }
+  }
+  for (const it of DZIKIR_ITEMS) {
+    if (!seenIds.has(it.id)) {
+      seenIds.add(it.id);
+      orderedItems.push(it);
+    }
+  }
+} else {
+  for (const s of selectedSesi) {
+    for (const id of s.itemIds) {
+      if (!seenIds.has(id)) {
+        seenIds.add(id);
+        orderedItems.push(dd.getItem(id));
+      }
+    }
+  }
+}
+
+const EXCLUDED_PAGI_PETANG = [
+  {
+    noHm: '#6 (no. 79)',
+    lafaz: 'Allāhumma innī ashbahtu usyhiduka wa usyhidu hamalata ‘arsyika… (4×)',
+    sumber: 'Sunan Abi Dawud no. 5069 & 5078',
+    hukumAlbani: "Dha'if — Dha'if Sunan Abi Dawud & Silsilah Al-Ahadits Adh-Dha'ifah no. 1041",
+  },
+  {
+    noHm: '#7 (no. 80)',
+    lafaz: "Allāhumma mā ashbaha bī min ni‘matin aw bi-ahadin min khalqika… (1×)",
+    sumber: 'Sunan Abi Dawud no. 5073',
+    hukumAlbani: "Dha'if — Dha'if Sunan Abi Dawud & Dha'if Al-Kalim Ath-Thayyib no. 26",
+  },
+  {
+    noHm: '#8 (no. 81)',
+    lafaz: 'Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī… (3×)',
+    sumber: 'Sunan Abi Dawud no. 5090',
+    hukumAlbani: 'Hasan saja (Hasan al-Isnad) — tidak masuk karena kriteria Hi AQLI mensyaratkan minimal Hasan Shahih / Shahih',
+  },
+  {
+    noHm: '#9 (no. 83)',
+    lafaz: 'Hasbiyallāhu lā ilāha illā huwa ‘alayhi tawakkaltu… (7×)',
+    sumber: 'Sunan Abi Dawud no. 5081',
+    hukumAlbani: "Maudhu' / Munkar (mauquf) — Dha'if Sunan Abi Dawud & Silsilah Al-Ahadits Adh-Dha'ifah no. 5286",
+  },
+  {
+    noHm: '#13 (no. 87)',
+    lafaz: 'Radhītu billāhi Rabban wa bil-Islāmi dīnan wa bi-Muhammadin nabiyyan (3× pagi & petang)',
+    sumber: 'Sunan At-Tirmidzi no. 3389 & Sunan Ibni Majah no. 3870',
+    hukumAlbani: "Dha'if — Dha'if Sunan At-Tirmidzi no. 3389, Dha'if Ibni Majah no. 3870 & Silsilah Adh-Dha'ifah no. 5020",
+  },
+  {
+    noHm: '#14 (no. 88)',
+    lafaz: 'Yā Hayyu yā Qayyūm birahmatika astaghīts, ashlih lī sya’nī kullah… (1×)',
+    sumber: "Al-Mustadrak Al-Hakim 1/545 & As-Sunan Al-Kubra An-Nasa'i no. 10405",
+    hukumAlbani: 'Hasan saja — Shahih At-Targhib no. 661 & Silsilah Ash-Shahihah no. 227 (dikecualikan sesuai batas minimal Hasan Shahih / Shahih)',
+  },
+  {
+    noHm: '#15 (no. 89)',
+    lafaz: "Ashbahnā wa ashbahal-mulku lillāhi Rabbil-‘ālamīn, Allāhumma innī as’aluka khayra hādzal-yawmi fathahū wa nashrahū… (1×)",
+    sumber: 'Sunan Abi Dawud no. 5084',
+    hukumAlbani: "Dha'if — Dha'if Sunan Abi Dawud no. 5084 & Silsilah Adh-Dha'ifah no. 5606",
+  },
+  {
+    noHm: '#24 (no. 98)',
+    lafaz: 'Allāhumma shalli wa sallim ‘alā nabiyyinā Muhammad (10× pagi & petang)',
+    sumber: "Al-Mu'jam Al-Kabir Ath-Thabarani (dari Abu Ad-Darda')",
+    hukumAlbani: "Dha'if (diralat beliau) — Dha'if At-Targhib wat-Tarhib no. 396 & Silsilah Adh-Dha'ifah no. 5788",
+  },
+];
+
+const mdEscape = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+
+function formatPenilaianDetail(item) {
+  if (item.derajat === 'quran') return "Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)";
+  const p = item.penilaian;
+  if (!p) {
+    return `Shahih (${item.sumber.kitab} no. ${item.sumber.nomor})`;
+  }
+  return `${p.hukum.toUpperCase()} menurut Syaikh ${p.ulama} (${p.kitab} no. ${p.nomor})`;
+}
+
+function formatPlacementSummary(item) {
+  const pl = itemPlacements.get(item.id);
+  const parts = [];
+  if (pl?.sesi.length) {
+    parts.push(pl.sesi.map((s) => `${s.judul} (#${s.urutan}, ${s.ulang}×)`).join(' · '));
+  }
+  if (pl?.kategori.length) {
+    parts.push(pl.kategori.map((k) => `Doa ${k.judul} (#${k.urutan})`).join(' · '));
+  }
+  return parts.join(' | ') || `Bawaan (${item.ulang}×)`;
+}
+
+function renderPenggalanMarkdown(penggalanList, headingPrefix = 'Penggalan') {
+  const lines = [];
+  penggalanList.forEach((p, idx) => {
+    const wordCount = p.kata?.length ?? p.arab.trim().split(/\s+/).length;
+    lines.push(`#### ${headingPrefix} ${idx + 1} (${wordCount} kata)`);
+    lines.push('');
+    lines.push(`- **Arab:** ${p.arab}`);
+    lines.push(`- **Latin:** *${p.latin}*`);
+    lines.push(`- **Terjemah:** "${p.terjemah}"`);
+    if (p.kata && p.kata.length > 0) {
+      lines.push('');
+      lines.push('| # | Lafaz Kata | Arti Kontekstual | Koreksi Pemeriksa |');
+      lines.push('| :---: | --- | --- | --- |');
+      p.kata.forEach((k, wIdx) => {
+        lines.push(`| ${wIdx + 1} | ${mdEscape(k.ar)} | ${mdEscape(k.arti)} |  |`);
+      });
+    }
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+// 3. Susun isi Markdown
+const mdLines = [];
+const judulDokumen = isAll
+  ? 'Lembar Review Kurasi Hi Doa & Hi Dzikir (Seluruh Dataset)'
+  : `Lembar Review Kurasi Hi Dzikir — ${selectedSesi.map((s) => s.judul).join(' & ')}`;
+
+mdLines.push(`# ${judulDokumen}`);
+mdLines.push('');
+mdLines.push('> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — belum tampil ke thalibah/musyrifah).');
+mdLines.push('> **Standar Derajat:** Hanya ayat Al-Qur\'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha\'if*, atau *maudhu\'* tidak dimasukkan.');
+mdLines.push('');
+mdLines.push('## Lembar Pengesahan Pemeriksa');
+mdLines.push('');
+mdLines.push('| Kolom | Isian Pemeriksa |');
+mdLines.push('| --- | --- |');
+mdLines.push('| **Nama Pemeriksa (`reviewedBy`)** |  |');
+mdLines.push('| **Tanggal Pemeriksaan** |  |');
+mdLines.push('| **Keputusan Akhir** | `[ ] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |');
+mdLines.push('| **Catatan Umum** |  |');
+mdLines.push('');
+
+if (selectedSesi.length > 0) {
+  mdLines.push('## Ringkasan Susunan Sesi');
+  mdLines.push('');
+  for (const s of selectedSesi) {
+    mdLines.push(`### ${s.judul} (${s.itemIds.length} butir — *${s.waktu}*)`);
+    mdLines.push('');
+    mdLines.push('| Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |');
+    mdLines.push('| :---: | --- | --- | :---: | --- | :---: | :---: |');
+    s.itemIds.forEach((id, idx) => {
+      const it = dd.getItem(id);
+      const u = s.ulang?.[id] ?? it.ulang;
+      const varianNote = s.varian === 'petang' && it.penggalanPetang ? ' (varian petang)' : '';
+      mdLines.push(
+        `| ${idx + 1} | \`${it.id}\` | ${mdEscape(it.judul)}${varianNote} | ${u}× | ${mdEscape(labelSumber(it))} | ${it.penggalan.length} blok | \`${it.status}\` |`
+      );
+    });
+    mdLines.push('');
+  }
+}
+
+mdLines.push('---');
+mdLines.push('');
+mdLines.push(`## Rincian Kurasi Per Butir (${orderedItems.length} Butir Unik)`);
+mdLines.push('');
+mdLines.push(
+  'Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20×)** pada fitur Mode Hafalan (T5), sehingga pemeriksa dimohon turut meninjau ketepatan jeda pemotongan penggalannya.'
+);
+mdLines.push('');
+
+orderedItems.forEach((item, index) => {
+  const perawiStr = item.sumber.jenis === 'hadits' && item.sumber.perawi ? ` (Perawi: ${item.sumber.perawi})` : '';
+  mdLines.push(`### ${index + 1}. ${item.judul}`);
+  mdLines.push('');
+  mdLines.push(`- **ID:** \`${item.id}\` · **Status:** \`${item.status}\`${item.reviewedBy ? ` (oleh ${item.reviewedBy})` : ''}`);
+  mdLines.push(`- **Penempatan & Jumlah Ulang:** ${formatPlacementSummary(item)}`);
+  mdLines.push(`- **Sumber Induk:** ${labelSumber(item)}${perawiStr}`);
+  mdLines.push(`- **Derajat & Penilaian:** ${labelDerajat(item)} — ${formatPenilaianDetail(item)}`);
+  if (item.fadhilah) {
+    mdLines.push(`- **Keutamaan (Fadhilah):** ${item.fadhilah}`);
+  }
+  if (item.catatan) {
+    mdLines.push(`- **Catatan Kurasi untuk Pemeriksa:** ${item.catatan}`);
+  }
+  mdLines.push('');
+  mdLines.push(renderPenggalanMarkdown(item.penggalan, item.penggalanPetang ? 'Penggalan (Varian Pagi / Hafalan)' : 'Penggalan'));
+
+  if (item.penggalanPetang) {
+    const changedIndices = item.penggalanPetang
+      .map((pp, i) => ({ pp, i }))
+      .filter(({ pp, i }) => pp.arab !== item.penggalan[i].arab);
+    mdLines.push('#### Varian Lafaz Petang (`penggalanPetang`)');
+    mdLines.push('');
+    mdLines.push(
+      `Penggalan yang berubah pada sesi **Dzikir Petang**: nomor ${changedIndices.map((c) => c.i + 1).join(', ')} (dari total ${item.penggalanPetang.length} penggalan).`
+    );
+    mdLines.push('');
+    changedIndices.forEach(({ pp, i }) => {
+      const wordCount = pp.kata?.length ?? pp.arab.trim().split(/\s+/).length;
+      mdLines.push(`##### Penggalan Petang ${i + 1} (${wordCount} kata)`);
+      mdLines.push('');
+      mdLines.push(`- **Arab:** ${pp.arab}`);
+      mdLines.push(`- **Latin:** *${pp.latin}*`);
+      mdLines.push(`- **Terjemah:** "${pp.terjemah}"`);
+      if (pp.kata && pp.kata.length > 0) {
+        mdLines.push('');
+        mdLines.push('| # | Lafaz Kata | Arti Kontekstual | Koreksi Pemeriksa |');
+        mdLines.push('| :---: | --- | --- | --- |');
+        pp.kata.forEach((k, wIdx) => {
+          mdLines.push(`| ${wIdx + 1} | ${mdEscape(k.ar)} | ${mdEscape(k.arti)} |  |`);
+        });
+      }
+      mdLines.push('');
+    });
+  }
+
+  mdLines.push('**Paraf Pemeriksa Butir Ini:**');
+  mdLines.push('- [ ] Teks Arab & harakat tepat');
+  mdLines.push('- [ ] Pemotongan penggalan Tikrar wajar');
+  mdLines.push('- [ ] Transliterasi latin, arti per kata, & terjemah baku tepat');
+  mdLines.push('- [ ] Sumber, jumlah ulang, & penilaian derajat disetujui');
+  mdLines.push('- **Catatan / Revisi Pemeriksa:** _________________________________________________');
+  mdLines.push('');
+  mdLines.push('---');
+  mdLines.push('');
+});
+
+if (requestedSesiIds.includes('pagi') || requestedSesiIds.includes('petang') || isAll) {
+  mdLines.push('## Lampiran Transparansi Kurasi: Riwayat Masyhur di *Hisnul Muslim* Bab 27 yang Tidak Dimasukkan');
+  mdLines.push('');
+  mdLines.push(
+    'Sesuai aturan T6 (*"Hadits yang dinilai Al-Albani hasan saja, dha\'if, atau maudhu\' tidak dimasukkan, walaupun masyhur"*), berikut 8 butir dalam *Hisnul Muslim* Bab Dzikir Pagi & Petang yang sengaja tidak dimasukkan beserta rujukan penilaian Syaikh Al-Albani untuk ditinjau pemeriksa:'
+  );
+  mdLines.push('');
+  mdLines.push('| No. Hisnul Muslim | Ringkasan Lafaz | Sumber Induk | Penilaian Syaikh Al-Albani |');
+  mdLines.push('| --- | --- | --- | --- |');
+  for (const ex of EXCLUDED_PAGI_PETANG) {
+    mdLines.push(
+      `| ${mdEscape(ex.noHm)} | ${mdEscape(ex.lafaz)} | ${mdEscape(ex.sumber)} | ${mdEscape(ex.hukumAlbani)} |`
+    );
+  }
+  mdLines.push('');
+}
+
+// 4. Susun isi CSV (UTF-8 dengan BOM agar Excel/Google Sheets membaca Arab & diakritik latin dengan benar)
+const csvEscape = (val) => {
+  const str = String(val ?? '');
+  if (/[",\n\r]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+};
+
+const csvHeaders = [
+  'no_butir',
+  'item_id',
+  'judul',
+  'status',
+  'penempatan_dan_ulang',
+  'sumber',
+  'derajat_dan_penilaian',
+  'varian',
+  'no_penggalan',
+  'jumlah_kata',
+  'arab',
+  'latin',
+  'terjemah',
+  'arti_per_kata',
+  'fadhilah',
+  'catatan_kurasi',
+  'keputusan_pemeriksa',
+  'koreksi_pemeriksa',
+];
+
+const csvRows = [csvHeaders.join(',')];
+
+orderedItems.forEach((item, itemIdx) => {
+  const placement = formatPlacementSummary(item);
+  const sumber =
+    item.sumber.jenis === 'hadits' && item.sumber.perawi
+      ? `${labelSumber(item)} (${item.sumber.perawi})`
+      : labelSumber(item);
+  const penilaian = formatPenilaianDetail(item);
+
+  const pushPenggalanRows = (list, varianLabel) => {
+    list.forEach((p, pIdx) => {
+      const kataFormatted = (p.kata || []).map((k) => `${k.ar} = ${k.arti}`).join(' ; ');
+      const wordCount = p.kata?.length ?? p.arab.trim().split(/\s+/).length;
+      const row = [
+        itemIdx + 1,
+        item.id,
+        item.judul,
+        item.status,
+        placement,
+        sumber,
+        penilaian,
+        varianLabel,
+        pIdx + 1,
+        wordCount,
+        p.arab,
+        p.latin,
+        p.terjemah,
+        kataFormatted,
+        pIdx === 0 ? item.fadhilah ?? '' : '',
+        pIdx === 0 ? item.catatan ?? '' : '',
+        '',
+        '',
+      ];
+      csvRows.push(row.map(csvEscape).join(','));
+    });
+  };
+
+  pushPenggalanRows(item.penggalan, item.penggalanPetang ? 'pagi' : 'umum');
+  if (item.penggalanPetang) {
+    item.penggalanPetang.forEach((pp, pIdx) => {
+      if (pp.arab === item.penggalan[pIdx].arab) return;
+      const kataFormatted = (pp.kata || []).map((k) => `${k.ar} = ${k.arti}`).join(' ; ');
+      const wordCount = pp.kata?.length ?? pp.arab.trim().split(/\s+/).length;
+      const row = [
+        itemIdx + 1,
+        item.id,
+        item.judul,
+        item.status,
+        placement,
+        sumber,
+        penilaian,
+        'petang',
+        pIdx + 1,
+        wordCount,
+        pp.arab,
+        pp.latin,
+        pp.terjemah,
+        kataFormatted,
+        '',
+        '',
+        '',
+        '',
+      ];
+      csvRows.push(row.map(csvEscape).join(','));
+    });
+  }
+});
+
+const mdPath = `${outBase}.md`;
+const csvPath = `${outBase}.csv`;
+mkdirSync(path.dirname(mdPath), { recursive: true });
+writeFileSync(mdPath, mdLines.join('\n'), 'utf8');
+writeFileSync(csvPath, `\uFEFF${csvRows.join('\n')}\n`, 'utf8');
+
+console.log(
+  `Lembar review berhasil dibuat (${orderedItems.length} butir unik):\n` +
+    `  - Markdown : ${path.relative(ROOT, mdPath)}\n` +
+    `  - CSV      : ${path.relative(ROOT, csvPath)}`
+);
