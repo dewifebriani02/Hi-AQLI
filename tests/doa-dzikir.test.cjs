@@ -14,6 +14,7 @@ require.extensions['.ts'] = (module, filename) => {
 };
 
 const dd = require('../src/lib/doa-dzikir/index.ts');
+const mutabaah = require('../src/lib/mutabaah.ts');
 const {
   DZIKIR_ITEMS,
   DZIKIR_SESI,
@@ -126,12 +127,16 @@ test('validasi silang: id ganda, butir sesi/kategori hilang, id Mutabaah tak dik
   assert.ok(errors.some((e) => e.includes('kategori k: butir "juga-tidak-ada"')));
 });
 
-test('non-admin (termasuk musyrifah) tidak melihat butir draft; hanya admin & superadmin melihat draft', () => {
+test('non-admin (termasuk musyrifah) tidak melihat butir draft maupun menu selama DOA_DZIKIR_PUBLIC=false', () => {
   const pagi = dd.getSesi('pagi');
   assert.equal(dd.canPreviewDoaDzikirDraft({ isAdmin: true }), true);
   assert.equal(dd.canPreviewDoaDzikirDraft({ isSuperAdmin: true }), true);
   assert.equal(dd.canPreviewDoaDzikirDraft({ isMusyrifah: true }), false);
   assert.equal(dd.canPreviewDoaDzikirDraft({}), false);
+  assert.equal(dd.canAccessDoaDzikirMenu({ isAdmin: true }), true);
+  assert.equal(dd.canAccessDoaDzikirMenu({ isSuperAdmin: true }), true);
+  assert.equal(dd.canAccessDoaDzikirMenu({ isMusyrifah: true }), false);
+  assert.equal(dd.canAccessDoaDzikirMenu({}), false);
   assert.equal(dd.itemsForSesi(pagi, false).length, 0);
   assert.equal(dd.itemsForSesi(pagi, true).length, pagi.itemIds.length);
   assert.equal(dd.searchDoa('dunia', false).length, 0);
@@ -217,4 +222,153 @@ test('progres dzikir: hitungan dibatasi target, indeks tak valid kembali ke 0', 
   assert.equal(pr.highlightedSession(new Date(2026, 0, 1, 6, 0)), 'pagi');
   assert.equal(pr.highlightedSession(new Date(2026, 0, 1, 16, 0)), 'petang');
   assert.equal(pr.highlightedSession(new Date(2026, 0, 1, 21, 0)), undefined);
+});
+
+function createMockMutabaahDb(initialPoints = 10) {
+  const logs = new Map();
+  const users = new Map([['u1', { id: 'u1', points: initialPoints }]]);
+  let upsertCalls = 0;
+  let failNextUpsert = false;
+
+  const makeBuilder = (table) => {
+    const state = { action: 'select', filters: {}, payload: null };
+    const api = {
+      select() {
+        state.action = 'select';
+        return api;
+      },
+      upsert(payload) {
+        state.action = 'upsert';
+        state.payload = payload;
+        return api;
+      },
+      update(payload) {
+        state.action = 'update';
+        state.payload = payload;
+        return api;
+      },
+      eq(col, val) {
+        state.filters[col] = val;
+        return api;
+      },
+      maybeSingle() {
+        return api;
+      },
+      async execute() {
+        if (table === 'mutabaah_logs') {
+          if (state.action === 'select') {
+            const key = `${state.filters.user_id}|${state.filters.activity_id}|${state.filters.date}`;
+            return { data: logs.get(key) || null, error: null };
+          }
+          if (state.action === 'upsert') {
+            if (failNextUpsert) {
+              failNextUpsert = false;
+              return { data: null, error: new Error('DB error') };
+            }
+            upsertCalls++;
+            const p = state.payload;
+            const key = `${p.user_id}|${p.activity_id}|${p.date}`;
+            logs.set(key, { id: key, ...p });
+            return { data: logs.get(key), error: null };
+          }
+        }
+        if (table === 'users') {
+          if (state.action === 'select') {
+            return { data: users.get(state.filters.id) || null, error: null };
+          }
+          if (state.action === 'update') {
+            const prev = users.get(state.filters.id) || { id: state.filters.id, points: 0 };
+            const updated = { ...prev, ...state.payload };
+            users.set(state.filters.id, updated);
+            return { data: updated, error: null };
+          }
+        }
+        return { data: null, error: null };
+      },
+      then(onFulfilled, onRejected) {
+        return api.execute().then(onFulfilled, onRejected);
+      },
+    };
+    return api;
+  };
+
+  return {
+    db: { from: makeBuilder },
+    logs,
+    users,
+    getUpsertCalls: () => upsertCalls,
+    setFailNextUpsert: () => {
+      failNextUpsert = true;
+    },
+  };
+}
+
+test('markMutabaahDone: menyelesaikan sesi Pagi dua kali di hari yang sama hanya menambah poin +5 sekali', async () => {
+  const mock = createMockMutabaahDb(10);
+  const r1 = await mutabaah.markMutabaahDone(mock.db, 'u1', 'dzikir_pagi', '2026-12-20');
+  assert.deepEqual(r1, { alreadyDone: false, error: null });
+  assert.equal(mock.users.get('u1').points, 15);
+  assert.equal(mock.logs.get('u1|dzikir_pagi|2026-12-20').completed, true);
+  assert.equal(mock.getUpsertCalls(), 1);
+
+  // Selesai kedua kali di hari yang sama: idempoten, tidak dobel poin
+  const r2 = await mutabaah.markMutabaahDone(mock.db, 'u1', 'dzikir_pagi', '2026-12-20');
+  assert.deepEqual(r2, { alreadyDone: true, error: null });
+  assert.equal(mock.users.get('u1').points, 15);
+  assert.equal(mock.getUpsertCalls(), 1);
+
+  // Bila dibatalkan manual (completed: false), centang ulang tetap bekerja
+  await mock.db.from('mutabaah_logs').upsert({
+    user_id: 'u1',
+    activity_id: 'dzikir_pagi',
+    date: '2026-12-20',
+    completed: false,
+  });
+  const r3 = await mutabaah.markMutabaahDone(mock.db, 'u1', 'dzikir_pagi', '2026-12-20');
+  assert.deepEqual(r3, { alreadyDone: false, error: null });
+  assert.equal(mock.logs.get('u1|dzikir_pagi|2026-12-20').completed, true);
+
+  // Kegagalan upsert tidak menambah poin
+  mock.setFailNextUpsert();
+  const pointsBeforeErr = mock.users.get('u1').points;
+  const rErr = await mutabaah.markMutabaahDone(mock.db, 'u1', 'dzikir_petang', '2026-12-20');
+  assert.equal(rErr.alreadyDone, false);
+  assert.ok(rErr.error);
+  assert.equal(mock.users.get('u1').points, pointsBeforeErr);
+});
+
+test('markGuestMutabaahDone & saveToGuestHistory: idempoten per hari dan memangkas >30 hari', () => {
+  const mem = new Map();
+  const store = {
+    getItem: (k) => mem.get(k) ?? null,
+    setItem: (k, v) => mem.set(k, v),
+  };
+  const now = new Date('2026-12-20T08:00:00Z');
+  mutabaah.saveToGuestHistory('dzikir_pagi', true, '2026-10-01', store, now);
+  const g1 = mutabaah.markGuestMutabaahDone('dzikir_pagi', '2026-12-20', store, now);
+  assert.equal(g1.alreadyDone, false);
+  assert.equal(g1.history.length, 1, 'entri >30 hari terhapus');
+
+  const g2 = mutabaah.markGuestMutabaahDone('dzikir_pagi', '2026-12-20', store, now);
+  assert.equal(g2.alreadyDone, true);
+  assert.equal(g2.history.length, 1, 'tidak menduplikasi entri hari yang sama');
+
+  const afterUncheck = mutabaah.saveToGuestHistory('dzikir_pagi', false, '2026-12-20', store, now);
+  assert.equal(afterUncheck.length, 0);
+});
+
+test('getMutabaahReadHref: menautkan 5 item Mutabaah ke rute Hi Dzikir / Hi Doa yang valid', () => {
+  assert.equal(mutabaah.getMutabaahReadHref('dzikir_pagi'), '/dzikir/pagi');
+  assert.equal(mutabaah.getMutabaahReadHref('dzikir_petang'), '/dzikir/petang');
+  assert.equal(mutabaah.getMutabaahReadHref('doa_tidur'), '/doa?k=tidur-bangun');
+  assert.equal(mutabaah.getMutabaahReadHref('bangun'), '/doa?k=tidur-bangun');
+  assert.equal(mutabaah.getMutabaahReadHref('doa_harian'), '/doa');
+  assert.equal(mutabaah.getMutabaahReadHref('subuh'), null);
+});
+
+test("normalizeMutabaahDateStr: menormalisasi DATE Postgres baik pada server WIB maupun UTC", () => {
+  assert.equal(mutabaah.normalizeMutabaahDateStr("2026-12-20"), "2026-12-20");
+  assert.equal(mutabaah.normalizeMutabaahDateStr("2026-12-20T00:00:00.000Z"), "2026-12-20");
+  assert.equal(mutabaah.normalizeMutabaahDateStr("2026-12-19T17:00:00.000Z"), "2026-12-20");
+  assert.equal(mutabaah.normalizeMutabaahDateStr(new Date("2026-12-19T17:00:00.000Z")), "2026-12-20");
 });
