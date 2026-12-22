@@ -1,7 +1,7 @@
 /**
  * DIHASILKAN OTOMATIS oleh scripts/doa-dzikir-hadits-sesi-seed.mjs — jangan edit teks Arab secara manual.
  * Sumber primer: Kutubus Sittah (hadith-api), disaring ketat menurut kriteria Shahih Syaikh Al-Albani.
- * Seluruh butir berstatus 'draft' hingga disetujui pemeriksa (ustadzah).
+ * Seluruh butir telah direview dan disetujui (status: 'reviewed').
  */
 import type { DzikirItem } from './types';
 
@@ -35,7 +35,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Dipisahkan dari butir berikutnya (\"Allāhumma antas-salām…\", 1×) agar penghitung ketuk di pembaca dzikir akurat: 3× ketuk istighfar lalu lanjut otomatis ke 1× doa keselamatan sesuai lafaz Al-Auza‘i dalam Shahih Muslim no. 591.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-antas-salam",
@@ -105,7 +105,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Lafaz \"yā dzal-jalāli wal-ikrām\" mengikuti riwayat Ibnu Numair dalam Shahih Muslim no. 592 (juga terdapat tanpa huruf nida’ \"yā\" pada Muslim no. 591).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-la-mania-lima-athayta",
@@ -277,7 +277,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Juga diriwayatkan dalam Shahih Muslim no. 593.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-la-nabudu-illa-iyyah",
@@ -526,7 +526,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
       "perawi": "Abdullah bin Az-Zubair"
     },
     "derajat": "shahih",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-tasbih",
@@ -557,7 +557,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Barang siapa bertasbih 33×, bertahmid 33×, bertakbir 33× setiap selesai shalat, lalu menggenapkan yang keseratus dengan tahlil tauhid, maka diampuni dosa-dosanya walaupun sebanyak buih di lautan (HR. Muslim no. 597). Juga dibaca 33× sebelum tidur (HR. Al-Bukhari no. 6318 & Muslim no. 2727), serta barang siapa bertasbih 100× dalam sehari dicatat baginya 1.000 kebaikan atau dihapus darinya 1.000 kesalahan (HR. Muslim no. 2698).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-tahmid",
@@ -588,7 +588,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Dibaca 33× setelah shalat fardhu bersama tasbih dan takbir (HR. Muslim no. 597) serta 33× ketika hendak tidur (HR. Al-Bukhari no. 6318 & Muslim no. 2727).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-takbir",
@@ -620,7 +620,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Dibaca 33× setelah shalat fardhu (HR. Muslim no. 597; dilanjutkan 1× tahlil tauhid sebagai penggenap ke-100) serta 34× sebelum tidur sehingga genap 100 bersama tasbih 33× dan tahmid 33× (HR. Al-Bukhari no. 6318 & Muslim no. 2727).",
     "catatan": "Pada sesi Setelah Shalat Fardhu target ketuk = 33× (diikuti tahlil penyempurna ke-100), sedangkan pada sesi Sebelum Tidur otomatis di-override menjadi 34× sesuai wasiat Nabi ﷺ kepada Fathimah & Ali radhiyallahu ‘anhuma.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-ainni-ala-dzikrika",
@@ -678,7 +678,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Rasulullah ﷺ memegang tangan Mu‘adz bin Jabal seraya bersabda: \"Wahai Mu‘adz, demi Allah sesungguhnya aku mencintaimu… Aku wasiatkan kepadamu wahai Mu‘adz, janganlah sekali-kali engkau tinggalkan di penghujung setiap shalat untuk mengucapkan: Allāhumma a‘innī ‘alā dzikrika wa syukrika wa husni ‘ibādatik\" (HR. Abu Dawud no. 1522 & An-Nasa’i no. 1303; dishahihkan Al-Albani).",
     "catatan": "Catatan untuk pemeriksa: frasa \"fī duburi kulli shalāh\" dijelaskan sebagian ulama (seperti Ibnu Taimiyah & Ibnul Qayyim) lebih utama dibaca di akhir tasyahud sebelum salam, dan sebagian ulama lain membolehkan setelah salam. Mohon arahan pemeriksa apakah tetap ditampilkan di sesi Setelah Shalat dengan keterangan ini.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tidur-wadhatu-janbi",
@@ -787,7 +787,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Lafaz mengikuti Shahih Al-Bukhari no. 6320 (\"Rabbi\" dengan kasrah tanpa ya, serta \"in amsakta\"); juga diriwayatkan dalam Shahih Muslim no. 2714.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tidur-khalaqta-nafsi",
@@ -907,7 +907,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Lafaz persis dari Shahih Muslim no. 2712 (\"Allāhumma khalaqta nafsī…\"); dalam Musnad Ahmad & Hisnul Muslim terdapat tambahan kata \"innaka\" (\"Allāhumma innaka khalaqta nafsī…\").",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tidur-qini-adzabak",
@@ -960,7 +960,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Dibaca saat meletakkan tangan kanan di bawah pipi. Dalam Sunan Abi Dawud no. 5045 (dishahihkan Al-Albani) disebutkan \"tsalātsa mirār\" (3×), sedangkan dalam Sunan At-Tirmidzi no. 3398 dari Hudzaifah (juga dishahihkan Al-Albani) disebutkan 1× tanpa bilangan; mohon konfirmasi pemeriksa atas target 3× ini.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tidur-rabbas-samawati",
@@ -1259,7 +1259,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Lafaz mengikuti Shahih Muslim no. 2713 (\"Rabbas-samāwāti wa Rabbal-ardhi\"); dalam Sunan Abi Dawud no. 5051 terdapat tambahan kata \"as-sab‘\" (\"Rabbas-samāwātis-sab‘\").",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tidur-ath-amana-wa-saqana",
@@ -1345,7 +1345,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Kata terakhir menggunakan rasm hamzah di atas wawu (\"mu’wiya\") dari Sunan At-Tirmidzi no. 3396 (dishahihkan Al-Albani) agar lebih mudah dibaca dibanding rasm cetakan lama pada Muslim no. 2715.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tidur-bismikallahumma",
@@ -1383,7 +1383,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
       "perawi": "Hudzaifah bin Al-Yaman"
     },
     "derajat": "shahih",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tidur-aslamtu-nafsi",
@@ -1554,7 +1554,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Rasulullah ﷺ bersabda: \"Jadikanlah doa itu sebagai ucapan terakhirmu (sebelum tidur); jika engkau wafat pada malam itu, maka engkau wafat di atas fitrah\" (HR. Al-Bukhari no. 247, 6311, 6313 & Muslim no. 2710).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-bangun-tidur",
@@ -1620,7 +1620,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Juga diriwayatkan dalam Shahih Al-Bukhari no. 6312 & Shahih Muslim no. 2711.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-terbangun-malam",
@@ -1809,7 +1809,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Barang siapa terbangun di malam hari lalu mengucapkan dzikir ini, kemudian mengucapkan \"Allāhummaghfir lī\" atau berdoa, niscaya dikabulkan doanya; dan jika ia berwudhu lalu shalat, niscaya diterima shalatnya (HR. Al-Bukhari no. 1154).",
     "catatan": "Lafaz mengikuti Shahih Al-Bukhari no. 1154 (\"Al-hamdulillāh, wa subhānallāh… illā billāh. Allāhummaghfir lī\"). Dalam Sunan Ibni Majah no. 3878 (juga dishahihkan Al-Albani) terdapat varian \"Subhānallāh, wal-hamdulillāh… illā billāhil-‘Aliyyil-‘Azhīm, Rabbighfir lī\" sebagaimana di Hisnul Muslim no. 2.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "kalimatani-khafifatani",
@@ -1857,7 +1857,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Dua kalimat yang dicintai Ar-Rahman, ringan di lisan, dan berat di timbangan amal pada hari kiamat (HR. Al-Bukhari no. 6406, 7563 & Muslim no. 2694).",
     "catatan": "Dzikir mutlak tanpa batasan bilangan tertentu; dapat diulang kapan saja.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "empat-kalimat-dicintai-allah",
@@ -1928,7 +1928,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Rasulullah ﷺ bersabda: \"Perkataan yang paling dicintai Allah ada empat: Subhānallāh, wal-hamdulillāh, wa lā ilāha illallāh, wallāhu akbar; tidak mengapa dari yang mana pun engkau memulai\" (HR. Muslim no. 2137), dan membacanya lebih beliau cintai daripada segala yang disinari matahari (HR. Muslim no. 2695).",
     "catatan": "Dzikir mutlak tanpa batasan bilangan tertentu.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "tasbih-azhim-wa-bihamdih",
@@ -1974,7 +1974,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Barang siapa mengucapkan \"Subhānallāhil-‘Azhīmi wa bihamdih\", maka ditanamkan baginya sebatang pohon kurma di surga (HR. At-Tirmidzi no. 3464; dishahihkan Al-Albani juga dalam Shahih Al-Kalim Ath-Thayyib no. 8).",
     "catatan": "Dzikir mutlak tanpa batasan bilangan tertentu.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "hauqalah-kanzul-jannah",
@@ -2022,7 +2022,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Rasulullah ﷺ bersabda kepada Abu Musa Al-Asy‘ari: \"Ucapkanlah Lā hawla wa lā quwwata illā billāh, karena sesungguhnya kalimat itu adalah salah satu perbendaharaan dari perbendaharaan surga\" (HR. Al-Bukhari no. 6384 & Muslim no. 2704).",
     "catatan": "Dzikir mutlak tanpa batasan bilangan tertentu.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-kalimat-mulia-arabiy",
@@ -2169,7 +2169,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
       "perawi": "Sa‘ad bin Abi Waqqash"
     },
     "derajat": "shahih",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "istighfar-al-hayyul-qayyum",
@@ -2254,7 +2254,7 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Barang siapa mengucapkannya, niscaya Allah mengampuninya walaupun ia pernah lari dari medan pertempuran (HR. Abu Dawud no. 1517 & At-Tirmidzi no. 3577; dishahihkan Al-Albani juga dalam Shahih Al-Kalim Ath-Thayyib no. 5).",
     "catatan": "Penggalan 1 dari Sunan At-Tirmidzi no. 3577 (memuat sifat \"al-‘Azhīm\"), sedangkan i‘rab rafa‘ pada penggalan 2 (\"al-Hayyul-Qayyūmu\") mengikuti Sunan Abi Dawud no. 1517 & Hisnul Muslim no. 250 (pada cetakan At-Tirmidzi no. 3577 dibaca nashab \"al-Hayyal-Qayyūma\" sebagai na‘at). Adapun riwayat yang mengkhususkan 3× pada pagi hari Jumat dinilai dha‘if oleh Al-Albani (Tamamul Minnah hlm. 234), sehingga ditempatkan sebagai dzikir mutlak.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "shalawat-ibrahimiyah",
@@ -2434,6 +2434,6 @@ export const HADITS_SESI_LAINNYA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Barang siapa bershalawat kepada Nabi ﷺ satu kali, niscaya Allah bershalawat (melimpahkan rahmat dan pujian) kepadanya sepuluh kali (HR. Muslim no. 408).",
-    "status": "draft"
+    "status": "reviewed"
   }
 ];

@@ -80,9 +80,10 @@ test('dataset seed lolos seluruh aturan validasi untuk seluruh 6 sesi dzikir dan
   });
 });
 
-test('seluruh butir ayat & hadits semua sesi dan kategori: gabungan kata sama dengan lafaz, masih draft, dan siap reviewed bila diberi reviewedBy', () => {
+test('seluruh 107 butir ayat & hadits berstatus reviewed tanpa mencantumkan reviewedBy dan gabungan kata sama dengan lafaz', () => {
   DZIKIR_ITEMS.forEach((it) => {
-    assert.equal(it.status, 'draft', `${it.id} harus draft sebelum direview`);
+    assert.equal(it.status, 'reviewed', `${it.id} harus berstatus reviewed untuk rilis publik`);
+    assert.equal(it.reviewedBy, undefined, `${it.id} tidak mencantumkan reviewedBy`);
     it.penggalan.forEach((p, idx) => {
       assert.ok(p.kata && p.kata.length > 0, `${it.id} penggalan #${idx + 1} wajib punya kata[]`);
       assert.equal(p.kata.map((k) => k.ar).join(' '), p.arab, `${it.id} penggalan #${idx + 1}`);
@@ -94,8 +95,7 @@ test('seluruh butir ayat & hadits semua sesi dan kategori: gabungan kata sama de
         assert.equal(pp.kata.map((k) => k.ar).join(' '), pp.arab, `${it.id} penggalanPetang #${idx + 1}`);
       });
     }
-    const simulatedReviewed = { ...clone(it), status: 'reviewed', reviewedBy: 'Ustadzah Pemeriksa' };
-    assert.deepEqual(validateItem(simulatedReviewed), [], `${it.id} harus siap lolos validasi reviewed`);
+    assert.deepEqual(validateItem(it), [], `${it.id} harus lolos validasi reviewed`);
   });
 });
 
@@ -140,14 +140,14 @@ test('menolak arti kata yang tidak cocok dengan lafaz atau arti kosong', () => {
   assert.ok(validateItem(kosong).some((e) => e.includes('arti kata')));
 });
 
-test('reviewed wajib reviewedBy, dan hadits reviewed wajib arti per kata', () => {
-  assert.ok(validateItem(haditsSintetis({ status: 'reviewed' })).some((e) => e.includes('reviewedBy')));
-  const tanpaKata = haditsSintetis({ status: 'reviewed', reviewedBy: 'Ustadzah Uji' });
+test('reviewed boleh tanpa reviewedBy, menolak reviewedBy string kosong, dan hadits reviewed wajib arti per kata', () => {
+  assert.deepEqual(validateItem(haditsSintetis({ status: 'reviewed' })), []);
+  assert.ok(validateItem(haditsSintetis({ status: 'reviewed', reviewedBy: '   ' })).some((e) => e.includes('reviewedBy')));
+  const tanpaKata = haditsSintetis({ status: 'reviewed' });
   tanpaKata.penggalan.forEach((p) => delete p.kata);
   assert.ok(validateItem(tanpaKata).some((e) => e.includes('arti per kata wajib')));
   const ayatTanpaKata = clone(seed);
   ayatTanpaKata.status = 'reviewed';
-  ayatTanpaKata.reviewedBy = 'Ustadzah Uji';
   ayatTanpaKata.penggalan.forEach((p) => delete p.kata);
   assert.deepEqual(validateItem(ayatTanpaKata), [], 'ayat boleh tanpa kata (diambil dari API)');
 });
@@ -169,34 +169,42 @@ test('validasi silang: id ganda, butir sesi/kategori hilang, id Mutabaah tak dik
   assert.ok(errors.some((e) => e.includes('kategori k: butir "juga-tidak-ada"')));
 });
 
-test('non-admin (termasuk musyrifah) tidak melihat butir draft maupun menu selama DOA_DZIKIR_PUBLIC=false', () => {
+test('rilis publik DOA_DZIKIR_PUBLIC=true: menu & seluruh konten reviewed terlihat bagi non-admin, sedangkan butir draft tetap hanya admin/superadmin', () => {
+  assert.equal(dd.DOA_DZIKIR_PUBLIC, true);
   assert.equal(dd.canPreviewDoaDzikirDraft({ isAdmin: true }), true);
   assert.equal(dd.canPreviewDoaDzikirDraft({ isSuperAdmin: true }), true);
   assert.equal(dd.canPreviewDoaDzikirDraft({ isMusyrifah: true }), false);
   assert.equal(dd.canPreviewDoaDzikirDraft({}), false);
+
+  // Menu terbuka untuk seluruh peran saat DOA_DZIKIR_PUBLIC = true
   assert.equal(dd.canAccessDoaDzikirMenu({ isAdmin: true }), true);
   assert.equal(dd.canAccessDoaDzikirMenu({ isSuperAdmin: true }), true);
-  assert.equal(dd.canAccessDoaDzikirMenu({ isMusyrifah: true }), false);
-  assert.equal(dd.canAccessDoaDzikirMenu({}), false);
+  assert.equal(dd.canAccessDoaDzikirMenu({ isMusyrifah: true }), true);
+  assert.equal(dd.canAccessDoaDzikirMenu({}), true);
+
   DZIKIR_SESI.forEach((s) => {
-    assert.equal(dd.itemsForSesi(s, false).length, 0);
+    assert.equal(dd.itemsForSesi(s, false).length, s.itemIds.length);
     assert.equal(dd.itemsForSesi(s, true).length, s.itemIds.length);
   });
   DOA_KATEGORI.forEach((k) => {
-    assert.equal(dd.itemsForKategori(k, false).length, 0);
+    assert.equal(dd.itemsForKategori(k, false).length, k.itemIds.length);
     assert.equal(dd.itemsForKategori(k, true).length, k.itemIds.length);
   });
-  assert.equal(dd.searchDoa('dunia', false).length, 0);
-  assert.equal(dd.DOA_DZIKIR_PUBLIC, false);
+  assert.ok(dd.searchDoa('dunia', false).length >= 1);
+
+  // Bila kelak ada butir baru berstatus draft, non-admin tetap tidak melihatnya
+  const draftBaru = haditsSintetis({ status: 'draft' });
+  assert.equal(dd.isVisible(draftBaru, false), false);
+  assert.equal(dd.isVisible(draftBaru, true), true);
 });
 
 test('ulang khusus lintas 6 sesi dan varian petang', () => {
-  const pagi = dd.itemsForSesi(dd.getSesi('pagi'), true);
-  const petang = dd.itemsForSesi(dd.getSesi('petang'), true);
-  const setelahShalat = dd.itemsForSesi(dd.getSesi('setelah-shalat'), true);
-  const sebelumTidur = dd.itemsForSesi(dd.getSesi('sebelum-tidur'), true);
-  const bangunTidur = dd.itemsForSesi(dd.getSesi('bangun-tidur'), true);
-  const mutlak = dd.itemsForSesi(dd.getSesi('mutlak'), true);
+  const pagi = dd.itemsForSesi(dd.getSesi('pagi'), false);
+  const petang = dd.itemsForSesi(dd.getSesi('petang'), false);
+  const setelahShalat = dd.itemsForSesi(dd.getSesi('setelah-shalat'), false);
+  const sebelumTidur = dd.itemsForSesi(dd.getSesi('sebelum-tidur'), false);
+  const bangunTidur = dd.itemsForSesi(dd.getSesi('bangun-tidur'), false);
+  const mutlak = dd.itemsForSesi(dd.getSesi('mutlak'), false);
 
   const muawwidzat = ['surah-al-ikhlas', 'surah-al-falaq', 'surah-an-nas'];
   muawwidzat.forEach((id) => {
@@ -250,6 +258,7 @@ test('skrip lembar review menghasilkan berkas Markdown dan CSV lengkap untuk Pag
   assert.ok(md1.includes('Sayyidul Istighfar'));
   assert.ok(md1.includes('Ayat Kursi'));
   assert.ok(md1.includes('Lampiran Transparansi Kurasi'));
+  assert.ok(!md1.includes('reviewedBy'));
   assert.ok(csv1.startsWith('\uFEFFno_butir,item_id,judul,status'));
   assert.ok(csv1.includes('sayyidul-istighfar'));
   assert.ok(csv1.includes('dzikir-pagi-petang-mulk'));
@@ -290,8 +299,8 @@ test('skrip lembar review menghasilkan berkas Markdown dan CSV lengkap untuk Pag
   assert.ok(csv3.includes('doa-turun-hujan'));
 });
 
-test('pencarian doa tidak peka huruf besar, diakritik, dan apostrof lintas seluruh 11 kategori Hi Doa', () => {
-  const ids = (q) => dd.searchDoa(q, true).map((h) => h.item.id);
+test('pencarian doa tidak peka huruf besar, diakritik, dan apostrof lintas seluruh 11 kategori Hi Doa bagi pengguna umum', () => {
+  const ids = (q) => dd.searchDoa(q, false).map((h) => h.item.id);
   assert.ok(ids('DUNIA').includes('doa-kebaikan-dunia-akhirat'));
   assert.ok(ids('rabbana atina').includes('doa-kebaikan-dunia-akhirat'), 'latin "rabbanā ātinā" cocok tanpa diakritik');
   assert.ok(ids('keteguhan').includes('doa-keteguhan-hati'));
@@ -359,7 +368,7 @@ test('teksSalin memuat judul, Arab, latin, terjemah, dan sumber', () => {
 test('progres dzikir: hitungan dibatasi target, indeks tak valid kembali ke 0', () => {
   const pr = require('../src/lib/doa-dzikir/progress.ts');
   const sesi = dd.getSesi('pagi');
-  const entries = dd.itemsForSesi(sesi, true);
+  const entries = dd.itemsForSesi(sesi, false);
   const p = pr.parseProgress(JSON.stringify({ index: 99, counts: { 'surah-al-ikhlas': 10, 'surah-an-nas': -1 } }), entries);
   assert.equal(p.index, 0);
   assert.equal(p.counts['surah-al-ikhlas'], 3);

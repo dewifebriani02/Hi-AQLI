@@ -18,8 +18,8 @@ export {
   MUTABAAH_ACTIVITY_IDS,
 } from './validate';
 
-/** Menu Hi Doa & Hi Dzikir terlihat oleh non-admin. Dinyalakan setelah konten direview (T6). */
-export const DOA_DZIKIR_PUBLIC = false;
+/** Menu Hi Doa & Hi Dzikir terlihat oleh seluruh pengguna setelah konten disetujui (T6). */
+export const DOA_DZIKIR_PUBLIC = true;
 
 /** Tombol "Hafalkan" & rute /hafalan aktif. Dinyalakan oleh tiket mode Hafalan (T5). */
 export const HAFALAN_ENABLED = true;

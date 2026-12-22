@@ -416,8 +416,11 @@ const judulDokumen = isAll
 
 mdLines.push(`# ${judulDokumen}`);
 mdLines.push('');
+const allReviewed = orderedItems.length > 0 && orderedItems.every((it) => it.status === 'reviewed');
 mdLines.push(
-  '> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — hanya terlihat oleh admin & superadmin, belum tampil ke musyrifah/thalibah).'
+  allReviewed && dd.DOA_DZIKIR_PUBLIC
+    ? '> **Status Dokumen:** DISETUJUI & AKTIF PUBLIK (seluruh butir berstatus `status: "reviewed"`, `DOA_DZIKIR_PUBLIC = true` — aktif untuk seluruh pengguna).'
+    : '> **Status Dokumen:** DRAF KURASI (masih terdapat butir `status: "draft"` atau `DOA_DZIKIR_PUBLIC = false`).'
 );
 mdLines.push(
   '> **Standar Derajat:** Hanya ayat Al-Qur\'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha\'if*, atau *maudhu\'* tidak dimasukkan.'
@@ -425,11 +428,10 @@ mdLines.push(
 mdLines.push('');
 mdLines.push('## Lembar Pengesahan Pemeriksa');
 mdLines.push('');
-mdLines.push('| Kolom | Isian Pemeriksa |');
+mdLines.push('| Kolom | Status |');
 mdLines.push('| --- | --- |');
-mdLines.push('| **Nama Pemeriksa (`reviewedBy`)** |  |');
-mdLines.push('| **Tanggal Pemeriksaan** |  |');
-mdLines.push('| **Keputusan Akhir** | `[ ] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |');
+mdLines.push(`| **Status Pemeriksaan** | ${allReviewed ? 'Disetujui Asatidzah' : 'Menunggu Pemeriksaan'} |`);
+mdLines.push(`| **Keputusan Akhir** | ${allReviewed ? '`[x] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir`' : '`[ ] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir`'} |`);
 mdLines.push('| **Catatan Umum** |  |');
 mdLines.push('');
 
@@ -484,7 +486,7 @@ orderedItems.forEach((item, index) => {
   const perawiStr = item.sumber.jenis === 'hadits' && item.sumber.perawi ? ` (Perawi: ${item.sumber.perawi})` : '';
   mdLines.push(`### ${index + 1}. ${item.judul}`);
   mdLines.push('');
-  mdLines.push(`- **ID:** \`${item.id}\` · **Status:** \`${item.status}\`${item.reviewedBy ? ` (oleh ${item.reviewedBy})` : ''}`);
+  mdLines.push(`- **ID:** \`${item.id}\` · **Status:** \`${item.status}\``);
   mdLines.push(`- **Penempatan & Jumlah Ulang:** ${formatPlacementSummary(item)}`);
   mdLines.push(`- **Sumber Induk:** ${labelSumber(item)}${perawiStr}`);
   mdLines.push(`- **Derajat & Penilaian:** ${labelDerajat(item)} — ${formatPenilaianDetail(item)}`);

@@ -70,7 +70,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Penghalang antara pandangan jin dan aurat anak Adam ketika seseorang masuk ke tempat buang hajat adalah mengucapkan: \"Bismillāh\" (HR. At-Tirmidzi no. 606; dishahihkan Al-Albani dalam Shahih Sunan At-Tirmidzi no. 606 & Irwa’ul Ghalil no. 50).",
     "catatan": "Penggabungan \"Bismillāh\" (HR. At-Tirmidzi no. 606, dishahihkan Al-Albani) dengan \"Allāhumma innī a‘ūdzu bika minal-khubutsi wal-khabā’its\" (HR. Al-Bukhari no. 142 & Muslim no. 375) mengikuti rangkuman Hisnul Muslim no. 10 dan terdapat pula secara tergabung dalam Mushannaf Ibnu Abi Syaibah no. 5 yang dishahihkan sanadnya oleh Al-Albani.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-keluar-wc",
@@ -103,7 +103,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Juga diriwayatkan dalam Sunan At-Tirmidzi no. 7 & Sunan Ibni Majah no. 300 (dishahihkan Al-Albani dalam Irwa’ul Ghalil no. 52).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-sebelum-wudhu",
@@ -140,7 +140,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "fadhilah": "Rasulullah ﷺ bersabda: \"Tidak ada shalat bagi orang yang tidak berwudhu, dan tidak ada wudhu (yang sempurna) bagi orang yang tidak menyebut nama Allah padanya\" (HR. Abu Dawud no. 101 & Ibnu Majah no. 399; dishahihkan Al-Albani dalam Irwa’ul Ghalil no. 81).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-setelah-wudhu",
@@ -272,7 +272,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Barang siapa menyempurnakan wudhu lalu mengucapkan doa ini, maka dibukakan baginya delapan pintu surga, ia dapat masuk dari pintu mana saja yang ia kehendaki (HR. Muslim no. 234 & At-Tirmidzi no. 55; dishahihkan Al-Albani).",
     "catatan": "Dua penggalan syahadat awal terdapat dalam Shahih Muslim no. 234, dan tambahan penggalan ke-3 (\"Allāhummaj‘alnī minat-tawwābīna…\") terdapat dalam Sunan At-Tirmidzi no. 55 yang dishahihkan Al-Albani dalam Shahih Sunan At-Tirmidzi no. 55 & Irwa’ul Ghalil no. 96.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-pergi-ke-masjid",
@@ -435,7 +435,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Lafaz mengikuti Shahih Al-Bukhari no. 6316 (ketika Bilal mengumandangkan adzan Subuh dan Nabi ﷺ keluar menuju shalat). Juga diriwayatkan dengan beberapa variasi tambahan anggota tubuh dalam Shahih Muslim no. 763.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-masuk-masjid-perlindungan",
@@ -511,7 +511,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "fadhilah": "Apabila seorang hamba mengucapkan doa ini ketika masuk masjid, setan berkata: \"Ia telah dijaga dariku sepanjang sisa hari ini\" (HR. Abu Dawud no. 466; dishahihkan Al-Albani dalam Shahih Sunan Abi Dawud no. 466 & Shahih Al-Kalim Ath-Thayyib no. 61).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-masuk-masjid",
@@ -554,7 +554,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Disunnahkan mendahulukan kaki kanan serta bershalawat dan mengucapkan salam kepada Nabi ﷺ sebelum membaca doa ini berdasarkan HR. Abu Dawud no. 465 & Ibnu Majah no. 772 (dishahihkan Al-Albani).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-keluar-masjid",
@@ -624,7 +624,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Penggalan 1 berasal dari Shahih Muslim no. 713, sedangkan penggalan 2 berasal dari Sunan Ibni Majah no. 773 (dishahihkan Al-Albani dalam Shahih Sunan Ibni Majah no. 627), sebagaimana dihimpun dalam Hisnul Muslim no. 21. Disunnahkan pula bershalawat dan salam kepada Nabi ﷺ ketika keluar masjid.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-saat-adzan",
@@ -749,7 +749,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Barang siapa mengucapkannya ketika mendengar muadzin (seusai muadzin mengumandangkan syahadat), maka diampuni dosanya (HR. Muslim no. 386). Sebelumnya, pendengar adzan menirukan ucapan muadzin kecuali pada \"Hayya ‘alash-shalāh\" dan \"Hayya ‘alal-falāh\" dijawab dengan \"Lā hawla wa lā quwwata illā billāh\" (HR. Al-Bukhari no. 611 & Muslim no. 385).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-setelah-adzan",
@@ -851,7 +851,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Didahului dengan bershalawat kepada Nabi ﷺ setelah menjawab muadzin (HR. Muslim no. 384). Barang siapa membaca doa ini seusai mendengar adzan, maka ia berhak mendapatkan syafaat Nabi ﷺ pada hari kiamat (HR. Al-Bukhari no. 614).",
     "catatan": "Tambahan populer di masyarakat \"innaka lā tukhliful-mī‘ād\" di akhir doa setelah adzan dinilai syadz (tidak shahih) oleh Syaikh Al-Albani dalam Irwa’ul Ghalil no. 243, sehingga tidak dimasukkan.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-keluar-rumah-tawakkal",
@@ -931,7 +931,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "fadhilah": "Dikatakan kepadanya saat itu: \"Engkau telah diberi petunjuk, telah dicukupi, dan telah dilindungi,\" sehingga setan-setan menyingkir darinya (HR. Abu Dawud no. 5095 & At-Tirmidzi no. 3426; dishahihkan Al-Albani).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-keluar-rumah-perlindungan",
@@ -1058,7 +1058,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "fadhilah": "Ummu Salamah radhiyallahu ‘anha menuturkan bahwa tidaklah Nabi ﷺ keluar dari rumahnya melainkan beliau mengarahkan pandangannya ke langit lalu membaca doa ini (HR. Abu Dawud no. 5094, At-Tirmidzi no. 3427, An-Nasa’i no. 5486 & Ibnu Majah no. 3884; dishahihkan Al-Albani).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-masuk-rumah",
@@ -1090,7 +1090,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Apabila seseorang masuk ke rumahnya lalu menyebut nama Allah (\"Bismillāh\") ketika masuk dan ketika makan, setan berkata (kepada teman-temannya): \"Tidak ada tempat bermalam dan tidak ada makan malam bagi kalian\" (HR. Muslim no. 2018), kemudian dilanjutkan mengucapkan salam kepada penghuni rumah (QS. An-Nur: 61).",
     "catatan": "Adapun hadits populer \"Bismillāhi walajnā, wa bismillāhi kharajnā, wa ‘alā Rabbinā tawakkalnā\" (HR. Abu Dawud no. 5096) dinilai dha‘if oleh Syaikh Al-Albani dalam Dha‘if Sunan Abi Dawud no. 5096 & Silsilah Al-Ahadits Adh-Dha‘ifah no. 5832 sehingga tidak dimasukkan.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-untuk-pengantin",
@@ -1162,7 +1162,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Juga diriwayatkan dalam Sunan At-Tirmidzi no. 1091 & Sunan Ibni Majah no. 1905 (dishahihkan Al-Albani). Untuk mendoakan mempelai perempuan dapat dibaca \"Bārakallāhu laki wa bāraka ‘alayki…\".",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-hubungan-suami-istri",
@@ -1228,7 +1228,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Jika ditakdirkan lahir seorang anak dari hubungan keduanya saat itu, maka setan tidak akan dapat mencelakakannya selamanya (HR. Al-Bukhari no. 141, 6388 & Muslim no. 1434).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-perlindungan-anak",
@@ -1314,7 +1314,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Nabi ﷺ biasa memohonkan perlindungan dengan doa ini untuk Al-Hasan dan Al-Husain, seraya bersabda bahwa Nabi Ibrahim ‘alaihis-salam dahulu memohonkan perlindungan dengannya untuk Isma‘il dan Ishaq (HR. Al-Bukhari no. 3371).",
     "catatan": "Lafaz \"U‘īdzukumā\" mengikuti riwayat Abu Dzarr dalam Shahih Al-Bukhari no. 3371 (lihat Fathul Bari) serta Sunan Abi Dawud no. 4737 & At-Tirmidzi no. 2060 (dishahihkan Al-Albani). Untuk satu anak laki-laki dibaca \"U‘īdzuka…\", satu anak perempuan \"U‘īdzuki…\", dan tiga anak atau lebih \"U‘īdzukum…\".",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-kafaratul-majelis",
@@ -1405,7 +1405,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "fadhilah": "Barang siapa duduk di suatu majelis lalu banyak senda gurau atau kekeliruan ucapan di dalamnya, kemudian sebelum bangkit dari majelis itu ia membaca doa ini, niscaya diampuni kesalahan yang terjadi di majelis tersebut (HR. At-Tirmidzi no. 3433 & Abu Dawud no. 4859; dishahihkan Al-Albani).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-sebelum-makan",
@@ -1437,7 +1437,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Rasulullah ﷺ bersabda kepada Umar bin Abi Salamah: \"Wahai anakku, sebutlah nama Allah (ucapkanlah Bismillāh), makanlah dengan tangan kananmu, dan makanlah dari makanan yang terdekat darimu\" (HR. Al-Bukhari no. 5376 & Muslim no. 2022).",
     "catatan": "Adapun doa populer sebelum makan \"Allāhumma bārik lanā fīmā razaqtanā wa qinā ‘adzāban-nār\" dinilai dha‘if jiddan oleh Syaikh Al-Albani (Dha‘if Al-Jami‘ no. 4311), sehingga sunnah yang shahih adalah mengucapkan \"Bismillāh\".",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-lupa-bismillah-makan",
@@ -1482,7 +1482,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Lafaz mengikuti Sunan Abi Dawud no. 3767 (\"Bismillāhi awwalahū wa ākhirah\"); terdapat pula varian shahih dalam Sunan At-Tirmidzi no. 1858 (\"Bismillāhi fī awwalihī wa ākhirih\", dishahihkan Al-Albani dalam Irwa’ul Ghalil no. 1965).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-sesudah-makan",
@@ -1569,7 +1569,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Sesungguhnya Allah ridha kepada seorang hamba yang memakan makanan lalu memuji-Nya atas makanan itu, dan meminum minuman lalu memuji-Nya atas minuman itu (HR. Muslim no. 2734).",
     "catatan": "Dipilih dari Shahih Al-Bukhari no. 5458 karena hadits populer \"Al-hamdulillāhilladzī ath‘amanī hādzā wa razaqanīhi min ghayri hawlin minnī wa lā quwwah\" (HR. At-Tirmidzi no. 3458 & Abu Dawud no. 4023) dinilai hasan saja oleh Syaikh Al-Albani (dikecualikan sesuai standar minimal Hasan Shahih / Shahih).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-untuk-pemberi-makan",
@@ -1634,7 +1634,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "perawi": "Abdullah bin Busr"
     },
     "derajat": "shahih",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-berbuka-di-rumah-orang",
@@ -1713,7 +1713,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Juga dishahihkan Al-Albani dalam Shahih Al-Jami‘ no. 1137. Adapun doa buka puasa pribadi \"Dzahabazh-zhama’u…\" (HR. Abu Dawud no. 2357) dinilai hasan saja oleh Al-Albani, dan \"Allāhumma laka shumtu…\" (HR. Abu Dawud no. 2358) dinilai dha‘if; rinciannya dicantumkan pada lampiran transparansi review.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-memakai-pakaian-baru",
@@ -1836,7 +1836,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Juga diriwayatkan dalam Sunan At-Tirmidzi no. 1767 (dishahihkan Al-Albani). Adapun doa memakai pakaian harian \"Al-hamdulillāhilladzī kasānī hādzā…\" (HR. Abu Dawud no. 4023) dinilai hasan saja oleh Syaikh Al-Albani sehingga tidak dimasukkan.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-untuk-pemakai-pakaian-baru-tubli",
@@ -1881,7 +1881,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Bila ditujukan kepada perempuan, dhamir mukhathabahnya dapat dibaca \"Tublīna wa yukhlifullāhu ta‘ālā\".",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-untuk-pemakai-pakaian-baru-ilbas",
@@ -1934,7 +1934,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Bila ditujukan kepada perempuan, dapat dibaca \"Ilbasī jadīdan, wa ‘īsyī hamīdan, wa mūtī syahīdah\".",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-melepas-pakaian",
@@ -1971,7 +1971,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "fadhilah": "Rasulullah ﷺ bersabda: \"Penghalang antara pandangan jin dan aurat anak Adam ketika seseorang melepas pakaiannya adalah mengucapkan: Bismillāh\" (HR. Ath-Thabarani dalam Al-Mu‘jam Al-Ausath dari Anas bin Malik; dishahihkan Al-Albani dalam Shahih Al-Jami‘ no. 3610 & Irwa’ul Ghalil no. 50).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-naik-kendaraan",
@@ -2206,7 +2206,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "fadhilah": "Nabi ﷺ tersenyum seusai membacanya, lalu bersabda: \"Sesungguhnya Tuhanmu kagum (ridha) kepada hamba-Nya apabila ia berdoa: Ampunilah dosa-dosaku, karena ia tahu bahwa tidak ada yang dapat mengampuni dosa selain Aku\" (HR. Abu Dawud no. 2602 & At-Tirmidzi no. 3446; dishahihkan Al-Albani).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-safar",
@@ -2529,7 +2529,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Ketika kembali dari safar, Nabi ﷺ membaca doa ini pula lalu menambahkan: \"Āyibūna tā’ibūna ‘ābidūna lirabbinā hāmidūn\" (HR. Muslim no. 1342).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-pulang-safar",
@@ -2697,7 +2697,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Dibaca Nabi ﷺ seusai bertakbir 3× di setiap tanah tinggi ketika kembali dari perjalanan jauh, haji, atau umrah (HR. Al-Bukhari no. 1797 & Muslim no. 1344).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-singgah-di-suatu-tempat",
@@ -2760,7 +2760,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Barang siapa singgah di suatu tempat lalu mengucapkan doa ini, maka tidak ada sesuatu pun yang membahayakannya hingga ia beranjak pergi dari tempat persinggahannya itu (HR. Muslim no. 2708).",
     "catatan": "Dipisahkan dari butir Dzikir Petang (`audzu-bikalimatillah-petang`, 3×) karena saat singgah di suatu tempat dalam perjalanan maupun di luar rumah dibaca 1× sesuai lafaz Shahih Muslim no. 2708.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-melepas-musafir",
@@ -2813,7 +2813,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Juga diriwayatkan dalam Sunan At-Tirmidzi no. 3443 (dishahihkan Al-Albani). Untuk musafir perempuan, harakat kaf dapat dibaca kasrah (\"dīnaki wa amānataki wa khawātīma ‘amalik\").",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-bekal-taqwa-musafir",
@@ -2888,7 +2888,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "nomor": "3444",
       "hukum": "hasan shahih"
     },
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-angin-kencang",
@@ -3019,7 +3019,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "perawi": "Aisyah"
     },
     "derajat": "shahih",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-memohon-hujan-aghitsna",
@@ -3050,7 +3050,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Nabi ﷺ mengangkat kedua tangannya lalu mengulanginya 3× dalam Shahih Al-Bukhari no. 1014 & Shahih Muslim no. 897.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-memohon-hujan-ghaytsan",
@@ -3133,7 +3133,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "nomor": "1169",
       "hukum": "shahih"
     },
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-turun-hujan",
@@ -3168,7 +3168,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Lafaz \"Allāhumma shayyiban nāfi‘ā\" terdapat pada riwayat Al-Kasymihani dalam Shahih Al-Bukhari no. 1032 (lihat Fathul Bari; pada riwayat Abu Dzarr tertulis \"Shayyiban nāfi‘ā\"), serta diriwayatkan pula dalam Sunan An-Nasa’i no. 1523 (dishahihkan Al-Albani): \"Allāhummaj‘alhu shayyiban nāfi‘ā\".",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-setelah-hujan",
@@ -3207,7 +3207,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Allah Ta‘ala berfirman ( dalam hadits qudsi ): \"Adapun orang yang berkata: Muthirnā bifadhlillāhi wa rahmatih, maka dialah orang yang beriman kepada-Ku dan mengingkari (pengaruh) bintang\" (HR. Al-Bukhari no. 846 & Muslim no. 71).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-hujan-lebat",
@@ -3292,7 +3292,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Juga diriwayatkan dalam Shahih Muslim no. 897.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-ruqyah-orang-sakit",
@@ -3393,7 +3393,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Nabi ﷺ membacanya sambil mengusap anggota keluarga yang sakit dengan tangan kanan beliau (HR. Al-Bukhari no. 5743 & Muslim no. 2191). Dalam Shahih Al-Bukhari no. 5675 juga terdapat lafaz \"isyfi wa antasy-Syāfī\" (tanpa dhamir \"-hī\", berlaku umum untuk laki-laki maupun perempuan).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-menjenguk-orang-sakit-la-basa",
@@ -3439,7 +3439,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "perawi": "Abdullah bin Abbas"
     },
     "derajat": "shahih",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-menjenguk-orang-sakit-7x",
@@ -3501,7 +3501,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Tidaklah seorang hamba muslim menjenguk orang sakit yang belum tiba ajalnya lalu mengucapkan doa ini 7× di sisinya, melainkan Allah akan menyembuhkannya dari penyakit tersebut (HR. Abu Dawud no. 3106 & At-Tirmidzi no. 2083; dishahihkan Al-Albani).",
     "catatan": "Untuk pasien perempuan, harakat kaf di akhir dapat dibaca kasrah (\"an yasyfiyaki\").",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-pegang-bagian-tubuh-sakit",
@@ -3563,7 +3563,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Rasulullah ﷺ mengajarkan: \"Letakkanlah tanganmu pada bagian tubuhmu yang terasa sakit, lalu ucapkanlah: Bismillāh (3×), dan ucapkanlah 7×: A‘ūdzu billāhi wa qudratihī min syarri mā ajidu wa uhādzir\" (HR. Muslim no. 2202).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tertimpa-musibah",
@@ -3645,7 +3645,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Tidaklah seorang muslim tertimpa suatu musibah lalu mengucapkan doa ini melainkan Allah memberinya pahala atas musibahnya dan menggantikan baginya dengan yang lebih baik darinya (HR. Muslim no. 918).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-takziyah",
@@ -3727,7 +3727,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Juga diriwayatkan dalam Shahih Muslim no. 923. Pada akhir pesan Nabi ﷺ kepada putrinya digunakan bentuk orang ketiga (\"faltashbir waltahtasib\"); apabila diucapkan langsung di hadapan orang yang ditakziyahi, para ulama menjelaskan boleh pula memakai bentuk sapaan langsung \"fashbir wahtasib\" (laki-laki) atau \"fashbirī wahtasibī\" (perempuan).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ucapan-ketika-qadar-tak-sesuai-harapan",
@@ -3770,7 +3770,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Rasulullah ﷺ bersabda: \"Bersemangatlah atas hal yang bermanfaat bagimu, mohonlah pertolongan kepada Allah dan jangan lemah. Jika sesuatu menimpamu, janganlah berkata: Seandainya aku berbuat begini tentu akan begini; tetapi katakanlah: Qadarullāhi wa mā syā’a fa‘al, karena kata seandainya membuka pintu amalan setan\" (HR. Muslim no. 2664).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-melihat-orang-tertimpa-cobaan",
@@ -3858,7 +3858,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "fadhilah": "Barang siapa melihat orang yang tertimpa cobaan lalu mengucapkan doa ini (dengan suara lirih tanpa terdengar oleh orang yang diuji agar tidak melukai perasaannya), maka ia tidak akan tertimpa cobaan tersebut (HR. At-Tirmidzi no. 3431 & 3432; dishahihkan Al-Albani dalam Silsilah Ash-Shahihah no. 602).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-berlindung-gelisah-sedih-lilitan-hutang",
@@ -3956,7 +3956,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Anas bin Malik radhiyallahu ‘anhu menuturkan bahwa ia sangat sering mendengar Rasulullah ﷺ memanjatkan doa perlindungan ini (HR. Al-Bukhari no. 2893 & 6369).",
     "catatan": "Urutan \"wal-jubni wal-bukhl\" mengikuti Shahih Al-Bukhari no. 6369 (dalam Bukhari no. 2893 tertulis \"wal-bukhli wal-jubn\"). Adapun doa populer pelunas hutang \"Allāhummakfinī bihalālika ‘an harāmika…\" (HR. At-Tirmidzi no. 3563) dinilai hasan saja oleh Syaikh Al-Albani sehingga disaring keluar.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-penghilang-kesedihan-al-quran-rabi-qalbi",
@@ -4228,7 +4228,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Tidaklah seseorang tertimpa kegelisahan dan kesedihan lalu membaca doa ini, melainkan Allah akan menghilangkan kegelisahan dan kesedihannya serta menggantikannya dengan kelapangan; dan Rasulullah ﷺ bersabda: \"Sudah sepantasnya bagi siapa saja yang mendengarnya untuk mempelajarinya\" (HR. Ahmad no. 3712; dishahihkan Al-Albani dalam Silsilah Ash-Shahihah no. 199 & Shahih Al-Kalim Ath-Thayyib no. 124).",
     "catatan": "Bagi perempuan yang berdoa sendirian, sebagian ulama menjelaskan boleh tetap memakai lafaz aslinya (\"‘abduka\" bermakna hamba secara umum) atau menyesuaikan menjadi \"Allāhumma innī amatuka wabnatu ‘abdika wabnatu amatik…\".",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-kesulitan-hebat-karb",
@@ -4361,7 +4361,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Juga diriwayatkan dalam Shahih Al-Bukhari no. 6345 & Shahih Muslim no. 2730.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-kesempitan-allahu-rabbi",
@@ -4418,7 +4418,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Juga diriwayatkan dalam Sunan Ibni Majah no. 3882 & dishahihkan Al-Albani dalam Shahih Al-Jami‘ no. 2620.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-kemudahan-urusan-sulit",
@@ -4505,7 +4505,7 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
       "nomor": "2886",
       "hukum": "shahih"
     },
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-shalat-istikharah",
@@ -4867,6 +4867,6 @@ export const HADITS_DOA_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Jabir bin Abdillah radhiyallahu ‘anhuma berkata: \"Rasulullah ﷺ mengajarkan kepada kami istikharah dalam segala urusan sebagaimana beliau mengajarkan surah dari Al-Qur’an: apabila salah seorang dari kalian hendak melakukan suatu urusan, hendaklah ia shalat dua rakaat selain shalat fardhu kemudian membaca doa ini dan menyebutkan keperluannya\" (HR. Al-Bukhari no. 1166, 6382 & 7390).",
     "catatan": "Sisipan keraguan perawi \"aw qāla: ‘ājili amrī wa ājilih\" (atau beliau bersabda: cepat atau lambatnya urusanku) tidak dimasukkan ke dalam penggalan bacaan agar tidak ikut terucap saat berdoa maupun dihafal di Tikrar. Ketika sampai pada kata \"hādzal-amra\" (urusan ini), orang yang berdoa menyebutkan atau menghadirkan hajatnya.",
-    "status": "draft"
+    "status": "reviewed"
   }
 ];

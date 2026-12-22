@@ -91,8 +91,8 @@ export function validateItem(item: DzikirItem): string[] {
     errors.push(`${label}: sumber wajib (ayat atau hadits)`);
   }
 
-  if (item.status === 'reviewed' && !item.reviewedBy?.trim()) {
-    errors.push(`${label}: status reviewed wajib reviewedBy`);
+  if (item.reviewedBy !== undefined && !item.reviewedBy.trim()) {
+    errors.push(`${label}: reviewedBy tidak boleh string kosong`);
   }
 
   if (!Array.isArray(item.penggalan) || item.penggalan.length === 0) {

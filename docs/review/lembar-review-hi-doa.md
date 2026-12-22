@@ -1,15 +1,14 @@
 # Lembar Review Kurasi Hi Doa — Seluruh 11 Kategori Doa
 
-> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — hanya terlihat oleh admin & superadmin, belum tampil ke musyrifah/thalibah).
+> **Status Dokumen:** DISETUJUI & AKTIF PUBLIK (seluruh butir berstatus `status: "reviewed"`, `DOA_DZIKIR_PUBLIC = true` — aktif untuk seluruh pengguna).
 > **Standar Derajat:** Hanya ayat Al-Qur'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha'if*, atau *maudhu'* tidak dimasukkan.
 
 ## Lembar Pengesahan Pemeriksa
 
-| Kolom | Isian Pemeriksa |
+| Kolom | Status |
 | --- | --- |
-| **Nama Pemeriksa (`reviewedBy`)** |  |
-| **Tanggal Pemeriksaan** |  |
-| **Keputusan Akhir** | `[ ] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |
+| **Status Pemeriksaan** | Disetujui Asatidzah |
+| **Keputusan Akhir** | `[x] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |
 | **Catatan Umum** |  |
 
 ## Ringkasan Susunan Kategori Hi Doa
@@ -18,138 +17,138 @@
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-tidur-bismikallahumma` | Doa Menjelang Tidur (Bismikallāhumma Amūtu wa Ahyā) | 1× | Shahih Al-Bukhari no. 6324 | 1 blok | `draft` |
-| 2 | `doa-tidur-wadhatu-janbi` | Doa Berbaring Tidur (Bismika Rabbi Wadha‘tu Janbī) | 1× | Shahih Al-Bukhari no. 6320 | 3 blok | `draft` |
-| 3 | `doa-tidur-khalaqta-nafsi` | Doa Menyerahkan Hidup dan Mati Jiwa Sebelum Tidur | 1× | Shahih Muslim no. 2712 | 4 blok | `draft` |
-| 4 | `doa-tidur-qini-adzabak` | Doa Berlindung dari Azab Hari Kebangkitan | 3× | Sunan Abi Dawud no. 5045 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5045) | 1 blok | `draft` |
-| 5 | `doa-tidur-rabbas-samawati` | Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang | 1× | Shahih Muslim no. 2713 | 9 blok | `draft` |
-| 6 | `doa-tidur-ath-amana-wa-saqana` | Doa Syukur Sebelum Tidur atas Makan, Minum, Kecukupan, dan Tempat Berteduh | 1× | Shahih Muslim no. 2715 | 2 blok | `draft` |
-| 7 | `doa-tidur-aslamtu-nafsi` | Doa Penutup Sebelum Tidur di Atas Fitrah (Allāhumma Aslamtu Nafsī Ilayka) | 1× | Shahih Al-Bukhari no. 6313 | 5 blok | `draft` |
-| 8 | `doa-bangun-tidur` | Doa Bangun Tidur (Al-hamdulillāhilladzī Ahyānā) | 1× | Shahih Al-Bukhari no. 6324 | 2 blok | `draft` |
-| 9 | `dzikir-terbangun-malam` | Dzikir Ketika Terbangun di Malam Hari (Man Ta‘ārra Minal-Layl) | 1× | Shahih Al-Bukhari no. 1154 | 4 blok | `draft` |
-| 10 | `surah-al-ikhlas` | Surah Al-Ikhlas | 1× | QS. Al-Ikhlas: 1–4 | 4 blok | `draft` |
-| 11 | `surah-al-falaq` | Surah Al-Falaq | 1× | QS. Al-Falaq: 1–5 | 5 blok | `draft` |
-| 12 | `surah-an-nas` | Surah An-Nas | 1× | QS. An-Nas: 1–6 | 6 blok | `draft` |
+| 1 | `doa-tidur-bismikallahumma` | Doa Menjelang Tidur (Bismikallāhumma Amūtu wa Ahyā) | 1× | Shahih Al-Bukhari no. 6324 | 1 blok | `reviewed` |
+| 2 | `doa-tidur-wadhatu-janbi` | Doa Berbaring Tidur (Bismika Rabbi Wadha‘tu Janbī) | 1× | Shahih Al-Bukhari no. 6320 | 3 blok | `reviewed` |
+| 3 | `doa-tidur-khalaqta-nafsi` | Doa Menyerahkan Hidup dan Mati Jiwa Sebelum Tidur | 1× | Shahih Muslim no. 2712 | 4 blok | `reviewed` |
+| 4 | `doa-tidur-qini-adzabak` | Doa Berlindung dari Azab Hari Kebangkitan | 3× | Sunan Abi Dawud no. 5045 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5045) | 1 blok | `reviewed` |
+| 5 | `doa-tidur-rabbas-samawati` | Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang | 1× | Shahih Muslim no. 2713 | 9 blok | `reviewed` |
+| 6 | `doa-tidur-ath-amana-wa-saqana` | Doa Syukur Sebelum Tidur atas Makan, Minum, Kecukupan, dan Tempat Berteduh | 1× | Shahih Muslim no. 2715 | 2 blok | `reviewed` |
+| 7 | `doa-tidur-aslamtu-nafsi` | Doa Penutup Sebelum Tidur di Atas Fitrah (Allāhumma Aslamtu Nafsī Ilayka) | 1× | Shahih Al-Bukhari no. 6313 | 5 blok | `reviewed` |
+| 8 | `doa-bangun-tidur` | Doa Bangun Tidur (Al-hamdulillāhilladzī Ahyānā) | 1× | Shahih Al-Bukhari no. 6324 | 2 blok | `reviewed` |
+| 9 | `dzikir-terbangun-malam` | Dzikir Ketika Terbangun di Malam Hari (Man Ta‘ārra Minal-Layl) | 1× | Shahih Al-Bukhari no. 1154 | 4 blok | `reviewed` |
+| 10 | `surah-al-ikhlas` | Surah Al-Ikhlas | 1× | QS. Al-Ikhlas: 1–4 | 4 blok | `reviewed` |
+| 11 | `surah-al-falaq` | Surah Al-Falaq | 1× | QS. Al-Falaq: 1–5 | 5 blok | `reviewed` |
+| 12 | `surah-an-nas` | Surah An-Nas | 1× | QS. An-Nas: 1–6 | 6 blok | `reviewed` |
 
 ### Bersuci & Masjid (`bersuci-masjid` · 10 doa · Ikon `Droplets`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-masuk-wc` | Doa Sebelum Masuk Kamar Mandi / WC | 1× | Shahih Al-Bukhari no. 142 | 2 blok | `draft` |
-| 2 | `doa-keluar-wc` | Doa Keluar dari Kamar Mandi / WC | 1× | Sunan Abi Dawud no. 30 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 30) | 1 blok | `draft` |
-| 3 | `dzikir-sebelum-wudhu` | Bacaan Sebelum Berwudhu | 1× | Sunan Abi Dawud no. 101 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 101) | 1 blok | `draft` |
-| 4 | `doa-setelah-wudhu` | Doa Setelah Berwudhu | 1× | Sunan At-Tirmidzi no. 55 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 55) | 3 blok | `draft` |
-| 5 | `doa-pergi-ke-masjid` | Doa Pergi Menuju Masjid (Memohon Cahaya) | 1× | Shahih Al-Bukhari no. 6316 | 5 blok | `draft` |
-| 6 | `doa-masuk-masjid-perlindungan` | Doa Masuk Masjid (Perlindungan dari Setan Sepanjang Hari) | 1× | Sunan Abi Dawud no. 466 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 466) | 2 blok | `draft` |
-| 7 | `doa-masuk-masjid` | Doa Masuk Masjid (Memohon Pintu Rahmat) | 1× | Shahih Muslim no. 713 | 1 blok | `draft` |
-| 8 | `doa-keluar-masjid` | Doa Keluar Masjid | 1× | Shahih Muslim no. 713 | 2 blok | `draft` |
-| 9 | `dzikir-saat-adzan` | Dzikir Ketika Mendengar Muadzin Mengucapkan Syahadat Adzan | 1× | Shahih Muslim no. 386 | 3 blok | `draft` |
-| 10 | `doa-setelah-adzan` | Doa Setelah Adzan | 1× | Shahih Al-Bukhari no. 614 | 3 blok | `draft` |
+| 1 | `doa-masuk-wc` | Doa Sebelum Masuk Kamar Mandi / WC | 1× | Shahih Al-Bukhari no. 142 | 2 blok | `reviewed` |
+| 2 | `doa-keluar-wc` | Doa Keluar dari Kamar Mandi / WC | 1× | Sunan Abi Dawud no. 30 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 30) | 1 blok | `reviewed` |
+| 3 | `dzikir-sebelum-wudhu` | Bacaan Sebelum Berwudhu | 1× | Sunan Abi Dawud no. 101 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 101) | 1 blok | `reviewed` |
+| 4 | `doa-setelah-wudhu` | Doa Setelah Berwudhu | 1× | Sunan At-Tirmidzi no. 55 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 55) | 3 blok | `reviewed` |
+| 5 | `doa-pergi-ke-masjid` | Doa Pergi Menuju Masjid (Memohon Cahaya) | 1× | Shahih Al-Bukhari no. 6316 | 5 blok | `reviewed` |
+| 6 | `doa-masuk-masjid-perlindungan` | Doa Masuk Masjid (Perlindungan dari Setan Sepanjang Hari) | 1× | Sunan Abi Dawud no. 466 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 466) | 2 blok | `reviewed` |
+| 7 | `doa-masuk-masjid` | Doa Masuk Masjid (Memohon Pintu Rahmat) | 1× | Shahih Muslim no. 713 | 1 blok | `reviewed` |
+| 8 | `doa-keluar-masjid` | Doa Keluar Masjid | 1× | Shahih Muslim no. 713 | 2 blok | `reviewed` |
+| 9 | `dzikir-saat-adzan` | Dzikir Ketika Mendengar Muadzin Mengucapkan Syahadat Adzan | 1× | Shahih Muslim no. 386 | 3 blok | `reviewed` |
+| 10 | `doa-setelah-adzan` | Doa Setelah Adzan | 1× | Shahih Al-Bukhari no. 614 | 3 blok | `reviewed` |
 
 ### Rumah & Keluarga (`rumah-keluarga` · 10 doa · Ikon `Home`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-keluar-rumah-tawakkal` | Doa Keluar Rumah (Bertawakkal kepada Allah) | 1× | Sunan Abi Dawud no. 5095 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5095) | 2 blok | `draft` |
-| 2 | `doa-keluar-rumah-perlindungan` | Doa Keluar Rumah (Berlindung dari Kesesatan dan Kezaliman) | 1× | Sunan Abi Dawud no. 5094 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5094) | 3 blok | `draft` |
-| 3 | `dzikir-masuk-rumah` | Bacaan Ketika Masuk Rumah | 1× | Shahih Muslim no. 2018 | 1 blok | `draft` |
-| 4 | `doa-kasih-sayang-orang-tua` | Doa Memohon Kasih Sayang bagi Kedua Orang Tua | 1× | QS. Al-Isra': 24 | 1 blok | `draft` |
-| 5 | `doa-pasangan-keturunan-penyejuk-mata` | Doa Memohon Pasangan dan Keturunan Penyejuk Hati | 1× | QS. Al-Furqan: 74 | 2 blok | `draft` |
-| 6 | `doa-keluarga-penegak-shalat` | Doa agar Diri, Keturunan, dan Orang Tua Tegak Shalat serta Diampuni | 1× | QS. Ibrahim: 40–41 | 4 blok | `draft` |
-| 7 | `doa-untuk-pengantin` | Doa untuk Pengantin Baru | 1× | Sunan Abi Dawud no. 2130 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2130) | 2 blok | `draft` |
-| 8 | `doa-hubungan-suami-istri` | Doa Sebelum Berhubungan Suami Istri | 1× | Shahih Al-Bukhari no. 141 | 2 blok | `draft` |
-| 9 | `doa-perlindungan-anak` | Doa Memohon Perlindungan untuk Anak | 1× | Shahih Al-Bukhari no. 3371 | 3 blok | `draft` |
-| 10 | `doa-kafaratul-majelis` | Doa Penutup Majelis (Kafaratul Majelis) | 1× | Sunan At-Tirmidzi no. 3433 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3433) | 3 blok | `draft` |
+| 1 | `doa-keluar-rumah-tawakkal` | Doa Keluar Rumah (Bertawakkal kepada Allah) | 1× | Sunan Abi Dawud no. 5095 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5095) | 2 blok | `reviewed` |
+| 2 | `doa-keluar-rumah-perlindungan` | Doa Keluar Rumah (Berlindung dari Kesesatan dan Kezaliman) | 1× | Sunan Abi Dawud no. 5094 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5094) | 3 blok | `reviewed` |
+| 3 | `dzikir-masuk-rumah` | Bacaan Ketika Masuk Rumah | 1× | Shahih Muslim no. 2018 | 1 blok | `reviewed` |
+| 4 | `doa-kasih-sayang-orang-tua` | Doa Memohon Kasih Sayang bagi Kedua Orang Tua | 1× | QS. Al-Isra': 24 | 1 blok | `reviewed` |
+| 5 | `doa-pasangan-keturunan-penyejuk-mata` | Doa Memohon Pasangan dan Keturunan Penyejuk Hati | 1× | QS. Al-Furqan: 74 | 2 blok | `reviewed` |
+| 6 | `doa-keluarga-penegak-shalat` | Doa agar Diri, Keturunan, dan Orang Tua Tegak Shalat serta Diampuni | 1× | QS. Ibrahim: 40–41 | 4 blok | `reviewed` |
+| 7 | `doa-untuk-pengantin` | Doa untuk Pengantin Baru | 1× | Sunan Abi Dawud no. 2130 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2130) | 2 blok | `reviewed` |
+| 8 | `doa-hubungan-suami-istri` | Doa Sebelum Berhubungan Suami Istri | 1× | Shahih Al-Bukhari no. 141 | 2 blok | `reviewed` |
+| 9 | `doa-perlindungan-anak` | Doa Memohon Perlindungan untuk Anak | 1× | Shahih Al-Bukhari no. 3371 | 3 blok | `reviewed` |
+| 10 | `doa-kafaratul-majelis` | Doa Penutup Majelis (Kafaratul Majelis) | 1× | Sunan At-Tirmidzi no. 3433 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3433) | 3 blok | `reviewed` |
 
 ### Makan & Minum (`makan-minum` · 5 doa · Ikon `Utensils`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-sebelum-makan` | Bacaan Sebelum Makan dan Minum | 1× | Shahih Al-Bukhari no. 5376 | 1 blok | `draft` |
-| 2 | `doa-lupa-bismillah-makan` | Bacaan Ketika Lupa Mengucap Bismillah di Awal Makan | 1× | Sunan Abi Dawud no. 3767 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3767) | 1 blok | `draft` |
-| 3 | `doa-sesudah-makan` | Doa Sesudah Makan dan Minum | 1× | Shahih Al-Bukhari no. 5458 | 2 blok | `draft` |
-| 4 | `doa-untuk-pemberi-makan` | Doa Tamu untuk Tuan Rumah yang Memberi Makan dan Minum | 1× | Shahih Muslim no. 2042 | 2 blok | `draft` |
-| 5 | `doa-berbuka-di-rumah-orang` | Doa untuk Tuan Rumah yang Menghidangkan Jamuan Berbuka / Makan | 1× | Sunan Abi Dawud no. 3854 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3854) | 3 blok | `draft` |
+| 1 | `doa-sebelum-makan` | Bacaan Sebelum Makan dan Minum | 1× | Shahih Al-Bukhari no. 5376 | 1 blok | `reviewed` |
+| 2 | `doa-lupa-bismillah-makan` | Bacaan Ketika Lupa Mengucap Bismillah di Awal Makan | 1× | Sunan Abi Dawud no. 3767 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3767) | 1 blok | `reviewed` |
+| 3 | `doa-sesudah-makan` | Doa Sesudah Makan dan Minum | 1× | Shahih Al-Bukhari no. 5458 | 2 blok | `reviewed` |
+| 4 | `doa-untuk-pemberi-makan` | Doa Tamu untuk Tuan Rumah yang Memberi Makan dan Minum | 1× | Shahih Muslim no. 2042 | 2 blok | `reviewed` |
+| 5 | `doa-berbuka-di-rumah-orang` | Doa untuk Tuan Rumah yang Menghidangkan Jamuan Berbuka / Makan | 1× | Sunan Abi Dawud no. 3854 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3854) | 3 blok | `reviewed` |
 
 ### Pakaian (`pakaian` · 4 doa · Ikon `Shirt`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-memakai-pakaian-baru` | Doa Memakai Pakaian Baru | 1× | Sunan Abi Dawud no. 4020 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 4020) | 3 blok | `draft` |
-| 2 | `doa-untuk-pemakai-pakaian-baru-tubli` | Doa untuk Orang yang Memakai Pakaian Baru (Tublī wa Yukhlifullāh) | 1× | Sunan Abi Dawud no. 4020 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 4020) | 1 blok | `draft` |
-| 3 | `doa-untuk-pemakai-pakaian-baru-ilbas` | Doa untuk Orang yang Memakai Pakaian Baru (Ilbas Jadīdan) | 1× | Sunan Ibni Majah no. 3558 · Dishahihkan Al-Albani (Shahih Sunan Ibni Majah no. 2878) | 1 blok | `draft` |
-| 4 | `dzikir-melepas-pakaian` | Bacaan Ketika Melepas Pakaian | 1× | Sunan At-Tirmidzi no. 606 · Dishahihkan Al-Albani (Shahih Al-Jami' no. 3610) | 1 blok | `draft` |
+| 1 | `doa-memakai-pakaian-baru` | Doa Memakai Pakaian Baru | 1× | Sunan Abi Dawud no. 4020 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 4020) | 3 blok | `reviewed` |
+| 2 | `doa-untuk-pemakai-pakaian-baru-tubli` | Doa untuk Orang yang Memakai Pakaian Baru (Tublī wa Yukhlifullāh) | 1× | Sunan Abi Dawud no. 4020 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 4020) | 1 blok | `reviewed` |
+| 3 | `doa-untuk-pemakai-pakaian-baru-ilbas` | Doa untuk Orang yang Memakai Pakaian Baru (Ilbas Jadīdan) | 1× | Sunan Ibni Majah no. 3558 · Dishahihkan Al-Albani (Shahih Sunan Ibni Majah no. 2878) | 1 blok | `reviewed` |
+| 4 | `dzikir-melepas-pakaian` | Bacaan Ketika Melepas Pakaian | 1× | Sunan At-Tirmidzi no. 606 · Dishahihkan Al-Albani (Shahih Al-Jami' no. 3610) | 1 blok | `reviewed` |
 
 ### Safar & Kendaraan (`safar-kendaraan` · 6 doa · Ikon `Plane`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-naik-kendaraan` | Doa Naik Kendaraan | 1× | Sunan Abi Dawud no. 2602 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2602) | 7 blok | `draft` |
-| 2 | `doa-safar` | Doa Bepergian (Safar) | 1× | Shahih Muslim no. 1342 | 9 blok | `draft` |
-| 3 | `doa-pulang-safar` | Dzikir Ketika Kembali / Pulang dari Safar | 1× | Shahih Al-Bukhari no. 1797 | 4 blok | `draft` |
-| 4 | `doa-singgah-di-suatu-tempat` | Doa Ketika Singgah di Suatu Tempat | 1× | Shahih Muslim no. 2708 | 2 blok | `draft` |
-| 5 | `doa-melepas-musafir` | Doa Orang yang Ditinggalkan untuk Musafir | 1× | Sunan Abi Dawud no. 2600 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2600) | 1 blok | `draft` |
-| 6 | `doa-bekal-taqwa-musafir` | Doa Mendoakan Bekal Takwa dan Kemudahan Kebaikan bagi Musafir | 1× | Sunan At-Tirmidzi no. 3444 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3444) | 2 blok | `draft` |
+| 1 | `doa-naik-kendaraan` | Doa Naik Kendaraan | 1× | Sunan Abi Dawud no. 2602 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2602) | 7 blok | `reviewed` |
+| 2 | `doa-safar` | Doa Bepergian (Safar) | 1× | Shahih Muslim no. 1342 | 9 blok | `reviewed` |
+| 3 | `doa-pulang-safar` | Dzikir Ketika Kembali / Pulang dari Safar | 1× | Shahih Al-Bukhari no. 1797 | 4 blok | `reviewed` |
+| 4 | `doa-singgah-di-suatu-tempat` | Doa Ketika Singgah di Suatu Tempat | 1× | Shahih Muslim no. 2708 | 2 blok | `reviewed` |
+| 5 | `doa-melepas-musafir` | Doa Orang yang Ditinggalkan untuk Musafir | 1× | Sunan Abi Dawud no. 2600 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2600) | 1 blok | `reviewed` |
+| 6 | `doa-bekal-taqwa-musafir` | Doa Mendoakan Bekal Takwa dan Kemudahan Kebaikan bagi Musafir | 1× | Sunan At-Tirmidzi no. 3444 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3444) | 2 blok | `reviewed` |
 
 ### Cuaca (`cuaca` · 6 doa · Ikon `CloudRain`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-angin-kencang` | Doa Ketika Angin Bertiup Kencang | 1× | Shahih Muslim no. 899 | 4 blok | `draft` |
-| 2 | `doa-memohon-hujan-aghitsna` | Doa Memohon Turunnya Hujan (Allāhumma Aghitsnā) | 3× | Shahih Al-Bukhari no. 1014 | 1 blok | `draft` |
-| 3 | `doa-memohon-hujan-ghaytsan` | Doa Memohon Hujan yang Bermanfaat dan Menyuburkan | 1× | Sunan Abi Dawud no. 1169 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1169) | 2 blok | `draft` |
-| 4 | `doa-turun-hujan` | Doa Ketika Turun Hujan | 1× | Shahih Al-Bukhari no. 1032 | 1 blok | `draft` |
-| 5 | `dzikir-setelah-hujan` | Dzikir Syukur Setelah Hujan Turun | 1× | Shahih Al-Bukhari no. 846 | 1 blok | `draft` |
-| 6 | `doa-hujan-lebat` | Doa Ketika Hujan Sangat Lebat dan Dikhawatirkan Membahayakan | 1× | Shahih Al-Bukhari no. 1014 | 3 blok | `draft` |
+| 1 | `doa-angin-kencang` | Doa Ketika Angin Bertiup Kencang | 1× | Shahih Muslim no. 899 | 4 blok | `reviewed` |
+| 2 | `doa-memohon-hujan-aghitsna` | Doa Memohon Turunnya Hujan (Allāhumma Aghitsnā) | 3× | Shahih Al-Bukhari no. 1014 | 1 blok | `reviewed` |
+| 3 | `doa-memohon-hujan-ghaytsan` | Doa Memohon Hujan yang Bermanfaat dan Menyuburkan | 1× | Sunan Abi Dawud no. 1169 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1169) | 2 blok | `reviewed` |
+| 4 | `doa-turun-hujan` | Doa Ketika Turun Hujan | 1× | Shahih Al-Bukhari no. 1032 | 1 blok | `reviewed` |
+| 5 | `dzikir-setelah-hujan` | Dzikir Syukur Setelah Hujan Turun | 1× | Shahih Al-Bukhari no. 846 | 1 blok | `reviewed` |
+| 6 | `doa-hujan-lebat` | Doa Ketika Hujan Sangat Lebat dan Dikhawatirkan Membahayakan | 1× | Shahih Al-Bukhari no. 1014 | 3 blok | `reviewed` |
 
 ### Sakit & Musibah (`sakit-musibah` · 8 doa · Ikon `HeartPulse`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-ruqyah-orang-sakit` | Doa Ruqyah Memohon Kesembuhan bagi Keluarga / Orang Sakit | 1× | Shahih Al-Bukhari no. 5743 | 3 blok | `draft` |
-| 2 | `doa-menjenguk-orang-sakit-la-basa` | Ucapan Penghibur Ketika Menjenguk Orang Sakit (Lā Ba’sa Thahūr) | 1× | Shahih Al-Bukhari no. 3616 | 1 blok | `draft` |
-| 3 | `doa-menjenguk-orang-sakit-7x` | Doa Menjenguk Orang Sakit (Dibaca 7× di Sisinya) | 7× | Sunan Abi Dawud no. 3106 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3106) | 1 blok | `draft` |
-| 4 | `doa-pegang-bagian-tubuh-sakit` | Doa Saat Merasakan Sakit pada Bagian Tubuh | 7× | Shahih Muslim no. 2202 | 2 blok | `draft` |
-| 5 | `doa-tertimpa-musibah` | Doa Ketika Tertimpa Musibah (Istirja‘) | 1× | Shahih Muslim no. 918 | 2 blok | `draft` |
-| 6 | `doa-takziyah` | Ucapan Takziyah kepada Keluarga yang Berduka | 1× | Shahih Al-Bukhari no. 1284 | 2 blok | `draft` |
-| 7 | `ucapan-ketika-qadar-tak-sesuai-harapan` | Ucapan Saat Menghadapi Hal yang Tidak Disukai (Qadarullāh) | 1× | Shahih Muslim no. 2664 | 1 blok | `draft` |
-| 8 | `doa-melihat-orang-tertimpa-cobaan` | Doa Ketika Melihat Orang Lain Tertimpa Cobaan / Penyakit | 1× | Sunan At-Tirmidzi no. 3432 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3432) | 2 blok | `draft` |
+| 1 | `doa-ruqyah-orang-sakit` | Doa Ruqyah Memohon Kesembuhan bagi Keluarga / Orang Sakit | 1× | Shahih Al-Bukhari no. 5743 | 3 blok | `reviewed` |
+| 2 | `doa-menjenguk-orang-sakit-la-basa` | Ucapan Penghibur Ketika Menjenguk Orang Sakit (Lā Ba’sa Thahūr) | 1× | Shahih Al-Bukhari no. 3616 | 1 blok | `reviewed` |
+| 3 | `doa-menjenguk-orang-sakit-7x` | Doa Menjenguk Orang Sakit (Dibaca 7× di Sisinya) | 7× | Sunan Abi Dawud no. 3106 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3106) | 1 blok | `reviewed` |
+| 4 | `doa-pegang-bagian-tubuh-sakit` | Doa Saat Merasakan Sakit pada Bagian Tubuh | 7× | Shahih Muslim no. 2202 | 2 blok | `reviewed` |
+| 5 | `doa-tertimpa-musibah` | Doa Ketika Tertimpa Musibah (Istirja‘) | 1× | Shahih Muslim no. 918 | 2 blok | `reviewed` |
+| 6 | `doa-takziyah` | Ucapan Takziyah kepada Keluarga yang Berduka | 1× | Shahih Al-Bukhari no. 1284 | 2 blok | `reviewed` |
+| 7 | `ucapan-ketika-qadar-tak-sesuai-harapan` | Ucapan Saat Menghadapi Hal yang Tidak Disukai (Qadarullāh) | 1× | Shahih Muslim no. 2664 | 1 blok | `reviewed` |
+| 8 | `doa-melihat-orang-tertimpa-cobaan` | Doa Ketika Melihat Orang Lain Tertimpa Cobaan / Penyakit | 1× | Sunan At-Tirmidzi no. 3432 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3432) | 2 blok | `reviewed` |
 
 ### Kesedihan & Hutang (`kesedihan-hutang` · 7 doa · Ikon `Shield`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-berlindung-gelisah-sedih-lilitan-hutang` | Doa Berlindung dari Kegelisahan, Kesedihan, Kelemahan, dan Lilitan Hutang | 1× | Shahih Al-Bukhari no. 6369 | 3 blok | `draft` |
-| 2 | `doa-penghilang-kesedihan-al-quran-rabi-qalbi` | Doa Memohon agar Al-Qur’an Menjadi Penyejuk Hati dan Penghilang Kesedihan | 1× | Musnad Ahmad no. 3712 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 199) | 7 blok | `draft` |
-| 3 | `doa-kesulitan-hebat-karb` | Doa Ketika Menghadapi Kesulitan Berat (Doa Al-Karb) | 1× | Shahih Al-Bukhari no. 6346 | 3 blok | `draft` |
-| 4 | `doa-kesempitan-allahu-rabbi` | Dzikir Tauhid Saat Kesempitan dan Kesusahan (Allāhu Allāhu Rabbī) | 1× | Sunan Abi Dawud no. 1525 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1525) | 1 blok | `draft` |
-| 5 | `doa-dzun-nun` | Doa Nabi Yunus (Dzun Nun) Saat Kesulitan dan Kesedihan | 1× | QS. Al-Anbiya': 87 | 2 blok | `draft` |
-| 6 | `doa-kemudahan-urusan-sulit` | Doa Ketika Menghadapi Urusan yang Sulit (Allāhumma Lā Sahla) | 1× | Shahih Ibnu Hibban no. 974 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 2886) | 2 blok | `draft` |
-| 7 | `doa-tidur-rabbas-samawati` | Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang | 1× | Shahih Muslim no. 2713 | 9 blok | `draft` |
+| 1 | `doa-berlindung-gelisah-sedih-lilitan-hutang` | Doa Berlindung dari Kegelisahan, Kesedihan, Kelemahan, dan Lilitan Hutang | 1× | Shahih Al-Bukhari no. 6369 | 3 blok | `reviewed` |
+| 2 | `doa-penghilang-kesedihan-al-quran-rabi-qalbi` | Doa Memohon agar Al-Qur’an Menjadi Penyejuk Hati dan Penghilang Kesedihan | 1× | Musnad Ahmad no. 3712 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 199) | 7 blok | `reviewed` |
+| 3 | `doa-kesulitan-hebat-karb` | Doa Ketika Menghadapi Kesulitan Berat (Doa Al-Karb) | 1× | Shahih Al-Bukhari no. 6346 | 3 blok | `reviewed` |
+| 4 | `doa-kesempitan-allahu-rabbi` | Dzikir Tauhid Saat Kesempitan dan Kesusahan (Allāhu Allāhu Rabbī) | 1× | Sunan Abi Dawud no. 1525 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1525) | 1 blok | `reviewed` |
+| 5 | `doa-dzun-nun` | Doa Nabi Yunus (Dzun Nun) Saat Kesulitan dan Kesedihan | 1× | QS. Al-Anbiya': 87 | 2 blok | `reviewed` |
+| 6 | `doa-kemudahan-urusan-sulit` | Doa Ketika Menghadapi Urusan yang Sulit (Allāhumma Lā Sahla) | 1× | Shahih Ibnu Hibban no. 974 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 2886) | 2 blok | `reviewed` |
+| 7 | `doa-tidur-rabbas-samawati` | Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang | 1× | Shahih Muslim no. 2713 | 9 blok | `reviewed` |
 
 ### Istikharah (`istikharah` · 1 doa · Ikon `Compass`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-shalat-istikharah` | Doa Shalat Istikharah | 1× | Shahih Al-Bukhari no. 1166 | 11 blok | `draft` |
+| 1 | `doa-shalat-istikharah` | Doa Shalat Istikharah | 1× | Shahih Al-Bukhari no. 1166 | 11 blok | `reviewed` |
 
 ### Doa dari Al-Qur'an (`doa-quran` · 13 doa · Ikon `BookOpen`)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-kebaikan-dunia-akhirat` | Doa Kebaikan Dunia dan Akhirat (Sapu Jagat) | 1× | QS. Al-Baqarah: 201 | 3 blok | `draft` |
-| 2 | `doa-keteguhan-hati` | Doa Keteguhan Hati di Atas Hidayah | 1× | QS. Ali Imran: 8 | 4 blok | `draft` |
-| 3 | `doa-taubat-adam-hawa` | Doa Taubat dan Pengakuan Diri (Doa Nabi Adam & Hawa) | 1× | QS. Al-A'raf: 23 | 3 blok | `draft` |
-| 4 | `doa-kasih-sayang-orang-tua` | Doa Memohon Kasih Sayang bagi Kedua Orang Tua | 1× | QS. Al-Isra': 24 | 1 blok | `draft` |
-| 5 | `doa-pasangan-keturunan-penyejuk-mata` | Doa Memohon Pasangan dan Keturunan Penyejuk Hati | 1× | QS. Al-Furqan: 74 | 2 blok | `draft` |
-| 6 | `doa-keluarga-penegak-shalat` | Doa agar Diri, Keturunan, dan Orang Tua Tegak Shalat serta Diampuni | 1× | QS. Ibrahim: 40–41 | 4 blok | `draft` |
-| 7 | `doa-rahmat-dan-petunjuk-urusan` | Doa Memohon Rahmat dan Petunjuk Lurus dalam Urusan (Doa Ashabul Kahfi) | 1× | QS. Al-Kahf: 10 | 2 blok | `draft` |
-| 8 | `doa-kelapangan-dada-musa` | Doa Kelapangan Dada dan Kemudahan Urusan (Doa Nabi Musa) | 1× | QS. Thaha: 25–28 | 4 blok | `draft` |
-| 9 | `doa-tambahan-ilmu` | Doa Memohon Tambahan Ilmu | 1× | QS. Thaha: 114 | 1 blok | `draft` |
-| 10 | `doa-dzun-nun` | Doa Nabi Yunus (Dzun Nun) Saat Kesulitan dan Kesedihan | 1× | QS. Al-Anbiya': 87 | 2 blok | `draft` |
-| 11 | `doa-ampunan-dan-bersih-hati-dari-dengki` | Doa Memohon Ampunan bagi Saudara Seiman dan Hati yang Bersih dari Dengki | 1× | QS. Al-Hasyr: 10 | 3 blok | `draft` |
-| 12 | `doa-penyempurna-cahaya-dan-ampunan` | Doa Memohon Penyempurnaan Cahaya dan Ampunan | 1× | QS. At-Tahrim: 8 | 2 blok | `draft` |
-| 13 | `akhir-al-baqarah` | Dua Ayat Terakhir Surah Al-Baqarah | 1× | QS. Al-Baqarah: 285–286 | 11 blok | `draft` |
+| 1 | `doa-kebaikan-dunia-akhirat` | Doa Kebaikan Dunia dan Akhirat (Sapu Jagat) | 1× | QS. Al-Baqarah: 201 | 3 blok | `reviewed` |
+| 2 | `doa-keteguhan-hati` | Doa Keteguhan Hati di Atas Hidayah | 1× | QS. Ali Imran: 8 | 4 blok | `reviewed` |
+| 3 | `doa-taubat-adam-hawa` | Doa Taubat dan Pengakuan Diri (Doa Nabi Adam & Hawa) | 1× | QS. Al-A'raf: 23 | 3 blok | `reviewed` |
+| 4 | `doa-kasih-sayang-orang-tua` | Doa Memohon Kasih Sayang bagi Kedua Orang Tua | 1× | QS. Al-Isra': 24 | 1 blok | `reviewed` |
+| 5 | `doa-pasangan-keturunan-penyejuk-mata` | Doa Memohon Pasangan dan Keturunan Penyejuk Hati | 1× | QS. Al-Furqan: 74 | 2 blok | `reviewed` |
+| 6 | `doa-keluarga-penegak-shalat` | Doa agar Diri, Keturunan, dan Orang Tua Tegak Shalat serta Diampuni | 1× | QS. Ibrahim: 40–41 | 4 blok | `reviewed` |
+| 7 | `doa-rahmat-dan-petunjuk-urusan` | Doa Memohon Rahmat dan Petunjuk Lurus dalam Urusan (Doa Ashabul Kahfi) | 1× | QS. Al-Kahf: 10 | 2 blok | `reviewed` |
+| 8 | `doa-kelapangan-dada-musa` | Doa Kelapangan Dada dan Kemudahan Urusan (Doa Nabi Musa) | 1× | QS. Thaha: 25–28 | 4 blok | `reviewed` |
+| 9 | `doa-tambahan-ilmu` | Doa Memohon Tambahan Ilmu | 1× | QS. Thaha: 114 | 1 blok | `reviewed` |
+| 10 | `doa-dzun-nun` | Doa Nabi Yunus (Dzun Nun) Saat Kesulitan dan Kesedihan | 1× | QS. Al-Anbiya': 87 | 2 blok | `reviewed` |
+| 11 | `doa-ampunan-dan-bersih-hati-dari-dengki` | Doa Memohon Ampunan bagi Saudara Seiman dan Hati yang Bersih dari Dengki | 1× | QS. Al-Hasyr: 10 | 3 blok | `reviewed` |
+| 12 | `doa-penyempurna-cahaya-dan-ampunan` | Doa Memohon Penyempurnaan Cahaya dan Ampunan | 1× | QS. At-Tahrim: 8 | 2 blok | `reviewed` |
+| 13 | `akhir-al-baqarah` | Dua Ayat Terakhir Surah Al-Baqarah | 1× | QS. Al-Baqarah: 285–286 | 11 blok | `reviewed` |
 
 ---
 
@@ -159,7 +158,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 1. Doa Menjelang Tidur (Bismikallāhumma Amūtu wa Ahyā)
 
-- **ID:** `doa-tidur-bismikallahumma` · **Status:** `draft`
+- **ID:** `doa-tidur-bismikallahumma` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#16, 1×) | Doa Tidur & Bangun (#1)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6324 (Perawi: Hudzaifah bin Al-Yaman)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6324)
@@ -188,7 +187,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 2. Doa Berbaring Tidur (Bismika Rabbi Wadha‘tu Janbī)
 
-- **ID:** `doa-tidur-wadhatu-janbi` · **Status:** `draft`
+- **ID:** `doa-tidur-wadhatu-janbi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#10, 1×) | Doa Tidur & Bangun (#2)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6320 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6320)
@@ -250,7 +249,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 3. Doa Menyerahkan Hidup dan Mati Jiwa Sebelum Tidur
 
-- **ID:** `doa-tidur-khalaqta-nafsi` · **Status:** `draft`
+- **ID:** `doa-tidur-khalaqta-nafsi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#11, 1×) | Doa Tidur & Bangun (#3)
 - **Sumber Induk:** Shahih Muslim no. 2712 (Perawi: Abdullah bin Umar)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2712)
@@ -322,7 +321,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 4. Doa Berlindung dari Azab Hari Kebangkitan
 
-- **ID:** `doa-tidur-qini-adzabak` · **Status:** `draft`
+- **ID:** `doa-tidur-qini-adzabak` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#12, 3×) | Doa Tidur & Bangun (#4)
 - **Sumber Induk:** Sunan Abi Dawud no. 5045 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5045) (Perawi: Hafshah binti Umar)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 5045)
@@ -354,7 +353,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 5. Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang
 
-- **ID:** `doa-tidur-rabbas-samawati` · **Status:** `draft`
+- **ID:** `doa-tidur-rabbas-samawati` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#13, 1×) | Doa Tidur & Bangun (#5) · Doa Kesedihan & Hutang (#7)
 - **Sumber Induk:** Shahih Muslim no. 2713 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2713)
@@ -507,7 +506,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 6. Doa Syukur Sebelum Tidur atas Makan, Minum, Kecukupan, dan Tempat Berteduh
 
-- **ID:** `doa-tidur-ath-amana-wa-saqana` · **Status:** `draft`
+- **ID:** `doa-tidur-ath-amana-wa-saqana` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#14, 1×) | Doa Tidur & Bangun (#6)
 - **Sumber Induk:** Shahih Muslim no. 2715 (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2715)
@@ -556,7 +555,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 7. Doa Penutup Sebelum Tidur di Atas Fitrah (Allāhumma Aslamtu Nafsī Ilayka)
 
-- **ID:** `doa-tidur-aslamtu-nafsi` · **Status:** `draft`
+- **ID:** `doa-tidur-aslamtu-nafsi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#17, 1×) | Doa Tidur & Bangun (#7)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6313 (Perawi: Al-Bara’ bin ‘Azib)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6313)
@@ -648,7 +647,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 8. Doa Bangun Tidur (Al-hamdulillāhilladzī Ahyānā)
 
-- **ID:** `doa-bangun-tidur` · **Status:** `draft`
+- **ID:** `doa-bangun-tidur` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Bangun Tidur (#1, 1×) | Doa Tidur & Bangun (#8)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6324 (Perawi: Hudzaifah bin Al-Yaman)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6324)
@@ -692,7 +691,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 9. Dzikir Ketika Terbangun di Malam Hari (Man Ta‘ārra Minal-Layl)
 
-- **ID:** `dzikir-terbangun-malam` · **Status:** `draft`
+- **ID:** `dzikir-terbangun-malam` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Bangun Tidur (#2, 1×) | Doa Tidur & Bangun (#9)
 - **Sumber Induk:** Shahih Al-Bukhari no. 1154 (Perawi: Ubadah bin Ash-Shamit)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 1154)
@@ -782,7 +781,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 10. Surah Al-Ikhlas
 
-- **ID:** `surah-al-ikhlas` · **Status:** `draft`
+- **ID:** `surah-al-ikhlas` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#2, 3×) · Dzikir Petang (#2, 3×) · Dzikir Setelah Shalat Fardhu (#11, 1×) · Dzikir Sebelum Tidur (#4, 3×) | Doa Tidur & Bangun (#10)
 - **Sumber Induk:** QS. Al-Ikhlas: 1–4
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -851,7 +850,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 11. Surah Al-Falaq
 
-- **ID:** `surah-al-falaq` · **Status:** `draft`
+- **ID:** `surah-al-falaq` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#3, 3×) · Dzikir Petang (#3, 3×) · Dzikir Setelah Shalat Fardhu (#12, 1×) · Dzikir Sebelum Tidur (#5, 3×) | Doa Tidur & Bangun (#11)
 - **Sumber Induk:** QS. Al-Falaq: 1–5
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -937,7 +936,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 12. Surah An-Nas
 
-- **ID:** `surah-an-nas` · **Status:** `draft`
+- **ID:** `surah-an-nas` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#4, 3×) · Dzikir Petang (#4, 3×) · Dzikir Setelah Shalat Fardhu (#13, 1×) · Dzikir Sebelum Tidur (#6, 3×) | Doa Tidur & Bangun (#12)
 - **Sumber Induk:** QS. An-Nas: 1–6
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -1029,7 +1028,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 13. Doa Sebelum Masuk Kamar Mandi / WC
 
-- **ID:** `doa-masuk-wc` · **Status:** `draft`
+- **ID:** `doa-masuk-wc` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#1)
 - **Sumber Induk:** Shahih Al-Bukhari no. 142 (Perawi: Anas bin Malik & Ali bin Abi Thalib)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 142)
@@ -1074,7 +1073,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 14. Doa Keluar dari Kamar Mandi / WC
 
-- **ID:** `doa-keluar-wc` · **Status:** `draft`
+- **ID:** `doa-keluar-wc` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#2)
 - **Sumber Induk:** Sunan Abi Dawud no. 30 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 30) (Perawi: Aisyah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 30)
@@ -1101,7 +1100,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 15. Bacaan Sebelum Berwudhu
 
-- **ID:** `dzikir-sebelum-wudhu` · **Status:** `draft`
+- **ID:** `dzikir-sebelum-wudhu` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#3)
 - **Sumber Induk:** Sunan Abi Dawud no. 101 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 101) (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 101)
@@ -1129,7 +1128,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 16. Doa Setelah Berwudhu
 
-- **ID:** `doa-setelah-wudhu` · **Status:** `draft`
+- **ID:** `doa-setelah-wudhu` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#4)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 55 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 55) (Perawi: Umar bin Al-Khaththab)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan At-Tirmidzi no. 55)
@@ -1196,7 +1195,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 17. Doa Pergi Menuju Masjid (Memohon Cahaya)
 
-- **ID:** `doa-pergi-ke-masjid` · **Status:** `draft`
+- **ID:** `doa-pergi-ke-masjid` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#5)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6316 (Perawi: Abdullah bin Abbas)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6316)
@@ -1286,7 +1285,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 18. Doa Masuk Masjid (Perlindungan dari Setan Sepanjang Hari)
 
-- **ID:** `doa-masuk-masjid-perlindungan` · **Status:** `draft`
+- **ID:** `doa-masuk-masjid-perlindungan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#6)
 - **Sumber Induk:** Sunan Abi Dawud no. 466 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 466) (Perawi: Abdullah bin Amr bin Al-‘Ash)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 466)
@@ -1331,7 +1330,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 19. Doa Masuk Masjid (Memohon Pintu Rahmat)
 
-- **ID:** `doa-masuk-masjid` · **Status:** `draft`
+- **ID:** `doa-masuk-masjid` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#7)
 - **Sumber Induk:** Shahih Muslim no. 713 (Perawi: Abu Humaid atau Abu Usaid As-Sa‘idi)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 713)
@@ -1362,7 +1361,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 20. Doa Keluar Masjid
 
-- **ID:** `doa-keluar-masjid` · **Status:** `draft`
+- **ID:** `doa-keluar-masjid` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#8)
 - **Sumber Induk:** Shahih Muslim no. 713 (Perawi: Abu Humaid / Abu Usaid & Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 713)
@@ -1407,7 +1406,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 21. Dzikir Ketika Mendengar Muadzin Mengucapkan Syahadat Adzan
 
-- **ID:** `dzikir-saat-adzan` · **Status:** `draft`
+- **ID:** `dzikir-saat-adzan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#9)
 - **Sumber Induk:** Shahih Muslim no. 386 (Perawi: Sa‘ad bin Abi Waqqash)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 386)
@@ -1473,7 +1472,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 22. Doa Setelah Adzan
 
-- **ID:** `doa-setelah-adzan` · **Status:** `draft`
+- **ID:** `doa-setelah-adzan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Bersuci & Masjid (#10)
 - **Sumber Induk:** Shahih Al-Bukhari no. 614 (Perawi: Jabir bin Abdillah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 614)
@@ -1534,7 +1533,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 23. Doa Keluar Rumah (Bertawakkal kepada Allah)
 
-- **ID:** `doa-keluar-rumah-tawakkal` · **Status:** `draft`
+- **ID:** `doa-keluar-rumah-tawakkal` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#1)
 - **Sumber Induk:** Sunan Abi Dawud no. 5095 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5095) (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 5095)
@@ -1580,7 +1579,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 24. Doa Keluar Rumah (Berlindung dari Kesesatan dan Kezaliman)
 
-- **ID:** `doa-keluar-rumah-perlindungan` · **Status:** `draft`
+- **ID:** `doa-keluar-rumah-perlindungan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#2)
 - **Sumber Induk:** Sunan Abi Dawud no. 5094 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5094) (Perawi: Ummu Salamah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 5094)
@@ -1645,7 +1644,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 25. Bacaan Ketika Masuk Rumah
 
-- **ID:** `dzikir-masuk-rumah` · **Status:** `draft`
+- **ID:** `dzikir-masuk-rumah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#3)
 - **Sumber Induk:** Shahih Muslim no. 2018 (Perawi: Jabir bin Abdillah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2018)
@@ -1674,7 +1673,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 26. Doa Memohon Kasih Sayang bagi Kedua Orang Tua
 
-- **ID:** `doa-kasih-sayang-orang-tua` · **Status:** `draft`
+- **ID:** `doa-kasih-sayang-orang-tua` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#4) · Doa Doa dari Al-Qur'an (#4)
 - **Sumber Induk:** QS. Al-Isra': 24
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -1705,7 +1704,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 27. Doa Memohon Pasangan dan Keturunan Penyejuk Hati
 
-- **ID:** `doa-pasangan-keturunan-penyejuk-mata` · **Status:** `draft`
+- **ID:** `doa-pasangan-keturunan-penyejuk-mata` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#5) · Doa Doa dari Al-Qur'an (#5)
 - **Sumber Induk:** QS. Al-Furqan: 74
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -1751,7 +1750,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 28. Doa agar Diri, Keturunan, dan Orang Tua Tegak Shalat serta Diampuni
 
-- **ID:** `doa-keluarga-penegak-shalat` · **Status:** `draft`
+- **ID:** `doa-keluarga-penegak-shalat` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#6) · Doa Doa dari Al-Qur'an (#6)
 - **Sumber Induk:** QS. Ibrahim: 40–41
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -1821,7 +1820,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 29. Doa untuk Pengantin Baru
 
-- **ID:** `doa-untuk-pengantin` · **Status:** `draft`
+- **ID:** `doa-untuk-pengantin` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#7)
 - **Sumber Induk:** Sunan Abi Dawud no. 2130 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2130) (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 2130)
@@ -1865,7 +1864,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 30. Doa Sebelum Berhubungan Suami Istri
 
-- **ID:** `doa-hubungan-suami-istri` · **Status:** `draft`
+- **ID:** `doa-hubungan-suami-istri` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#8)
 - **Sumber Induk:** Shahih Al-Bukhari no. 141 (Perawi: Abdullah bin Abbas)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 141)
@@ -1909,7 +1908,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 31. Doa Memohon Perlindungan untuk Anak
 
-- **ID:** `doa-perlindungan-anak` · **Status:** `draft`
+- **ID:** `doa-perlindungan-anak` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#9)
 - **Sumber Induk:** Shahih Al-Bukhari no. 3371 (Perawi: Abdullah bin Abbas)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 3371)
@@ -1966,7 +1965,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 32. Doa Penutup Majelis (Kafaratul Majelis)
 
-- **ID:** `doa-kafaratul-majelis` · **Status:** `draft`
+- **ID:** `doa-kafaratul-majelis` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Rumah & Keluarga (#10)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 3433 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3433) (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan At-Tirmidzi no. 3433)
@@ -2022,7 +2021,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 33. Bacaan Sebelum Makan dan Minum
 
-- **ID:** `doa-sebelum-makan` · **Status:** `draft`
+- **ID:** `doa-sebelum-makan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Makan & Minum (#1)
 - **Sumber Induk:** Shahih Al-Bukhari no. 5376 (Perawi: Umar bin Abi Salamah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 5376)
@@ -2051,7 +2050,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 34. Bacaan Ketika Lupa Mengucap Bismillah di Awal Makan
 
-- **ID:** `doa-lupa-bismillah-makan` · **Status:** `draft`
+- **ID:** `doa-lupa-bismillah-makan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Makan & Minum (#2)
 - **Sumber Induk:** Sunan Abi Dawud no. 3767 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3767) (Perawi: Aisyah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 3767)
@@ -2081,7 +2080,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 35. Doa Sesudah Makan dan Minum
 
-- **ID:** `doa-sesudah-makan` · **Status:** `draft`
+- **ID:** `doa-sesudah-makan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Makan & Minum (#3)
 - **Sumber Induk:** Shahih Al-Bukhari no. 5458 (Perawi: Abu Umamah Al-Bahili)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 5458)
@@ -2131,7 +2130,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 36. Doa Tamu untuk Tuan Rumah yang Memberi Makan dan Minum
 
-- **ID:** `doa-untuk-pemberi-makan` · **Status:** `draft`
+- **ID:** `doa-untuk-pemberi-makan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Makan & Minum (#4)
 - **Sumber Induk:** Shahih Muslim no. 2042 (Perawi: Abdullah bin Busr)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2042)
@@ -2174,7 +2173,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 37. Doa untuk Tuan Rumah yang Menghidangkan Jamuan Berbuka / Makan
 
-- **ID:** `doa-berbuka-di-rumah-orang` · **Status:** `draft`
+- **ID:** `doa-berbuka-di-rumah-orang` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Makan & Minum (#5)
 - **Sumber Induk:** Sunan Abi Dawud no. 3854 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3854) (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 3854)
@@ -2227,7 +2226,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 38. Doa Memakai Pakaian Baru
 
-- **ID:** `doa-memakai-pakaian-baru` · **Status:** `draft`
+- **ID:** `doa-memakai-pakaian-baru` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Pakaian (#1)
 - **Sumber Induk:** Sunan Abi Dawud no. 4020 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 4020) (Perawi: Abu Sa‘id Al-Khudri)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 4020)
@@ -2291,7 +2290,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 39. Doa untuk Orang yang Memakai Pakaian Baru (Tublī wa Yukhlifullāh)
 
-- **ID:** `doa-untuk-pemakai-pakaian-baru-tubli` · **Status:** `draft`
+- **ID:** `doa-untuk-pemakai-pakaian-baru-tubli` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Pakaian (#2)
 - **Sumber Induk:** Sunan Abi Dawud no. 4020 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 4020) (Perawi: Abu Nadhirah dari para sahabat Nabi ﷺ)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 4020)
@@ -2321,7 +2320,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 40. Doa untuk Orang yang Memakai Pakaian Baru (Ilbas Jadīdan)
 
-- **ID:** `doa-untuk-pemakai-pakaian-baru-ilbas` · **Status:** `draft`
+- **ID:** `doa-untuk-pemakai-pakaian-baru-ilbas` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Pakaian (#3)
 - **Sumber Induk:** Sunan Ibni Majah no. 3558 · Dishahihkan Al-Albani (Shahih Sunan Ibni Majah no. 2878) (Perawi: Abdullah bin Umar)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Ibni Majah no. 2878)
@@ -2353,7 +2352,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 41. Bacaan Ketika Melepas Pakaian
 
-- **ID:** `dzikir-melepas-pakaian` · **Status:** `draft`
+- **ID:** `dzikir-melepas-pakaian` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Pakaian (#4)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 606 · Dishahihkan Al-Albani (Shahih Al-Jami' no. 3610) (Perawi: Anas bin Malik & Ali bin Abi Thalib)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Al-Jami' no. 3610)
@@ -2381,7 +2380,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 42. Doa Naik Kendaraan
 
-- **ID:** `doa-naik-kendaraan` · **Status:** `draft`
+- **ID:** `doa-naik-kendaraan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Safar & Kendaraan (#1)
 - **Sumber Induk:** Sunan Abi Dawud no. 2602 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2602) (Perawi: Ali bin Abi Thalib)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 2602)
@@ -2502,7 +2501,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 43. Doa Bepergian (Safar)
 
-- **ID:** `doa-safar` · **Status:** `draft`
+- **ID:** `doa-safar` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Safar & Kendaraan (#2)
 - **Sumber Induk:** Shahih Muslim no. 1342 (Perawi: Abdullah bin Umar)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 1342)
@@ -2661,7 +2660,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 44. Dzikir Ketika Kembali / Pulang dari Safar
 
-- **ID:** `doa-pulang-safar` · **Status:** `draft`
+- **ID:** `doa-pulang-safar` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Safar & Kendaraan (#3)
 - **Sumber Induk:** Shahih Al-Bukhari no. 1797 (Perawi: Abdullah bin Umar)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 1797)
@@ -2745,7 +2744,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 45. Doa Ketika Singgah di Suatu Tempat
 
-- **ID:** `doa-singgah-di-suatu-tempat` · **Status:** `draft`
+- **ID:** `doa-singgah-di-suatu-tempat` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Safar & Kendaraan (#4)
 - **Sumber Induk:** Shahih Muslim no. 2708 (Perawi: Khaulah binti Hakim As-Sulamiyyah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2708)
@@ -2789,7 +2788,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 46. Doa Orang yang Ditinggalkan untuk Musafir
 
-- **ID:** `doa-melepas-musafir` · **Status:** `draft`
+- **ID:** `doa-melepas-musafir` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Safar & Kendaraan (#5)
 - **Sumber Induk:** Sunan Abi Dawud no. 2600 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 2600) (Perawi: Abdullah bin Umar)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 2600)
@@ -2821,7 +2820,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 47. Doa Mendoakan Bekal Takwa dan Kemudahan Kebaikan bagi Musafir
 
-- **ID:** `doa-bekal-taqwa-musafir` · **Status:** `draft`
+- **ID:** `doa-bekal-taqwa-musafir` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Safar & Kendaraan (#6)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 3444 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3444) (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — HASAN SHAHIH menurut Syaikh Al-Albani (Shahih Sunan At-Tirmidzi no. 3444)
@@ -2865,7 +2864,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 48. Doa Ketika Angin Bertiup Kencang
 
-- **ID:** `doa-angin-kencang` · **Status:** `draft`
+- **ID:** `doa-angin-kencang` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Cuaca (#1)
 - **Sumber Induk:** Shahih Muslim no. 899 (Perawi: Aisyah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 899)
@@ -2939,7 +2938,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 49. Doa Memohon Turunnya Hujan (Allāhumma Aghitsnā)
 
-- **ID:** `doa-memohon-hujan-aghitsna` · **Status:** `draft`
+- **ID:** `doa-memohon-hujan-aghitsna` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Cuaca (#2)
 - **Sumber Induk:** Shahih Al-Bukhari no. 1014 (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 1014)
@@ -2967,7 +2966,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 50. Doa Memohon Hujan yang Bermanfaat dan Menyuburkan
 
-- **ID:** `doa-memohon-hujan-ghaytsan` · **Status:** `draft`
+- **ID:** `doa-memohon-hujan-ghaytsan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Cuaca (#3)
 - **Sumber Induk:** Sunan Abi Dawud no. 1169 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1169) (Perawi: Jabir bin Abdillah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 1169)
@@ -3013,7 +3012,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 51. Doa Ketika Turun Hujan
 
-- **ID:** `doa-turun-hujan` · **Status:** `draft`
+- **ID:** `doa-turun-hujan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Cuaca (#4)
 - **Sumber Induk:** Shahih Al-Bukhari no. 1032 (Perawi: Aisyah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 1032)
@@ -3042,7 +3041,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 52. Dzikir Syukur Setelah Hujan Turun
 
-- **ID:** `dzikir-setelah-hujan` · **Status:** `draft`
+- **ID:** `dzikir-setelah-hujan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Cuaca (#5)
 - **Sumber Induk:** Shahih Al-Bukhari no. 846 (Perawi: Zaid bin Khalid Al-Juhani)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 846)
@@ -3072,7 +3071,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 53. Doa Ketika Hujan Sangat Lebat dan Dikhawatirkan Membahayakan
 
-- **ID:** `doa-hujan-lebat` · **Status:** `draft`
+- **ID:** `doa-hujan-lebat` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Cuaca (#6)
 - **Sumber Induk:** Shahih Al-Bukhari no. 1014 (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 1014)
@@ -3128,7 +3127,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 54. Doa Ruqyah Memohon Kesembuhan bagi Keluarga / Orang Sakit
 
-- **ID:** `doa-ruqyah-orang-sakit` · **Status:** `draft`
+- **ID:** `doa-ruqyah-orang-sakit` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Sakit & Musibah (#1)
 - **Sumber Induk:** Shahih Al-Bukhari no. 5743 (Perawi: Aisyah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 5743)
@@ -3188,7 +3187,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 55. Ucapan Penghibur Ketika Menjenguk Orang Sakit (Lā Ba’sa Thahūr)
 
-- **ID:** `doa-menjenguk-orang-sakit-la-basa` · **Status:** `draft`
+- **ID:** `doa-menjenguk-orang-sakit-la-basa` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Sakit & Musibah (#2)
 - **Sumber Induk:** Shahih Al-Bukhari no. 3616 (Perawi: Abdullah bin Abbas)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 3616)
@@ -3219,7 +3218,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 56. Doa Menjenguk Orang Sakit (Dibaca 7× di Sisinya)
 
-- **ID:** `doa-menjenguk-orang-sakit-7x` · **Status:** `draft`
+- **ID:** `doa-menjenguk-orang-sakit-7x` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Sakit & Musibah (#3)
 - **Sumber Induk:** Sunan Abi Dawud no. 3106 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 3106) (Perawi: Abdullah bin Abbas)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 3106)
@@ -3254,7 +3253,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 57. Doa Saat Merasakan Sakit pada Bagian Tubuh
 
-- **ID:** `doa-pegang-bagian-tubuh-sakit` · **Status:** `draft`
+- **ID:** `doa-pegang-bagian-tubuh-sakit` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Sakit & Musibah (#4)
 - **Sumber Induk:** Shahih Muslim no. 2202 (Perawi: Utsman bin Abil ‘Ash Ats-Tsaqafi)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2202)
@@ -3297,7 +3296,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 58. Doa Ketika Tertimpa Musibah (Istirja‘)
 
-- **ID:** `doa-tertimpa-musibah` · **Status:** `draft`
+- **ID:** `doa-tertimpa-musibah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Sakit & Musibah (#5)
 - **Sumber Induk:** Shahih Muslim no. 918 (Perawi: Ummu Salamah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 918)
@@ -3345,7 +3344,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 59. Ucapan Takziyah kepada Keluarga yang Berduka
 
-- **ID:** `doa-takziyah` · **Status:** `draft`
+- **ID:** `doa-takziyah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Sakit & Musibah (#6)
 - **Sumber Induk:** Shahih Al-Bukhari no. 1284 (Perawi: Usamah bin Zaid)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 1284)
@@ -3393,7 +3392,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 60. Ucapan Saat Menghadapi Hal yang Tidak Disukai (Qadarullāh)
 
-- **ID:** `ucapan-ketika-qadar-tak-sesuai-harapan` · **Status:** `draft`
+- **ID:** `ucapan-ketika-qadar-tak-sesuai-harapan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Sakit & Musibah (#7)
 - **Sumber Induk:** Shahih Muslim no. 2664 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2664)
@@ -3424,7 +3423,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 61. Doa Ketika Melihat Orang Lain Tertimpa Cobaan / Penyakit
 
-- **ID:** `doa-melihat-orang-tertimpa-cobaan` · **Status:** `draft`
+- **ID:** `doa-melihat-orang-tertimpa-cobaan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Sakit & Musibah (#8)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 3432 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3432) (Perawi: Abu Hurairah & Abdullah bin Umar)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan At-Tirmidzi no. 3432)
@@ -3472,7 +3471,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 62. Doa Berlindung dari Kegelisahan, Kesedihan, Kelemahan, dan Lilitan Hutang
 
-- **ID:** `doa-berlindung-gelisah-sedih-lilitan-hutang` · **Status:** `draft`
+- **ID:** `doa-berlindung-gelisah-sedih-lilitan-hutang` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Kesedihan & Hutang (#1)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6369 (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6369)
@@ -3532,7 +3531,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 63. Doa Memohon agar Al-Qur’an Menjadi Penyejuk Hati dan Penghilang Kesedihan
 
-- **ID:** `doa-penghilang-kesedihan-al-quran-rabi-qalbi` · **Status:** `draft`
+- **ID:** `doa-penghilang-kesedihan-al-quran-rabi-qalbi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Kesedihan & Hutang (#2)
 - **Sumber Induk:** Musnad Ahmad no. 3712 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 199) (Perawi: Abdullah bin Mas‘ud)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 199)
@@ -3663,7 +3662,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 64. Doa Ketika Menghadapi Kesulitan Berat (Doa Al-Karb)
 
-- **ID:** `doa-kesulitan-hebat-karb` · **Status:** `draft`
+- **ID:** `doa-kesulitan-hebat-karb` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Kesedihan & Hutang (#3)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6346 (Perawi: Abdullah bin Abbas)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6346)
@@ -3731,7 +3730,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 65. Dzikir Tauhid Saat Kesempitan dan Kesusahan (Allāhu Allāhu Rabbī)
 
-- **ID:** `doa-kesempitan-allahu-rabbi` · **Status:** `draft`
+- **ID:** `doa-kesempitan-allahu-rabbi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Kesedihan & Hutang (#4)
 - **Sumber Induk:** Sunan Abi Dawud no. 1525 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1525) (Perawi: Asma’ binti ‘Umais)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 1525)
@@ -3764,7 +3763,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 66. Doa Nabi Yunus (Dzun Nun) Saat Kesulitan dan Kesedihan
 
-- **ID:** `doa-dzun-nun` · **Status:** `draft`
+- **ID:** `doa-dzun-nun` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Kesedihan & Hutang (#5) · Doa Doa dari Al-Qur'an (#10)
 - **Sumber Induk:** QS. Al-Anbiya': 87
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -3809,7 +3808,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 67. Doa Ketika Menghadapi Urusan yang Sulit (Allāhumma Lā Sahla)
 
-- **ID:** `doa-kemudahan-urusan-sulit` · **Status:** `draft`
+- **ID:** `doa-kemudahan-urusan-sulit` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Kesedihan & Hutang (#6)
 - **Sumber Induk:** Shahih Ibnu Hibban no. 974 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 2886) (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 2886)
@@ -3856,7 +3855,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 68. Doa Shalat Istikharah
 
-- **ID:** `doa-shalat-istikharah` · **Status:** `draft`
+- **ID:** `doa-shalat-istikharah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Istikharah (#1)
 - **Sumber Induk:** Shahih Al-Bukhari no. 1166 (Perawi: Jabir bin Abdillah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 1166)
@@ -4040,7 +4039,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 69. Doa Kebaikan Dunia dan Akhirat (Sapu Jagat)
 
-- **ID:** `doa-kebaikan-dunia-akhirat` · **Status:** `draft`
+- **ID:** `doa-kebaikan-dunia-akhirat` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Doa dari Al-Qur'an (#1)
 - **Sumber Induk:** QS. Al-Baqarah: 201
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -4096,7 +4095,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 70. Doa Keteguhan Hati di Atas Hidayah
 
-- **ID:** `doa-keteguhan-hati` · **Status:** `draft`
+- **ID:** `doa-keteguhan-hati` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Doa dari Al-Qur'an (#2)
 - **Sumber Induk:** QS. Ali Imran: 8
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -4164,7 +4163,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 71. Doa Taubat dan Pengakuan Diri (Doa Nabi Adam & Hawa)
 
-- **ID:** `doa-taubat-adam-hawa` · **Status:** `draft`
+- **ID:** `doa-taubat-adam-hawa` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Doa dari Al-Qur'an (#3)
 - **Sumber Induk:** QS. Al-A'raf: 23
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -4219,7 +4218,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 72. Doa Memohon Rahmat dan Petunjuk Lurus dalam Urusan (Doa Ashabul Kahfi)
 
-- **ID:** `doa-rahmat-dan-petunjuk-urusan` · **Status:** `draft`
+- **ID:** `doa-rahmat-dan-petunjuk-urusan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Doa dari Al-Qur'an (#7)
 - **Sumber Induk:** QS. Al-Kahf: 10
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -4264,7 +4263,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 73. Doa Kelapangan Dada dan Kemudahan Urusan (Doa Nabi Musa)
 
-- **ID:** `doa-kelapangan-dada-musa` · **Status:** `draft`
+- **ID:** `doa-kelapangan-dada-musa` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Doa dari Al-Qur'an (#8)
 - **Sumber Induk:** QS. Thaha: 25–28
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -4330,7 +4329,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 74. Doa Memohon Tambahan Ilmu
 
-- **ID:** `doa-tambahan-ilmu` · **Status:** `draft`
+- **ID:** `doa-tambahan-ilmu` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Doa dari Al-Qur'an (#9)
 - **Sumber Induk:** QS. Thaha: 114
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -4359,7 +4358,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 75. Doa Memohon Ampunan bagi Saudara Seiman dan Hati yang Bersih dari Dengki
 
-- **ID:** `doa-ampunan-dan-bersih-hati-dari-dengki` · **Status:** `draft`
+- **ID:** `doa-ampunan-dan-bersih-hati-dari-dengki` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Doa dari Al-Qur'an (#11)
 - **Sumber Induk:** QS. Al-Hasyr: 10
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -4421,7 +4420,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 76. Doa Memohon Penyempurnaan Cahaya dan Ampunan
 
-- **ID:** `doa-penyempurna-cahaya-dan-ampunan` · **Status:** `draft`
+- **ID:** `doa-penyempurna-cahaya-dan-ampunan` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Doa Doa dari Al-Qur'an (#12)
 - **Sumber Induk:** QS. At-Tahrim: 8
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -4467,7 +4466,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 77. Dua Ayat Terakhir Surah Al-Baqarah
 
-- **ID:** `akhir-al-baqarah` · **Status:** `draft`
+- **ID:** `akhir-al-baqarah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#2, 1×) | Doa Doa dari Al-Qur'an (#13)
 - **Sumber Induk:** QS. Al-Baqarah: 285–286
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)

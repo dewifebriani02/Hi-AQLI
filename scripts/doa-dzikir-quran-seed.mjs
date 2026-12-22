@@ -481,7 +481,7 @@ async function buildItem(spec) {
     derajat: 'quran',
     ...(spec.fadhilah ? { fadhilah: spec.fadhilah } : {}),
     catatan: spec.catatan || CATATAN,
-    status: 'draft',
+    status: 'reviewed',
   };
 }
 

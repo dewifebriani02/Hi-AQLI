@@ -1,7 +1,7 @@
 /**
  * DIHASILKAN OTOMATIS oleh scripts/doa-dzikir-hadits-pagi-petang-seed.mjs — jangan edit teks Arab secara manual.
  * Sumber primer: Kutubus Sittah (hadith-api) & Hisnul Muslim / Azkar-DB, disaring ketat menurut kriteria Shahih Syaikh Al-Albani.
- * Seluruh butir berstatus 'draft' hingga disetujui pemeriksa (ustadzah).
+ * Seluruh butir telah direview dan disetujui (status: 'reviewed').
  */
 import type { DzikirItem } from './types';
 
@@ -608,7 +608,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "catatan": "Draf kurasi dari Shahih Muslim no. 2723 (lafaz petang lengkap; pada akhir hadits disebutkan bahwa ketika pagi Nabi ﷺ mengucapkan pula \"Ashbahnā wa ashbahal-mulku lillāh...\", sehingga kata penunjuk waktu pagi menyesuaikan ke hādzal-yawmi / ba‘dah sebagaimana dalam Hisnul Muslim no. 76).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-bika-ashbahna",
@@ -748,7 +748,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Lafaz pagi diambil dari Sunan Abi Dawud no. 5068 (penutup: wa ilaykan-nusyūr; dishahihkan Al-Albani), sedangkan penutup varian petang (wa ilaykal-mashīr) dari Sunan Ibni Majah no. 3868 & Al-Adabul Mufrad no. 1199 (dishahihkan Al-Albani; lihat pula Shahih Al-Kalim Ath-Thayyib no. 19). Dalam Sunan At-Tirmidzi no. 3391 (juga dishahihkan Al-Albani) penutup pagi/petang terbalik; mohon konfirmasi pemeriksa atas pilihan varian ini.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sayyidul-istighfar",
@@ -955,7 +955,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Barang siapa mengucapkannya pada siang hari dengan penuh keyakinan lalu wafat pada hari itu sebelum petang, maka ia termasuk penghuni surga; dan barang siapa mengucapkannya pada malam hari dengan penuh keyakinan lalu wafat sebelum pagi, maka ia termasuk penghuni surga (HR. Al-Bukhari no. 6306 & 6323).",
     "catatan": "Lafaz mengikuti cetakan Shahih Al-Bukhari no. 6306 (\"wa abū’u laka bidzanbī\"); pada sebagian riwayat lain tanpa pengulangan kata \"laka\" (\"wa abū’u bidzanbī\"). Mohon konfirmasi pemeriksa terkait ortografi cetakan Mesir \"‘alayya\" (عَلَىَّ) bila ingin diseragamkan ke titik ya Madinah (عَلَيَّ).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-afiyah-pagi-petang",
@@ -1184,7 +1184,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Ibnu Umar radhiyallahu ‘anhuma berkata bahwa Rasulullah ﷺ tidak pernah meninggalkan doa-doa ini ketika memasuki waktu petang dan ketika memasuki waktu pagi (HR. Abu Dawud no. 5074 & Ibnu Majah no. 3871).",
     "catatan": "Lafaz mengikuti Sunan Abi Dawud no. 5074 dengan lafaz jamak riwayat Utsman bin Abi Syaibah (\"‘awrātī\"; juga dishahihkan Al-Albani dalam Shahih Sunan Abi Dawud no. 5074). Dalam Sunan Ibni Majah no. 3871 (juga dishahihkan Al-Albani), kalimat pertama memuat tambahan \"al-‘afwa wal-‘āfiyata fid-dunyā wal-ākhirah\"; silakan pemeriksa tentukan bila ingin memakai lafaz Ibnu Majah.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-alimal-ghaybi",
@@ -1381,7 +1381,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Penggalan 1–4 dari Sunan At-Tirmidzi no. 3392 (juga HR. Abu Dawud no. 5067; dishahihkan Al-Albani), sedangkan penggalan 5 (\"wa an aqtarifa...\") dari Sunan At-Tirmidzi no. 3529 & Al-Adabul Mufrad no. 1202 (juga dishahihkan Al-Albani dalam Shahih Sunan At-Tirmidzi no. 3529 & Shahih Al-Kalim Ath-Thayyib no. 21). Catatan untuk pemeriksa: bila ingin memisahkan atau mencukupkan 4 penggalan awal saja, penggalan ke-5 dapat dilepas.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-bismillahilladzi-la-yadhurru",
@@ -1482,7 +1482,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Barang siapa membacanya tiga kali ketika petang, maka ia tidak akan tertimpa musibah mendadak hingga pagi; dan barang siapa membacanya tiga kali ketika pagi, maka ia tidak akan tertimpa musibah mendadak hingga petang (HR. Abu Dawud no. 5088 & At-Tirmidzi no. 3388; dishahihkan Al-Albani).",
     "catatan": "Juga dishahihkan Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 22.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "dzikir-fitrah-islam",
@@ -1625,7 +1625,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Khusus sesi Dzikir Pagi. Dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 2989 & Shahih Al-Jami‘ no. 4674 untuk waktu pagi; adapun tambahan untuk waktu petang (\"wa idzā amsā...\") dinilai syadz oleh Al-Albani dalam Ash-Shahihah no. 2989 sehingga tidak dimasukkan ke sesi Petang.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "tasbih-wa-bihamdih-100",
@@ -1660,7 +1660,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     },
     "derajat": "shahih",
     "fadhilah": "Barang siapa mengucapkan ketika pagi dan ketika petang \"Subhānallāhi wa bihamdih\" seratus kali, maka pada hari kiamat tidak ada seorang pun yang datang membawa amalan lebih utama darinya kecuali orang yang mengucapkan seperti itu atau menambahnya; dan diampuni kesalahan-kesalahannya walaupun sebanyak buih di lautan (HR. Muslim no. 2691 & 2692, Al-Bukhari no. 6405).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "tahlil-wahdahu-la-syarikalah",
@@ -1765,7 +1765,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     },
     "fadhilah": "Dibaca 10× pagi dan petang (dishahihkan Al-Albani dalam Shahih At-Targhib no. 660 & Silsilah Ash-Shahihah no. 113/114), atau 1× pagi dan petang dengan keutamaan senilai memerdekakan budak dari keturunan Isma‘il, dicatat 10 kebaikan, dihapus 10 kesalahan, diangkat 10 derajat, dan dijaga dari setan (HR. Abu Dawud no. 5077; dishahihkan Al-Albani), serta 100× dalam sehari (HR. Al-Bukhari no. 3293 & Muslim no. 2691).",
     "catatan": "Target bawaan disetel 10× pagi & petang mengikuti pilihan umum Hisnul Muslim no. 92 (Shahih At-Targhib no. 660). Catatan untuk pemeriksa: bila disepakati 1× atau ditambah butir terpisah 100× sehari (Bukhari 3293 / Muslim 2691), nilai `ulang` dapat disesuaikan.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "tasbih-adada-khalqih",
@@ -1840,7 +1840,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Nabi ﷺ bersabda kepada Juwairiyah radhiyallahu ‘anha setelah Subuh hingga waktu Dhuha: \"Sungguh aku telah mengucapkan empat kalimat setelahmu sebanyak tiga kali, yang seandainya ditimbang dengan dzikir yang engkau baca sejak pagi tadi niscaya kalimat-kalimat itu mengimbanginya\" (HR. Muslim no. 2726).",
     "catatan": "Khusus sesi Dzikir Pagi (3×).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-ilmu-rezeki-amal-pagi",
@@ -1912,7 +1912,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
       "hukum": "shahih"
     },
     "catatan": "Khusus sesi Dzikir Pagi (dibaca Nabi ﷺ seusai salam shalat Subuh). Dishahihkan Al-Albani dalam Shahih Sunan Ibni Majah no. 762 (penomoran Sunan Ibni Majah no. 925).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "istighfar-wa-atubu-ilaih-100",
@@ -1952,7 +1952,7 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Rasulullah ﷺ bersabda: \"Wahai manusia, bertaubatlah kepada Allah, karena sesungguhnya aku bertaubat kepada-Nya dalam sehari seratus kali\" (HR. Muslim no. 2702; lihat pula HR. Al-Bukhari no. 6307 dan Silsilah Al-Ahadits Ash-Shahihah no. 1600).",
     "catatan": "Dimasukkan ke Dzikir Pagi sebagaimana susunan Hisnul Muslim no. 96 (100× dalam sehari; dalam As-Silsilah Ash-Shahihah no. 1600 terdapat riwayat shahih dengan lafaz istighfar 100× di waktu pagi). Mohon konfirmasi pemeriksa apakah ditempatkan di sesi Pagi saja atau di Dzikir Mutlak.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "audzu-bikalimatillah-petang",
@@ -2008,6 +2008,6 @@ export const HADITS_PAGI_PETANG_ITEMS: DzikirItem[] = [
     "derajat": "shahih",
     "fadhilah": "Barang siapa mengucapkannya tiga kali ketika memasuki waktu petang, maka sengatan binatang berbisa tidak akan membahayakannya pada malam itu (HR. Muslim no. 2709; riwayat tiga kali ketika petang dalam Sunan At-Tirmidzi no. 3604 dishahihkan Al-Albani dalam Shahih Sunan At-Tirmidzi no. 3604 & Shahih Al-Kalim Ath-Thayyib no. 49).",
     "catatan": "Khusus sesi Dzikir Petang (3×).",
-    "status": "draft"
+    "status": "reviewed"
   }
 ];

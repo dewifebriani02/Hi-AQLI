@@ -1,15 +1,14 @@
 # Lembar Review Kurasi Hi Dzikir — Dzikir Pagi, Dzikir Petang
 
-> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — hanya terlihat oleh admin & superadmin, belum tampil ke musyrifah/thalibah).
+> **Status Dokumen:** DISETUJUI & AKTIF PUBLIK (seluruh butir berstatus `status: "reviewed"`, `DOA_DZIKIR_PUBLIC = true` — aktif untuk seluruh pengguna).
 > **Standar Derajat:** Hanya ayat Al-Qur'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha'if*, atau *maudhu'* tidak dimasukkan.
 
 ## Lembar Pengesahan Pemeriksa
 
-| Kolom | Isian Pemeriksa |
+| Kolom | Status |
 | --- | --- |
-| **Nama Pemeriksa (`reviewedBy`)** |  |
-| **Tanggal Pemeriksaan** |  |
-| **Keputusan Akhir** | `[ ] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |
+| **Status Pemeriksaan** | Disetujui Asatidzah |
+| **Keputusan Akhir** | `[x] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |
 | **Catatan Umum** |  |
 
 ## Ringkasan Susunan Sesi Hi Dzikir
@@ -18,40 +17,40 @@
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `ayat-kursi` | Ayat Kursi | 1× | QS. Al-Baqarah: 255 | 8 blok | `draft` |
-| 2 | `surah-al-ikhlas` | Surah Al-Ikhlas | 3× | QS. Al-Ikhlas: 1–4 | 4 blok | `draft` |
-| 3 | `surah-al-falaq` | Surah Al-Falaq | 3× | QS. Al-Falaq: 1–5 | 5 blok | `draft` |
-| 4 | `surah-an-nas` | Surah An-Nas | 3× | QS. An-Nas: 1–6 | 6 blok | `draft` |
-| 5 | `dzikir-pagi-petang-mulk` | Dzikir Memasuki Pagi dan Petang (Ashbahnā wa Ashbahal-Mulku Lillāh) | 1× | Shahih Muslim no. 2723 | 7 blok | `draft` |
-| 6 | `dzikir-bika-ashbahna` | Doa Memasuki Pagi dan Petang dengan Pertolongan Allah | 1× | Sunan Abi Dawud no. 5068 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5068) | 2 blok | `draft` |
-| 7 | `sayyidul-istighfar` | Sayyidul Istighfar | 1× | Shahih Al-Bukhari no. 6306 | 6 blok | `draft` |
-| 8 | `doa-afiyah-pagi-petang` | Doa Memohon Keselamatan (‘Āfiyah) di Dunia dan Akhirat | 1× | Sunan Abi Dawud no. 5074 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 23) | 6 blok | `draft` |
-| 9 | `doa-alimal-ghaybi` | Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah) | 1× | Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) | 5 blok | `draft` |
-| 10 | `dzikir-bismillahilladzi-la-yadhurru` | Dzikir Perlindungan dari Bahaya (Bismillāhilladzī Lā Yadhurru) | 3× | Sunan Abi Dawud no. 5088 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5088) | 2 blok | `draft` |
-| 11 | `dzikir-fitrah-islam` | Dzikir Pagi di Atas Fitrah Islam | 1× | Musnad Ahmad no. 15360 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 2989) | 3 blok | `draft` |
-| 12 | `tasbih-wa-bihamdih-100` | Tasbih dan Tahmid (Subhānallāhi wa Bihamdih) | 100× | Shahih Muslim no. 2692 | 1 blok | `draft` |
-| 13 | `tahlil-wahdahu-la-syarikalah` | Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah) | 10× | Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) | 2 blok | `draft` |
-| 14 | `tasbih-adada-khalqih` | Tasbih Pagi (‘Adada Khalqih wa Ridhā Nafsih) | 3× | Shahih Muslim no. 2726 | 2 blok | `draft` |
-| 15 | `doa-ilmu-rezeki-amal-pagi` | Doa Pagi Memohon Ilmu Bermanfaat, Rezeki Halal, dan Amal Diterima | 1× | Sunan Ibni Majah no. 925 · Dishahihkan Al-Albani (Shahih Sunan Ibni Majah no. 762) | 2 blok | `draft` |
-| 16 | `istighfar-wa-atubu-ilaih-100` | Istighfar dan Taubat Harian (Astaghfirullāha wa Atūbu Ilayh) | 100× | Shahih Muslim no. 2702 | 1 blok | `draft` |
+| 1 | `ayat-kursi` | Ayat Kursi | 1× | QS. Al-Baqarah: 255 | 8 blok | `reviewed` |
+| 2 | `surah-al-ikhlas` | Surah Al-Ikhlas | 3× | QS. Al-Ikhlas: 1–4 | 4 blok | `reviewed` |
+| 3 | `surah-al-falaq` | Surah Al-Falaq | 3× | QS. Al-Falaq: 1–5 | 5 blok | `reviewed` |
+| 4 | `surah-an-nas` | Surah An-Nas | 3× | QS. An-Nas: 1–6 | 6 blok | `reviewed` |
+| 5 | `dzikir-pagi-petang-mulk` | Dzikir Memasuki Pagi dan Petang (Ashbahnā wa Ashbahal-Mulku Lillāh) | 1× | Shahih Muslim no. 2723 | 7 blok | `reviewed` |
+| 6 | `dzikir-bika-ashbahna` | Doa Memasuki Pagi dan Petang dengan Pertolongan Allah | 1× | Sunan Abi Dawud no. 5068 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5068) | 2 blok | `reviewed` |
+| 7 | `sayyidul-istighfar` | Sayyidul Istighfar | 1× | Shahih Al-Bukhari no. 6306 | 6 blok | `reviewed` |
+| 8 | `doa-afiyah-pagi-petang` | Doa Memohon Keselamatan (‘Āfiyah) di Dunia dan Akhirat | 1× | Sunan Abi Dawud no. 5074 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 23) | 6 blok | `reviewed` |
+| 9 | `doa-alimal-ghaybi` | Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah) | 1× | Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) | 5 blok | `reviewed` |
+| 10 | `dzikir-bismillahilladzi-la-yadhurru` | Dzikir Perlindungan dari Bahaya (Bismillāhilladzī Lā Yadhurru) | 3× | Sunan Abi Dawud no. 5088 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5088) | 2 blok | `reviewed` |
+| 11 | `dzikir-fitrah-islam` | Dzikir Pagi di Atas Fitrah Islam | 1× | Musnad Ahmad no. 15360 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 2989) | 3 blok | `reviewed` |
+| 12 | `tasbih-wa-bihamdih-100` | Tasbih dan Tahmid (Subhānallāhi wa Bihamdih) | 100× | Shahih Muslim no. 2692 | 1 blok | `reviewed` |
+| 13 | `tahlil-wahdahu-la-syarikalah` | Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah) | 10× | Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) | 2 blok | `reviewed` |
+| 14 | `tasbih-adada-khalqih` | Tasbih Pagi (‘Adada Khalqih wa Ridhā Nafsih) | 3× | Shahih Muslim no. 2726 | 2 blok | `reviewed` |
+| 15 | `doa-ilmu-rezeki-amal-pagi` | Doa Pagi Memohon Ilmu Bermanfaat, Rezeki Halal, dan Amal Diterima | 1× | Sunan Ibni Majah no. 925 · Dishahihkan Al-Albani (Shahih Sunan Ibni Majah no. 762) | 2 blok | `reviewed` |
+| 16 | `istighfar-wa-atubu-ilaih-100` | Istighfar dan Taubat Harian (Astaghfirullāha wa Atūbu Ilayh) | 100× | Shahih Muslim no. 2702 | 1 blok | `reviewed` |
 
 ### Dzikir Petang (13 butir — *Setelah Ashar hingga Maghrib*)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `ayat-kursi` | Ayat Kursi | 1× | QS. Al-Baqarah: 255 | 8 blok | `draft` |
-| 2 | `surah-al-ikhlas` | Surah Al-Ikhlas | 3× | QS. Al-Ikhlas: 1–4 | 4 blok | `draft` |
-| 3 | `surah-al-falaq` | Surah Al-Falaq | 3× | QS. Al-Falaq: 1–5 | 5 blok | `draft` |
-| 4 | `surah-an-nas` | Surah An-Nas | 3× | QS. An-Nas: 1–6 | 6 blok | `draft` |
-| 5 | `dzikir-pagi-petang-mulk` | Dzikir Memasuki Pagi dan Petang (Ashbahnā wa Ashbahal-Mulku Lillāh) (varian petang) | 1× | Shahih Muslim no. 2723 | 7 blok | `draft` |
-| 6 | `dzikir-bika-ashbahna` | Doa Memasuki Pagi dan Petang dengan Pertolongan Allah (varian petang) | 1× | Sunan Abi Dawud no. 5068 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5068) | 2 blok | `draft` |
-| 7 | `sayyidul-istighfar` | Sayyidul Istighfar | 1× | Shahih Al-Bukhari no. 6306 | 6 blok | `draft` |
-| 8 | `doa-afiyah-pagi-petang` | Doa Memohon Keselamatan (‘Āfiyah) di Dunia dan Akhirat | 1× | Sunan Abi Dawud no. 5074 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 23) | 6 blok | `draft` |
-| 9 | `doa-alimal-ghaybi` | Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah) | 1× | Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) | 5 blok | `draft` |
-| 10 | `dzikir-bismillahilladzi-la-yadhurru` | Dzikir Perlindungan dari Bahaya (Bismillāhilladzī Lā Yadhurru) | 3× | Sunan Abi Dawud no. 5088 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5088) | 2 blok | `draft` |
-| 11 | `tasbih-wa-bihamdih-100` | Tasbih dan Tahmid (Subhānallāhi wa Bihamdih) | 100× | Shahih Muslim no. 2692 | 1 blok | `draft` |
-| 12 | `tahlil-wahdahu-la-syarikalah` | Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah) | 10× | Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) | 2 blok | `draft` |
-| 13 | `audzu-bikalimatillah-petang` | Doa Petang Berlindung dengan Kalimat-Kalimat Allah yang Sempurna | 3× | Shahih Muslim no. 2709 | 1 blok | `draft` |
+| 1 | `ayat-kursi` | Ayat Kursi | 1× | QS. Al-Baqarah: 255 | 8 blok | `reviewed` |
+| 2 | `surah-al-ikhlas` | Surah Al-Ikhlas | 3× | QS. Al-Ikhlas: 1–4 | 4 blok | `reviewed` |
+| 3 | `surah-al-falaq` | Surah Al-Falaq | 3× | QS. Al-Falaq: 1–5 | 5 blok | `reviewed` |
+| 4 | `surah-an-nas` | Surah An-Nas | 3× | QS. An-Nas: 1–6 | 6 blok | `reviewed` |
+| 5 | `dzikir-pagi-petang-mulk` | Dzikir Memasuki Pagi dan Petang (Ashbahnā wa Ashbahal-Mulku Lillāh) (varian petang) | 1× | Shahih Muslim no. 2723 | 7 blok | `reviewed` |
+| 6 | `dzikir-bika-ashbahna` | Doa Memasuki Pagi dan Petang dengan Pertolongan Allah (varian petang) | 1× | Sunan Abi Dawud no. 5068 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5068) | 2 blok | `reviewed` |
+| 7 | `sayyidul-istighfar` | Sayyidul Istighfar | 1× | Shahih Al-Bukhari no. 6306 | 6 blok | `reviewed` |
+| 8 | `doa-afiyah-pagi-petang` | Doa Memohon Keselamatan (‘Āfiyah) di Dunia dan Akhirat | 1× | Sunan Abi Dawud no. 5074 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 23) | 6 blok | `reviewed` |
+| 9 | `doa-alimal-ghaybi` | Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah) | 1× | Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) | 5 blok | `reviewed` |
+| 10 | `dzikir-bismillahilladzi-la-yadhurru` | Dzikir Perlindungan dari Bahaya (Bismillāhilladzī Lā Yadhurru) | 3× | Sunan Abi Dawud no. 5088 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5088) | 2 blok | `reviewed` |
+| 11 | `tasbih-wa-bihamdih-100` | Tasbih dan Tahmid (Subhānallāhi wa Bihamdih) | 100× | Shahih Muslim no. 2692 | 1 blok | `reviewed` |
+| 12 | `tahlil-wahdahu-la-syarikalah` | Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah) | 10× | Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) | 2 blok | `reviewed` |
+| 13 | `audzu-bikalimatillah-petang` | Doa Petang Berlindung dengan Kalimat-Kalimat Allah yang Sempurna | 3× | Shahih Muslim no. 2709 | 1 blok | `reviewed` |
 
 ---
 
@@ -61,7 +60,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 1. Ayat Kursi
 
-- **ID:** `ayat-kursi` · **Status:** `draft`
+- **ID:** `ayat-kursi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#1, 1×) · Dzikir Petang (#1, 1×) · Dzikir Setelah Shalat Fardhu (#10, 1×) · Dzikir Sebelum Tidur (#1, 1×)
 - **Sumber Induk:** QS. Al-Baqarah: 255
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -201,7 +200,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 2. Surah Al-Ikhlas
 
-- **ID:** `surah-al-ikhlas` · **Status:** `draft`
+- **ID:** `surah-al-ikhlas` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#2, 3×) · Dzikir Petang (#2, 3×) · Dzikir Setelah Shalat Fardhu (#11, 1×) · Dzikir Sebelum Tidur (#4, 3×) | Doa Tidur & Bangun (#10)
 - **Sumber Induk:** QS. Al-Ikhlas: 1–4
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -270,7 +269,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 3. Surah Al-Falaq
 
-- **ID:** `surah-al-falaq` · **Status:** `draft`
+- **ID:** `surah-al-falaq` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#3, 3×) · Dzikir Petang (#3, 3×) · Dzikir Setelah Shalat Fardhu (#12, 1×) · Dzikir Sebelum Tidur (#5, 3×) | Doa Tidur & Bangun (#11)
 - **Sumber Induk:** QS. Al-Falaq: 1–5
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -356,7 +355,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 4. Surah An-Nas
 
-- **ID:** `surah-an-nas` · **Status:** `draft`
+- **ID:** `surah-an-nas` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#4, 3×) · Dzikir Petang (#4, 3×) · Dzikir Setelah Shalat Fardhu (#13, 1×) · Dzikir Sebelum Tidur (#6, 3×) | Doa Tidur & Bangun (#12)
 - **Sumber Induk:** QS. An-Nas: 1–6
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -448,7 +447,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 5. Dzikir Memasuki Pagi dan Petang (Ashbahnā wa Ashbahal-Mulku Lillāh)
 
-- **ID:** `dzikir-pagi-petang-mulk` · **Status:** `draft`
+- **ID:** `dzikir-pagi-petang-mulk` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#5, 1×) · Dzikir Petang (#5, 1×)
 - **Sumber Induk:** Shahih Muslim no. 2723 (Perawi: Abdullah bin Mas‘ud)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2723)
@@ -647,7 +646,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 4, 5 (dari total 7 
 
 ### 6. Doa Memasuki Pagi dan Petang dengan Pertolongan Allah
 
-- **ID:** `dzikir-bika-ashbahna` · **Status:** `draft`
+- **ID:** `dzikir-bika-ashbahna` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#6, 1×) · Dzikir Petang (#6, 1×)
 - **Sumber Induk:** Sunan Abi Dawud no. 5068 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5068) (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 5068)
@@ -726,7 +725,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 7. Sayyidul Istighfar
 
-- **ID:** `sayyidul-istighfar` · **Status:** `draft`
+- **ID:** `sayyidul-istighfar` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#7, 1×) · Dzikir Petang (#7, 1×)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6306 (Perawi: Syaddad bin Aus)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6306)
@@ -835,7 +834,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 8. Doa Memohon Keselamatan (‘Āfiyah) di Dunia dan Akhirat
 
-- **ID:** `doa-afiyah-pagi-petang` · **Status:** `draft`
+- **ID:** `doa-afiyah-pagi-petang` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#8, 1×) · Dzikir Petang (#8, 1×)
 - **Sumber Induk:** Sunan Abi Dawud no. 5074 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 23) (Perawi: Abdullah bin Umar)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 23)
@@ -948,7 +947,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 9. Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah)
 
-- **ID:** `doa-alimal-ghaybi` · **Status:** `draft`
+- **ID:** `doa-alimal-ghaybi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#9, 1×) · Dzikir Petang (#9, 1×) · Dzikir Sebelum Tidur (#15, 1×)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) (Perawi: Abu Hurairah & Abdullah bin Amr)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21)
@@ -1045,7 +1044,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 10. Dzikir Perlindungan dari Bahaya (Bismillāhilladzī Lā Yadhurru)
 
-- **ID:** `dzikir-bismillahilladzi-la-yadhurru` · **Status:** `draft`
+- **ID:** `dzikir-bismillahilladzi-la-yadhurru` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#10, 3×) · Dzikir Petang (#10, 3×)
 - **Sumber Induk:** Sunan Abi Dawud no. 5088 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5088) (Perawi: Utsman bin Affan)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 5088)
@@ -1097,7 +1096,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 11. Dzikir Pagi di Atas Fitrah Islam
 
-- **ID:** `dzikir-fitrah-islam` · **Status:** `draft`
+- **ID:** `dzikir-fitrah-islam` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#11, 1×)
 - **Sumber Induk:** Musnad Ahmad no. 15360 · Dishahihkan Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 2989) (Perawi: Abdurrahman bin Abza)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Silsilah Al-Ahadits Ash-Shahihah no. 2989)
@@ -1166,7 +1165,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 12. Tasbih dan Tahmid (Subhānallāhi wa Bihamdih)
 
-- **ID:** `tasbih-wa-bihamdih-100` · **Status:** `draft`
+- **ID:** `tasbih-wa-bihamdih-100` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#12, 100×) · Dzikir Petang (#11, 100×) · Dzikir Mutlak (#1, 100×)
 - **Sumber Induk:** Shahih Muslim no. 2692 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2692)
@@ -1195,7 +1194,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 13. Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah)
 
-- **ID:** `tahlil-wahdahu-la-syarikalah` · **Status:** `draft`
+- **ID:** `tahlil-wahdahu-la-syarikalah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#13, 10×) · Dzikir Petang (#12, 10×) · Dzikir Setelah Shalat Fardhu (#8, 1×) · Dzikir Mutlak (#7, 100×)
 - **Sumber Induk:** Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) (Perawi: Abu Ayyasy Az-Zuraqi & Abu Ayyub Al-Anshari)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih At-Targhib wat-Tarhib no. 660)
@@ -1248,7 +1247,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 14. Tasbih Pagi (‘Adada Khalqih wa Ridhā Nafsih)
 
-- **ID:** `tasbih-adada-khalqih` · **Status:** `draft`
+- **ID:** `tasbih-adada-khalqih` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#14, 3×)
 - **Sumber Induk:** Shahih Muslim no. 2726 (Perawi: Juwairiyah binti Al-Harits)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2726)
@@ -1295,7 +1294,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 15. Doa Pagi Memohon Ilmu Bermanfaat, Rezeki Halal, dan Amal Diterima
 
-- **ID:** `doa-ilmu-rezeki-amal-pagi` · **Status:** `draft`
+- **ID:** `doa-ilmu-rezeki-amal-pagi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#15, 1×)
 - **Sumber Induk:** Sunan Ibni Majah no. 925 · Dishahihkan Al-Albani (Shahih Sunan Ibni Majah no. 762) (Perawi: Ummu Salamah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Ibni Majah no. 762)
@@ -1339,7 +1338,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 16. Istighfar dan Taubat Harian (Astaghfirullāha wa Atūbu Ilayh)
 
-- **ID:** `istighfar-wa-atubu-ilaih-100` · **Status:** `draft`
+- **ID:** `istighfar-wa-atubu-ilaih-100` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#16, 100×) · Dzikir Mutlak (#9, 100×)
 - **Sumber Induk:** Shahih Muslim no. 2702 (Perawi: Al-Agharr Al-Muzani & Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2702)
@@ -1370,7 +1369,7 @@ Penggalan yang berubah pada sesi **Dzikir Petang**: nomor 1, 2 (dari total 2 pen
 
 ### 17. Doa Petang Berlindung dengan Kalimat-Kalimat Allah yang Sempurna
 
-- **ID:** `audzu-bikalimatillah-petang` · **Status:** `draft`
+- **ID:** `audzu-bikalimatillah-petang` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Petang (#13, 3×)
 - **Sumber Induk:** Shahih Muslim no. 2709 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2709)

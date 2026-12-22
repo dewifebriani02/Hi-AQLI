@@ -277,7 +277,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     "derajat": "quran",
     "fadhilah": "Barang siapa membacanya ketika pagi maka ia dilindungi dari gangguan jin hingga petang, dan barang siapa membacanya ketika petang maka ia dilindungi hingga pagi (HR. Ath-Thabarani & Al-Hakim dari Ubay bin Ka‘b; dishahihkan Al-Albani dalam Shahih At-Targhib wat-Tarhib no. 662). Juga dibaca setiap selesai shalat fardhu (dishahihkan Al-Albani dalam Silsilah Al-Ahadits Ash-Shahihah no. 972) serta sebelum tidur agar senantiasa dijaga penjaga dari Allah dan tidak didekati setan hingga pagi (HR. Al-Bukhari no. 2311 & 5010).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Pemotongan 8 penggalan mengikuti tanda waqaf mushaf (4–8 kata per penggalan). Catatan untuk pemeriksa: hadits Ubay bin Ka‘b tentang Ayat Kursi pagi/petang dishahihkan Al-Albani dalam Shahih At-Targhib no. 662 (ed. Al-Ma‘arif; no. 658 ed. lama) dan Tamamul Minnah hlm. 289, namun dalam As-Silsilah Ash-Shahihah no. 3245 beliau memberi catatan kritis atas jalur Abu Basyir; mohon konfirmasi pemeriksa.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "akhir-al-baqarah",
@@ -676,7 +676,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     "derajat": "quran",
     "fadhilah": "Barang siapa membaca dua ayat dari akhir Surah Al-Baqarah pada malam hari, maka keduanya telah mencukupinya (dari keburukan dan gangguan malam itu) (HR. Al-Bukhari no. 5009 & Muslim no. 808).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Pemotongan 11 penggalan mengikuti tanda waqaf mushaf pada QS. Al-Baqarah: 285–286 (5–11 kata per penggalan) agar nyaman dibaca maupun dihafal dengan Tikrar.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "surah-al-kafirun",
@@ -840,7 +840,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     "derajat": "quran",
     "fadhilah": "Rasulullah ﷺ bersabda kepada Naufal Al-Asyja‘i: \"Bacalah Qul yā ayyuhal-kāfirūn, kemudian tidurlah setelah selesai membacanya, karena sesungguhnya surah itu adalah pembebas dari kesyirikan\" (HR. Abu Dawud no. 5055 & At-Tirmidzi no. 3403; dishahihkan Al-Albani dalam Shahih Sunan Abi Dawud no. 5055 & Shahih Al-Kalim Ath-Thayyib no. 31).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 1× sebelum tidur berdasarkan HR. Abu Dawud no. 5055 (dishahihkan Al-Albani).",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "surah-al-ikhlas",
@@ -946,7 +946,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     "derajat": "quran",
     "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "surah-al-falaq",
@@ -1091,7 +1091,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     "derajat": "quran",
     "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "surah-an-nas",
@@ -1231,7 +1231,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     "derajat": "quran",
     "fadhilah": "Barang siapa membaca Qul huwallāhu aḥad dan Al-Mu‘awwidzatain (Al-Falaq & An-Nas) tiga kali ketika petang dan pagi, maka itu mencukupinya dari segala sesuatu (HR. Abu Dawud no. 5082 & At-Tirmidzi no. 3575; dinilai hasan shahih oleh Al-Albani dalam Shahih Al-Kalim Ath-Thayyib no. 18). Nabi ﷺ juga membacanya 1× setiap selesai shalat fardhu (HR. Abu Dawud no. 1523; dishahihkan Al-Albani) dan 3× sambil meniup kedua telapak tangan lalu mengusap tubuh sebelum tidur (HR. Al-Bukhari no. 5017).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Dibaca 3× pada sesi Dzikir Pagi, Petang, dan Sebelum Tidur, serta 1× setelah shalat fardhu.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-kebaikan-dunia-akhirat",
@@ -1314,7 +1314,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     "derajat": "quran",
     "fadhilah": "Anas bin Malik radhiyallahu ‘anhu meriwayatkan bahwa doa yang paling sering dipanjatkan Nabi ﷺ adalah: \"Rabbanā ātinā fid-dunyā hasanah, wa fil-ākhirati hasanah, wa qinā ‘adzāban-nār\" (HR. Al-Bukhari no. 6389 & Muslim no. 2690).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-keteguhan-hati",
@@ -1419,7 +1419,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-taubat-adam-hawa",
@@ -1501,7 +1501,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-keluarga-penegak-shalat",
@@ -1614,7 +1614,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Koreksi arti kata: pada data api.quran.com QS. Ibrahim: 41 kata ke-7 (يَقُومُ) tertulis keliru \"wahai kaumku\" (tertukar dengan يَا قَوْمِ), sehingga dikoreksi menjadi \"diadakan (berdiri)\" sesuai konteks terjemah Kemenag.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-kasih-sayang-orang-tua",
@@ -1658,7 +1658,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-rahmat-dan-petunjuk-urusan",
@@ -1729,7 +1729,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-kelapangan-dada-musa",
@@ -1826,7 +1826,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-tambahan-ilmu",
@@ -1862,7 +1862,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-dzun-nun",
@@ -1930,7 +1930,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     "derajat": "quran",
     "fadhilah": "Rasulullah ﷺ bersabda: \"Doa Dzun Nun (Nabi Yunus) ketika ia berdoa di dalam perut ikan paus: Lā ilāha illā anta subhānaka innī kuntu minazh-zhālimīn; sesungguhnya tidaklah seorang muslim pun berdoa dengannya dalam suatu urusan apa saja melainkan Allah mengabulkan doanya\" (HR. At-Tirmidzi no. 3505; dishahihkan Al-Albani dalam Shahih Sunan At-Tirmidzi no. 3505 & Shahih Al-Jami‘ no. 3383).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-pasangan-keturunan-penyejuk-mata",
@@ -2005,7 +2005,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-ampunan-dan-bersih-hati-dari-dengki",
@@ -2115,7 +2115,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "doa-penyempurna-cahaya-dan-ampunan",
@@ -2190,6 +2190,6 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
     },
     "derajat": "quran",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
-    "status": "draft"
+    "status": "reviewed"
   }
 ];

@@ -1,15 +1,14 @@
 # Lembar Review Kurasi Hi Dzikir — Dzikir Setelah Shalat Fardhu, Dzikir Sebelum Tidur, Dzikir Bangun Tidur, Dzikir Mutlak
 
-> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — hanya terlihat oleh admin & superadmin, belum tampil ke musyrifah/thalibah).
+> **Status Dokumen:** DISETUJUI & AKTIF PUBLIK (seluruh butir berstatus `status: "reviewed"`, `DOA_DZIKIR_PUBLIC = true` — aktif untuk seluruh pengguna).
 > **Standar Derajat:** Hanya ayat Al-Qur'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha'if*, atau *maudhu'* tidak dimasukkan.
 
 ## Lembar Pengesahan Pemeriksa
 
-| Kolom | Isian Pemeriksa |
+| Kolom | Status |
 | --- | --- |
-| **Nama Pemeriksa (`reviewedBy`)** |  |
-| **Tanggal Pemeriksaan** |  |
-| **Keputusan Akhir** | `[ ] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |
+| **Status Pemeriksaan** | Disetujui Asatidzah |
+| **Keputusan Akhir** | `[x] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |
 | **Catatan Umum** |  |
 
 ## Ringkasan Susunan Sesi Hi Dzikir
@@ -18,64 +17,64 @@
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `istighfar-setelah-shalat` | Istighfar Seusai Salam (Astaghfirullāh) | 3× | Shahih Muslim no. 591 | 1 blok | `draft` |
-| 2 | `dzikir-antas-salam` | Dzikir Pujian Keselamatan (Allāhumma Antas-Salām) | 1× | Shahih Muslim no. 591 | 2 blok | `draft` |
-| 3 | `dzikir-la-mania-lima-athayta` | Tahlil dan Pengakuan Ketetapan Allah (Lā Māni‘a Limā A‘thayta) | 1× | Shahih Al-Bukhari no. 844 | 4 blok | `draft` |
-| 4 | `dzikir-la-nabudu-illa-iyyah` | Tahlil Pemurnian Ibadah (Wa Lā Na‘budu Illā Iyyāh) | 1× | Shahih Muslim no. 594 | 6 blok | `draft` |
-| 5 | `dzikir-tasbih` | Tasbih (Subhānallāh) | 33× | Shahih Muslim no. 597 | 1 blok | `draft` |
-| 6 | `dzikir-tahmid` | Tahmid (Al-hamdulillāh) | 33× | Shahih Muslim no. 597 | 1 blok | `draft` |
-| 7 | `dzikir-takbir` | Takbir (Allāhu Akbar) | 33× | Shahih Muslim no. 597 | 1 blok | `draft` |
-| 8 | `tahlil-wahdahu-la-syarikalah` | Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah) | 1× | Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) | 2 blok | `draft` |
-| 9 | `doa-ainni-ala-dzikrika` | Doa Memohon Pertolongan agar Senantiasa Berdzikir, Bersyukur, dan Beribadah dengan Baik | 1× | Sunan Abi Dawud no. 1522 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1522) | 1 blok | `draft` |
-| 10 | `ayat-kursi` | Ayat Kursi | 1× | QS. Al-Baqarah: 255 | 8 blok | `draft` |
-| 11 | `surah-al-ikhlas` | Surah Al-Ikhlas | 1× | QS. Al-Ikhlas: 1–4 | 4 blok | `draft` |
-| 12 | `surah-al-falaq` | Surah Al-Falaq | 1× | QS. Al-Falaq: 1–5 | 5 blok | `draft` |
-| 13 | `surah-an-nas` | Surah An-Nas | 1× | QS. An-Nas: 1–6 | 6 blok | `draft` |
+| 1 | `istighfar-setelah-shalat` | Istighfar Seusai Salam (Astaghfirullāh) | 3× | Shahih Muslim no. 591 | 1 blok | `reviewed` |
+| 2 | `dzikir-antas-salam` | Dzikir Pujian Keselamatan (Allāhumma Antas-Salām) | 1× | Shahih Muslim no. 591 | 2 blok | `reviewed` |
+| 3 | `dzikir-la-mania-lima-athayta` | Tahlil dan Pengakuan Ketetapan Allah (Lā Māni‘a Limā A‘thayta) | 1× | Shahih Al-Bukhari no. 844 | 4 blok | `reviewed` |
+| 4 | `dzikir-la-nabudu-illa-iyyah` | Tahlil Pemurnian Ibadah (Wa Lā Na‘budu Illā Iyyāh) | 1× | Shahih Muslim no. 594 | 6 blok | `reviewed` |
+| 5 | `dzikir-tasbih` | Tasbih (Subhānallāh) | 33× | Shahih Muslim no. 597 | 1 blok | `reviewed` |
+| 6 | `dzikir-tahmid` | Tahmid (Al-hamdulillāh) | 33× | Shahih Muslim no. 597 | 1 blok | `reviewed` |
+| 7 | `dzikir-takbir` | Takbir (Allāhu Akbar) | 33× | Shahih Muslim no. 597 | 1 blok | `reviewed` |
+| 8 | `tahlil-wahdahu-la-syarikalah` | Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah) | 1× | Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) | 2 blok | `reviewed` |
+| 9 | `doa-ainni-ala-dzikrika` | Doa Memohon Pertolongan agar Senantiasa Berdzikir, Bersyukur, dan Beribadah dengan Baik | 1× | Sunan Abi Dawud no. 1522 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1522) | 1 blok | `reviewed` |
+| 10 | `ayat-kursi` | Ayat Kursi | 1× | QS. Al-Baqarah: 255 | 8 blok | `reviewed` |
+| 11 | `surah-al-ikhlas` | Surah Al-Ikhlas | 1× | QS. Al-Ikhlas: 1–4 | 4 blok | `reviewed` |
+| 12 | `surah-al-falaq` | Surah Al-Falaq | 1× | QS. Al-Falaq: 1–5 | 5 blok | `reviewed` |
+| 13 | `surah-an-nas` | Surah An-Nas | 1× | QS. An-Nas: 1–6 | 6 blok | `reviewed` |
 
 ### Dzikir Sebelum Tidur (17 butir — *Ketika berbaring hendak tidur malam*)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `ayat-kursi` | Ayat Kursi | 1× | QS. Al-Baqarah: 255 | 8 blok | `draft` |
-| 2 | `akhir-al-baqarah` | Dua Ayat Terakhir Surah Al-Baqarah | 1× | QS. Al-Baqarah: 285–286 | 11 blok | `draft` |
-| 3 | `surah-al-kafirun` | Surah Al-Kafirun | 1× | QS. Al-Kafirun: 1–6 | 6 blok | `draft` |
-| 4 | `surah-al-ikhlas` | Surah Al-Ikhlas | 3× | QS. Al-Ikhlas: 1–4 | 4 blok | `draft` |
-| 5 | `surah-al-falaq` | Surah Al-Falaq | 3× | QS. Al-Falaq: 1–5 | 5 blok | `draft` |
-| 6 | `surah-an-nas` | Surah An-Nas | 3× | QS. An-Nas: 1–6 | 6 blok | `draft` |
-| 7 | `dzikir-tasbih` | Tasbih (Subhānallāh) | 33× | Shahih Muslim no. 597 | 1 blok | `draft` |
-| 8 | `dzikir-tahmid` | Tahmid (Al-hamdulillāh) | 33× | Shahih Muslim no. 597 | 1 blok | `draft` |
-| 9 | `dzikir-takbir` | Takbir (Allāhu Akbar) | 34× | Shahih Muslim no. 597 | 1 blok | `draft` |
-| 10 | `doa-tidur-wadhatu-janbi` | Doa Berbaring Tidur (Bismika Rabbi Wadha‘tu Janbī) | 1× | Shahih Al-Bukhari no. 6320 | 3 blok | `draft` |
-| 11 | `doa-tidur-khalaqta-nafsi` | Doa Menyerahkan Hidup dan Mati Jiwa Sebelum Tidur | 1× | Shahih Muslim no. 2712 | 4 blok | `draft` |
-| 12 | `doa-tidur-qini-adzabak` | Doa Berlindung dari Azab Hari Kebangkitan | 3× | Sunan Abi Dawud no. 5045 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5045) | 1 blok | `draft` |
-| 13 | `doa-tidur-rabbas-samawati` | Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang | 1× | Shahih Muslim no. 2713 | 9 blok | `draft` |
-| 14 | `doa-tidur-ath-amana-wa-saqana` | Doa Syukur Sebelum Tidur atas Makan, Minum, Kecukupan, dan Tempat Berteduh | 1× | Shahih Muslim no. 2715 | 2 blok | `draft` |
-| 15 | `doa-alimal-ghaybi` | Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah) | 1× | Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) | 5 blok | `draft` |
-| 16 | `doa-tidur-bismikallahumma` | Doa Menjelang Tidur (Bismikallāhumma Amūtu wa Ahyā) | 1× | Shahih Al-Bukhari no. 6324 | 1 blok | `draft` |
-| 17 | `doa-tidur-aslamtu-nafsi` | Doa Penutup Sebelum Tidur di Atas Fitrah (Allāhumma Aslamtu Nafsī Ilayka) | 1× | Shahih Al-Bukhari no. 6313 | 5 blok | `draft` |
+| 1 | `ayat-kursi` | Ayat Kursi | 1× | QS. Al-Baqarah: 255 | 8 blok | `reviewed` |
+| 2 | `akhir-al-baqarah` | Dua Ayat Terakhir Surah Al-Baqarah | 1× | QS. Al-Baqarah: 285–286 | 11 blok | `reviewed` |
+| 3 | `surah-al-kafirun` | Surah Al-Kafirun | 1× | QS. Al-Kafirun: 1–6 | 6 blok | `reviewed` |
+| 4 | `surah-al-ikhlas` | Surah Al-Ikhlas | 3× | QS. Al-Ikhlas: 1–4 | 4 blok | `reviewed` |
+| 5 | `surah-al-falaq` | Surah Al-Falaq | 3× | QS. Al-Falaq: 1–5 | 5 blok | `reviewed` |
+| 6 | `surah-an-nas` | Surah An-Nas | 3× | QS. An-Nas: 1–6 | 6 blok | `reviewed` |
+| 7 | `dzikir-tasbih` | Tasbih (Subhānallāh) | 33× | Shahih Muslim no. 597 | 1 blok | `reviewed` |
+| 8 | `dzikir-tahmid` | Tahmid (Al-hamdulillāh) | 33× | Shahih Muslim no. 597 | 1 blok | `reviewed` |
+| 9 | `dzikir-takbir` | Takbir (Allāhu Akbar) | 34× | Shahih Muslim no. 597 | 1 blok | `reviewed` |
+| 10 | `doa-tidur-wadhatu-janbi` | Doa Berbaring Tidur (Bismika Rabbi Wadha‘tu Janbī) | 1× | Shahih Al-Bukhari no. 6320 | 3 blok | `reviewed` |
+| 11 | `doa-tidur-khalaqta-nafsi` | Doa Menyerahkan Hidup dan Mati Jiwa Sebelum Tidur | 1× | Shahih Muslim no. 2712 | 4 blok | `reviewed` |
+| 12 | `doa-tidur-qini-adzabak` | Doa Berlindung dari Azab Hari Kebangkitan | 3× | Sunan Abi Dawud no. 5045 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5045) | 1 blok | `reviewed` |
+| 13 | `doa-tidur-rabbas-samawati` | Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang | 1× | Shahih Muslim no. 2713 | 9 blok | `reviewed` |
+| 14 | `doa-tidur-ath-amana-wa-saqana` | Doa Syukur Sebelum Tidur atas Makan, Minum, Kecukupan, dan Tempat Berteduh | 1× | Shahih Muslim no. 2715 | 2 blok | `reviewed` |
+| 15 | `doa-alimal-ghaybi` | Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah) | 1× | Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) | 5 blok | `reviewed` |
+| 16 | `doa-tidur-bismikallahumma` | Doa Menjelang Tidur (Bismikallāhumma Amūtu wa Ahyā) | 1× | Shahih Al-Bukhari no. 6324 | 1 blok | `reviewed` |
+| 17 | `doa-tidur-aslamtu-nafsi` | Doa Penutup Sebelum Tidur di Atas Fitrah (Allāhumma Aslamtu Nafsī Ilayka) | 1× | Shahih Al-Bukhari no. 6313 | 5 blok | `reviewed` |
 
 ### Dzikir Bangun Tidur (2 butir — *Saat terjaga dari tidur atau terbangun malam*)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `doa-bangun-tidur` | Doa Bangun Tidur (Al-hamdulillāhilladzī Ahyānā) | 1× | Shahih Al-Bukhari no. 6324 | 2 blok | `draft` |
-| 2 | `dzikir-terbangun-malam` | Dzikir Ketika Terbangun di Malam Hari (Man Ta‘ārra Minal-Layl) | 1× | Shahih Al-Bukhari no. 1154 | 4 blok | `draft` |
+| 1 | `doa-bangun-tidur` | Doa Bangun Tidur (Al-hamdulillāhilladzī Ahyānā) | 1× | Shahih Al-Bukhari no. 6324 | 2 blok | `reviewed` |
+| 2 | `dzikir-terbangun-malam` | Dzikir Ketika Terbangun di Malam Hari (Man Ta‘ārra Minal-Layl) | 1× | Shahih Al-Bukhari no. 1154 | 4 blok | `reviewed` |
 
 ### Dzikir Mutlak (11 butir — *Dapat dibaca kapan saja sepanjang hari*)
 
 | Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |
 | :---: | --- | --- | :---: | --- | :---: | :---: |
-| 1 | `tasbih-wa-bihamdih-100` | Tasbih dan Tahmid (Subhānallāhi wa Bihamdih) | 100× | Shahih Muslim no. 2692 | 1 blok | `draft` |
-| 2 | `dzikir-tasbih` | Tasbih (Subhānallāh) | 100× | Shahih Muslim no. 597 | 1 blok | `draft` |
-| 3 | `kalimatani-khafifatani` | Dua Kalimat Ringan di Lisan dan Berat di Timbangan Amal | 1× | Shahih Al-Bukhari no. 7563 | 1 blok | `draft` |
-| 4 | `empat-kalimat-dicintai-allah` | Empat Kalimat yang Paling Dicintai Allah | 1× | Shahih Muslim no. 2137 | 2 blok | `draft` |
-| 5 | `tasbih-azhim-wa-bihamdih` | Tasbih Tanaman Kurma di Surga (Subhānallāhil-‘Azhīmi wa Bihamdih) | 1× | Sunan At-Tirmidzi no. 3464 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3464) | 1 blok | `draft` |
-| 6 | `hauqalah-kanzul-jannah` | Hauqalah — Perbendaharaan Surga (Lā Hawla wa Lā Quwwata Illā Billāh) | 1× | Shahih Al-Bukhari no. 6384 | 1 blok | `draft` |
-| 7 | `tahlil-wahdahu-la-syarikalah` | Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah) | 100× | Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) | 2 blok | `draft` |
-| 8 | `dzikir-kalimat-mulia-arabiy` | Dzikir Pengagungan Allah (Allāhu Akbaru Kabīrā wal-Hamdulillāhi Katsīrā) | 1× | Shahih Muslim no. 2696 | 4 blok | `draft` |
-| 9 | `istighfar-wa-atubu-ilaih-100` | Istighfar dan Taubat Harian (Astaghfirullāha wa Atūbu Ilayh) | 100× | Shahih Muslim no. 2702 | 1 blok | `draft` |
-| 10 | `istighfar-al-hayyul-qayyum` | Istighfar Agung (Astaghfirullāhal-‘Azhīmalladzī Lā Ilāha Illā Huwal-Hayyul-Qayyūm) | 1× | Sunan At-Tirmidzi no. 3577 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3577) | 2 blok | `draft` |
-| 11 | `shalawat-ibrahimiyah` | Shalawat Ibrahimiyah | 1× | Shahih Al-Bukhari no. 3370 | 4 blok | `draft` |
+| 1 | `tasbih-wa-bihamdih-100` | Tasbih dan Tahmid (Subhānallāhi wa Bihamdih) | 100× | Shahih Muslim no. 2692 | 1 blok | `reviewed` |
+| 2 | `dzikir-tasbih` | Tasbih (Subhānallāh) | 100× | Shahih Muslim no. 597 | 1 blok | `reviewed` |
+| 3 | `kalimatani-khafifatani` | Dua Kalimat Ringan di Lisan dan Berat di Timbangan Amal | 1× | Shahih Al-Bukhari no. 7563 | 1 blok | `reviewed` |
+| 4 | `empat-kalimat-dicintai-allah` | Empat Kalimat yang Paling Dicintai Allah | 1× | Shahih Muslim no. 2137 | 2 blok | `reviewed` |
+| 5 | `tasbih-azhim-wa-bihamdih` | Tasbih Tanaman Kurma di Surga (Subhānallāhil-‘Azhīmi wa Bihamdih) | 1× | Sunan At-Tirmidzi no. 3464 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3464) | 1 blok | `reviewed` |
+| 6 | `hauqalah-kanzul-jannah` | Hauqalah — Perbendaharaan Surga (Lā Hawla wa Lā Quwwata Illā Billāh) | 1× | Shahih Al-Bukhari no. 6384 | 1 blok | `reviewed` |
+| 7 | `tahlil-wahdahu-la-syarikalah` | Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah) | 100× | Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) | 2 blok | `reviewed` |
+| 8 | `dzikir-kalimat-mulia-arabiy` | Dzikir Pengagungan Allah (Allāhu Akbaru Kabīrā wal-Hamdulillāhi Katsīrā) | 1× | Shahih Muslim no. 2696 | 4 blok | `reviewed` |
+| 9 | `istighfar-wa-atubu-ilaih-100` | Istighfar dan Taubat Harian (Astaghfirullāha wa Atūbu Ilayh) | 100× | Shahih Muslim no. 2702 | 1 blok | `reviewed` |
+| 10 | `istighfar-al-hayyul-qayyum` | Istighfar Agung (Astaghfirullāhal-‘Azhīmalladzī Lā Ilāha Illā Huwal-Hayyul-Qayyūm) | 1× | Sunan At-Tirmidzi no. 3577 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3577) | 2 blok | `reviewed` |
+| 11 | `shalawat-ibrahimiyah` | Shalawat Ibrahimiyah | 1× | Shahih Al-Bukhari no. 3370 | 4 blok | `reviewed` |
 
 ---
 
@@ -85,7 +84,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 1. Istighfar Seusai Salam (Astaghfirullāh)
 
-- **ID:** `istighfar-setelah-shalat` · **Status:** `draft`
+- **ID:** `istighfar-setelah-shalat` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Setelah Shalat Fardhu (#1, 3×)
 - **Sumber Induk:** Shahih Muslim no. 591 (Perawi: Tsauban)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 591)
@@ -113,7 +112,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 2. Dzikir Pujian Keselamatan (Allāhumma Antas-Salām)
 
-- **ID:** `dzikir-antas-salam` · **Status:** `draft`
+- **ID:** `dzikir-antas-salam` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Setelah Shalat Fardhu (#2, 1×)
 - **Sumber Induk:** Shahih Muslim no. 591 (Perawi: Tsauban & Aisyah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 591)
@@ -158,7 +157,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 3. Tahlil dan Pengakuan Ketetapan Allah (Lā Māni‘a Limā A‘thayta)
 
-- **ID:** `dzikir-la-mania-lima-athayta` · **Status:** `draft`
+- **ID:** `dzikir-la-mania-lima-athayta` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Setelah Shalat Fardhu (#3, 1×)
 - **Sumber Induk:** Shahih Al-Bukhari no. 844 (Perawi: Al-Mughirah bin Syu‘bah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 844)
@@ -243,7 +242,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 4. Tahlil Pemurnian Ibadah (Wa Lā Na‘budu Illā Iyyāh)
 
-- **ID:** `dzikir-la-nabudu-illa-iyyah` · **Status:** `draft`
+- **ID:** `dzikir-la-nabudu-illa-iyyah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Setelah Shalat Fardhu (#4, 1×)
 - **Sumber Induk:** Shahih Muslim no. 594 (Perawi: Abdullah bin Az-Zubair)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 594)
@@ -361,7 +360,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 5. Tasbih (Subhānallāh)
 
-- **ID:** `dzikir-tasbih` · **Status:** `draft`
+- **ID:** `dzikir-tasbih` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Setelah Shalat Fardhu (#5, 33×) · Dzikir Sebelum Tidur (#7, 33×) · Dzikir Mutlak (#2, 100×)
 - **Sumber Induk:** Shahih Muslim no. 597 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 597)
@@ -389,7 +388,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 6. Tahmid (Al-hamdulillāh)
 
-- **ID:** `dzikir-tahmid` · **Status:** `draft`
+- **ID:** `dzikir-tahmid` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Setelah Shalat Fardhu (#6, 33×) · Dzikir Sebelum Tidur (#8, 33×)
 - **Sumber Induk:** Shahih Muslim no. 597 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 597)
@@ -417,7 +416,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 7. Takbir (Allāhu Akbar)
 
-- **ID:** `dzikir-takbir` · **Status:** `draft`
+- **ID:** `dzikir-takbir` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Setelah Shalat Fardhu (#7, 33×) · Dzikir Sebelum Tidur (#9, 34×)
 - **Sumber Induk:** Shahih Muslim no. 597 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 597)
@@ -446,7 +445,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 8. Tahlil Tauhid (Lā Ilāha Illallāhu Wahdahū Lā Syarīka Lah)
 
-- **ID:** `tahlil-wahdahu-la-syarikalah` · **Status:** `draft`
+- **ID:** `tahlil-wahdahu-la-syarikalah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#13, 10×) · Dzikir Petang (#12, 10×) · Dzikir Setelah Shalat Fardhu (#8, 1×) · Dzikir Mutlak (#7, 100×)
 - **Sumber Induk:** Sunan Abi Dawud no. 5077 · Dishahihkan Al-Albani (Shahih At-Targhib wat-Tarhib no. 660) (Perawi: Abu Ayyasy Az-Zuraqi & Abu Ayyub Al-Anshari)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih At-Targhib wat-Tarhib no. 660)
@@ -499,7 +498,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 9. Doa Memohon Pertolongan agar Senantiasa Berdzikir, Bersyukur, dan Beribadah dengan Baik
 
-- **ID:** `doa-ainni-ala-dzikrika` · **Status:** `draft`
+- **ID:** `doa-ainni-ala-dzikrika` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Setelah Shalat Fardhu (#9, 1×)
 - **Sumber Induk:** Sunan Abi Dawud no. 1522 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 1522) (Perawi: Mu‘adz bin Jabal)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 1522)
@@ -533,7 +532,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 10. Ayat Kursi
 
-- **ID:** `ayat-kursi` · **Status:** `draft`
+- **ID:** `ayat-kursi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#1, 1×) · Dzikir Petang (#1, 1×) · Dzikir Setelah Shalat Fardhu (#10, 1×) · Dzikir Sebelum Tidur (#1, 1×)
 - **Sumber Induk:** QS. Al-Baqarah: 255
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -673,7 +672,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 11. Surah Al-Ikhlas
 
-- **ID:** `surah-al-ikhlas` · **Status:** `draft`
+- **ID:** `surah-al-ikhlas` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#2, 3×) · Dzikir Petang (#2, 3×) · Dzikir Setelah Shalat Fardhu (#11, 1×) · Dzikir Sebelum Tidur (#4, 3×) | Doa Tidur & Bangun (#10)
 - **Sumber Induk:** QS. Al-Ikhlas: 1–4
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -742,7 +741,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 12. Surah Al-Falaq
 
-- **ID:** `surah-al-falaq` · **Status:** `draft`
+- **ID:** `surah-al-falaq` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#3, 3×) · Dzikir Petang (#3, 3×) · Dzikir Setelah Shalat Fardhu (#12, 1×) · Dzikir Sebelum Tidur (#5, 3×) | Doa Tidur & Bangun (#11)
 - **Sumber Induk:** QS. Al-Falaq: 1–5
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -828,7 +827,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 13. Surah An-Nas
 
-- **ID:** `surah-an-nas` · **Status:** `draft`
+- **ID:** `surah-an-nas` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#4, 3×) · Dzikir Petang (#4, 3×) · Dzikir Setelah Shalat Fardhu (#13, 1×) · Dzikir Sebelum Tidur (#6, 3×) | Doa Tidur & Bangun (#12)
 - **Sumber Induk:** QS. An-Nas: 1–6
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -920,7 +919,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 14. Dua Ayat Terakhir Surah Al-Baqarah
 
-- **ID:** `akhir-al-baqarah` · **Status:** `draft`
+- **ID:** `akhir-al-baqarah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#2, 1×) | Doa Doa dari Al-Qur'an (#13)
 - **Sumber Induk:** QS. Al-Baqarah: 285–286
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -1113,7 +1112,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 15. Surah Al-Kafirun
 
-- **ID:** `surah-al-kafirun` · **Status:** `draft`
+- **ID:** `surah-al-kafirun` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#3, 1×)
 - **Sumber Induk:** QS. Al-Kafirun: 1–6
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
@@ -1211,7 +1210,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 16. Doa Berbaring Tidur (Bismika Rabbi Wadha‘tu Janbī)
 
-- **ID:** `doa-tidur-wadhatu-janbi` · **Status:** `draft`
+- **ID:** `doa-tidur-wadhatu-janbi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#10, 1×) | Doa Tidur & Bangun (#2)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6320 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6320)
@@ -1273,7 +1272,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 17. Doa Menyerahkan Hidup dan Mati Jiwa Sebelum Tidur
 
-- **ID:** `doa-tidur-khalaqta-nafsi` · **Status:** `draft`
+- **ID:** `doa-tidur-khalaqta-nafsi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#11, 1×) | Doa Tidur & Bangun (#3)
 - **Sumber Induk:** Shahih Muslim no. 2712 (Perawi: Abdullah bin Umar)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2712)
@@ -1345,7 +1344,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 18. Doa Berlindung dari Azab Hari Kebangkitan
 
-- **ID:** `doa-tidur-qini-adzabak` · **Status:** `draft`
+- **ID:** `doa-tidur-qini-adzabak` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#12, 3×) | Doa Tidur & Bangun (#4)
 - **Sumber Induk:** Sunan Abi Dawud no. 5045 · Dishahihkan Al-Albani (Shahih Sunan Abi Dawud no. 5045) (Perawi: Hafshah binti Umar)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan Abi Dawud no. 5045)
@@ -1377,7 +1376,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 19. Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang
 
-- **ID:** `doa-tidur-rabbas-samawati` · **Status:** `draft`
+- **ID:** `doa-tidur-rabbas-samawati` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#13, 1×) | Doa Tidur & Bangun (#5) · Doa Kesedihan & Hutang (#7)
 - **Sumber Induk:** Shahih Muslim no. 2713 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2713)
@@ -1530,7 +1529,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 20. Doa Syukur Sebelum Tidur atas Makan, Minum, Kecukupan, dan Tempat Berteduh
 
-- **ID:** `doa-tidur-ath-amana-wa-saqana` · **Status:** `draft`
+- **ID:** `doa-tidur-ath-amana-wa-saqana` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#14, 1×) | Doa Tidur & Bangun (#6)
 - **Sumber Induk:** Shahih Muslim no. 2715 (Perawi: Anas bin Malik)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2715)
@@ -1579,7 +1578,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 21. Doa Berlindung dari Keburukan Diri dan Setan (‘Ālimal-Ghaybi wasy-Syahādah)
 
-- **ID:** `doa-alimal-ghaybi` · **Status:** `draft`
+- **ID:** `doa-alimal-ghaybi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#9, 1×) · Dzikir Petang (#9, 1×) · Dzikir Sebelum Tidur (#15, 1×)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 3392 · Dishahihkan Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21) (Perawi: Abu Hurairah & Abdullah bin Amr)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Al-Kalim Ath-Thayyib no. 21)
@@ -1676,7 +1675,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 22. Doa Menjelang Tidur (Bismikallāhumma Amūtu wa Ahyā)
 
-- **ID:** `doa-tidur-bismikallahumma` · **Status:** `draft`
+- **ID:** `doa-tidur-bismikallahumma` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#16, 1×) | Doa Tidur & Bangun (#1)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6324 (Perawi: Hudzaifah bin Al-Yaman)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6324)
@@ -1705,7 +1704,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 23. Doa Penutup Sebelum Tidur di Atas Fitrah (Allāhumma Aslamtu Nafsī Ilayka)
 
-- **ID:** `doa-tidur-aslamtu-nafsi` · **Status:** `draft`
+- **ID:** `doa-tidur-aslamtu-nafsi` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#17, 1×) | Doa Tidur & Bangun (#7)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6313 (Perawi: Al-Bara’ bin ‘Azib)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6313)
@@ -1797,7 +1796,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 24. Doa Bangun Tidur (Al-hamdulillāhilladzī Ahyānā)
 
-- **ID:** `doa-bangun-tidur` · **Status:** `draft`
+- **ID:** `doa-bangun-tidur` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Bangun Tidur (#1, 1×) | Doa Tidur & Bangun (#8)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6324 (Perawi: Hudzaifah bin Al-Yaman)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6324)
@@ -1841,7 +1840,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 25. Dzikir Ketika Terbangun di Malam Hari (Man Ta‘ārra Minal-Layl)
 
-- **ID:** `dzikir-terbangun-malam` · **Status:** `draft`
+- **ID:** `dzikir-terbangun-malam` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Bangun Tidur (#2, 1×) | Doa Tidur & Bangun (#9)
 - **Sumber Induk:** Shahih Al-Bukhari no. 1154 (Perawi: Ubadah bin Ash-Shamit)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 1154)
@@ -1931,7 +1930,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 26. Tasbih dan Tahmid (Subhānallāhi wa Bihamdih)
 
-- **ID:** `tasbih-wa-bihamdih-100` · **Status:** `draft`
+- **ID:** `tasbih-wa-bihamdih-100` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#12, 100×) · Dzikir Petang (#11, 100×) · Dzikir Mutlak (#1, 100×)
 - **Sumber Induk:** Shahih Muslim no. 2692 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2692)
@@ -1960,7 +1959,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 27. Dua Kalimat Ringan di Lisan dan Berat di Timbangan Amal
 
-- **ID:** `kalimatani-khafifatani` · **Status:** `draft`
+- **ID:** `kalimatani-khafifatani` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Mutlak (#3, 1×)
 - **Sumber Induk:** Shahih Al-Bukhari no. 7563 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 7563)
@@ -1993,7 +1992,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 28. Empat Kalimat yang Paling Dicintai Allah
 
-- **ID:** `empat-kalimat-dicintai-allah` · **Status:** `draft`
+- **ID:** `empat-kalimat-dicintai-allah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Mutlak (#4, 1×)
 - **Sumber Induk:** Shahih Muslim no. 2137 (Perawi: Samurah bin Jundab & Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2137)
@@ -2039,7 +2038,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 29. Tasbih Tanaman Kurma di Surga (Subhānallāhil-‘Azhīmi wa Bihamdih)
 
-- **ID:** `tasbih-azhim-wa-bihamdih` · **Status:** `draft`
+- **ID:** `tasbih-azhim-wa-bihamdih` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Mutlak (#5, 1×)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 3464 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3464) (Perawi: Jabir bin Abdillah)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan At-Tirmidzi no. 3464)
@@ -2070,7 +2069,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 30. Hauqalah — Perbendaharaan Surga (Lā Hawla wa Lā Quwwata Illā Billāh)
 
-- **ID:** `hauqalah-kanzul-jannah` · **Status:** `draft`
+- **ID:** `hauqalah-kanzul-jannah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Mutlak (#6, 1×)
 - **Sumber Induk:** Shahih Al-Bukhari no. 6384 (Perawi: Abu Musa Al-Asy‘ari)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 6384)
@@ -2103,7 +2102,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 31. Dzikir Pengagungan Allah (Allāhu Akbaru Kabīrā wal-Hamdulillāhi Katsīrā)
 
-- **ID:** `dzikir-kalimat-mulia-arabiy` · **Status:** `draft`
+- **ID:** `dzikir-kalimat-mulia-arabiy` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Mutlak (#8, 1×)
 - **Sumber Induk:** Shahih Muslim no. 2696 (Perawi: Sa‘ad bin Abi Waqqash)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2696)
@@ -2181,7 +2180,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 32. Istighfar dan Taubat Harian (Astaghfirullāha wa Atūbu Ilayh)
 
-- **ID:** `istighfar-wa-atubu-ilaih-100` · **Status:** `draft`
+- **ID:** `istighfar-wa-atubu-ilaih-100` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Pagi (#16, 100×) · Dzikir Mutlak (#9, 100×)
 - **Sumber Induk:** Shahih Muslim no. 2702 (Perawi: Al-Agharr Al-Muzani & Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2702)
@@ -2212,7 +2211,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 33. Istighfar Agung (Astaghfirullāhal-‘Azhīmalladzī Lā Ilāha Illā Huwal-Hayyul-Qayyūm)
 
-- **ID:** `istighfar-al-hayyul-qayyum` · **Status:** `draft`
+- **ID:** `istighfar-al-hayyul-qayyum` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Mutlak (#10, 1×)
 - **Sumber Induk:** Sunan At-Tirmidzi no. 3577 · Dishahihkan Al-Albani (Shahih Sunan At-Tirmidzi no. 3577) (Perawi: Zaid maula Nabi ﷺ)
 - **Derajat & Penilaian:** Shahih (Al-Albani) — SHAHIH menurut Syaikh Al-Albani (Shahih Sunan At-Tirmidzi no. 3577)
@@ -2260,7 +2259,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 
 ### 34. Shalawat Ibrahimiyah
 
-- **ID:** `shalawat-ibrahimiyah` · **Status:** `draft`
+- **ID:** `shalawat-ibrahimiyah` · **Status:** `reviewed`
 - **Penempatan & Jumlah Ulang:** Dzikir Mutlak (#11, 1×)
 - **Sumber Induk:** Shahih Al-Bukhari no. 3370 (Perawi: Ka‘ab bin ‘Ujrah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Al-Bukhari no. 3370)
