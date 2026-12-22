@@ -49,9 +49,11 @@ import {
   ChevronDown,
   ChevronUp,
   FileCheck2,
+  History,
   Layers,
   Loader2,
   Pencil,
+  RotateCcw,
   Sparkles,
   Target,
 } from 'lucide-react';
@@ -80,43 +82,43 @@ function formatPct(steps: number, total = STEPS_PER_PAGE): string {
 const PAGE_STAGE_BREAKDOWN = [
   {
     id: 'stage-a',
-    title: 'Tahap 1 • Blok A (TM 1)',
+    title: 'Tahap 1 • TM1 (Blok A)',
     stepsCount: 4,
     cumSteps: 4,
     minClicks: 125,
     idealClicks: 125,
     stepRangeLabel: 'Langkah 1–4',
-    stepsDetail: 'Simak TM 1 (5x) → TM 1-1 (40x) → TM 1-2 (40x) → Gabung TM 1 (40x)',
+    stepsDetail: 'Simak TM1 (5x) → TM1-1 (40x) → TM1-2 (40x) → Gabung TM1 (40x)',
   },
   {
     id: 'stage-b',
-    title: 'Tahap 2 • Blok B (TM 2) + Gabung A–B',
+    title: 'Tahap 2 • TM2 (Blok B) + Gabung TM1+2',
     stepsCount: 5,
     cumSteps: 9,
     minClicks: 135,
     idealClicks: 165,
     stepRangeLabel: 'Langkah 5–9',
-    stepsDetail: 'Simak TM 2 (5x) → TM 2-1 (40x) → TM 2-2 (40x) → Gabung TM 2 (40x) → Gabung TM 1–2 (min. 10x / ideal 40x)',
+    stepsDetail: 'Simak TM2 (5x) → TM2-1 (40x) → TM2-2 (40x) → Gabung TM2 (40x) → Gabung TM1+2 (min. 10x / ideal 40x)',
   },
   {
     id: 'stage-c',
-    title: 'Tahap 3 • Blok C (TM 3) + Gabung B–C & A–C',
+    title: 'Tahap 3 • TM3 (Blok C) + Gabung TM2+3 & TM1–3',
     stepsCount: 6,
     cumSteps: 15,
     minClicks: 140,
     idealClicks: 205,
     stepRangeLabel: 'Langkah 10–15',
-    stepsDetail: 'Simak TM 3 (5x) → TM 3-1 (40x) → TM 3-2 (40x) → Gabung TM 3 (40x) → Gabung TM 2–3 (min. 10x) → Gabung TM 1–3 (min. 5x)',
+    stepsDetail: 'Simak TM3 (5x) → TM3-1 (40x) → TM3-2 (40x) → Gabung TM3 (40x) → Gabung TM2+3 (min. 10x) → Gabung TM1–3 (min. 5x)',
   },
   {
     id: 'stage-d',
-    title: 'Tahap 4 • Blok D (TM 4) + Gabung C–D, B–D & 1 Halaman Utuh',
+    title: 'Tahap 4 • TM4 (Blok D) + Gabung TM3+4, TM2–4 & 1 Halaman Utuh',
     stepsCount: 7,
     cumSteps: 22,
     minClicks: 145,
     idealClicks: 245,
     stepRangeLabel: 'Langkah 16–22',
-    stepsDetail: 'Simak TM 4 (5x) → TM 4-1 (40x) → TM 4-2 (40x) → Gabung TM 4 (40x) → Gabung TM 3–4 (min. 10x) → Gabung TM 2–4 (min. 5x) → Gabung 1 Hal TM 1–4 (min. 5x)',
+    stepsDetail: 'Simak TM4 (5x) → TM4-1 (40x) → TM4-2 (40x) → Gabung TM4 (40x) → Gabung TM3+4 (min. 10x) → Gabung TM2–4 (min. 5x) → Gabung 1 Hal TM1–4 (min. 5x)',
   },
   {
     id: 'stage-quiz',
@@ -168,6 +170,8 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
   const { data: tikrarHalaqahs } = useCollection<any>('halaqahs', halaqahOptions);
 
   const target = summary?.target || null;
+  const previousTargets = summary?.previousTargets || [];
+  const savedBlockScheduleGroups = summary?.savedBlockScheduleGroups || [];
   const todayKey = useMemo(() => toDateKeyWIB(), []);
 
   const [selectedJuz, setSelectedJuz] = useState<number>(30);
@@ -180,6 +184,9 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
   const [selectedHalaqahId, setSelectedHalaqahId] = useState<string>('');
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [reactivatingId, setReactivatingId] = useState<string | null>(null);
+  const [showAllHistory, setShowAllHistory] = useState(false);
+  const [expandedSavedJuzMap, setExpandedSavedJuzMap] = useState<Record<number, boolean>>({});
   const [expandedWeek, setExpandedWeek] = useState<number | null>(null);
   const [hasInitializedForm, setHasInitializedForm] = useState(false);
   const [showIstiqomah, setShowIstiqomah] = useState(false);
@@ -286,6 +293,53 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
     return d?.weekNumber || 1;
   }, [activeSchedule, todayKey]);
   const openWeek = expandedWeek ?? currentWeek;
+
+  // Deduplikasi tampilan riwayat target yang identik berurutan (tetap menjaga semua data di DB)
+  const distinctPreviousTargets = useMemo(() => {
+    const seen = new Set<string>();
+    return previousTargets.filter((pt) => {
+      const sig = `${pt.juz}:${pt.startPage}-${pt.endPage}:${pt.startDate}:${pt.paceCode}:${pt.activeDaysPerWeek}`;
+      if (
+        target &&
+        sig === `${target.juz}:${target.startPage}-${target.endPage}:${target.startDate}:${target.paceCode}:${target.activeDaysPerWeek}`
+      ) {
+        return false;
+      }
+      if (seen.has(sig)) return false;
+      seen.add(sig);
+      return true;
+    });
+  }, [previousTargets, target]);
+
+  const handleReactivateTarget = async (pastId: string, pastJuz: number, pastStartPage: number) => {
+    if (!user || reactivatingId) return;
+    setReactivatingId(pastId);
+    try {
+      const res = await authFetch('/api/tikrar/schedule', {
+        method: 'POST',
+        body: JSON.stringify({ reactivate_target_id: pastId }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error?.message || 'Gagal mengaktifkan jadwal.');
+      toast({
+        title: 'Jadwal Sebelumnya Diaktifkan Kembali',
+        description: `Juz ${pastJuz} • Hal. ${pastStartPage} berhasil diaktifkan kembali tanpa menghapus riwayat.`,
+      });
+      setIsEditing(false);
+      onScheduleSaved?.({
+        page: json.data?.summary?.target?.unlockedPage || pastStartPage,
+        juz: pastJuz,
+      });
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Gagal Mengaktifkan Jadwal',
+        description: err?.message,
+      });
+    } finally {
+      setReactivatingId(null);
+    }
+  };
 
   const handleSave = async () => {
     if (!user || isSaving) return;
@@ -511,8 +565,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                 <CardTitle className="text-xl font-headline font-black">Target Hafalan &amp; Jadwal Per Langkah</CardTitle>
                 <CardDescription className="text-white/80 text-xs mt-1">
                   Pilih Juz, halaman mulai sampai halaman akhir, dan durasi periode. Jadwal disusun mengikuti urutan
-                  mushaf: Simak TM 1 → TM 1-1 → TM 1-2 → Gabung TM 1 → … → Gabung TM 1–4 → Ujian. Progres yang sudah tercatat tidak hilang
-                  saat target diubah.
+                  mushaf: Simak TM1 → TM1-1 → TM1-2 → Gabung TM1 → … → Gabung TM1–4 → Ujian. Jadwal &amp; progres sebelumnya tetap tersimpan di database.
                 </CardDescription>
               </div>
               <div className="flex items-center gap-2 self-start sm:self-center">
@@ -1132,6 +1185,319 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
         </Card>
       )}
 
+      {/* Riwayat Jadwal & Target Sebelumnya di Database (Tidak Pernah Dihapus) */}
+      {(distinctPreviousTargets.length > 0 || savedBlockScheduleGroups.length > 0) && (
+        <Card className="border border-stone-200 shadow-sm rounded-2xl overflow-hidden bg-white">
+          <CardHeader className="pb-3 bg-stone-50/80 border-b border-stone-100">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <History className="w-5 h-5 text-primary shrink-0" />
+                <div>
+                  <CardTitle className="text-base font-black text-stone-900">
+                    Jadwal &amp; Riwayat Target Tersimpan di Database
+                  </CardTitle>
+                  <CardDescription className="text-xs">
+                    Seluruh jadwal TM dan target sebelumnya tetap tersimpan utuh di database dan dapat dibuka atau diaktifkan kembali kapan saja.
+                  </CardDescription>
+                </div>
+              </div>
+              {distinctPreviousTargets.length > 3 && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setShowAllHistory((v) => !v)}
+                  className="h-8 px-3 rounded-xl text-xs font-bold border-stone-300"
+                >
+                  {showAllHistory
+                    ? 'Ringkas Riwayat'
+                    : `Lihat Semua Riwayat (${distinctPreviousTargets.length})`}
+                </Button>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent className="p-4 sm:p-5 space-y-4">
+            {savedBlockScheduleGroups.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-[11px] font-black uppercase tracking-wider text-stone-500">
+                  Jadwal TM Tersimpan di Database per Juz
+                </p>
+                <div className="space-y-2.5">
+                  {savedBlockScheduleGroups.map((grp) => {
+                    const isCurrentJuz = target?.juz === grp.juz;
+                    const isExpanded = Boolean(expandedSavedJuzMap[grp.juz]);
+                    const items = grp.items || [];
+                    const pageMap = new Map<number, typeof items>();
+                    items.forEach((it) => {
+                      if (!pageMap.has(it.pageNumber)) pageMap.set(it.pageNumber, []);
+                      pageMap.get(it.pageNumber)!.push(it);
+                    });
+                    const pageEntries = Array.from(pageMap.entries()).sort((a, b) => a[0] - b[0]);
+                    const earlierOrOutsidePages = pageEntries.filter(
+                      ([p]) =>
+                        !isCurrentJuz ||
+                        !target ||
+                        p < target.startPage ||
+                        p > target.endPage
+                    );
+                    const blockLetter: Record<number, string> = { 1: 'A', 2: 'B', 3: 'C', 4: 'D' };
+
+                    return (
+                      <div
+                        key={`sched-grp-${grp.juz}`}
+                        className={cn(
+                          'rounded-xl border p-3.5 space-y-2.5',
+                          isCurrentJuz
+                            ? 'bg-primary/[0.03] border-primary/25'
+                            : 'bg-[#fdfbf7] border-stone-200'
+                        )}
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                          <div className="min-w-0 space-y-0.5">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="text-xs sm:text-sm font-black text-stone-900">
+                                Juz {grp.juz} • Hal. {grp.startPage}–{grp.endPage}
+                              </span>
+                              {isCurrentJuz && (
+                                <Badge className="bg-primary text-white border-none text-[9.5px] font-black px-2 py-0">
+                                  Juz Aktif
+                                </Badge>
+                              )}
+                              <Badge
+                                variant="outline"
+                                className="bg-emerald-50 text-emerald-900 border-emerald-300 text-[9.5px] font-black"
+                              >
+                                {grp.completedBlocks}/{grp.totalBlocks} TM Tuntas
+                              </Badge>
+                            </div>
+                            <p className="text-[11px] text-stone-600">
+                              Periode terjadwal: {formatDate(grp.firstDate, true)} – {formatDate(grp.lastDate, true)} ({pageEntries.length} halaman tersimpan)
+                            </p>
+                          </div>
+
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            {pageEntries.length > 0 && (
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                onClick={() =>
+                                  setExpandedSavedJuzMap((prev) => ({
+                                    ...prev,
+                                    [grp.juz]: !prev[grp.juz],
+                                  }))
+                                }
+                                className="h-8 px-2.5 rounded-lg text-[11px] font-bold border-stone-300 bg-white"
+                              >
+                                {isExpanded ? (
+                                  <>
+                                    Tutup Rincian <ChevronUp className="w-3.5 h-3.5 ml-1" />
+                                  </>
+                                ) : (
+                                  <>
+                                    Rincian ({grp.totalBlocks} TM) <ChevronDown className="w-3.5 h-3.5 ml-1" />
+                                  </>
+                                )}
+                              </Button>
+                            )}
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={() =>
+                                onOpenMushafTarget?.({ page: grp.startPage, juz: grp.juz })
+                              }
+                              className="h-8 px-2.5 rounded-lg text-[11px] font-black border-primary/30 text-primary bg-white hover:bg-primary/5"
+                            >
+                              <BookOpen className="w-3 h-3 mr-1" />
+                              Hal. {grp.startPage}
+                            </Button>
+                          </div>
+                        </div>
+
+                        {/* Ringkasan otomatis jadwal halaman sebelumnya di luar rentang target aktif agar langsung terlihat */}
+                        {!isExpanded && isCurrentJuz && earlierOrOutsidePages.length > 0 && (
+                          <div className="rounded-lg bg-amber-50/80 border border-amber-200/90 px-3 py-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span className="font-black text-amber-950">
+                              Jadwal Sebelumnya di Juz {grp.juz}:
+                            </span>
+                            {earlierOrOutsidePages.map(([p, pItems]) => {
+                              const doneCnt = pItems.filter((x) => x.status === 'completed').length;
+                              return (
+                                <button
+                                  key={`earlier-p-${p}`}
+                                  type="button"
+                                  onClick={() => onOpenMushafTarget?.({ page: p, juz: grp.juz })}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-amber-300 text-stone-900 font-bold hover:border-primary hover:text-primary transition-colors"
+                                  title={`Buka Mushaf Halaman ${p}`}
+                                >
+                                  <span>Hal. {p}</span>
+                                  <span className="text-[10px] text-emerald-800 font-black">
+                                    ({pItems.map((x) => `TM${x.blockNumber}`).join(', ')} • {doneCnt}/{pItems.length} ✓)
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        {/* Tabel Rincian Lengkap Seluruh Jadwal TM Tersimpan per Halaman */}
+                        {isExpanded && pageEntries.length > 0 && (
+                          <div className="pt-2 border-t border-stone-200/80 space-y-1.5">
+                            {pageEntries.map(([p, pItems]) => {
+                              const isOutsideActive =
+                                isCurrentJuz &&
+                                target &&
+                                (p < target.startPage || p > target.endPage);
+                              return (
+                                <div
+                                  key={`saved-p-${grp.juz}-${p}`}
+                                  className="rounded-lg border border-stone-200 bg-white px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                                >
+                                  <div className="flex items-center gap-2 shrink-0">
+                                    <button
+                                      type="button"
+                                      onClick={() => onOpenMushafTarget?.({ page: p, juz: grp.juz })}
+                                      className="text-xs font-black text-primary hover:underline inline-flex items-center gap-1"
+                                    >
+                                      <BookOpen className="w-3 h-3" />
+                                      Hal. {p}
+                                    </button>
+                                    {isOutsideActive && (
+                                      <Badge
+                                        variant="outline"
+                                        className="text-[9px] font-bold bg-amber-50 text-amber-900 border-amber-300 px-1.5 py-0"
+                                      >
+                                        Jadwal Sebelumnya
+                                      </Badge>
+                                    )}
+                                  </div>
+                                  <div className="flex flex-wrap gap-1.5">
+                                    {pItems.map((it) => {
+                                      const isDone = it.status === 'completed';
+                                      const ltr = blockLetter[it.blockNumber] || String(it.blockNumber);
+                                      return (
+                                        <span
+                                          key={`saved-it-${p}-${it.blockNumber}`}
+                                          className={cn(
+                                            'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-bold',
+                                            isDone
+                                              ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                                              : 'bg-stone-50 border-stone-200 text-stone-700'
+                                          )}
+                                        >
+                                          <strong className="font-black">
+                                            TM{it.blockNumber} (Blok {ltr})
+                                          </strong>
+                                          <span>• {formatDate(it.scheduledDate, false)}</span>
+                                          {isDone && <span className="font-black text-emerald-700">✓</span>}
+                                        </span>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {distinctPreviousTargets.length > 0 && (
+              <div className="space-y-2 pt-1">
+                <p className="text-[11px] font-black uppercase tracking-wider text-stone-500">
+                  Riwayat Target &amp; Akad Sebelumnya ({distinctPreviousTargets.length})
+                </p>
+                <div className="space-y-2">
+                  {(showAllHistory
+                    ? distinctPreviousTargets
+                    : distinctPreviousTargets.slice(0, 3)
+                  ).map((pt) => {
+                    const ptPace = getTikrarPaceOption(
+                      resolveTikrarPaceCode(pt.paceCode, pt.durationMonths)
+                    );
+                    const totalPages = Math.max(1, pt.endPage - pt.startPage + 1);
+                    const isBusy = reactivatingId === pt.id;
+                    return (
+                      <div
+                        key={pt.id}
+                        className="rounded-xl border border-stone-200 bg-stone-50/70 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-xs font-black text-stone-900">
+                              Juz {pt.juz} • Hal. {pt.startPage}–{pt.endPage} ({totalPages} Hal.)
+                            </span>
+                            <Badge
+                              variant="outline"
+                              className="text-[9.5px] font-bold border-stone-300 text-stone-700 bg-white"
+                            >
+                              {ptPace.label}
+                            </Badge>
+                            {pt.isLegacy && (
+                              <Badge
+                                variant="outline"
+                                className="text-[9.5px] font-bold border-amber-300 text-amber-900 bg-amber-50"
+                              >
+                                Jadwal Awal
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-stone-600">
+                            Mulai {formatDate(pt.startDate, true)} • {pt.activeDaysPerWeek} hari aktif/pekan • Progres{' '}
+                            <strong className="text-primary">
+                              {pt.completedSteps}/{pt.totalSteps} langkah
+                            </strong>{' '}
+                            ({pt.clearedPagesCount}/{totalPages} hal. lulus)
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() =>
+                              onOpenMushafTarget?.({ page: pt.startPage, juz: pt.juz })
+                            }
+                            className="h-8 px-2.5 rounded-lg text-[11px] font-bold border-stone-300 bg-white"
+                          >
+                            <BookOpen className="w-3 h-3 mr-1" />
+                            Mushaf
+                          </Button>
+                          <Button
+                            type="button"
+                            size="sm"
+                            disabled={Boolean(reactivatingId)}
+                            onClick={() =>
+                              handleReactivateTarget(pt.id, pt.juz, pt.startPage)
+                            }
+                            className="h-8 px-3 rounded-lg bg-primary hover:bg-primary/90 text-white text-[11px] font-black"
+                          >
+                            {isBusy ? (
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <>
+                                <RotateCcw className="w-3 h-3 mr-1" />
+                                Aktifkan
+                              </>
+                            )}
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
       {/* Jadwal per langkah, dikelompokkan per pekan */}
       <Card className="border border-stone-200 shadow-sm rounded-2xl overflow-hidden bg-white">
         <CardHeader className="pb-3">
@@ -1205,7 +1571,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
                                     itemDone
                                       ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                                       : it.stepIndex === STEPS_PER_PAGE - 1
-                                      ? 'bg-amber-50 border-amber-300 text-amber-900'
+                                      ? 'bg-amber-50 border-amber-300 text-amber-950'
                                       : 'bg-white border-stone-200 text-stone-700'
                                   )}
                                 >
@@ -1224,6 +1590,7 @@ export function TikrarSchedule({ onScheduleSaved, onOpenMushafTarget, summary }:
           })}
         </CardContent>
       </Card>
+
     </div>
   );
 }

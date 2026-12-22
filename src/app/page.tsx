@@ -56,6 +56,7 @@ import {
 import Link from "next/link";
 import { useUser, db, authFetch } from "@/db";
 import { useUserPermissions } from "@/lib/permissions";
+import { DOA_DZIKIR_PUBLIC, canAccessDoaDzikirMenu } from "@/lib/doa-dzikir";
 import { toDateKeyWIB } from "@/lib/tikrar-schedule-generator";
 import {
   computeActivity7Days,
@@ -91,6 +92,7 @@ export default function DashboardPage() {
   const { data: userData, isLoading: isUserDocLoading } = useDoc(user?.id ? "users" : null, user?.id);
   const { isAdmin, isSuperAdmin, isMusyrifah } = useUserPermissions(user?.id);
   const isAdminUser = isAdmin || isSuperAdmin || isMusyrifah;
+  const showDoaDzikirMenu = canAccessDoaDzikirMenu({ isAdmin, isSuperAdmin });
   const fullSalutation = userData?.salutation || "Ukhti";
   const callSign = getCallSign(fullSalutation);
   const [showSalutationForcer, setShowSalutationForcer] = useState(false);
@@ -1160,6 +1162,37 @@ export default function DashboardPage() {
             </div>
             <span className="text-[10px] font-bold text-center tracking-tight text-slate-700 leading-tight">Hi Sehat</span>
           </Link>
+
+          {/* Hi Dzikir & Hi Doa (dikendalikan DOA_DZIKIR_PUBLIC; selama false hanya admin & superadmin) */}
+          {showDoaDzikirMenu && (
+            <>
+              {/* Hi Dzikir */}
+              <Link href="/dzikir" className="flex flex-col items-center gap-2 group relative">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 relative">
+                  <Sun className="w-7 h-7 text-white" />
+                  {!DOA_DZIKIR_PUBLIC && (
+                    <span className="absolute -top-1.5 -right-1.5 bg-[#800000] text-white text-[7px] font-black uppercase px-1.5 py-0.5 rounded-full shadow border border-white">
+                      Admin
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] font-bold text-center tracking-tight text-slate-700 leading-tight">Hi Dzikir</span>
+              </Link>
+
+              {/* Hi Doa */}
+              <Link href="/doa" className="flex flex-col items-center gap-2 group relative">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 relative">
+                  <MessageSquare className="w-7 h-7 text-white" />
+                  {!DOA_DZIKIR_PUBLIC && (
+                    <span className="absolute -top-1.5 -right-1.5 bg-[#800000] text-white text-[7px] font-black uppercase px-1.5 py-0.5 rounded-full shadow border border-white">
+                      Admin
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] font-bold text-center tracking-tight text-slate-700 leading-tight">Hi Doa</span>
+              </Link>
+            </>
+          )}
 
           {/* Admin-only: Hi Matan (Belajar Kitab & Kuis), Hi Irab, and Hi Asisten AQLI */}
           {isAdminUser && (

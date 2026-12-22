@@ -61,6 +61,16 @@ import { useToast } from "@/hooks/use-toast";
 import { WaReminderBar } from "@/components/common/wa-reminder-bar";
 import { SaveAdminWaCard } from "@/components/common/save-admin-wa-card";
 import { ADMIN_WHATSAPP_LOCAL, ADMIN_WHATSAPP_NAME } from "@/lib/whatsapp";
+import { useUserPermissions } from "@/lib/permissions";
+import { canAccessDoaDzikirMenu } from "@/lib/doa-dzikir";
+import {
+  getMutabaahReadHref,
+  getMutabaahTodayStr,
+  markMutabaahDone,
+  normalizeMutabaahDateStr,
+  readGuestMutabaahHistory,
+  saveToGuestHistory as persistGuestMutabaahHistory,
+} from "@/lib/mutabaah";
 
 interface MutabaahTargetConfig {
   preset_id: string;
@@ -124,6 +134,8 @@ const ALL_MUTABAAH_CATEGORIES = [
 
 export default function MutabaahPage() {
   const { user } = useUser();
+  const { isAdmin, isSuperAdmin } = useUserPermissions(user?.id);
+  const showDoaDzikirLinks = canAccessDoaDzikirMenu({ isAdmin, isSuperAdmin });
   const router = useRouter();
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<string>('evaluasi');
@@ -382,7 +394,7 @@ export default function MutabaahPage() {
   const { data: userData } = useDoc(user ? "users" : null, user?.id);
   const salutation = userData?.salutation || "Ukhti";
 
-  const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
+  const todayStr = useMemo(() => getMutabaahTodayStr(), []);
   const thirtyDaysAgoStr = useMemo(() => {
     const date = new Date();
     date.setDate(date.getDate() - 30);
@@ -396,7 +408,15 @@ export default function MutabaahPage() {
     ]
   }), [user?.id, thirtyDaysAgoStr]);
 
-  const { data: mutabaahLogs, refresh: reloadMutabaah } = useCollection(user ? "mutabaah_logs" : null, logsOptions);
+  const { data: rawMutabaahLogs, refresh: reloadMutabaah } = useCollection(user ? "mutabaah_logs" : null, logsOptions);
+  const mutabaahLogs = useMemo(
+    () =>
+      rawMutabaahLogs?.map((l: any) => ({
+        ...l,
+        date: normalizeMutabaahDateStr(l.date),
+      })),
+    [rawMutabaahLogs]
+  );
 
   const quizOptions = useMemo(() => (user?.id ? {
     filters: [
@@ -465,36 +485,27 @@ export default function MutabaahPage() {
   const [guestHistoricalLogs, setGuestHistoricalLogs] = useState<any[]>([]);
 
   useEffect(() => {
-    const saved = localStorage.getItem('mutabaah_guest_logs_history');
-    if (saved) setGuestHistoricalLogs(JSON.parse(saved));
-  }, []);
+    const history = readGuestMutabaahHistory();
+    setGuestHistoricalLogs(history);
+    setLocalLogs(history.filter((l) => l.date === todayStr && l.completed));
+  }, [todayStr]);
 
   const saveToGuestHistory = (activityId: string, completed: boolean, date: string) => {
-    setGuestHistoricalLogs(prev => {
-      const newHistory = completed 
-        ? [...prev, { activity_id: activityId, completed, date }]
-        : prev.filter(l => !(l.activity_id === activityId && l.date === date));
-      
-      const thirtyDaysAgo = new Date();
-      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-      const filtered = newHistory.filter(l => new Date(l.date) >= thirtyDaysAgo);
-      
-      localStorage.setItem('mutabaah_guest_logs_history', JSON.stringify(filtered));
-      return filtered;
-    });
+    const filtered = persistGuestMutabaahHistory(activityId, completed, date);
+    setGuestHistoricalLogs(filtered);
   };
 
   const toggleMutabaah = async (activityId: string) => {
     if (!user) {
       const existing = localLogs.find((l: any) => l.activity_id === activityId);
       const completed = !existing?.completed;
-      const newLogs = existing 
+      const newLogs = existing
         ? localLogs.filter((l: any) => l.activity_id !== activityId)
         : [...localLogs, { activity_id: activityId, completed: true, date: todayStr }];
-      
+
       setLocalLogs(newLogs);
       saveToGuestHistory(activityId, completed, todayStr);
-      
+
       toast({
         title: "Langkah Tersimpan (Lokal)",
         description: "Masyaallah! Login untuk dapatkan HI Poin & simpan permanen.",
@@ -504,19 +515,24 @@ export default function MutabaahPage() {
     const existing = todayLogs?.find((l: any) => l.activity_id === activityId);
     const completed = !existing?.completed;
 
-    setOptimisticLogs(prev => ({ ...prev, [activityId]: completed }));
+    setOptimisticLogs((prev) => ({ ...prev, [activityId]: completed }));
 
-    const { error } = await db
-      .from("mutabaah_logs")
-      .upsert({
-        user_id: user.id,
-        activity_id: activityId,
-        date: todayStr,
-        completed
-      }, { onConflict: 'user_id,activity_id,date' });
+    const { error } = completed
+      ? await markMutabaahDone(db, user.id, activityId, todayStr)
+      : await db
+          .from("mutabaah_logs")
+          .upsert(
+            {
+              user_id: user.id,
+              activity_id: activityId,
+              date: todayStr,
+              completed: false,
+            },
+            { onConflict: "user_id,activity_id,date" }
+          );
 
     if (error) {
-      setOptimisticLogs(prev => {
+      setOptimisticLogs((prev) => {
         const next = { ...prev };
         delete next[activityId];
         return next;
@@ -524,17 +540,12 @@ export default function MutabaahPage() {
       toast({
         title: "Gagal Menyimpan",
         description: `Error: ${error.message}. Mohon hubungi admin.`,
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
 
     reloadMutabaah();
-
-    if (completed) {
-      const currentPoints = userData?.points || 0;
-      await db.from("users").update({ points: currentPoints + 5 }).eq('id', user.id);
-    }
   };
 
   const activeActivities = useMemo(() => {
@@ -888,12 +899,13 @@ export default function MutabaahPage() {
                           : localLogs.find((l: any) => l.activity_id === activity.id)?.completed;
                         
                         const IconComponent = IconMap[activity.icon] || Sparkles;
+                        const readHref = showDoaDzikirLinks ? getMutabaahReadHref(activity.id) : null;
 
                         return (
                           <Card 
                             key={activity.id}
                             className={cn(
-                              "border-none shadow-sm transition-all cursor-pointer active:scale-[0.98] group overflow-hidden relative",
+                              "border-none shadow-sm transition-all cursor-pointer active:scale-[0.98] [&:has(a:active)]:scale-100 group overflow-hidden relative",
                               isDone ? "bg-primary/5 border border-primary/15" : "bg-white border border-stone-200/80 hover:border-primary/25 hover:shadow-md"
                             )}
                             onClick={() => toggleMutabaah(activity.id)}
@@ -922,6 +934,16 @@ export default function MutabaahPage() {
                                     <p className={cn("text-sm font-black transition-all truncate", isDone ? "text-primary" : "text-black")}>
                                       {activity.label}
                                     </p>
+                                    {readHref && (
+                                      <Link
+                                        href={readHref}
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="relative z-10 inline-flex items-center gap-1 rounded-full border border-[#800000]/25 bg-[#800000]/5 px-2.5 py-1 text-[10px] font-bold text-[#800000] hover:bg-[#800000] hover:text-white transition-colors shrink-0"
+                                      >
+                                        Baca
+                                        <ArrowRight className="w-2.5 h-2.5" />
+                                      </Link>
+                                    )}
                                   </div>
                                   <div className="flex items-center gap-2 mt-0.5">
                                     <p className="text-[9px] text-muted-foreground font-bold uppercase truncate">
