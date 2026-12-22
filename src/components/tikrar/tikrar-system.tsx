@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   ArrowRight,
+  BookOpen,
   CalendarDays,
   Check,
   CheckCircle2,
@@ -18,6 +19,7 @@ import {
   EyeOff,
   Headphones,
   Languages,
+  LayoutList,
   Loader2,
   Lock,
   Mic2,
@@ -125,6 +127,10 @@ import {
   TikrarBlockCounterDock,
   type ZiyadahDockSelection,
 } from '@/components/tikrar/tikrar-block-counter-dock';
+import { TikrarBlockCardsView } from '@/components/tikrar/tikrar-block-cards-view';
+
+export type TikrarViewMode = 'mushaf' | 'cards';
+const TIKRAR_VIEW_MODE_KEY = 'aqli_tikrar_view_mode';
 import { useTikrarMurajaahStore } from '@/hooks/use-tikrar-murajaah-store';
 
 export interface TikrarSystemProps {
@@ -341,7 +347,8 @@ function TikrarSystemCore({
     () => initialLocalProgress.metaCounts
   );
 
-  // Mushaf Display Preferences
+  // View Mode (Default: 'mushaf', persisted in localStorage) & Mushaf Display Preferences
+  const [viewMode, setViewMode] = useState<TikrarViewMode>('mushaf');
   const [showBlockBg, setShowBlockBg] = useState(true);
   const [showTajwid, setShowTajwid] = useState(true);
   const [showPerKata, setShowPerKata] = useState(false);
@@ -353,6 +360,10 @@ function TikrarSystemCore({
   useEffect(() => {
     setSoundOn(isTikrarSoundEnabled());
     try {
+      const savedViewMode = localStorage.getItem(TIKRAR_VIEW_MODE_KEY);
+      if (savedViewMode === 'mushaf' || savedViewMode === 'cards') {
+        setViewMode(savedViewMode);
+      }
       const savedTajwid = localStorage.getItem('aqli_tikrar_tajwid');
       if (savedTajwid === '0' || savedTajwid === 'false') setShowTajwid(false);
       const savedBg = localStorage.getItem('aqli_tikrar_show_block_bg');
@@ -1806,9 +1817,32 @@ function TikrarSystemCore({
     [blocks, blockListenDone]
   );
 
+  const scrollToCardElement = useCallback((elementId: string) => {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById(elementId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
+  const handleChangeViewMode = useCallback((nextMode: TikrarViewMode) => {
+    playTikrarTap();
+    setViewMode(nextMode);
+    if (nextMode === 'cards') {
+      setDockOpen(false);
+    }
+    try {
+      localStorage.setItem(TIKRAR_VIEW_MODE_KEY, nextMode);
+    } catch {}
+  }, []);
+
   const handleSelectBlock = useCallback(
     (bId: BlockId) => {
       playTikrarTap();
+      if (viewMode === 'cards') {
+        scrollToCardElement(`maqta-card-${bId}`);
+        return;
+      }
       if (effectivePageMode === 'murajaah') {
         setMurajaahGranularity('block');
         setMurajaahBlockId(bId);
@@ -1823,7 +1857,7 @@ function TikrarSystemCore({
       }
       setFocusScrollTrigger((n) => n + 1);
     },
-    [effectivePageMode, pickSmartBlockTab]
+    [viewMode, scrollToCardElement, effectivePageMode, pickSmartBlockTab]
   );
 
   // Tasmi' Request Handler
@@ -2143,17 +2177,94 @@ function TikrarSystemCore({
     passedExamPages.has(page);
 
   return (
-    <div className={cn('space-y-3', dockOpen && 'pb-[65vh]')}>
-      {/* 1. QUICK SWITCHER BAR: Ziyadah <-> Muraja'ah (2 Kolom Sejajar di HP & Desktop) */}
-      <div className="grid grid-cols-2 gap-2">
-        <div
+    <div className={cn('space-y-2.5', viewMode === 'mushaf' && dockOpen && 'pb-[65vh]')}>
+      {/* 1A. VIEW MODE TABS: Mode Mushaf <-> Mode Kartu Blok (Tersimpan di localStorage) */}
+      <div role="tablist" aria-label="Pilih mode tampilan Hi Tikrar" className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewMode === 'mushaf'}
+          onClick={() => handleChangeViewMode('mushaf')}
           className={cn(
-            'rounded-2xl border p-2 sm:p-3 flex items-center justify-between gap-1.5 sm:gap-2 transition-all min-w-0',
-            effectivePageMode === 'ziyadah'
+            'rounded-2xl border p-2.5 sm:p-3 flex items-center gap-2 sm:gap-2.5 text-left transition-all min-w-0 cursor-pointer',
+            viewMode === 'mushaf'
               ? 'bg-primary text-white border-primary shadow-sm'
               : 'bg-white text-stone-800 border-stone-200/90 hover:border-primary/40'
           )}
         >
+          <div
+            className={cn(
+              'w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0',
+              viewMode === 'mushaf'
+                ? 'bg-white/15 text-[#D4AF37]'
+                : 'bg-primary/10 text-primary'
+            )}
+          >
+            <BookOpen className="w-4 h-4" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="text-[11.5px] sm:text-xs font-black tracking-tight truncate">
+              Mode Mushaf
+            </div>
+            <div
+              className={cn(
+                'text-[9.5px] sm:text-[10.5px] font-semibold truncate',
+                viewMode === 'mushaf' ? 'text-amber-200' : 'text-stone-500'
+              )}
+            >
+              <span className="sm:hidden">Mushaf 15 baris + dock</span>
+              <span className="hidden sm:inline">Mushaf Madinah 15 baris + dock counter</span>
+            </div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewMode === 'cards'}
+          onClick={() => handleChangeViewMode('cards')}
+          className={cn(
+            'rounded-2xl border p-2.5 sm:p-3 flex items-center gap-2 sm:gap-2.5 text-left transition-all min-w-0 cursor-pointer',
+            viewMode === 'cards'
+              ? 'bg-primary text-white border-primary shadow-sm'
+              : 'bg-white text-stone-800 border-stone-200/90 hover:border-primary/40'
+          )}
+        >
+          <div
+            className={cn(
+              'w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0',
+              viewMode === 'cards'
+                ? 'bg-white/15 text-[#D4AF37]'
+                : 'bg-primary/10 text-primary'
+            )}
+          >
+            <LayoutList className="w-4 h-4" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="text-[11.5px] sm:text-xs font-black tracking-tight truncate">
+              Mode Kartu Blok
+            </div>
+            <div
+              className={cn(
+                'text-[9.5px] sm:text-[10.5px] font-semibold truncate',
+                viewMode === 'cards' ? 'text-amber-200' : 'text-stone-500'
+              )}
+            >
+              <span className="sm:hidden">Tampilan lama • TM 1–4</span>
+              <span className="hidden sm:inline">Tampilan lama • Kartu TM 1–4 &amp; counter</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      {/* 1B. BARIS CHIP HALAMAN AKTIF: Pintasan Cepat Ziyadah <-> Muraja'ah */}
+      <div className="rounded-xl border border-stone-200/90 bg-white px-2.5 py-1.5 flex items-center justify-between gap-1.5 flex-wrap shadow-2xs">
+        <div className="flex items-center gap-1.5 flex-wrap min-w-0 flex-1">
+          <span className="hidden sm:inline text-[10px] font-black uppercase tracking-wider text-stone-400 mr-0.5">
+            Halaman Aktif:
+          </span>
+
+          {/* Chip Ziyadah */}
           <button
             type="button"
             onClick={() => {
@@ -2163,78 +2274,45 @@ function TikrarSystemCore({
                 onOpenScheduleTab();
               }
             }}
-            className="flex items-center gap-2 min-w-0 text-left flex-1"
+            className={cn(
+              'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10.5px] sm:text-[11px] font-black transition-all min-w-0',
+              effectivePageMode === 'ziyadah'
+                ? 'bg-primary text-white border-primary shadow-2xs'
+                : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-primary/40'
+            )}
           >
-            <div
+            <Sprout
               className={cn(
-                'w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0',
+                'w-3 h-3 shrink-0',
+                effectivePageMode === 'ziyadah' ? 'text-[#D4AF37]' : 'text-primary'
+              )}
+            />
+            <span className="truncate">
+              {activeZiyadahQuickPage ? `Ziyadah • Hal. ${activeZiyadahQuickPage}` : 'Ziyadah 40x'}
+            </span>
+            <span
+              className={cn(
+                'px-1.5 py-0.2 rounded-full text-[9.5px] font-extrabold tabular-nums shrink-0',
                 effectivePageMode === 'ziyadah'
-                  ? 'bg-white/15 text-[#D4AF37]'
-                  : 'bg-primary/10 text-primary'
+                  ? 'bg-white/20 text-amber-200'
+                  : 'bg-stone-200/80 text-stone-600'
               )}
             >
-              <Sprout className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] sm:text-xs font-black tracking-tight truncate">
-                {activeZiyadahQuickPage ? (
-                  <>
-                    <span className="sm:hidden">Ziyadah • Hal. {activeZiyadahQuickPage}</span>
-                    <span className="hidden sm:inline">
-                      Ziyadah Aktif • Hal. {activeZiyadahQuickPage} (Juz {activeTarget?.juz})
-                    </span>
-                  </>
-                ) : (
-                  'Ziyadah 40x'
-                )}
-              </div>
-              <div
-                className={cn(
-                  'text-[9.5px] sm:text-[10.5px] font-semibold truncate',
-                  effectivePageMode === 'ziyadah' ? 'text-amber-200' : 'text-stone-500'
-                )}
-              >
-                {activeTarget ? (
-                  <>
-                    <span className="sm:hidden">
-                      Juz {activeTarget.juz} • {completedStepsOnPage}/{MEMORIZED_STEP_COUNT} langkah
-                    </span>
-                    <span className="hidden sm:inline">
-                      Target Hal. {activeTarget.startPage}–{activeTarget.endPage} • {completedStepsOnPage}/{MEMORIZED_STEP_COUNT} langkah di Hal. {page}
-                    </span>
-                  </>
-                ) : user ? (
-                  'Ketuk Target untuk jadwal'
-                ) : (
-                  'Hafalan baru 40x per blok'
-                )}
-              </div>
-            </div>
+              {completedStepsOnPage}/{MEMORIZED_STEP_COUNT}
+            </span>
           </button>
+
           {onOpenScheduleTab && !activeTarget && (
             <button
               type="button"
               onClick={onOpenScheduleTab}
-              className={cn(
-                'px-2 py-1 rounded-lg text-[9.5px] sm:text-[10px] font-black shrink-0 transition-colors',
-                effectivePageMode === 'ziyadah'
-                  ? 'bg-[#D4AF37] text-stone-950 hover:bg-[#D4AF37]/90'
-                  : 'bg-amber-100 text-amber-950 hover:bg-amber-200'
-              )}
+              className="px-2 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 text-[9.5px] font-black transition-colors shrink-0"
             >
-              Target
+              Atur Target
             </button>
           )}
-        </div>
 
-        <div
-          className={cn(
-            'rounded-2xl border p-2 sm:p-3 flex items-center justify-between gap-1.5 sm:gap-2 transition-all min-w-0',
-            effectivePageMode === 'murajaah'
-              ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm'
-              : 'bg-white text-stone-800 border-stone-200/90 hover:border-emerald-400'
-          )}
-        >
+          {/* Chip Muraja'ah */}
           <button
             type="button"
             onClick={() => {
@@ -2244,86 +2322,71 @@ function TikrarSystemCore({
                 onOpenScheduleTab();
               }
             }}
-            className="flex items-center gap-2 min-w-0 text-left flex-1"
+            className={cn(
+              'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10.5px] sm:text-[11px] font-black transition-all min-w-0',
+              effectivePageMode === 'murajaah'
+                ? 'bg-emerald-800 text-white border-emerald-800 shadow-2xs'
+                : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-emerald-400'
+            )}
           >
-            <div
+            <RefreshCw
               className={cn(
-                'w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0',
-                effectivePageMode === 'murajaah'
-                  ? 'bg-white/15 text-amber-200'
-                  : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                'w-3 h-3 shrink-0',
+                effectivePageMode === 'murajaah' ? 'text-amber-200' : 'text-emerald-700'
               )}
-            >
-              <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] sm:text-xs font-black tracking-tight truncate">
-                {activeMurajaahQuickPage ? (
-                  <>
-                    <span>Muraja&apos;ah • Hal. {activeMurajaahQuickPage}</span>
-                  </>
-                ) : (
-                  'Muraja\'ah'
-                )}
-              </div>
-              <div
+            />
+            <span className="truncate">
+              {activeMurajaahQuickPage
+                ? `Muraja'ah • Hal. ${activeMurajaahQuickPage}`
+                : "Muraja'ah"}
+            </span>
+            {murajaahStore.memorizedPages.length > 0 && (
+              <span
                 className={cn(
-                  'text-[9.5px] sm:text-[10.5px] font-semibold truncate',
-                  effectivePageMode === 'murajaah' ? 'text-emerald-100' : 'text-stone-500'
+                  'px-1.5 py-0.2 rounded-full text-[9.5px] font-extrabold tabular-nums shrink-0',
+                  effectivePageMode === 'murajaah'
+                    ? 'bg-white/20 text-emerald-100'
+                    : 'bg-emerald-100/80 text-emerald-900'
                 )}
               >
-                {murajaahStore.memorizedPages.length > 0 ? (
-                  <>
-                    <span className="sm:hidden">
-                      {murajaahStore.wirdCompletedTodayCount}/
-                      {Math.max(
-                        1,
-                        murajaahStore.wirdCombined.length || murajaahStore.settings.dailyPageTarget
-                      )}{' '}
-                      Hari Ini • {murajaahStore.memorizedPages.length} Hafal
-                    </span>
-                    <span className="hidden sm:inline">
-                      {murajaahStore.wirdCompletedTodayCount}/
-                      {Math.max(
-                        1,
-                        murajaahStore.wirdCombined.length || murajaahStore.settings.dailyPageTarget
-                      )}{' '}
-                      Hal Hari Ini • {murajaahStore.memorizedPages.length} Hal Hafal
-                    </span>
-                  </>
-                ) : (
-                  'Ulangan halaman hafal'
+                {murajaahStore.wirdCompletedTodayCount}/
+                {Math.max(
+                  1,
+                  murajaahStore.wirdCombined.length || murajaahStore.settings.dailyPageTarget
                 )}
-              </div>
-            </div>
+                <span className="hidden md:inline">
+                  {' '}
+                  • {murajaahStore.memorizedPages.length} Hafal
+                </span>
+              </span>
+            )}
           </button>
-          {murajaahStore.wirdCombined.length > 0 && (
-            <div className="hidden lg:flex items-center gap-1 shrink-0">
-              {murajaahStore.wirdCombined.slice(0, 3).map((wp) => {
-                const done = murajaahStore.getRecord(wp).lastCycleDate === todayKey;
-                return (
-                  <button
-                    key={`quick-wird-${wp}`}
-                    type="button"
-                    onClick={() => navigateToPage(wp)}
-                    className={cn(
-                      'px-2 py-0.5 rounded-md text-[10px] font-black border transition-colors',
-                      wp === page
-                        ? 'bg-[#D4AF37] text-stone-950 border-[#D4AF37]'
-                        : done
-                          ? 'bg-emerald-600 text-white border-emerald-500'
-                          : effectivePageMode === 'murajaah'
-                            ? 'bg-white/15 text-white border-white/25 hover:bg-white/25'
-                            : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
-                    )}
-                  >
-                    {wp}
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
+
+        {murajaahStore.wirdCombined.length > 0 && (
+          <div className="hidden lg:flex items-center gap-1 shrink-0">
+            {murajaahStore.wirdCombined.slice(0, 3).map((wp) => {
+              const done = murajaahStore.getRecord(wp).lastCycleDate === todayKey;
+              return (
+                <button
+                  key={`quick-wird-${wp}`}
+                  type="button"
+                  onClick={() => navigateToPage(wp)}
+                  className={cn(
+                    'px-2 py-0.5 rounded-md text-[10px] font-black border transition-colors',
+                    wp === page
+                      ? 'bg-[#D4AF37] text-stone-950 border-[#D4AF37]'
+                      : done
+                        ? 'bg-emerald-600 text-white border-emerald-500'
+                        : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                  )}
+                >
+                  {wp}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* 2. COMPACT STICKY MUSHAF TOOLBAR (Tertata per Fungsi: [1] Halaman & Audio -> [2] Tampilan Baca -> [3] Blok & Sambungan) */}
@@ -2424,21 +2487,28 @@ function TikrarSystemCore({
             </div>
           </div>
 
-          {/* BARIS 2: Alat Bantu Baca & Uji Hafalan (5 Tombol Rata Kolom di HP, Fleksibel + Zoom di Desktop) */}
-          <div className="grid grid-cols-5 sm:flex sm:items-center gap-1">
-            <button
-              type="button"
-              onClick={toggleBlockBg}
-              title="Tampilkan/Sembunyikan warna latar 4 TM (Blok A–D) pada Mushaf"
-              className={cn(
-                'h-7 px-1.5 sm:px-2.5 rounded-lg border text-[10px] sm:text-[10.5px] font-bold inline-flex items-center justify-center transition-colors whitespace-nowrap',
-                showBlockBg
-                  ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
-                  : 'bg-stone-50 text-stone-600 border-stone-200'
-              )}
-            >
-              4 TM
-            </button>
+          {/* BARIS 2: Alat Bantu Baca & Uji Hafalan */}
+          <div
+            className={cn(
+              'grid sm:flex sm:items-center gap-1',
+              viewMode === 'mushaf' ? 'grid-cols-5' : 'grid-cols-4'
+            )}
+          >
+            {viewMode === 'mushaf' && (
+              <button
+                type="button"
+                onClick={toggleBlockBg}
+                title="Tampilkan/Sembunyikan warna latar 4 TM (Blok A–D) pada Mushaf"
+                className={cn(
+                  'h-7 px-1.5 sm:px-2.5 rounded-lg border text-[10px] sm:text-[10.5px] font-bold inline-flex items-center justify-center transition-colors whitespace-nowrap',
+                  showBlockBg
+                    ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
+                    : 'bg-stone-50 text-stone-600 border-stone-200'
+                )}
+              >
+                4 TM
+              </button>
+            )}
 
             <button
               type="button"
@@ -2616,7 +2686,10 @@ function TikrarSystemCore({
                   const c = Number(murajaahRecord.blockCounts?.[String(bId)]) || 0;
                   const t = murajaahRecord.targetReps || 5;
                   const isSelected =
-                    dockOpen && murajaahGranularity === 'block' && murajaahBlockId === bId;
+                    viewMode === 'mushaf' &&
+                    dockOpen &&
+                    murajaahGranularity === 'block' &&
+                    murajaahBlockId === bId;
                   return (
                     <button
                       key={`strip-m-${bId}`}
@@ -2640,6 +2713,7 @@ function TikrarSystemCore({
                 const done = isBlockSelfTuntas(bId);
                 const locked = Boolean(pageLockReason) || isBlockLocked(bId);
                 const isSelected =
+                  viewMode === 'mushaf' &&
                   dockOpen &&
                   ziyadahSelection.kind === 'block' &&
                   ziyadahSelection.blockId === bId;
@@ -2678,13 +2752,17 @@ function TikrarSystemCore({
                   type="button"
                   onClick={() => {
                     playTikrarTap();
+                    if (viewMode === 'cards') {
+                      scrollToCardElement('murajaah-full-page-card');
+                      return;
+                    }
                     setMurajaahGranularity('page');
                     setDockOpen(true);
                     setFocusScrollTrigger((n) => n + 1);
                   }}
                   className={cn(
                     'min-w-0 px-1.5 sm:px-2 py-1 rounded-lg border text-[10px] sm:text-[10.5px] font-black transition-all flex items-center justify-between gap-0.5',
-                    dockOpen && murajaahGranularity === 'page'
+                    viewMode === 'mushaf' && dockOpen && murajaahGranularity === 'page'
                       ? 'bg-emerald-700 text-white border-emerald-700'
                       : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
                   )}
@@ -2707,6 +2785,7 @@ function TikrarSystemCore({
                   const done = c >= th;
                   const locked = Boolean(pageLockReason) || isMetaLocked(mk);
                   const isSelected =
+                    viewMode === 'mushaf' &&
                     dockOpen &&
                     ziyadahSelection.kind === 'meta' &&
                     ziyadahSelection.metaKey === mk;
@@ -2717,6 +2796,10 @@ function TikrarSystemCore({
                       title={`${inf.full} (${c}/${th})`}
                       onClick={() => {
                         playTikrarTap();
+                        if (viewMode === 'cards') {
+                          scrollToCardElement(`step-meta-${mk}`);
+                          return;
+                        }
                         setZiyadahSelection({ kind: 'meta', metaKey: mk });
                         setDockOpen(true);
                         setFocusScrollTrigger((n) => n + 1);
@@ -2772,70 +2855,139 @@ function TikrarSystemCore({
         </div>
       )}
 
-      {/* 4. MUSHAF MADINAH 15 BARIS PERSIS CETAK (TAMPIL UTAMA, KLIK BLOK UNTUK BUKA COUNTER) */}
-      <TikrarMadinahMushaf
-        page={page}
-        verses={verses}
-        customPageConfig={customPageConfig}
-        loading={loading}
-        pageZoomFactor={pageZoomFactor}
-        showBlockBg={showBlockBg}
-        showTajwid={showTajwid}
-        showPerKata={showPerKata}
-        focusedBlocks={focusedBlocks}
-        focusedSubPart={focusedSubPart}
-        focusScrollTrigger={focusScrollTrigger}
-        hiddenBlocks={hiddenBlocks}
-        hiddenSubParts={hiddenSubParts}
-        completedBlocks={completedBlocksMap}
-        completedSubParts={completedSubPartsMap}
-        enableSubBlockBadges={true}
-        playingVerseKey={playingVerseKey}
-        loadingAudioKey={loadingAudioKey}
-        onSelectBlock={handleSelectBlock}
-        onTogglePeekBlock={handleTogglePeekBlockFromMushaf}
-        onTogglePeekSubPart={handleTogglePeekSubPartFromMushaf}
-        onPlayVerse={handlePlaySingleVerse}
-        onNavigatePage={navigateToPage}
-      />
+      {/* 4. KONTEN UTAMA SESUAI MODE TAMPILAN: Mode Mushaf 15 Baris vs Mode Kartu Blok */}
+      {viewMode === 'mushaf' ? (
+        <>
+          <TikrarMadinahMushaf
+            page={page}
+            verses={verses}
+            customPageConfig={customPageConfig}
+            loading={loading}
+            pageZoomFactor={pageZoomFactor}
+            showBlockBg={showBlockBg}
+            showTajwid={showTajwid}
+            showPerKata={showPerKata}
+            focusedBlocks={focusedBlocks}
+            focusedSubPart={focusedSubPart}
+            focusScrollTrigger={focusScrollTrigger}
+            hiddenBlocks={hiddenBlocks}
+            hiddenSubParts={hiddenSubParts}
+            completedBlocks={completedBlocksMap}
+            completedSubParts={completedSubPartsMap}
+            enableSubBlockBadges={true}
+            playingVerseKey={playingVerseKey}
+            loadingAudioKey={loadingAudioKey}
+            onSelectBlock={handleSelectBlock}
+            onTogglePeekBlock={handleTogglePeekBlockFromMushaf}
+            onTogglePeekSubPart={handleTogglePeekSubPartFromMushaf}
+            onPlayVerse={handlePlaySingleVerse}
+            onNavigatePage={navigateToPage}
+          />
 
-      {showTajwid && (
-        <div className="px-1">
-          <TajwidLegendBar />
-        </div>
-      )}
+          {showTajwid && (
+            <div className="px-1">
+              <TajwidLegendBar />
+            </div>
+          )}
 
-      {/* Panel Terjemahan Ayat Halaman (Opsional ketika tombol Terjemah dinyalakan) */}
-      {showPageTranslation && verses.length > 0 && (
-        <Card className="border-stone-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <h4 className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
-                <Languages className="w-3.5 h-3.5" />
-                Terjemahan Ayat Halaman {page}
-              </h4>
-              <button
-                type="button"
-                onClick={() => setShowPageTranslation(false)}
-                className="text-[11px] font-bold text-stone-500 hover:text-stone-800"
-              >
-                Tutup
-              </button>
-            </div>
-            <div className="divide-y divide-stone-100 text-xs text-stone-700 leading-relaxed max-h-80 overflow-y-auto pr-1">
-              {verses.map((v) => {
-                const rawTrans = v.translations?.[0]?.text || '';
-                const cleanTrans = rawTrans.replace(/<[^>]+>/g, '');
-                return (
-                  <div key={v.verse_key} className="py-2 flex gap-2">
-                    <span className="font-black text-primary shrink-0">{v.verse_key}</span>
-                    <span>{cleanTrans || '—'}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </CardContent>
-        </Card>
+          {/* Panel Terjemahan Ayat Halaman (Opsional ketika tombol Terjemah dinyalakan di Mode Mushaf) */}
+          {showPageTranslation && verses.length > 0 && (
+            <Card className="border-stone-200 bg-white shadow-xs">
+              <CardContent className="p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
+                    <Languages className="w-3.5 h-3.5" />
+                    Terjemahan Ayat Halaman {page}
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={() => setShowPageTranslation(false)}
+                    className="text-[11px] font-bold text-stone-500 hover:text-stone-800"
+                  >
+                    Tutup
+                  </button>
+                </div>
+                <div className="divide-y divide-stone-100 text-xs text-stone-700 leading-relaxed max-h-80 overflow-y-auto pr-1">
+                  {verses.map((v) => {
+                    const rawTrans = v.translations?.[0]?.text || '';
+                    const cleanTrans = rawTrans.replace(/<[^>]+>/g, '');
+                    return (
+                      <div key={v.verse_key} className="py-2 flex gap-2">
+                        <span className="font-black text-primary shrink-0">{v.verse_key}</span>
+                        <span>{cleanTrans || '—'}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </>
+      ) : (
+        <TikrarBlockCardsView
+          page={page}
+          effectiveMode={effectivePageMode}
+          isPageMemorized={isPageMemorized}
+          practice40xOverride={practice40xOverride}
+          onTogglePractice40x={(enable40x) => setPractice40xOverride(enable40x)}
+          verses={verses}
+          blockVerses={blockVerses}
+          blockRanges={blockRanges}
+          customPageConfig={customPageConfig}
+          loading={loading}
+          blocksState={blocks}
+          metaCounts={metaCounts}
+          completedBlocksAllTime={completedBlocksAllTime}
+          pageLockReason={pageLockReason}
+          isBlockLocked={isBlockLocked}
+          blockLockHint={blockLockHint}
+          isBlockListenDone={blockListenDone}
+          isMetaLocked={isMetaLocked}
+          blockPlayback={blockPlayback}
+          playingVerseKey={playingVerseKey}
+          loadingAudioKey={loadingAudioKey}
+          onPlayBlockSimak={startBlockSimak5x}
+          onPlayMurajaahBlockAudio={startMurajaahBlockAudio}
+          onStopAudio={stopAllAudio}
+          onPlaySingleVerse={handlePlaySingleVerse}
+          onAnswerComprehension={handleBlockComprehension}
+          salutation={userData?.salutation || 'Ukhti'}
+          onAdjustSubCount={adjustSubCount}
+          canUndoSub={(bId, part) => canUndoKey(`${bId}.${part}`)}
+          onAdjustMetaCount={adjustMeta}
+          canUndoMeta={(mk) => canUndoKey(`meta.${mk}`)}
+          onRequestResetBlock={(bId) =>
+            setResetConfirm({
+              scope: 'block',
+              block: bId,
+              title: `Reset TM${bId} (Blok ${BLOCK_LETTERS[bId]} • Hal. ${page})?`,
+              description: `Semua hitungan Simak, TM${bId}-1, TM${bId}-2, dan Gabung pada TM${bId} (Blok ${BLOCK_LETTERS[bId]}) akan dikembalikan ke 0.`,
+            })
+          }
+          onRequestResetCounter={(key, label) =>
+            setResetConfirm({
+              scope: 'counter',
+              key,
+              title: `Reset Counter ${label}?`,
+              description: `Hitungan pada langkah ${label} (Hal. ${page}) akan dikembalikan ke 0.`,
+            })
+          }
+          pageZoomFactor={pageZoomFactor}
+          showTajwid={showTajwid}
+          onToggleTajwid={toggleTajwid}
+          showPerKata={showPerKata}
+          showTranslation={showPageTranslation}
+          bilGhaibAll={bilGhaibAll}
+          murajaahRecord={murajaahRecord}
+          onSetMurajaahTarget={(reps) => murajaahStore.setPageTargetReps(page, reps)}
+          onIncrementMurajaahBlock={(bId) => murajaahStore.incrementBlockCycle(page, bId)}
+          onDecrementMurajaahBlock={(bId) => murajaahStore.decrementBlockCycle(page, bId)}
+          onIncrementMurajaahPage={() => murajaahStore.incrementPageCycle(page)}
+          onDecrementMurajaahPage={() => murajaahStore.decrementPageCycle(page)}
+          onResetMurajaahCycle={() => murajaahStore.startNextPageCycle(page)}
+          nextWirdPage={nextWirdPage}
+          onJumpToPage={navigateToPage}
+        />
       )}
 
       {/* 5. TAHAP UJIAN HALAMAN: Ujian 60 Soal & Setoran Tasmi' Muallimah */}
@@ -2988,9 +3140,9 @@ function TikrarSystemCore({
         </div>
       )}
 
-      {/* 6. FLOATING COUNTER DOCK (Muncul HANYA saat pengguna mengetuk Blok / Sambung) */}
+      {/* 6. FLOATING COUNTER DOCK (Muncul HANYA di Mode Mushaf saat pengguna mengetuk Blok / Sambung) */}
       <TikrarBlockCounterDock
-        open={dockOpen}
+        open={viewMode === 'mushaf' && dockOpen}
         onClose={() => setDockOpen(false)}
         page={page}
         effectiveMode={effectivePageMode}

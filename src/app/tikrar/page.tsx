@@ -121,7 +121,7 @@ export default function TikrarPage() {
         <div className="flex items-center gap-2 text-primary">
           <RotateCcw className="w-4 h-4" />
           <span className="text-[11px] font-bold uppercase tracking-widest text-primary">
-            Hi Tikrar • Mushaf Madinah 15 Baris
+            Hi Tikrar • Mushaf 15 Baris &amp; Kartu Blok
           </span>
           {user && <WaReminderBar program="tikrar" iconOnly className="ml-auto" />}
         </div>
@@ -130,9 +130,10 @@ export default function TikrarPage() {
             Metode Tikrar
           </h1>
           <p className="text-muted-foreground text-xs sm:text-sm">
-            Ketuk <strong className="text-stone-800">TM1–TM4 (Blok A–D)</strong> pada Mushaf 15 baris: otomatis{' '}
-            <strong className="text-primary">Ziyadah 40x</strong> untuk halaman baru &amp;{' '}
-            <strong className="text-emerald-800">Counter Siklus Muraja&apos;ah</strong> untuk halaman yang sudah hafal.
+            Pilih <strong className="text-stone-800">Mode Mushaf</strong> (15 baris Madinah) atau{' '}
+            <strong className="text-stone-800">Mode Kartu Blok</strong> (tampilan lama TM 1–4) dengan
+            progres <strong className="text-primary">Ziyadah 40x</strong> &amp;{' '}
+            <strong className="text-emerald-800">Muraja&apos;ah</strong> yang tetap tersinkron.
           </p>
         </div>
       </div>
@@ -178,7 +179,7 @@ export default function TikrarPage() {
           </TabsTrigger>
         </TabsList>
 
-        {/* Tab 1: Mushaf Madinah 15 Baris (Selalu tampil tanpa gembok kuning, tetap mounted agar tidak reload) */}
+        {/* Tab 1: Mushaf Madinah 15 Baris & Kartu Blok (tetap mounted agar tidak reload) */}
         <TabsContent
           value="mushaf"
           forceMount
