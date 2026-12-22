@@ -1,6 +1,6 @@
 # Lembar Review Kurasi Hi Dzikir — Dzikir Setelah Shalat Fardhu, Dzikir Sebelum Tidur, Dzikir Bangun Tidur, Dzikir Mutlak
 
-> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — belum tampil ke thalibah/musyrifah).
+> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — hanya terlihat oleh admin & superadmin, belum tampil ke musyrifah/thalibah).
 > **Standar Derajat:** Hanya ayat Al-Qur'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha'if*, atau *maudhu'* tidak dimasukkan.
 
 ## Lembar Pengesahan Pemeriksa
@@ -12,7 +12,7 @@
 | **Keputusan Akhir** | `[ ] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |
 | **Catatan Umum** |  |
 
-## Ringkasan Susunan Sesi
+## Ringkasan Susunan Sesi Hi Dzikir
 
 ### Dzikir Setelah Shalat Fardhu (13 butir — *Setelah salam shalat fardhu*)
 
@@ -921,7 +921,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 ### 14. Dua Ayat Terakhir Surah Al-Baqarah
 
 - **ID:** `akhir-al-baqarah` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#2, 1×) | Doa Doa dari Al-Qur'an (#3)
+- **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#2, 1×) | Doa Doa dari Al-Qur'an (#13)
 - **Sumber Induk:** QS. Al-Baqarah: 285–286
 - **Derajat & Penilaian:** Al-Qur'an — Al-Qur'an Al-Karim (Teks Utsmani & Terjemah Kemenag)
 - **Keutamaan (Fadhilah):** Barang siapa membaca dua ayat dari akhir Surah Al-Baqarah pada malam hari, maka keduanya telah mencukupinya (dari keburukan dan gangguan malam itu) (HR. Al-Bukhari no. 5009 & Muslim no. 808).
@@ -1378,7 +1378,7 @@ Setiap **Penggalan** di bawah ini sekaligus menjadi **1 blok hafalan Tikrar (20�
 ### 19. Doa Agung Sebelum Tidur Memohon Perlindungan dan Kecukupan dari Utang
 
 - **ID:** `doa-tidur-rabbas-samawati` · **Status:** `draft`
-- **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#13, 1×) | Doa Tidur & Bangun (#5)
+- **Penempatan & Jumlah Ulang:** Dzikir Sebelum Tidur (#13, 1×) | Doa Tidur & Bangun (#5) · Doa Kesedihan & Hutang (#7)
 - **Sumber Induk:** Shahih Muslim no. 2713 (Perawi: Abu Hurairah)
 - **Derajat & Penilaian:** Shahih — Shahih (Shahih Muslim no. 2713)
 - **Catatan Kurasi untuk Pemeriksa:** Lafaz mengikuti Shahih Muslim no. 2713 ("Rabbas-samāwāti wa Rabbal-ardhi"); dalam Sunan Abi Dawud no. 5051 terdapat tambahan kata "as-sab‘" ("Rabbas-samāwātis-sab‘").

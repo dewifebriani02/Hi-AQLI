@@ -1235,7 +1235,7 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
   },
   {
     "id": "doa-kebaikan-dunia-akhirat",
-    "judul": "Doa Kebaikan Dunia dan Akhirat",
+    "judul": "Doa Kebaikan Dunia dan Akhirat (Sapu Jagat)",
     "penggalan": [
       {
         "arab": "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ",
@@ -1312,12 +1312,13 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "ayatAkhir": 201
     },
     "derajat": "quran",
+    "fadhilah": "Anas bin Malik radhiyallahu ‘anhu meriwayatkan bahwa doa yang paling sering dipanjatkan Nabi ﷺ adalah: \"Rabbanā ātinā fid-dunyā hasanah, wa fil-ākhirati hasanah, wa qinā ‘adzāban-nār\" (HR. Al-Bukhari no. 6389 & Muslim no. 2690).",
     "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
     "status": "draft"
   },
   {
     "id": "doa-keteguhan-hati",
-    "judul": "Doa Keteguhan Hati",
+    "judul": "Doa Keteguhan Hati di Atas Hidayah",
     "penggalan": [
       {
         "arab": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا",
@@ -1413,6 +1414,777 @@ export const QURAN_SEED_ITEMS: DzikirItem[] = [
       "jenis": "quran",
       "surah": 3,
       "namaSurah": "Ali Imran",
+      "ayatAwal": 8,
+      "ayatAkhir": 8
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-taubat-adam-hawa",
+    "judul": "Doa Taubat dan Pengakuan Diri (Doa Nabi Adam & Hawa)",
+    "penggalan": [
+      {
+        "arab": "رَبَّنَا ظَلَمْنَآ أَنفُسَنَا",
+        "latin": "rabbanā ẓalamnā anfusanā",
+        "terjemah": "Ya Tuhan kami, kami telah menzalimi diri kami sendiri.",
+        "kata": [
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "ظَلَمْنَآ",
+            "arti": "kami telah menganiaya"
+          },
+          {
+            "ar": "أَنفُسَنَا",
+            "arti": "diri kami sendiri"
+          }
+        ]
+      },
+      {
+        "arab": "وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا",
+        "latin": "wa-in lam taghfir lanā watarḥamnā",
+        "terjemah": "Jika Engkau tidak mengampuni kami dan memberi rahmat kepada kami,",
+        "kata": [
+          {
+            "ar": "وَإِن",
+            "arti": "dan jika"
+          },
+          {
+            "ar": "لَّمْ",
+            "arti": "tidak"
+          },
+          {
+            "ar": "تَغْفِرْ",
+            "arti": "Engkau ampuni"
+          },
+          {
+            "ar": "لَنَا",
+            "arti": "bagi kami"
+          },
+          {
+            "ar": "وَتَرْحَمْنَا",
+            "arti": "dan Engkau memberi rahmat"
+          }
+        ]
+      },
+      {
+        "arab": "لَنَكُونَنَّ مِنَ ٱلْخَـٰسِرِينَ",
+        "latin": "lanakūnanna mina l-khāsirīna",
+        "terjemah": "niscaya kami termasuk orang-orang yang rugi.",
+        "kata": [
+          {
+            "ar": "لَنَكُونَنَّ",
+            "arti": "sungguh kami adalah"
+          },
+          {
+            "ar": "مِنَ",
+            "arti": "dari/termasuk"
+          },
+          {
+            "ar": "ٱلْخَـٰسِرِينَ",
+            "arti": "orang-orang yang rugi"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 7,
+      "namaSurah": "Al-A'raf",
+      "ayatAwal": 23,
+      "ayatAkhir": 23
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-keluarga-penegak-shalat",
+    "judul": "Doa agar Diri, Keturunan, dan Orang Tua Tegak Shalat serta Diampuni",
+    "penggalan": [
+      {
+        "arab": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ",
+        "latin": "rabbi ij'ʿalnī muqīma l-ṣalati wamin dhurriyyatī",
+        "terjemah": "Ya Tuhanku, jadikanlah aku dan anak cucuku orang yang tetap melaksanakan salat,",
+        "kata": [
+          {
+            "ar": "رَبِّ",
+            "arti": "ya Tuhanku"
+          },
+          {
+            "ar": "ٱجْعَلْنِى",
+            "arti": "jadikanlah aku"
+          },
+          {
+            "ar": "مُقِيمَ",
+            "arti": "orang yang mendirikan"
+          },
+          {
+            "ar": "ٱلصَّلَوٰةِ",
+            "arti": "sholat"
+          },
+          {
+            "ar": "وَمِن",
+            "arti": "dan dari"
+          },
+          {
+            "ar": "ذُرِّيَّتِى ۚ",
+            "arti": "anak-cucuku"
+          }
+        ]
+      },
+      {
+        "arab": "رَبَّنَا وَتَقَبَّلْ دُعَآءِ",
+        "latin": "rabbanā wataqabbal duʿāi",
+        "terjemah": "ya Tuhan kami, perkenankanlah doaku.",
+        "kata": [
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "وَتَقَبَّلْ",
+            "arti": "dan perkenankanlah"
+          },
+          {
+            "ar": "دُعَآءِ",
+            "arti": "doaku"
+          }
+        ]
+      },
+      {
+        "arab": "رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ",
+        "latin": "rabbanā igh'fir lī waliwālidayya walil'mu'minīna",
+        "terjemah": "Ya Tuhan kami, ampunilah aku dan kedua ibu bapakku dan semua orang yang beriman",
+        "kata": [
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "ٱغْفِرْ",
+            "arti": "ampunilah"
+          },
+          {
+            "ar": "لِى",
+            "arti": "aku"
+          },
+          {
+            "ar": "وَلِوَٰلِدَىَّ",
+            "arti": "dan kedua orang tuaku"
+          },
+          {
+            "ar": "وَلِلْمُؤْمِنِينَ",
+            "arti": "dan kepada orang-orang mukmin"
+          }
+        ]
+      },
+      {
+        "arab": "يَوْمَ يَقُومُ ٱلْحِسَابُ",
+        "latin": "yawma yaqūmu l-ḥisābu",
+        "terjemah": "pada hari diadakan perhitungan (hari Kiamat).",
+        "kata": [
+          {
+            "ar": "يَوْمَ",
+            "arti": "hari"
+          },
+          {
+            "ar": "يَقُومُ",
+            "arti": "diadakan (berdiri)"
+          },
+          {
+            "ar": "ٱلْحِسَابُ",
+            "arti": "hisab/perhitungan"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 14,
+      "namaSurah": "Ibrahim",
+      "ayatAwal": 40,
+      "ayatAkhir": 41
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi. Koreksi arti kata: pada data api.quran.com QS. Ibrahim: 41 kata ke-7 (يَقُومُ) tertulis keliru \"wahai kaumku\" (tertukar dengan يَا قَوْمِ), sehingga dikoreksi menjadi \"diadakan (berdiri)\" sesuai konteks terjemah Kemenag.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-kasih-sayang-orang-tua",
+    "judul": "Doa Memohon Kasih Sayang bagi Kedua Orang Tua",
+    "penggalan": [
+      {
+        "arab": "رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًۭا",
+        "latin": "rabbi ir'ḥamhumā kamā rabbayānī ṣaghīran",
+        "terjemah": "Wahai Tuhanku! Sayangilah keduanya sebagaimana mereka berdua telah mendidik aku pada waktu kecil.",
+        "kata": [
+          {
+            "ar": "رَّبِّ",
+            "arti": "(wahai) Tuhanku"
+          },
+          {
+            "ar": "ٱرْحَمْهُمَا",
+            "arti": "kasihanilah keduanya"
+          },
+          {
+            "ar": "كَمَا",
+            "arti": "sebagaimana"
+          },
+          {
+            "ar": "رَبَّيَانِى",
+            "arti": "keduanya memeliharaku"
+          },
+          {
+            "ar": "صَغِيرًۭا",
+            "arti": "waktu kecil"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 17,
+      "namaSurah": "Al-Isra'",
+      "ayatAwal": 24,
+      "ayatAkhir": 24
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-rahmat-dan-petunjuk-urusan",
+    "judul": "Doa Memohon Rahmat dan Petunjuk Lurus dalam Urusan (Doa Ashabul Kahfi)",
+    "penggalan": [
+      {
+        "arab": "رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ",
+        "latin": "rabbanā ātinā min ladunka raḥmatan",
+        "terjemah": "Ya Tuhan kami. Berikanlah rahmat kepada kami dari sisi-Mu",
+        "kata": [
+          {
+            "ar": "رَبَّنَآ",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "ءَاتِنَا",
+            "arti": "berilah kami"
+          },
+          {
+            "ar": "مِن",
+            "arti": "dari"
+          },
+          {
+            "ar": "لَّدُنكَ",
+            "arti": "sisi-Mu"
+          },
+          {
+            "ar": "رَحْمَةًۭ",
+            "arti": "rahmat"
+          }
+        ]
+      },
+      {
+        "arab": "وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا",
+        "latin": "wahayyi lanā min amrinā rashadan",
+        "terjemah": "dan sempurnakanlah petunjuk yang lurus bagi kami dalam urusan kami.",
+        "kata": [
+          {
+            "ar": "وَهَيِّئْ",
+            "arti": "dan sediakanlah"
+          },
+          {
+            "ar": "لَنَا",
+            "arti": "bagi kami"
+          },
+          {
+            "ar": "مِنْ",
+            "arti": "dari/bagi"
+          },
+          {
+            "ar": "أَمْرِنَا",
+            "arti": "urusan kami"
+          },
+          {
+            "ar": "رَشَدًۭا",
+            "arti": "petunjuk yang lurus"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 18,
+      "namaSurah": "Al-Kahf",
+      "ayatAwal": 10,
+      "ayatAkhir": 10
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-kelapangan-dada-musa",
+    "judul": "Doa Kelapangan Dada dan Kemudahan Urusan (Doa Nabi Musa)",
+    "penggalan": [
+      {
+        "arab": "رَبِّ ٱشْرَحْ لِى صَدْرِى",
+        "latin": "rabbi ish'raḥ lī ṣadrī",
+        "terjemah": "Ya Tuhanku, lapangkanlah dadaku,",
+        "kata": [
+          {
+            "ar": "رَبِّ",
+            "arti": "ya Tuhanku"
+          },
+          {
+            "ar": "ٱشْرَحْ",
+            "arti": "Lapangkanlah"
+          },
+          {
+            "ar": "لِى",
+            "arti": "untukku"
+          },
+          {
+            "ar": "صَدْرِى",
+            "arti": "dadaku"
+          }
+        ]
+      },
+      {
+        "arab": "وَيَسِّرْ لِىٓ أَمْرِى",
+        "latin": "wayassir lī amrī",
+        "terjemah": "dan mudahkanlah untukku urusanku,",
+        "kata": [
+          {
+            "ar": "وَيَسِّرْ",
+            "arti": "dan mudahkanlah"
+          },
+          {
+            "ar": "لِىٓ",
+            "arti": "untukku"
+          },
+          {
+            "ar": "أَمْرِى",
+            "arti": "urusanku"
+          }
+        ]
+      },
+      {
+        "arab": "وَٱحْلُلْ عُقْدَةًۭ مِّن لِّسَانِى",
+        "latin": "wa-uḥ'lul ʿuq'datan min lisānī",
+        "terjemah": "dan lepaskanlah kekakuan dari lidahku,",
+        "kata": [
+          {
+            "ar": "وَٱحْلُلْ",
+            "arti": "dan lepaskan"
+          },
+          {
+            "ar": "عُقْدَةًۭ",
+            "arti": "ikatan"
+          },
+          {
+            "ar": "مِّن",
+            "arti": "dari"
+          },
+          {
+            "ar": "لِّسَانِى",
+            "arti": "lisanku"
+          }
+        ]
+      },
+      {
+        "arab": "يَفْقَهُوا۟ قَوْلِى",
+        "latin": "yafqahū qawlī",
+        "terjemah": "agar mereka mengerti perkataanku,",
+        "kata": [
+          {
+            "ar": "يَفْقَهُوا۟",
+            "arti": "mereka mengerti"
+          },
+          {
+            "ar": "قَوْلِى",
+            "arti": "perkataanku"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 20,
+      "namaSurah": "Thaha",
+      "ayatAwal": 25,
+      "ayatAkhir": 28
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-tambahan-ilmu",
+    "judul": "Doa Memohon Tambahan Ilmu",
+    "penggalan": [
+      {
+        "arab": "رَّبِّ زِدْنِى عِلْمًۭا",
+        "latin": "rabbi zid'nī ʿil'man",
+        "terjemah": "Ya Tuhanku, tambahkanlah ilmu kepadaku.",
+        "kata": [
+          {
+            "ar": "رَّبِّ",
+            "arti": "ya Tuhanku"
+          },
+          {
+            "ar": "زِدْنِى",
+            "arti": "tambahkanlah kepadaku"
+          },
+          {
+            "ar": "عِلْمًۭا",
+            "arti": "ilmu pengetahuan"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 20,
+      "namaSurah": "Thaha",
+      "ayatAwal": 114,
+      "ayatAkhir": 114
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-dzun-nun",
+    "judul": "Doa Nabi Yunus (Dzun Nun) Saat Kesulitan dan Kesedihan",
+    "penggalan": [
+      {
+        "arab": "لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ",
+        "latin": "lā ilāha illā anta sub'ḥānaka",
+        "terjemah": "Tidak ada tuhan selain Engkau, Mahasuci Engkau.",
+        "kata": [
+          {
+            "ar": "لَّآ",
+            "arti": "tidak"
+          },
+          {
+            "ar": "إِلَـٰهَ",
+            "arti": "Tuhan"
+          },
+          {
+            "ar": "إِلَّآ",
+            "arti": "melainkan"
+          },
+          {
+            "ar": "أَنتَ",
+            "arti": "Engkau"
+          },
+          {
+            "ar": "سُبْحَـٰنَكَ",
+            "arti": "Maha Suci Engkau"
+          }
+        ]
+      },
+      {
+        "arab": "إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ",
+        "latin": "innī kuntu mina l-ẓālimīna",
+        "terjemah": "Sungguh, aku termasuk orang-orang yang zalim.",
+        "kata": [
+          {
+            "ar": "إِنِّى",
+            "arti": "sesungguhnya aku"
+          },
+          {
+            "ar": "كُنتُ",
+            "arti": "adalah aku"
+          },
+          {
+            "ar": "مِنَ",
+            "arti": "dari/termasuk"
+          },
+          {
+            "ar": "ٱلظَّـٰلِمِينَ",
+            "arti": "orang-orang yang zalim"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 21,
+      "namaSurah": "Al-Anbiya'",
+      "ayatAwal": 87,
+      "ayatAkhir": 87
+    },
+    "derajat": "quran",
+    "fadhilah": "Rasulullah ﷺ bersabda: \"Doa Dzun Nun (Nabi Yunus) ketika ia berdoa di dalam perut ikan paus: Lā ilāha illā anta subhānaka innī kuntu minazh-zhālimīn; sesungguhnya tidaklah seorang muslim pun berdoa dengannya dalam suatu urusan apa saja melainkan Allah mengabulkan doanya\" (HR. At-Tirmidzi no. 3505; dishahihkan Al-Albani dalam Shahih Sunan At-Tirmidzi no. 3505 & Shahih Al-Jami‘ no. 3383).",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-pasangan-keturunan-penyejuk-mata",
+    "judul": "Doa Memohon Pasangan dan Keturunan Penyejuk Hati",
+    "penggalan": [
+      {
+        "arab": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍۢ",
+        "latin": "rabbanā hab lanā min azwājinā wadhurriyyātinā qurrata aʿyunin",
+        "terjemah": "Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyenang hati (kami),",
+        "kata": [
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "هَبْ",
+            "arti": "anugerahkan"
+          },
+          {
+            "ar": "لَنَا",
+            "arti": "bagi kami"
+          },
+          {
+            "ar": "مِنْ",
+            "arti": "dari"
+          },
+          {
+            "ar": "أَزْوَٰجِنَا",
+            "arti": "isteri-isteri kami"
+          },
+          {
+            "ar": "وَذُرِّيَّـٰتِنَا",
+            "arti": "dan keturunan kami"
+          },
+          {
+            "ar": "قُرَّةَ",
+            "arti": "penyejuk"
+          },
+          {
+            "ar": "أَعْيُنٍۢ",
+            "arti": "mata"
+          }
+        ]
+      },
+      {
+        "arab": "وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+        "latin": "wa-ij'ʿalnā lil'muttaqīna imāman",
+        "terjemah": "dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.",
+        "kata": [
+          {
+            "ar": "وَٱجْعَلْنَا",
+            "arti": "dan jadikanlah kami"
+          },
+          {
+            "ar": "لِلْمُتَّقِينَ",
+            "arti": "bagi orang-orang yang bertakwa"
+          },
+          {
+            "ar": "إِمَامًا",
+            "arti": "pemuka/pemimpin"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 25,
+      "namaSurah": "Al-Furqan",
+      "ayatAwal": 74,
+      "ayatAkhir": 74
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-ampunan-dan-bersih-hati-dari-dengki",
+    "judul": "Doa Memohon Ampunan bagi Saudara Seiman dan Hati yang Bersih dari Dengki",
+    "penggalan": [
+      {
+        "arab": "رَبَّنَا ٱغْفِرْ لَنَا وَلِإِخْوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلْإِيمَـٰنِ",
+        "latin": "rabbanā igh'fir lanā wali-ikh'wāninā alladhīna sabaqūnā bil-īmāni",
+        "terjemah": "Ya Tuhan kami, ampunilah kami dan saudara-saudara kami yang telah beriman lebih dahulu dari kami,",
+        "kata": [
+          {
+            "ar": "رَبَّنَا",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "ٱغْفِرْ",
+            "arti": "ampunilah"
+          },
+          {
+            "ar": "لَنَا",
+            "arti": "bagi kami"
+          },
+          {
+            "ar": "وَلِإِخْوَٰنِنَا",
+            "arti": "dan bagi saudara-saudara kami"
+          },
+          {
+            "ar": "ٱلَّذِينَ",
+            "arti": "orang-orang yang"
+          },
+          {
+            "ar": "سَبَقُونَا",
+            "arti": "(mereka) mendahului kami"
+          },
+          {
+            "ar": "بِٱلْإِيمَـٰنِ",
+            "arti": "dengan beriman"
+          }
+        ]
+      },
+      {
+        "arab": "وَلَا تَجْعَلْ فِى قُلُوبِنَا غِلًّۭا لِّلَّذِينَ ءَامَنُوا۟",
+        "latin": "walā tajʿal fī qulūbinā ghillan lilladhīna āmanū",
+        "terjemah": "dan janganlah Engkau tanamkan kedengkian dalam hati kami terhadap orang-orang yang beriman.",
+        "kata": [
+          {
+            "ar": "وَلَا",
+            "arti": "dan tidak"
+          },
+          {
+            "ar": "تَجْعَلْ",
+            "arti": "Engkau jadikan"
+          },
+          {
+            "ar": "فِى",
+            "arti": "dalam"
+          },
+          {
+            "ar": "قُلُوبِنَا",
+            "arti": "hati kami"
+          },
+          {
+            "ar": "غِلًّۭا",
+            "arti": "kedengkian"
+          },
+          {
+            "ar": "لِّلَّذِينَ",
+            "arti": "kepada orang-orang"
+          },
+          {
+            "ar": "ءَامَنُوا۟",
+            "arti": "yang beriman"
+          }
+        ]
+      },
+      {
+        "arab": "رَبَّنَآ إِنَّكَ رَءُوفٌۭ رَّحِيمٌ",
+        "latin": "rabbanā innaka raūfun raḥīmun",
+        "terjemah": "Ya Tuhan kami, sungguh, Engkau Maha Penyantun, Maha Penyayang.",
+        "kata": [
+          {
+            "ar": "رَبَّنَآ",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "إِنَّكَ",
+            "arti": "sesungguhnya Engkau"
+          },
+          {
+            "ar": "رَءُوفٌۭ",
+            "arti": "Maha Penyantun"
+          },
+          {
+            "ar": "رَّحِيمٌ",
+            "arti": "Maha Penyayang"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 59,
+      "namaSurah": "Al-Hasyr",
+      "ayatAwal": 10,
+      "ayatAkhir": 10
+    },
+    "derajat": "quran",
+    "catatan": "Draf seed. Teks Arab, arti per kata dan terjemah dari api.quran.com (Utsmani, Kemenag). Latin = transliterasi kata quran.com, perlu diselaraskan ke pedoman latin Hi AQLI saat kurasi.",
+    "status": "draft"
+  },
+  {
+    "id": "doa-penyempurna-cahaya-dan-ampunan",
+    "judul": "Doa Memohon Penyempurnaan Cahaya dan Ampunan",
+    "penggalan": [
+      {
+        "arab": "رَبَّنَآ أَتْمِمْ لَنَا نُورَنَا وَٱغْفِرْ لَنَآ ۖ",
+        "latin": "rabbanā atmim lanā nūranā wa-igh'fir lanā",
+        "terjemah": "Ya Tuhan kami, sempurnakanlah untuk kami cahaya kami dan ampunilah kami;",
+        "kata": [
+          {
+            "ar": "رَبَّنَآ",
+            "arti": "ya Tuhan kami"
+          },
+          {
+            "ar": "أَتْمِمْ",
+            "arti": "sempurnakanlah"
+          },
+          {
+            "ar": "لَنَا",
+            "arti": "bagi kami"
+          },
+          {
+            "ar": "نُورَنَا",
+            "arti": "cahaya kami"
+          },
+          {
+            "ar": "وَٱغْفِرْ",
+            "arti": "dan ampunilah"
+          },
+          {
+            "ar": "لَنَآ ۖ",
+            "arti": "bagi kami"
+          }
+        ]
+      },
+      {
+        "arab": "إِنَّكَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
+        "latin": "innaka ʿalā kulli shayin qadīrun",
+        "terjemah": "sungguh, Engkau Mahakuasa atas segala sesuatu.",
+        "kata": [
+          {
+            "ar": "إِنَّكَ",
+            "arti": "sesungguhnya Engkau"
+          },
+          {
+            "ar": "عَلَىٰ",
+            "arti": "atas"
+          },
+          {
+            "ar": "كُلِّ",
+            "arti": "segala"
+          },
+          {
+            "ar": "شَىْءٍۢ",
+            "arti": "sesuatu"
+          },
+          {
+            "ar": "قَدِيرٌۭ",
+            "arti": "Maha Kuasa"
+          }
+        ]
+      }
+    ],
+    "ulang": 1,
+    "sumber": {
+      "jenis": "quran",
+      "surah": 66,
+      "namaSurah": "At-Tahrim",
       "ayatAwal": 8,
       "ayatAkhir": 8
     },

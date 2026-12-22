@@ -1,6 +1,6 @@
 # Lembar Review Kurasi Hi Dzikir — Dzikir Pagi, Dzikir Petang
 
-> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — belum tampil ke thalibah/musyrifah).
+> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — hanya terlihat oleh admin & superadmin, belum tampil ke musyrifah/thalibah).
 > **Standar Derajat:** Hanya ayat Al-Qur'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha'if*, atau *maudhu'* tidak dimasukkan.
 
 ## Lembar Pengesahan Pemeriksa
@@ -12,7 +12,7 @@
 | **Keputusan Akhir** | `[ ] Disetujui seluruhnya` · `[ ] Disetujui dengan revisi terlampir` |
 | **Catatan Umum** |  |
 
-## Ringkasan Susunan Sesi
+## Ringkasan Susunan Sesi Hi Dzikir
 
 ### Dzikir Pagi (16 butir — *Setelah Subuh hingga matahari meninggi*)
 

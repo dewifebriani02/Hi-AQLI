@@ -24,7 +24,7 @@ const FADHILAH_MUAWWIDZAT =
 
 /**
  * penggalan: 'per-ayat' → satu penggalan per ayat, terjemah = terjemah ayat.
- * Atau daftar { ayat, kata: [awal, akhir] (posisi kata 1-based), terjemah } —
+ * Atau daftar { ayat, kata: [awal, akhir] (posisi kata 1-based), terjemah, artiOverrides?: Record<number, string> } —
  * terjemah wajib potongan persis dari terjemah Kemenag ayat tersebut.
  */
 const SPEC = [
@@ -208,7 +208,7 @@ const SPEC = [
   },
   {
     id: 'doa-kebaikan-dunia-akhirat',
-    judul: 'Doa Kebaikan Dunia dan Akhirat',
+    judul: 'Doa Kebaikan Dunia dan Akhirat (Sapu Jagat)',
     surah: 2,
     namaSurah: 'Al-Baqarah',
     ayatAwal: 201,
@@ -219,10 +219,12 @@ const SPEC = [
       { ayat: 201, kata: [9, 11], terjemah: 'dan kebaikan di akhirat,' },
       { ayat: 201, kata: [12, 14], terjemah: 'dan lindungilah kami dari azab neraka.' },
     ],
+    fadhilah:
+      'Anas bin Malik radhiyallahu ‘anhu meriwayatkan bahwa doa yang paling sering dipanjatkan Nabi ﷺ adalah: "Rabbanā ātinā fid-dunyā hasanah, wa fil-ākhirati hasanah, wa qinā ‘adzāban-nār" (HR. Al-Bukhari no. 6389 & Muslim no. 2690).',
   },
   {
     id: 'doa-keteguhan-hati',
-    judul: 'Doa Keteguhan Hati',
+    judul: 'Doa Keteguhan Hati di Atas Hidayah',
     surah: 3,
     namaSurah: 'Ali Imran',
     ayatAwal: 8,
@@ -233,6 +235,193 @@ const SPEC = [
       { ayat: 8, kata: [5, 7], terjemah: 'setelah Engkau berikan petunjuk kepada kami,' },
       { ayat: 8, kata: [8, 12], terjemah: 'dan karuniakanlah kepada kami rahmat dari sisi-Mu,' },
       { ayat: 8, kata: [13, 15], terjemah: 'sesungguhnya Engkau Maha Pemberi.' },
+    ],
+  },
+  {
+    id: 'doa-taubat-adam-hawa',
+    judul: 'Doa Taubat dan Pengakuan Diri (Doa Nabi Adam & Hawa)',
+    surah: 7,
+    namaSurah: "Al-A'raf",
+    ayatAwal: 23,
+    ayatAkhir: 23,
+    ulang: 1,
+    penggalan: [
+      { ayat: 23, kata: [2, 4], terjemah: 'Ya Tuhan kami, kami telah menzalimi diri kami sendiri.' },
+      { ayat: 23, kata: [5, 9], terjemah: 'Jika Engkau tidak mengampuni kami dan memberi rahmat kepada kami,' },
+      { ayat: 23, kata: [10, 12], terjemah: 'niscaya kami termasuk orang-orang yang rugi.' },
+    ],
+  },
+  {
+    id: 'doa-keluarga-penegak-shalat',
+    judul: 'Doa agar Diri, Keturunan, dan Orang Tua Tegak Shalat serta Diampuni',
+    surah: 14,
+    namaSurah: 'Ibrahim',
+    ayatAwal: 40,
+    ayatAkhir: 41,
+    ulang: 1,
+    penggalan: [
+      {
+        ayat: 40,
+        kata: [1, 6],
+        terjemah: 'Ya Tuhanku, jadikanlah aku dan anak cucuku orang yang tetap melaksanakan salat,',
+      },
+      {
+        ayat: 40,
+        kata: [7, 9],
+        terjemah: 'ya Tuhan kami, perkenankanlah doaku.',
+      },
+      {
+        ayat: 41,
+        kata: [1, 5],
+        terjemah: 'Ya Tuhan kami, ampunilah aku dan kedua ibu bapakku dan semua orang yang beriman',
+      },
+      {
+        ayat: 41,
+        kata: [6, 8],
+        terjemah: 'pada hari diadakan perhitungan (hari Kiamat).',
+        artiOverrides: { 7: 'diadakan (berdiri)' },
+      },
+    ],
+    catatan:
+      `${CATATAN} Koreksi arti kata: pada data api.quran.com QS. Ibrahim: 41 kata ke-7 (يَقُومُ) tertulis keliru "wahai kaumku" ` +
+      '(tertukar dengan يَا قَوْمِ), sehingga dikoreksi menjadi "diadakan (berdiri)" sesuai konteks terjemah Kemenag.',
+  },
+  {
+    id: 'doa-kasih-sayang-orang-tua',
+    judul: 'Doa Memohon Kasih Sayang bagi Kedua Orang Tua',
+    surah: 17,
+    namaSurah: "Al-Isra'",
+    ayatAwal: 24,
+    ayatAkhir: 24,
+    ulang: 1,
+    penggalan: [
+      {
+        ayat: 24,
+        kata: [8, 12],
+        terjemah: 'Wahai Tuhanku! Sayangilah keduanya sebagaimana mereka berdua telah mendidik aku pada waktu kecil.',
+      },
+    ],
+  },
+  {
+    id: 'doa-rahmat-dan-petunjuk-urusan',
+    judul: 'Doa Memohon Rahmat dan Petunjuk Lurus dalam Urusan (Doa Ashabul Kahfi)',
+    surah: 18,
+    namaSurah: 'Al-Kahf',
+    ayatAwal: 10,
+    ayatAkhir: 10,
+    ulang: 1,
+    penggalan: [
+      { ayat: 10, kata: [7, 11], terjemah: 'Ya Tuhan kami. Berikanlah rahmat kepada kami dari sisi-Mu' },
+      { ayat: 10, kata: [12, 16], terjemah: 'dan sempurnakanlah petunjuk yang lurus bagi kami dalam urusan kami.' },
+    ],
+  },
+  {
+    id: 'doa-kelapangan-dada-musa',
+    judul: 'Doa Kelapangan Dada dan Kemudahan Urusan (Doa Nabi Musa)',
+    surah: 20,
+    namaSurah: 'Thaha',
+    ayatAwal: 25,
+    ayatAkhir: 28,
+    ulang: 1,
+    penggalan: [
+      { ayat: 25, kata: [2, 5], terjemah: 'Ya Tuhanku, lapangkanlah dadaku,' },
+      { ayat: 26, kata: [1, 3], terjemah: 'dan mudahkanlah untukku urusanku,' },
+      { ayat: 27, kata: [1, 4], terjemah: 'dan lepaskanlah kekakuan dari lidahku,' },
+      { ayat: 28, kata: [1, 2], terjemah: 'agar mereka mengerti perkataanku,' },
+    ],
+  },
+  {
+    id: 'doa-tambahan-ilmu',
+    judul: 'Doa Memohon Tambahan Ilmu',
+    surah: 20,
+    namaSurah: 'Thaha',
+    ayatAwal: 114,
+    ayatAkhir: 114,
+    ulang: 1,
+    penggalan: [{ ayat: 114, kata: [15, 17], terjemah: 'Ya Tuhanku, tambahkanlah ilmu kepadaku.' }],
+  },
+  {
+    id: 'doa-dzun-nun',
+    judul: 'Doa Nabi Yunus (Dzun Nun) Saat Kesulitan dan Kesedihan',
+    surah: 21,
+    namaSurah: "Al-Anbiya'",
+    ayatAwal: 87,
+    ayatAkhir: 87,
+    ulang: 1,
+    penggalan: [
+      { ayat: 87, kata: [15, 19], terjemah: 'Tidak ada tuhan selain Engkau, Mahasuci Engkau.' },
+      { ayat: 87, kata: [20, 23], terjemah: 'Sungguh, aku termasuk orang-orang yang zalim.' },
+    ],
+    fadhilah:
+      'Rasulullah ﷺ bersabda: "Doa Dzun Nun (Nabi Yunus) ketika ia berdoa di dalam perut ikan paus: Lā ilāha illā anta subhānaka innī kuntu minazh-zhālimīn; sesungguhnya tidaklah seorang muslim pun berdoa dengannya dalam suatu urusan apa saja melainkan Allah mengabulkan doanya" (HR. At-Tirmidzi no. 3505; dishahihkan Al-Albani dalam Shahih Sunan At-Tirmidzi no. 3505 & Shahih Al-Jami‘ no. 3383).',
+  },
+  {
+    id: 'doa-pasangan-keturunan-penyejuk-mata',
+    judul: 'Doa Memohon Pasangan dan Keturunan Penyejuk Hati',
+    surah: 25,
+    namaSurah: 'Al-Furqan',
+    ayatAwal: 74,
+    ayatAkhir: 74,
+    ulang: 1,
+    penggalan: [
+      {
+        ayat: 74,
+        kata: [3, 10],
+        terjemah:
+          'Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyenang hati (kami),',
+      },
+      {
+        ayat: 74,
+        kata: [11, 13],
+        terjemah: 'dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.',
+      },
+    ],
+  },
+  {
+    id: 'doa-ampunan-dan-bersih-hati-dari-dengki',
+    judul: 'Doa Memohon Ampunan bagi Saudara Seiman dan Hati yang Bersih dari Dengki',
+    surah: 59,
+    namaSurah: 'Al-Hasyr',
+    ayatAwal: 10,
+    ayatAkhir: 10,
+    ulang: 1,
+    penggalan: [
+      {
+        ayat: 10,
+        kata: [6, 12],
+        terjemah: 'Ya Tuhan kami, ampunilah kami dan saudara-saudara kami yang telah beriman lebih dahulu dari kami,',
+      },
+      {
+        ayat: 10,
+        kata: [13, 19],
+        terjemah: 'dan janganlah Engkau tanamkan kedengkian dalam hati kami terhadap orang-orang yang beriman.',
+      },
+      {
+        ayat: 10,
+        kata: [20, 23],
+        terjemah: 'Ya Tuhan kami, sungguh, Engkau Maha Penyantun, Maha Penyayang.',
+      },
+    ],
+  },
+  {
+    id: 'doa-penyempurna-cahaya-dan-ampunan',
+    judul: 'Doa Memohon Penyempurnaan Cahaya dan Ampunan',
+    surah: 66,
+    namaSurah: 'At-Tahrim',
+    ayatAwal: 8,
+    ayatAkhir: 8,
+    ulang: 1,
+    penggalan: [
+      {
+        ayat: 8,
+        kata: [35, 40],
+        terjemah: 'Ya Tuhan kami, sempurnakanlah untuk kami cahaya kami dan ampunilah kami;',
+      },
+      {
+        ayat: 8,
+        kata: [41, 45],
+        terjemah: 'sungguh, Engkau Mahakuasa atas segala sesuatu.',
+      },
     ],
   },
 ];
@@ -275,7 +464,12 @@ async function buildItem(spec) {
           if (!v.terjemah.includes(p.terjemah)) {
             throw new Error(`[${spec.id}] terjemah "${p.terjemah}" bukan potongan terjemah Kemenag: ${v.terjemah}`);
           }
-          return toPenggalan(v.words.slice(p.kata[0] - 1, p.kata[1]), p.terjemah);
+          const sliced = v.words.slice(p.kata[0] - 1, p.kata[1]).map((w, idx) => {
+            const wordPos = p.kata[0] + idx;
+            const override = p.artiOverrides?.[wordPos];
+            return override ? { ...w, arti: override } : w;
+          });
+          return toPenggalan(sliced, p.terjemah);
         });
 
   return {

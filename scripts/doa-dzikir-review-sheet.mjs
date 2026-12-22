@@ -6,7 +6,8 @@
  *   node scripts/doa-dzikir-review-sheet.mjs
  *   node scripts/doa-dzikir-review-sheet.mjs --sesi=pagi,petang --out=docs/review/lembar-review-dzikir-pagi-petang
  *   node scripts/doa-dzikir-review-sheet.mjs --sesi=setelah-shalat,sebelum-tidur,bangun-tidur,mutlak --out=docs/review/lembar-review-dzikir-sesi-lainnya
- *   node scripts/doa-dzikir-review-sheet.mjs --all --out=docs/review/lembar-review-doa-dzikir
+ *   node scripts/doa-dzikir-review-sheet.mjs --kategori=all --out=docs/review/lembar-review-hi-doa
+ *   node scripts/doa-dzikir-review-sheet.mjs --all --out=docs/review/lembar-review-doa-dzikir-lengkap
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -38,7 +39,6 @@ const {
   labelSumber,
   labelDerajat,
 } = dd;
-
 // 1. Pastikan seluruh dataset valid sebelum mencetak lembar review
 const validationErrors = validateDataset(DZIKIR_ITEMS, DZIKIR_SESI, DOA_KATEGORI);
 if (validationErrors.length > 0) {
@@ -54,24 +54,52 @@ const getArg = (prefix) => {
   return found ? found.slice(prefix.length + 1) : undefined;
 };
 const isAll = args.includes('--all');
-const sesiFilterRaw = getArg('--sesi') ?? (isAll ? '' : 'pagi,petang');
-const requestedSesiIds = sesiFilterRaw
-  ? sesiFilterRaw
+const sesiArg = getArg('--sesi');
+const kategoriArg = getArg('--kategori');
+
+const hasExplicitKategori = kategoriArg !== undefined;
+const hasExplicitSesi = sesiArg !== undefined;
+
+const requestedSesiIds = isAll
+  ? DZIKIR_SESI.map((s) => s.id)
+  : hasExplicitSesi
+  ? sesiArg
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean)
-  : DZIKIR_SESI.map((s) => s.id);
+  : hasExplicitKategori
+  ? []
+  : ['pagi', 'petang'];
 
-const defaultBase = isAll
-  ? 'docs/review/lembar-review-doa-dzikir'
-  : `docs/review/lembar-review-dzikir-${requestedSesiIds.join('-')}`;
-const outBase = path.resolve(ROOT, getArg('--out') ?? defaultBase);
+const requestedKategoriIds = isAll
+  ? DOA_KATEGORI.map((k) => k.id)
+  : hasExplicitKategori
+  ? kategoriArg === 'all'
+    ? DOA_KATEGORI.map((k) => k.id)
+    : kategoriArg
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean)
+  : [];
 
 const selectedSesi = DZIKIR_SESI.filter((s) => requestedSesiIds.includes(s.id));
-if (!isAll && selectedSesi.length === 0) {
-  console.error(`Sesi tidak ditemukan untuk --sesi=${sesiFilterRaw}`);
+const selectedKategori = DOA_KATEGORI.filter((k) => requestedKategoriIds.includes(k.id));
+
+if (!isAll && selectedSesi.length === 0 && selectedKategori.length === 0) {
+  console.error(
+    `Sesi/kategori tidak ditemukan (sesi=${sesiArg ?? '-'}, kategori=${kategoriArg ?? '-'})`
+  );
   process.exit(1);
 }
+
+const defaultBase = isAll
+  ? 'docs/review/lembar-review-doa-dzikir-lengkap'
+  : selectedKategori.length > 0 && selectedSesi.length === 0
+  ? kategoriArg === 'all'
+    ? 'docs/review/lembar-review-hi-doa'
+    : `docs/review/lembar-review-doa-${requestedKategoriIds.join('-')}`
+  : `docs/review/lembar-review-dzikir-${requestedSesiIds.join('-')}`;
+const outBase = path.resolve(ROOT, getArg('--out') ?? defaultBase);
 
 // Petakan setiap item ke daftar sesi & kategori tempat ia muncul
 const itemPlacements = new Map();
@@ -93,36 +121,27 @@ for (const k of DOA_KATEGORI) {
 // Tentukan daftar butir unik yang akan dicetak sesuai urutan kemunculan
 const orderedItems = [];
 const seenIds = new Set();
+for (const s of selectedSesi) {
+  for (const id of s.itemIds) {
+    if (!seenIds.has(id)) {
+      seenIds.add(id);
+      orderedItems.push(dd.getItem(id));
+    }
+  }
+}
+for (const k of selectedKategori) {
+  for (const id of k.itemIds) {
+    if (!seenIds.has(id)) {
+      seenIds.add(id);
+      orderedItems.push(dd.getItem(id));
+    }
+  }
+}
 if (isAll) {
-  for (const s of DZIKIR_SESI) {
-    for (const id of s.itemIds) {
-      if (!seenIds.has(id)) {
-        seenIds.add(id);
-        orderedItems.push(dd.getItem(id));
-      }
-    }
-  }
-  for (const k of DOA_KATEGORI) {
-    for (const id of k.itemIds) {
-      if (!seenIds.has(id)) {
-        seenIds.add(id);
-        orderedItems.push(dd.getItem(id));
-      }
-    }
-  }
   for (const it of DZIKIR_ITEMS) {
     if (!seenIds.has(it.id)) {
       seenIds.add(it.id);
       orderedItems.push(it);
-    }
-  }
-} else {
-  for (const s of selectedSesi) {
-    for (const id of s.itemIds) {
-      if (!seenIds.has(id)) {
-        seenIds.add(id);
-        orderedItems.push(dd.getItem(id));
-      }
     }
   }
 }
@@ -249,6 +268,97 @@ const EXCLUDED_SESI_LAINNYA = [
   },
 ];
 
+const EXCLUDED_HI_DOA = [
+  {
+    kategori: 'Bersuci & Masjid',
+    noHm: '(Tambahan populer adzan)',
+    lafaz: 'Tambahan "innaka lā tukhliful-mī‘ād" di akhir doa setelah adzan',
+    sumber: 'Sunan Al-Kubra Al-Baihaqi 1/410',
+    hukumAlbani:
+      "Syadz / Dha'if — Irwa'ul Ghalil no. 243 (doa setelah adzan cukup sesuai lafaz Shahih Al-Bukhari no. 614)",
+  },
+  {
+    kategori: 'Rumah & Keluarga',
+    noHm: 'Bab 9 #1 (no. 18)',
+    lafaz: 'Bismillāhi walajnā, wa bismillāhi kharajnā, wa ‘alā Rabbinā tawakkalnā (masuk rumah)',
+    sumber: 'Sunan Abi Dawud no. 5096',
+    hukumAlbani:
+      "Dha'if — Dha'if Sunan Abi Dawud no. 5096 & Silsilah Al-Ahadits Adh-Dha'ifah no. 5832 (diganti dengan dzikir Bismillāh saat masuk rumah berdasarkan Shahih Muslim no. 2018)",
+  },
+  {
+    kategori: 'Makan & Minum',
+    noHm: '(Populer di masyarakat)',
+    lafaz: 'Allāhumma bārik lanā fīmā razaqtanā wa qinā ‘adzāban-nār (sebelum makan)',
+    sumber: "‘Amalul Yaum wal Lailah Ibnu Sunni no. 457",
+    hukumAlbani:
+      "Dha'if Jiddan — Dha'if Al-Jami' no. 4311 & Silsilah Adh-Dha'ifah (diganti dengan Bismillāh sesuai HR. Al-Bukhari no. 5376 & Muslim no. 2022)",
+  },
+  {
+    kategori: 'Makan & Minum',
+    noHm: 'Bab 70 #1 (no. 178)',
+    lafaz: 'Al-hamdulillāhilladzī ath‘amanī hādzā wa razaqanīhi min ghayri hawlin minnī wa lā quwwah (sesudah makan)',
+    sumber: 'Sunan At-Tirmidzi no. 3458, Sunan Abi Dawud no. 4023 & Sunan Ibni Majah no. 3285',
+    hukumAlbani:
+      'Hasan saja — Shahih Sunan At-Tirmidzi no. 3458 & Irwa’ul Ghalil no. 1989 (dikecualikan sesuai standar minimal Hasan Shahih / Shahih; dipakai HR. Al-Bukhari no. 5458)',
+  },
+  {
+    kategori: 'Makan & Minum',
+    noHm: 'Bab 69 #2 (no. 177)',
+    lafaz: 'Allāhumma bārik lanā fīhi wa ath‘imnā khayran minhu / wa zidnā minhu (doa makan & minum susu)',
+    sumber: 'Sunan Abi Dawud no. 3730 & Sunan At-Tirmidzi no. 3455',
+    hukumAlbani:
+      "Hasan saja pada lafaz susu & Dha'if pada lafaz makanan — Misykatul Mashabih no. 4283 & Shahih Sunan Abi Dawud no. 3730 (Hasan)",
+  },
+  {
+    kategori: 'Makan & Minum',
+    noHm: 'Bab 68 #1–2 (no. 175–176)',
+    lafaz: 'Dzahabazh-zhama’u wabtallatil-‘urūqu… / Allāhumma laka shumtu… (doa buka puasa)',
+    sumber: 'Sunan Abi Dawud no. 2357 & 2358; Sunan Ibni Majah no. 1753',
+    hukumAlbani:
+      "Abu Dawud 2357 dinilai Hasan saja (Shahih Sunan Abi Dawud no. 2357), sedangkan Abu Dawud 2358 & Ibnu Majah 1753 dinilai Dha'if (Irwa'ul Ghalil no. 919–920) — mohon arahan pemeriksa",
+  },
+  {
+    kategori: 'Pakaian',
+    noHm: 'Bab 2 #1 (no. 5)',
+    lafaz: 'Al-hamdulillāhilladzī kasānī hādzats-tsawba wa razaqanīhi min ghayri hawlin minnī wa lā quwwah',
+    sumber: 'Sunan Abi Dawud no. 4023',
+    hukumAlbani:
+      'Hasan saja — Shahih Sunan Abi Dawud no. 4023 & Irwa’ul Ghalil no. 2041 (dikecualikan; dipakai doa pakaian baru HR. Abu Dawud no. 4020 yang Shahih)',
+  },
+  {
+    kategori: 'Safar & Kendaraan',
+    noHm: 'Bab 95 #1 (no. 206)',
+    lafaz: 'Lā ilāha illallāh… yuhyī wa yumītu wa huwa hayyun lā yamūtu biyadihil-khayr… (doa masuk pasar)',
+    sumber: 'Sunan At-Tirmidzi no. 3428 & 3429; Sunan Ibni Majah no. 2235',
+    hukumAlbani:
+      'Hasan saja — Shahih Sunan At-Tirmidzi no. 3428 (dikecualikan sesuai standar minimal Hasan Shahih / Shahih)',
+  },
+  {
+    kategori: 'Cuaca',
+    noHm: 'Bab 61 #1 (no. 168) & Bab 60 (no. 166)',
+    lafaz: 'Allāhummasqi ‘ibādaka wa bahā’imaka… (istisqa’) & Subhānalladzī yusabbihur-ra‘du bihamdih… (petir)',
+    sumber: 'Sunan Abi Dawud no. 1176; Al-Muwaththa’ & Al-Adabul Mufrad no. 723',
+    hukumAlbani:
+      'Abu Dawud 1176 dinilai Hasan saja (Shahih Sunan Abi Dawud no. 1176), sedangkan doa petir adalah atsar mauquf ucapan Abdullah bin Az-Zubair (bukan hadits marfu’ Nabi ﷺ)',
+  },
+  {
+    kategori: 'Kesedihan & Hutang',
+    noHm: 'Bab 35 #3 (no. 124)',
+    lafaz: 'Allāhumma rahmataka arjū falā takilnī ilā nafsī tharfata ‘ayn…',
+    sumber: 'Sunan Abi Dawud no. 5090',
+    hukumAlbani:
+      'Hasan saja (Hasan al-Isnad) — Shahih Sunan Abi Dawud no. 5090 (dikecualikan sesuai standar minimal Hasan Shahih / Shahih)',
+  },
+  {
+    kategori: 'Kesedihan & Hutang',
+    noHm: 'Bab 39 #1 (no. 134)',
+    lafaz: 'Allāhummakfinī bihalālika ‘an harāmika wa aghninī bifadhlika ‘amman siwāk (pelunas hutang)',
+    sumber: 'Sunan At-Tirmidzi no. 3563',
+    hukumAlbani:
+      'Hasan saja — Shahih Sunan At-Tirmidzi no. 3563 (dikecualikan; dipakai doa perlindungan dari lilitan hutang HR. Al-Bukhari no. 6369 & Muslim no. 2713)',
+  },
+];
+
 const mdEscape = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 function formatPenilaianDetail(item) {
@@ -297,13 +407,17 @@ function renderPenggalanMarkdown(penggalanList, headingPrefix = 'Penggalan') {
 // 3. Susun isi Markdown
 const mdLines = [];
 const judulDokumen = isAll
-  ? 'Lembar Review Kurasi Hi Doa & Hi Dzikir (Seluruh Dataset)'
+  ? 'Lembar Review Kurasi Hi Doa & Hi Dzikir (Seluruh Dataset Lengkap)'
+  : selectedKategori.length > 0 && selectedSesi.length === 0
+  ? selectedKategori.length === DOA_KATEGORI.length
+    ? 'Lembar Review Kurasi Hi Doa — Seluruh 11 Kategori Doa'
+    : `Lembar Review Kurasi Hi Doa — ${selectedKategori.map((k) => k.judul).join(', ')}`
   : `Lembar Review Kurasi Hi Dzikir — ${selectedSesi.map((s) => s.judul).join(', ')}`;
 
 mdLines.push(`# ${judulDokumen}`);
 mdLines.push('');
 mdLines.push(
-  '> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — belum tampil ke thalibah/musyrifah).'
+  '> **Status Dokumen:** DRAF KURASI (seluruh butir masih `status: "draft"`, `DOA_DZIKIR_PUBLIC = false` — hanya terlihat oleh admin & superadmin, belum tampil ke musyrifah/thalibah).'
 );
 mdLines.push(
   '> **Standar Derajat:** Hanya ayat Al-Qur\'an, hadits *Shahih Al-Bukhari* / *Shahih Muslim*, dan hadits yang dinilai **Shahih / Shahih Lighairihi / Hasan Shahih** oleh **Syaikh Muhammad Nashiruddin Al-Albani**. Hadits yang dinilai beliau *hasan saja*, *dha\'if*, atau *maudhu\'* tidak dimasukkan.'
@@ -320,7 +434,7 @@ mdLines.push('| **Catatan Umum** |  |');
 mdLines.push('');
 
 if (selectedSesi.length > 0) {
-  mdLines.push('## Ringkasan Susunan Sesi');
+  mdLines.push('## Ringkasan Susunan Sesi Hi Dzikir');
   mdLines.push('');
   for (const s of selectedSesi) {
     mdLines.push(`### ${s.judul} (${s.itemIds.length} butir — *${s.waktu}*)`);
@@ -333,6 +447,24 @@ if (selectedSesi.length > 0) {
       const varianNote = s.varian === 'petang' && it.penggalanPetang ? ' (varian petang)' : '';
       mdLines.push(
         `| ${idx + 1} | \`${it.id}\` | ${mdEscape(it.judul)}${varianNote} | ${u}× | ${mdEscape(labelSumber(it))} | ${it.penggalan.length} blok | \`${it.status}\` |`
+      );
+    });
+    mdLines.push('');
+  }
+}
+
+if (selectedKategori.length > 0) {
+  mdLines.push('## Ringkasan Susunan Kategori Hi Doa');
+  mdLines.push('');
+  for (const k of selectedKategori) {
+    mdLines.push(`### ${k.judul} (\`${k.id}\` · ${k.itemIds.length} doa · Ikon \`${k.ikon}\`)`);
+    mdLines.push('');
+    mdLines.push('| Urutan | ID Butir | Judul | Ulang | Sumber & Penilaian | Penggalan Tikrar | Status |');
+    mdLines.push('| :---: | --- | --- | :---: | --- | :---: | :---: |');
+    k.itemIds.forEach((id, idx) => {
+      const it = dd.getItem(id);
+      mdLines.push(
+        `| ${idx + 1} | \`${it.id}\` | ${mdEscape(it.judul)} | ${it.ulang}× | ${mdEscape(labelSumber(it))} | ${it.penggalan.length} blok | \`${it.status}\` |`
       );
     });
     mdLines.push('');
@@ -439,6 +571,25 @@ if (hasOtherSesi || isAll) {
   for (const ex of EXCLUDED_SESI_LAINNYA) {
     mdLines.push(
       `| ${mdEscape(ex.sesi)} | ${mdEscape(ex.noHm)} | ${mdEscape(ex.lafaz)} | ${mdEscape(ex.sumber)} | ${mdEscape(ex.hukumAlbani)} |`
+    );
+  }
+  mdLines.push('');
+}
+
+if (selectedKategori.length > 0 || isAll) {
+  mdLines.push(
+    '## Lampiran Transparansi Kurasi: Riwayat Masyhur pada Kategori Hi Doa yang Tidak Dimasukkan'
+  );
+  mdLines.push('');
+  mdLines.push(
+    'Sesuai aturan T6 (*"Hadits yang dinilai Al-Albani hasan saja, dha\'if, atau maudhu\' tidak dimasukkan, walaupun masyhur"*), berikut daftar doa populer di *Hisnul Muslim* maupun masyarakat yang disaring keluar beserta alternatif shahih yang dipakai:'
+  );
+  mdLines.push('');
+  mdLines.push('| Kategori | Rujukan Awal | Ringkasan Lafaz | Sumber Induk | Penilaian Syaikh Al-Albani & Alternatif Shahih |');
+  mdLines.push('| --- | --- | --- | --- | --- |');
+  for (const ex of EXCLUDED_HI_DOA) {
+    mdLines.push(
+      `| ${mdEscape(ex.kategori)} | ${mdEscape(ex.noHm)} | ${mdEscape(ex.lafaz)} | ${mdEscape(ex.sumber)} | ${mdEscape(ex.hukumAlbani)} |`
     );
   }
   mdLines.push('');

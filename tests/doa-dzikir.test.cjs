@@ -44,9 +44,9 @@ function haditsSintetis(overrides = {}) {
   };
 }
 
-test('dataset seed lolos seluruh aturan validasi untuk seluruh 6 sesi dzikir', () => {
+test('dataset seed lolos seluruh aturan validasi untuk seluruh 6 sesi dzikir dan 11 kategori doa', () => {
   assert.deepEqual(validateDataset(DZIKIR_ITEMS, DZIKIR_SESI, DOA_KATEGORI), []);
-  assert.equal(DZIKIR_ITEMS.length, 45);
+  assert.equal(DZIKIR_ITEMS.length, 107);
   assert.deepEqual(
     DZIKIR_SESI.map((s) => s.id),
     ['pagi', 'petang', 'setelah-shalat', 'sebelum-tidur', 'bangun-tidur', 'mutlak']
@@ -57,10 +57,30 @@ test('dataset seed lolos seluruh aturan validasi untuk seluruh 6 sesi dzikir', (
   assert.equal(dd.getSesi('sebelum-tidur').itemIds.length, 17);
   assert.equal(dd.getSesi('bangun-tidur').itemIds.length, 2);
   assert.equal(dd.getSesi('mutlak').itemIds.length, 11);
-  assert.ok(DOA_KATEGORI.length >= 2);
+
+  assert.deepEqual(
+    DOA_KATEGORI.map((k) => k.id),
+    [
+      'tidur-bangun',
+      'bersuci-masjid',
+      'rumah-keluarga',
+      'makan-minum',
+      'pakaian',
+      'safar-kendaraan',
+      'cuaca',
+      'sakit-musibah',
+      'kesedihan-hutang',
+      'istikharah',
+      'doa-quran',
+    ]
+  );
+  DOA_KATEGORI.forEach((k) => {
+    assert.ok(k.itemIds.length >= 1, `kategori ${k.id} tidak boleh kosong`);
+    assert.equal(new Set(k.itemIds).size, k.itemIds.length, `kategori ${k.id} tidak boleh duplikat id`);
+  });
 });
 
-test('seluruh butir ayat & hadits semua sesi: gabungan kata sama dengan lafaz, masih draft, dan siap reviewed bila diberi reviewedBy', () => {
+test('seluruh butir ayat & hadits semua sesi dan kategori: gabungan kata sama dengan lafaz, masih draft, dan siap reviewed bila diberi reviewedBy', () => {
   DZIKIR_ITEMS.forEach((it) => {
     assert.equal(it.status, 'draft', `${it.id} harus draft sebelum direview`);
     it.penggalan.forEach((p, idx) => {
@@ -150,7 +170,6 @@ test('validasi silang: id ganda, butir sesi/kategori hilang, id Mutabaah tak dik
 });
 
 test('non-admin (termasuk musyrifah) tidak melihat butir draft maupun menu selama DOA_DZIKIR_PUBLIC=false', () => {
-  const pagi = dd.getSesi('pagi');
   assert.equal(dd.canPreviewDoaDzikirDraft({ isAdmin: true }), true);
   assert.equal(dd.canPreviewDoaDzikirDraft({ isSuperAdmin: true }), true);
   assert.equal(dd.canPreviewDoaDzikirDraft({ isMusyrifah: true }), false);
@@ -162,6 +181,10 @@ test('non-admin (termasuk musyrifah) tidak melihat butir draft maupun menu selam
   DZIKIR_SESI.forEach((s) => {
     assert.equal(dd.itemsForSesi(s, false).length, 0);
     assert.equal(dd.itemsForSesi(s, true).length, s.itemIds.length);
+  });
+  DOA_KATEGORI.forEach((k) => {
+    assert.equal(dd.itemsForKategori(k, false).length, 0);
+    assert.equal(dd.itemsForKategori(k, true).length, k.itemIds.length);
   });
   assert.equal(dd.searchDoa('dunia', false).length, 0);
   assert.equal(dd.DOA_DZIKIR_PUBLIC, false);
@@ -215,7 +238,7 @@ test('ulang khusus lintas 6 sesi dan varian petang', () => {
   assert.ok(bikaPetang.penggalan[1].latin.includes('mashīr'));
 });
 
-test('skrip lembar review menghasilkan berkas Markdown dan CSV lengkap untuk Pagi/Petang maupun 4 sesi lainnya', () => {
+test('skrip lembar review menghasilkan berkas Markdown dan CSV lengkap untuk Pagi/Petang, 4 sesi lainnya, dan seluruh 11 kategori Hi Doa', () => {
   const scriptPath = path.resolve(__dirname, '../scripts/doa-dzikir-review-sheet.mjs');
   const tmpBase1 = path.join(os.tmpdir(), `lembar-review-pp-${Date.now()}`);
   execFileSync(process.execPath, [scriptPath, `--out=${tmpBase1}`]);
@@ -250,15 +273,40 @@ test('skrip lembar review menghasilkan berkas Markdown dan CSV lengkap untuk Pag
   assert.ok(md2.includes('Sunan At-Tirmidzi no. 3401'));
   assert.ok(csv2.includes('doa-tidur-aslamtu-nafsi'));
   assert.ok(csv2.includes('doa-bangun-tidur'));
+
+  const tmpBase3 = path.join(os.tmpdir(), `lembar-review-hi-doa-${Date.now()}`);
+  execFileSync(process.execPath, [scriptPath, '--kategori=all', `--out=${tmpBase3}`]);
+  const md3 = fs.readFileSync(`${tmpBase3}.md`, 'utf8');
+  const csv3 = fs.readFileSync(`${tmpBase3}.csv`, 'utf8');
+  fs.unlinkSync(`${tmpBase3}.md`);
+  fs.unlinkSync(`${tmpBase3}.csv`);
+
+  assert.ok(md3.includes('Ringkasan Susunan Kategori Hi Doa'));
+  assert.ok(md3.includes('Bersuci & Masjid'));
+  assert.ok(md3.includes('Safar & Kendaraan'));
+  assert.ok(md3.includes('Doa Shalat Istikharah'));
+  assert.ok(md3.includes('Sunan Abi Dawud no. 5096'));
+  assert.ok(csv3.includes('doa-shalat-istikharah'));
+  assert.ok(csv3.includes('doa-turun-hujan'));
 });
 
-test('pencarian doa tidak peka huruf besar, diakritik, dan apostrof', () => {
+test('pencarian doa tidak peka huruf besar, diakritik, dan apostrof lintas seluruh 11 kategori Hi Doa', () => {
   const ids = (q) => dd.searchDoa(q, true).map((h) => h.item.id);
   assert.ok(ids('DUNIA').includes('doa-kebaikan-dunia-akhirat'));
   assert.ok(ids('rabbana atina').includes('doa-kebaikan-dunia-akhirat'), 'latin "rabbanā ātinā" cocok tanpa diakritik');
   assert.ok(ids('keteguhan').includes('doa-keteguhan-hati'));
   assert.ok(ids('berlindung').includes('surah-al-falaq'));
   assert.ok(ids('bangun tidur').includes('doa-bangun-tidur'));
+  assert.ok(ids('wudhu').includes('doa-setelah-wudhu'));
+  assert.ok(ids('masjid').includes('doa-masuk-masjid'));
+  assert.ok(ids('pengantin').includes('doa-untuk-pengantin'));
+  assert.ok(ids('makan').includes('doa-sesudah-makan'));
+  assert.ok(ids('pakaian baru').includes('doa-memakai-pakaian-baru'));
+  assert.ok(ids('safar').includes('doa-safar'));
+  assert.ok(ids('hujan').includes('doa-turun-hujan'));
+  assert.ok(ids('orang sakit').includes('doa-menjenguk-orang-sakit-7x'));
+  assert.ok(ids('hutang').includes('doa-berlindung-gelisah-sedih-lilitan-hutang'));
+  assert.ok(ids('istikharah').includes('doa-shalat-istikharah'));
   assert.deepEqual(ids('   '), []);
 });
 

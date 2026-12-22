@@ -8,8 +8,11 @@ import {
   ChevronDown,
   ChevronRight,
   CloudRain,
+  Compass,
   Copy,
+  Droplets,
   Heart,
+  HeartPulse,
   Home,
   Loader2,
   Moon,
@@ -17,6 +20,7 @@ import {
   Search,
   Share2,
   Shield,
+  Shirt,
   Star,
   Sun,
   Utensils,
@@ -41,7 +45,21 @@ import { ArtiToggle, DzikirCard } from './dzikir-card';
 import { usePersistedFlag, useViewer } from './hooks';
 import { DraftNotice, EmptyReview, PageHeader } from './page-header';
 
-const ICONS: Record<string, LucideIcon> = { BookOpen, CloudRain, Heart, Home, Moon, Plane, Shield, Sun, Utensils };
+const ICONS: Record<string, LucideIcon> = {
+  BookOpen,
+  CloudRain,
+  Compass,
+  Droplets,
+  Heart,
+  HeartPulse,
+  Home,
+  Moon,
+  Plane,
+  Shield,
+  Shirt,
+  Sun,
+  Utensils,
+};
 const SHARE_BASE = 'https://hiaqli.pro/doa';
 
 type Tab = 'kategori' | 'favorit';

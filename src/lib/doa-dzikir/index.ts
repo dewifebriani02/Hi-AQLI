@@ -1,5 +1,6 @@
 import { DOA_KATEGORI } from './doa';
 import { DZIKIR_SESI } from './dzikir';
+import { HADITS_DOA_ITEMS } from './hadits-doa';
 import { HADITS_PAGI_PETANG_ITEMS } from './hadits-pagi-petang';
 import { HADITS_SESI_LAINNYA_ITEMS } from './hadits-sesi-lainnya';
 import { QURAN_SEED_ITEMS } from './quran-seed';
@@ -8,7 +9,7 @@ import type { DoaKategori, DzikirItem, DzikirSesi, Penggalan, SesiId, TeksUtuh, 
 export * from './types';
 export * from './hafalan';
 export { getAyahWords } from './quran-words';
-export { QURAN_SEED_ITEMS, HADITS_PAGI_PETANG_ITEMS, HADITS_SESI_LAINNYA_ITEMS };
+export { QURAN_SEED_ITEMS, HADITS_PAGI_PETANG_ITEMS, HADITS_SESI_LAINNYA_ITEMS, HADITS_DOA_ITEMS };
 export {
   validateDataset,
   validateItem,
@@ -45,6 +46,7 @@ export const DZIKIR_ITEMS: DzikirItem[] = [
   ...QURAN_SEED_ITEMS,
   ...HADITS_PAGI_PETANG_ITEMS,
   ...HADITS_SESI_LAINNYA_ITEMS,
+  ...HADITS_DOA_ITEMS,
 ];
 export { DZIKIR_SESI, DOA_KATEGORI };
 
