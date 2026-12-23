@@ -593,7 +593,7 @@ export default function BerbagiPage() {
                     asChild
                   >
                     <a 
-                      href={`https://wa.me/?text=${encodeURIComponent(
+                      href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
                         `*PROGRAM INFAQ HI BERBAGI* 🌿\n\n*${camp.title.toUpperCase()}*\n\n${camp.description}\n\n🎯 *Target:* Rp ${Number(camp.goal || 0).toLocaleString('id-ID')}\n💰 *Terkumpul:* Rp ${Number(camp.current || 0).toLocaleString('id-ID')} (${Math.round(progress)}%)\n\nSalurkan infaq terbaik melalui:\n🔗 https://hiaqli.pro/berbagi`
                       )}`} 
                       target="_blank" 

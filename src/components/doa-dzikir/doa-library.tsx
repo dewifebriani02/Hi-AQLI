@@ -327,7 +327,7 @@ function DoaItemCard({ item, kategori, showKategori, showArti, open, onToggleOpe
       toast({ title: 'Gagal menyalin', description: 'Perangkat tidak mengizinkan akses papan klip.', variant: 'destructive' });
     }
   };
-  const shareHref = `https://wa.me/?text=${encodeURIComponent(
+  const shareHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(
     `${teksSalin(item)}\n\nBaca doa lainnya di Hi Doa:\n${SHARE_BASE}${kategori ? `?k=${kategori.id}` : ''}`
   )}`;
 
