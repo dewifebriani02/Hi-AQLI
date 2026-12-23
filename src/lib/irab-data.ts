@@ -1,58 +1,111 @@
 // Shared I'rab Al-Qur'an Curriculum Data & Quiz Generator
 // Referenced by /irab, /irab/[surahId], /irab/[surahId]/[ayat], and /irab/[surahId]/[ayat]/quiz
 
-export interface IrabWordItem {
-  word: string;
-  wordArab: string;
-  trans: string;
-  meaning: string;
-  irab: string;
-  irabArab: string;
-  irabIndo: string;
-  irabExplanation: string;
-  shorof: string;
-  function: string;
-  color: string;
-}
+import type { IrabWordItem, IrabAyatItem, IrabSurahInfo } from "./irab/types";
+import { IRAB_AYAT_103_107 } from "./irab/juz30-103-107";
+import { IRAB_AYAT_108_111 } from "./irab/juz30-108-111";
+
+export type { IrabWordItem, IrabAyatItem, IrabSurahInfo };
 
 // Kamus Makna Singkat Istilah I'rab & Nahwu (diulang konsisten di ringkasan, detail kata, dan kuis agar user cepat hafal & paham)
 export const IRAB_TERM_MEANINGS: Record<string, string> = {
   "Harf Jar": "Huruf depan / menjarkan (kasrah)",
+  "Harf Qasam & Jar": "Huruf sumpah ('demi') & menjarkan",
+  "Harf Taukid & Nashb": "Huruf penegas ('sesungguhnya') & menashabkan",
+  "Lam Taukid & Harf Jar": "Huruf Lam penegas & huruf jar",
+  "Harf Istitsna'": "Huruf pengecualian ('kecuali')",
+  "Harf Rad' & Zajr": "Huruf bantahan tegas ('sekali-kali tidak!')",
+  "Harf Istifham & Jazm": "Huruf tanya penegas & menjazmkan fi'il",
+  "Harf Nida'": "Huruf panggilan ('wahai')",
+  "Harf Nafyi": "Huruf penegas 'tidak' (penafian)",
   "Ism Majrur": "Kata benda berharakat kasrah (jar)",
+  "Ism Majrur / Na'at": "Kata majrur yang menjadi sifat",
   "Jar Majrur": "Rangkaian huruf jar & kata majrur",
   "Majrur / Mudhaf": "Kata majrur & disandarkan",
+  "Majrur + Mudhaf Ilaih": "Kata majrur beserta kata ganti sandaran",
   "Mudhaf": "Kata yang disandarkan (kata pertama)",
   "Mudhaf Ilaih": "Kata sandaran / pemilik (wajib jar)",
   "Mudhaf Ilaih / Mudhaf": "Kata sandaran & disandarkan lagi",
   "Na'at": "Kata sifat (mengikuti kata sebelumnya)",
+  "Na'at Marfu'": "Kata sifat dalam keadaan rafa'",
   "Na'at Manshub": "Kata sifat berharakat fathah (nashab)",
+  "Na'at Manshub / Mudhaf": "Kata sifat manshub & disandarkan",
   "Na'at / Mudhaf": "Kata sifat & disandarkan",
   "Mubtada'": "Subjek / pokok kalimat benda",
+  "Mubtada' Mu'akhkhar": "Subjek kalimat benda yang diakhirkan",
+  "'Athaf & Mubtada'": "Kata hubung & subjek pokok kalimat",
   "Khabar": "Predikat / penjelas subjek",
+  "Khabar / Mudhaf": "Predikat subjek & disandarkan",
   "Khabar Awwal": "Predikat / keterangan pertama",
   "Khabar Tsanin": "Predikat / keterangan kedua",
   "Jar Majrur / Khabar": "Keterangan jar-majrur sebagai predikat",
+  "Jar Majrur / Khabar Muqaddam": "Keterangan jar-majrur sebagai predikat di depan",
+  "Isim Inna": "Subjek 'Inna' (berharakat fathah/nashab)",
+  "Isim Inna + Mudhaf Ilaih": "Subjek 'Inna' beserta kata ganti sandaran",
+  "Inna + Isim Inna": "Huruf 'Inna' menyatu dengan subjeknya",
+  "Khabar Inna": "Predikat / penjelas 'Inna' (marfu')",
+  "Jar Majrur / Khabar Inna": "Keterangan jar-majrur sebagai predikat 'Inna'",
+  "Isim Anna + Mudhaf Ilaih": "Subjek 'Anna' beserta kata ganti sandaran",
+  "Fi'il + Maf'ul / Khabar Anna": "Kata kerja + objek sebagai predikat 'Anna'",
+  "Dhamir Fashl": "Kata ganti pemisah / pengkhusus makna",
+  "Munada + Harf Tanbih": "Kata yang dipanggil + huruf penggugah",
   "Fi'il Madhi": "Kata kerja lampau",
   "Fi'il Madhi + Fa'il": "Kata kerja lampau + pelaku",
+  "Fi'il Madhi + Maf'ul Bih": "Kata kerja lampau + objek",
+  "'Athaf & Fi'il Madhi": "Kata hubung & kata kerja lampau",
+  "'Athaf, Fi'il Madhi + Fa'il": "Kata hubung, kata kerja lampau + pelaku",
+  "Istifham + Fi'il + Fa'il": "Huruf tanya + kata kerja + pelaku",
+  "Fi'il Madhi Naqish": "Kata kerja bantu lampau ('Kāna')",
+  "Khabar Kana": "Predikat 'Kāna' (berharakat fathah/nashab)",
   "Fi'il Mudhari'": "Kata kerja sedang / akan datang",
-  "Fi'il Mudhari' Majzum": "Kata kerja mudhari' berharakat sukun (jazm)",
+  "Fi'il Mudhari' + Fa'il": "Kata kerja mudhari' + pelaku",
+  "Fi'il Mudhari' + Maf'ul Bih": "Kata kerja mudhari' + objek",
+  "Harf Istiqbal + Fi'il Mudhari'": "Huruf masa depan ('kelak') + kata kerja mudhari'",
+  "Fi'il Mudhari' Majzum": "Kata kerja mudhari' dalam keadaan jazm",
+  "Lam Amr + Fi'il Majzum": "Lam perintah ('hendaklah') + fi'il majzum",
+  "Lam Qasam + Fi'il Majhul": "Lam sumpah + kata kerja pasif berpenegas",
   "Fi'il Majhul Majzum": "Kata kerja pasif berharakat sukun (jazm)",
   "Fi'il Mudhari' Naqish": "Kata kerja bantu (seperti Kāna)",
   "Fi'il Amr": "Kata kerja perintah / permohonan",
+  "'Athaf & Fi'il Amr": "Kata hubung & kata kerja perintah",
+  "Jawab Syarth + Fi'il Amr": "Jawaban syarat ('maka') + kata kerja perintah",
+  "'Athaf, Fi'il Amr + Maf'ul Bih": "Kata hubung, kata kerja perintah + objek",
   "Fi'il Amr + Maf'ul 1": "Kata kerja perintah + objek pertama",
+  "Fi'il + Fa'il + Maf'ul 1": "Kata kerja + pelaku + objek pertama",
+  "'Athaf, Fi'il + Fa'il": "Kata hubung, kata kerja + pelaku",
+  "'Athaf, Fi'il + Maf'ul Bih": "Kata hubung, kata kerja + objek",
+  "'Athaf, Fi'il + Maf'ul 1": "Kata hubung, kata kerja + objek pertama",
+  "Fi'il + Fa'il / Khabar": "Kalimat kata kerja + pelaku sebagai predikat",
+  "Fi'il + Maf'ul / Khabar": "Kalimat kata kerja + objek sebagai predikat",
   "Fa'il": "Pelaku kata kerja (subjek fi'il)",
+  "Fa'il / Mudhaf": "Pelaku kata kerja & disandarkan",
+  "Fa'il + Mudhaf Ilaih": "Pelaku kata kerja beserta kata ganti sandaran",
   "Maf'ul Bih": "Objek penderita (dikenai pekerjaan)",
+  "Maf'ul Bih / Mudhaf": "Objek kata kerja & disandarkan",
   "Maf'ul Bih Muqaddam": "Objek yang didahulukan di depan",
+  "Maf'ul Bih Pertama": "Objek pertama (beserta kata ganti)",
   "Maf'ul Bih Kedua": "Objek kedua",
+  "Jar Majrur / Maf'ul Kedua": "Keterangan jar-majrur sebagai objek kedua",
   "'Athaf & Maf'ul Bih": "Kata hubung & objek",
+  "Hal": "Keterangan keadaan (berharakat fathah/nashab)",
   "Badal": "Kata pengganti / penjelas",
   "Badal / Mudhaf": "Kata penjelas (pengganti) & disandarkan",
+  "Badal + Mudhaf Ilaih": "Kata penjelas beserta kata ganti sandaran",
+  "Isim Isyarah / Mubtada'": "Kata tunjuk sebagai subjek kalimat",
+  "Isim Isyarah / Mudhaf Ilaih": "Kata tunjuk ('ini') sebagai kata sandaran",
+  "Isim Istifham / Mubtada'": "Kata tanya ('apakah') sebagai subjek",
+  "Isim Istifham / Hal": "Kata tanya ('bagaimana') sebagai keterangan cara",
   "Isim Maushul / Mudhaf Ilaih": "Kata sambung ('yang') sebagai sandaran",
   "Isim Maushul / Na'at": "Kata sambung ('yang') sebagai sifat",
-  "Harf 'Athaf & Nafyi": "Kata hubung ('dan') & penegas ('bukan')",
+  "Isim Maushul / Mustatsna": "Kata sambung ('orang yang') yang dikecualikan",
+  "Isim Maushul / Maf'ul Bih": "Kata sambung ('apa/orang yang') sebagai objek",
+  "Isim Maushul / Khabar": "Kata sambung ('orang yang') sebagai predikat",
+  "Isim Maushul / Ma'thuf": "Kata sambung ('apa yang') yang dihubungkan",
+  "Harf 'Athaf & Nafyi": "Kata hubung ('dan') & penegas ('tidak/bukan')",
   "Harf 'Athaf & Jazm": "Kata hubung ('dan') & penegas ('tidak')",
   "Harf 'Athaf & Jar": "Kata hubung ('dan') & huruf jar",
   "Harf Nafyi & Jazm": "Huruf penegas 'tidak' (menjazmkan fi'il)",
+  "Ma'thuf Marfu'": "Kata yang dihubungkan & ikut marfu'",
   "Ma'thuf Majrur": "Kata yang dihubungkan & ikut kasrah (jar)",
   "Khabar Yakun Muqaddam": "Predikat 'Yakun' yang didahulukan",
   "Isim Yakun Mu'akhkhar": "Subjek 'Yakun' yang diakhirkan",
@@ -83,28 +136,6 @@ export function formatIrabFunctionWithMeaning(fn: string): string {
   return meaning ? `${fn} (${meaning})` : fn;
 }
 
-export interface IrabAyatItem {
-  key: string;
-  surah: string;
-  surahArab: string;
-  surahMeaning: string;
-  surahId: string;
-  ayat: number;
-  totalAyatInSurah: number;
-  translation: string;
-  words: IrabWordItem[];
-}
-
-export interface IrabSurahInfo {
-  id: string;
-  name: string;
-  nameArab: string;
-  meaning: string;
-  totalAyat: number;
-  revelation: "Makkiyah" | "Madaniyah";
-  juz: number;
-}
-
 export const IRAB_SURAH_LIST: IrabSurahInfo[] = [
   {
     id: "1",
@@ -114,6 +145,87 @@ export const IRAB_SURAH_LIST: IrabSurahInfo[] = [
     totalAyat: 7,
     revelation: "Makkiyah",
     juz: 1,
+  },
+  {
+    id: "103",
+    name: "Al-'Asr",
+    nameArab: "العصر",
+    meaning: "Waktu Sore",
+    totalAyat: 3,
+    revelation: "Makkiyah",
+    juz: 30,
+  },
+  {
+    id: "104",
+    name: "Al-Humazah",
+    nameArab: "الهمزة",
+    meaning: "Pengumpat",
+    totalAyat: 9,
+    revelation: "Makkiyah",
+    juz: 30,
+  },
+  {
+    id: "105",
+    name: "Al-Fil",
+    nameArab: "الفيل",
+    meaning: "Gajah",
+    totalAyat: 5,
+    revelation: "Makkiyah",
+    juz: 30,
+  },
+  {
+    id: "106",
+    name: "Quraysh",
+    nameArab: "قريش",
+    meaning: "Suku Quraisy",
+    totalAyat: 4,
+    revelation: "Makkiyah",
+    juz: 30,
+  },
+  {
+    id: "107",
+    name: "Al-Ma'un",
+    nameArab: "الماعون",
+    meaning: "Barang yang Berguna",
+    totalAyat: 7,
+    revelation: "Makkiyah",
+    juz: 30,
+  },
+  {
+    id: "108",
+    name: "Al-Kawthar",
+    nameArab: "الكوثر",
+    meaning: "Nikmat Berlimpah",
+    totalAyat: 3,
+    revelation: "Makkiyah",
+    juz: 30,
+  },
+  {
+    id: "109",
+    name: "Al-Kafirun",
+    nameArab: "الكافرون",
+    meaning: "Orang-orang Kafir",
+    totalAyat: 6,
+    revelation: "Makkiyah",
+    juz: 30,
+  },
+  {
+    id: "110",
+    name: "An-Nasr",
+    nameArab: "النصر",
+    meaning: "Pertolongan",
+    totalAyat: 3,
+    revelation: "Madaniyah",
+    juz: 30,
+  },
+  {
+    id: "111",
+    name: "Al-Masad",
+    nameArab: "المسد",
+    meaning: "Gejolak Api (Sabut)",
+    totalAyat: 5,
+    revelation: "Makkiyah",
+    juz: 30,
   },
   {
     id: "112",
@@ -609,6 +721,9 @@ export const IRAB_AYAT_DATA: Record<string, IrabAyatItem> = {
       },
     ],
   },
+
+  ...IRAB_AYAT_103_107,
+  ...IRAB_AYAT_108_111,
 
   // ==========================================
   // SURAH 112: AL-IKHLAS (Ayat 1 - 4)
@@ -1573,6 +1688,15 @@ export const IRAB_AYAT_DATA: Record<string, IrabAyatItem> = {
 // Ordered sequence of all verses in Hi I'rab for smooth Prev / Next navigation
 export const IRAB_ORDERED_KEYS = [
   "1:1", "1:2", "1:3", "1:4", "1:5", "1:6", "1:7",
+  "103:1", "103:2", "103:3",
+  "104:1", "104:2", "104:3", "104:4", "104:5", "104:6", "104:7", "104:8", "104:9",
+  "105:1", "105:2", "105:3", "105:4", "105:5",
+  "106:1", "106:2", "106:3", "106:4",
+  "107:1", "107:2", "107:3", "107:4", "107:5", "107:6", "107:7",
+  "108:1", "108:2", "108:3",
+  "109:1", "109:2", "109:3", "109:4", "109:5", "109:6",
+  "110:1", "110:2", "110:3",
+  "111:1", "111:2", "111:3", "111:4", "111:5",
   "112:1", "112:2", "112:3", "112:4",
   "113:1", "113:2", "113:3", "113:4", "113:5",
   "114:1", "114:2", "114:3", "114:4", "114:5", "114:6",
