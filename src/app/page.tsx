@@ -41,6 +41,7 @@ import {
   Search,
   Users,
   Share2,
+  Copy,
   MessageSquare,
   Download,
   ExternalLink,
@@ -1274,24 +1275,108 @@ export default function DashboardPage() {
               {/* Compact 1-Row Code + Share Action */}
               {(() => {
                 const origin = "https://hiaqli.pro";
-                const mufradatLink = `${origin}/register?ref=${userData.referral_code}&program=mufradat`;
-                
+                const refCode = userData.referral_code;
+
                 const promoTexts: Record<string, string> = {
-                  mufradat: `*NAIK LEVEL PAHAM AL-QUR'AN DENGAN KUIS SERU!* 📈✨\n*HI MUFRADAT* - By AQLI\n\nIngin bacaan Al-Qur'anmu tak sekadar lewat di lisan, tapi juga meresap dalam ke hati? Yuk, naikkan level pemahamanmu dengan cara yang seru dan bikin nagih! 🌿\n\nDi Hi Mufradat, setiap ayat adalah tantangan baru untuk dimenangkan! ✨\n\n🚀 *MISI SPESIAL UNTUKMU:*\n✅ *Kuasai Mufradat Al-Qur'an*: Pecahkan kuis harian yang dirancang khusus untuk mengasah hafalan maknamu! 🕹️\n✅ *Panjat Leaderboard*: Kumpulkan poin dari setiap jawaban benar dan jadilah yang terbaik di grup thalibah! 🏆\n✅ *Progress Bertahap*: Minimal 1 halaman per pekan, rasakan kedekatan yang berbeda saat berinteraksi dengan Kalam-Nya. 📈\n✅ *Komunitas Aktif*: Berjuang bareng teman-teman dengan visi yang sama untuk jadi Ahlul Qur'an. 🤝\n\n🤝 *YUK BELAJAR BARENG DI HI AQLI!*\nGunakan kode undangan saya: *${userData.referral_code}* saat mendaftar agar kita bisa saling menyemangati! 🌿\n\nSiap Menjadi Master Mufradat? Mulai Petualanganmu Sekarang:\n🔗 ${mufradatLink}\n\n---\n*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  tikrar: `*HAFAL AL-QUR'AN JADI PETUALANGAN SERU!* 📖🚀\n*HI TIKRAR* - By AQLI\n\nIngin hafalan Al-Qur'an ${fullSalutation} sekuat karang dan anti-lupa? Yuk, taklukkan tantangan hafalan dengan sistem monitoring harian yang bikin semangat! 🕋\n\n🚀 *MISI HAFALANMU:*\n✅ *7 Tahapan Itqan*: Metode sistematis yang bikin hafalan nempel terus! 🧠\n✅ *Daily Monitoring*: Progressmu dipantau setiap hari, gak bakal melenceng! 🎯\n✅ *Teman Murojaah*: Semangat bareng thalibah lain agar istiqomah terjaga! 🤝\n\n🤝 *YUK BELAJAR BARENG DI HI AQLI!*\nGunakan kode undangan saya: *${userData.referral_code}* saat mendaftar agar kita bisa saling menyemangati! 🌿\n\nSiap Jadi Penjaga Al-Qur'an? Join Sekarang:\n🔗 ${origin}/register?ref=${userData.referral_code}&program=tikrar\n\n---\n*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  ngaji: `*BACA AL-QUR'AN JADI LEBIH TARTIL & PERCAYA DIRI!* 📚✨\n*HI NGAJI* - By AQLI\n\nIngin memperbaiki bacaan dari nol sampai mahir? Yuk, rasakan asyiknya belajar tahsin & tajwid bareng muallimah yang sabar & kompeten! 🕋\n\n🌟 *PENGALAMAN BELAJARMU:*\n✅ *Bimbingan Intensif*: Belajar dari dasar sampai tartil sesuai kaidah tajwid! 🎓\n✅ *Koreksi Detail*: Tajwid & makhroj diperbaiki sampai benar-benar fasih! 🗣️\n\n🤝 *YUK BELAJAR BARENG DI HI AQLI!*\nGunakan kode undangan saya: *${userData.referral_code}* saat mendaftar agar kita bisa saling menyemangati! 🌿\n\nDaftar Sekarang:\n🔗 ${origin}/register?ref=${userData.referral_code}&program=ngaji\n\n---\n*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  irab: `*SELAMI RAHASIA BAHASA LANGIT DENGAN MUDAH!* 🔍📖\n*HI I'RAB* - By AQLI\n\nIngin memahami alasan di balik setiap harokat dan keindahan tata bahasa Al-Qur'an? Yuk, pecahkan misteri I'rab dengan cara yang simpel dan menyenangkan! 🕋\n\n✨ *LEVEL UP PEMAHAMANMU:*\n✅ *Analisis Mendalam*: Pahami struktur kalimat Al-Qur'an secara detail. 🧐\n✅ *Simpel & Praktis*: Metode yang dirancang khusus agar mudah dipahami siapa saja! 🎓\n\n🤝 *YUK BELAJAR BARENG DI HI AQLI!*\nGunakan kode undangan saya: *${userData.referral_code}* saat mendaftar agar kita bisa saling menyemangati! 🌿\n\nDaftar Sekarang:\n🔗 ${origin}/register?ref=${userData.referral_code}&program=irab\n\n---\n*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  matan: `*KUASAI FONDASI ILMU NAHWU & TAJWID DARI KITAB MATAN ULAMA!* 📜✨\n*HI MATAN* - By AQLI\n\nYuk pelajari dan hafalkan Matan Al-Ajurumiyah & Tuhfatul Athfal secara bertahap lengkap dengan syarah dan evaluasi per bab! 🕋\n\n🤝 *YUK BELAJAR BARENG DI HI AQLI!*\nGunakan kode undangan saya: *${userData.referral_code}* saat mendaftar:\n🔗 ${origin}/register?ref=${userData.referral_code}&program=matan\n\n---\n*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`
+                  mufradat: `*BELAJAR KOSAKATA AL-QUR'AN LEBIH TERARAH & MENYENANGKAN*
+*HI MUFRADAT* — By AQLI
+
+Assalamu'alaikum Sahabat, ingin bacaan Al-Qur'an tidak sekadar lewat di lisan, tetapi juga lebih dipahami maknanya? Yuk, berikhtiar memahami kosakata Al-Qur'an kata demi kata di Hi Mufradat, insyaa Allah lebih mudah dan konsisten.
+
+*FITUR BELAJAR DI HI MUFRADAT:*
+• *Kuis Kosakata Harian*: Latihan terstruktur per ayat & per halaman untuk membantu menguatkan ingatan makna kata, insyaa Allah.
+• *Target Bertahap*: Mulai dari minimal 1 halaman per pekan agar interaksi dengan Al-Qur'an semakin bermakna, insyaa Allah.
+• *Halaqah & Kebersamaan*: Belajar bersama sahabat lain untuk saling menjaga semangat dan keistiqamahan, biidznillah.
+
+*YUK BELAJAR BARENG DI HI AQLI (100% GRATIS)*
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam kebaikan, insyaa Allah.
+
+Daftar & mulai belajar di sini:
+${origin}/register?ref=${refCode}&program=mufradat
+
+---
+*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
+                  tikrar: `*IKHTIAR MENGHAFAL AL-QUR'AN LEBIH MUTQIN & TERARAH*
+*HI TIKRAR* — By AQLI
+
+Assalamu'alaikum Sahabat, ingin menghafal dan menjaga Al-Qur'an secara bertahap serta terukur? Yuk, berikhtiar bersama lewat metode repetisi di Hi Tikrar, insyaa Allah lebih ringan dan terjaga.
+
+*FITUR PENDAMPING HAFALANMU:*
+• *Metode Tikrar 40x (Mode Mushaf 15 Baris & Kartu Blok)*: Ikhtiar sistematis mengulang per bagian ayat agar hafalan lebih kokoh, insyaa Allah.
+• *Pemantauan Harian & Muraja'ah*: Jadwal dan progres tercatat rapi setiap hari sehingga target hafalan lebih terarah, insyaa Allah.
+• *Halaqah & Teman Seperjuangan*: Saling menyemangati bersama sahabat lain agar tetap istiqamah, biidznillah.
+
+*YUK BELAJAR BARENG DI HI AQLI (100% GRATIS)*
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam kebaikan, insyaa Allah.
+
+Daftar & mulai menghafal di sini:
+${origin}/register?ref=${refCode}&program=tikrar
+
+---
+*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
+                  doa: `*DZIKIR & DOA HARIAN SESUAI AL-QUR'AN DAN SUNNAH SHAHIH*
+*HI DZIKIR & HI DOA* — By AQLI
+
+Assalamu'alaikum Sahabat, yuk biasakan dzikir pagi-petang, dzikir setelah shalat, serta menghafal doa-doa harian dari Al-Qur'an dan Hadits Shahih lengkap dengan arti per kata & metode Tikrar, insyaa Allah membawa keberkahan di setiap aktivitas kita.
+
+*YUK AMALKAN & BELAJAR BARENG DI HI AQLI (100% GRATIS)*
+Gunakan kode undangan saya: *${refCode}* saat mendaftar:
+${origin}/register?ref=${refCode}&program=doa
+
+---
+*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
+                  ngaji: `*IKHTIAR MEMPERBAIKI BACAAN AL-QUR'AN SESUAI KAIDAH TAJWID*
+*HI NGAJI* — By AQLI
+
+Assalamu'alaikum Sahabat, ingin memperbaiki bacaan Al-Qur'an secara bertahap dari dasar? Yuk, belajar tahsin & tajwid bersama Mu'allimah AQLI, insyaa Allah bacaan menjadi lebih tartil dan sesuai kaidah.
+
+*PENGALAMAN BELAJAR DI HI NGAJI:*
+• *Bimbingan Bertahap*: Belajar dari dasar hingga tartil sesuai kaidah tajwid, insyaa Allah.
+• *Talaqqi & Koreksi Bacaan*: Pendampingan perbaikan makharijul huruf dan sifat huruf dengan sabar, biidznillah.
+
+*YUK BELAJAR BARENG DI HI AQLI*
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati, insyaa Allah.
+
+Daftar di sini:
+${origin}/register?ref=${refCode}&program=ngaji
+
+---
+*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
+                  irab: `*MEMPELAJARI TATA BAHASA AL-QUR'AN SECARA BERTAHAP*
+*HI I'RAB* — By AQLI
+
+Assalamu'alaikum Sahabat, ingin mengenal kedudukan kata dan keindahan tata bahasa Al-Qur'an? Yuk, pelajari I'rab Al-Qur'an ayat demi ayat secara bertahap dan praktis, insyaa Allah membantu menambah tadabbur kita.
+
+Gunakan kode undangan saya: *${refCode}* saat mendaftar:
+${origin}/register?ref=${refCode}&program=irab
+
+---
+*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
+                  matan: `*MEMPELAJARI FONDASI ILMU NAHWU & TAJWID DARI KITAB MATAN ULAMA*
+*HI MATAN* — By AQLI
+
+Assalamu'alaikum Sahabat, yuk pelajari dan hafalkan matan ilmiah ulama secara bertahap lengkap dengan penjelasan dan evaluasi per bab, insyaa Allah bermanfaat untuk menguatkan dasar ilmu syar'i kita.
+
+Gunakan kode undangan saya: *${refCode}* saat mendaftar:
+${origin}/register?ref=${refCode}&program=matan
+
+---
+*Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
                 };
 
                 const promoItems = [
                   { id: "mufradat", name: "Hi Mufradat", icon: Activity, color: "bg-amber-500", locked: false },
                   { id: "tikrar", name: "Hi Tikrar", icon: Award, color: "bg-rose-700", locked: false },
+                  { id: "doa", name: "Hi Dzikir & Doa", icon: Sun, color: "bg-sky-600", locked: false },
                   { id: "ngaji", name: "Hi Ngaji", icon: BookOpen, color: "bg-emerald-600", locked: false },
-                  { id: "irab", name: "Hi I'rab", icon: Search, color: "bg-amber-600", locked: false },
-                  { id: "matan", name: "Hi Matan", icon: Book, color: "bg-[#800000]", locked: false },
+                  ...(isAdminUser
+                    ? [
+                        { id: "irab", name: "Hi I'rab", icon: Search, color: "bg-amber-600", locked: false },
+                        { id: "matan", name: "Hi Matan", icon: Book, color: "bg-[#800000]", locked: false },
+                      ]
+                    : []),
                 ];
-                
+
                 return (
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-white/15">
                     <div className="flex items-center justify-between sm:justify-start gap-2.5 bg-black/25 border border-white/15 rounded-2xl px-3.5 py-2">
@@ -1308,6 +1393,7 @@ export default function DashboardPage() {
                         onClick={() => {
                           if (typeof navigator !== "undefined" && navigator.clipboard) {
                             navigator.clipboard.writeText(userData.referral_code);
+                            toast({ title: "Kode Tersalin", description: `Kode undangan ${userData.referral_code} berhasil disalin.` });
                           }
                         }}
                         className="ml-2 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-black uppercase tracking-wider text-white border border-white/15 active:scale-95 transition-all"
@@ -1330,53 +1416,85 @@ export default function DashboardPage() {
                         <DialogHeader>
                           <DialogTitle className="text-center text-[#800000] font-black uppercase tracking-widest text-xl">Ajak Teman Belajar</DialogTitle>
                           <DialogDescription className="text-[10px] font-bold text-center uppercase tracking-tight text-slate-500">
-                            Pilih program yang ingin {fullSalutation} bagikan untuk mengajak teman belajar Al-Qur&apos;an bersama di Hi AQLI.
+                            Pilih program yang ingin {fullSalutation} bagikan untuk mengajak sahabat belajar bersama di Hi AQLI.
                           </DialogDescription>
                         </DialogHeader>
 
                         <div className="grid gap-2.5 py-3">
-                           {promoItems.map((item) => {
-                             const isLocked = item.locked;
-                             return (
-                               <a 
-                                 key={item.id}
-                                 href={isLocked ? undefined : `https://wa.me/?text=${encodeURIComponent(promoTexts[item.id])}`}
-                                 target={isLocked ? undefined : "_blank"}
-                                 rel={isLocked ? undefined : "noopener noreferrer"}
-                                 className={cn(
-                                   "group flex items-center justify-between p-3.5 rounded-2xl transition-all shadow-sm border-2",
-                                   isLocked 
-                                     ? "bg-slate-50/50 border-slate-100 opacity-60 cursor-not-allowed" 
-                                     : "bg-slate-50 hover:bg-white border-transparent hover:border-[#800000]/15"
-                                 )}
-                                 onClick={(e) => isLocked && e.preventDefault()}
-                               >
-                                 <div className="flex items-center gap-3.5">
-                                   <div className={cn(
-                                     "w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md", 
-                                     isLocked ? "bg-slate-300" : item.color
-                                   )}>
-                                     <item.icon className="w-5 h-5" />
-                                   </div>
-                                   <div className="flex flex-col">
-                                     <div className="flex items-center gap-2">
-                                       <span className="text-sm font-black text-slate-800 uppercase tracking-tight">{item.name}</span>
-                                       {isLocked && <Lock className="w-3 h-3 text-slate-400" />}
-                                     </div>
-                                     <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-tight">Bagikan link ajakan belajar bareng dari {fullSalutation}</p>
-                                   </div>
-                                 </div>
-                                 <div className={cn(
-                                   "w-9 h-9 rounded-full flex items-center justify-center text-white shadow-md transition-transform",
-                                   isLocked ? "bg-slate-200" : "bg-[#25D366] group-hover:scale-110"
-                                 )}>
-                                   {isLocked ? <Lock className="w-4 h-4 text-slate-400" /> : <Share2 className="w-4 h-4" />}
-                                 </div>
-                               </a>
-                             );
-                           })}
+                          {promoItems.map((item) => {
+                            const isLocked = item.locked;
+                            const textToShare = promoTexts[item.id] || "";
+                            const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(textToShare)}`;
+                            return (
+                              <div
+                                key={item.id}
+                                className={cn(
+                                  "group flex items-center justify-between gap-2 p-3.5 rounded-2xl transition-all shadow-sm border-2",
+                                  isLocked
+                                    ? "bg-slate-50/50 border-slate-100 opacity-60 cursor-not-allowed"
+                                    : "bg-slate-50 hover:bg-white border-transparent hover:border-[#800000]/15"
+                                )}
+                              >
+                                <a
+                                  href={isLocked ? undefined : waShareUrl}
+                                  target={isLocked ? undefined : "_blank"}
+                                  rel={isLocked ? undefined : "noopener noreferrer"}
+                                  onClick={(e) => isLocked && e.preventDefault()}
+                                  className="flex items-center gap-3.5 min-w-0 flex-1"
+                                >
+                                  <div
+                                    className={cn(
+                                      "w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md shrink-0",
+                                      isLocked ? "bg-slate-300" : item.color
+                                    )}
+                                  >
+                                    <item.icon className="w-5 h-5" />
+                                  </div>
+                                  <div className="flex flex-col min-w-0">
+                                    <div className="flex items-center gap-2">
+                                      <span className="text-sm font-black text-slate-800 uppercase tracking-tight truncate">{item.name}</span>
+                                      {isLocked && <Lock className="w-3 h-3 text-slate-400" />}
+                                    </div>
+                                    <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-tight truncate">
+                                      Bagikan ajakan via WhatsApp
+                                    </p>
+                                  </div>
+                                </a>
+
+                                {!isLocked && (
+                                  <div className="flex items-center gap-1.5 shrink-0">
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        if (typeof navigator !== "undefined" && navigator.clipboard) {
+                                          navigator.clipboard.writeText(textToShare);
+                                          toast({
+                                            title: "Teks Ajakan Tersalin",
+                                            description: `Ajakan ${item.name} siap ditempel di WhatsApp.`,
+                                          });
+                                        }
+                                      }}
+                                      className="w-9 h-9 rounded-full flex items-center justify-center bg-slate-200/80 hover:bg-slate-300 text-slate-700 transition-colors"
+                                      title={`Salin teks ajakan ${item.name}`}
+                                    >
+                                      <Copy className="w-4 h-4" />
+                                    </button>
+                                    <a
+                                      href={waShareUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-md transition-transform bg-[#25D366] hover:scale-110"
+                                      title={`Kirim ajakan ${item.name} ke WhatsApp`}
+                                    >
+                                      <Share2 className="w-4 h-4" />
+                                    </a>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
-                        <p className="text-[9px] text-center text-slate-400 font-medium italic">Klik salah satu program untuk membagikan ajakan belajar via WhatsApp.</p>
+                        <p className="text-[9px] text-center text-slate-400 font-medium italic">Klik program untuk kirim ke WhatsApp, atau tekan ikon salin untuk menempel manual.</p>
                       </DialogContent>
                     </Dialog>
                   </div>
