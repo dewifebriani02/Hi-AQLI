@@ -4,7 +4,7 @@ import {
   IrabWordItem,
   getIrabFunctionMeaning,
   formatIrabFunctionWithMeaning,
-} from '@/lib/irab-data';
+} from './irab-data';
 import type { QuizMode } from '@/components/mufradat/quiz-mode-selector';
 
 export type IrabQuestionType = 'mcq' | 'tricky' | 'reverse' | 'shorof';
