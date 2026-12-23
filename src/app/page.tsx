@@ -1278,89 +1278,130 @@ export default function DashboardPage() {
                 const refCode = userData.referral_code;
 
                 const promoTexts: Record<string, string> = {
-                  mufradat: `*BELAJAR KOSAKATA AL-QUR'AN LEBIH TERARAH & MENYENANGKAN*
-*HI MUFRADAT* — By AQLI
+                  mufradat: `🌸✨ *INGIN MEMAHAMI MAKNA AL-QUR'AN KATA DEMI KATA DENGAN RITME YANG NYAMAN?* ✨🌸
+❖ *HI MUFRADAT* — By AQLI ❖
 
-Assalamu'alaikum Sahabat, ingin bacaan Al-Qur'an tidak sekadar lewat di lisan, tetapi juga lebih dipahami maknanya? Yuk, berikhtiar memahami kosakata Al-Qur'an kata demi kata di Hi Mufradat, insyaa Allah lebih mudah dan konsisten.
+Assalamu'alaikum Sahabat Al-Qur'an 🌷
 
-*FITUR BELAJAR DI HI MUFRADAT:*
-• *Kuis Kosakata Harian*: Latihan terstruktur per ayat & per halaman untuk membantu menguatkan ingatan makna kata, insyaa Allah.
-• *Target Bertahap*: Mulai dari minimal 1 halaman per pekan agar interaksi dengan Al-Qur'an semakin bermakna, insyaa Allah.
-• *Halaqah & Kebersamaan*: Belajar bersama sahabat lain untuk saling menjaga semangat dan keistiqamahan, biidznillah.
+Ingin bacaan Al-Qur'an tidak sekadar lewat di lisan, tetapi juga mulai dipahami maknanya secara bertahap di sela kesibukan harian? 🌿
 
-*YUK BELAJAR BARENG DI HI AQLI (100% GRATIS)*
-Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam kebaikan, insyaa Allah.
+Yuk, berikhtiar mengenal kosakata Al-Qur'an per ayat dan per halaman di *Hi Mufradat AQLI* dengan ritme belajar yang fleksibel — insyaa Allah lebih ringan, terarah, dan konsisten 🌼
 
-Daftar & mulai belajar di sini:
-${origin}/register?ref=${refCode}&program=mufradat
+🌺 *FITUR BELAJAR DI HI MUFRADAT:*
+✿ *Kuis Kosakata Interaktif*: Latihan terstruktur kata demi kata per ayat & per halaman untuk membantu menguatkan ingatan makna kata, insyaa Allah.
+✿ *Target Bertahap & Fleksibel*: Bebas pilih Juz dan waktu belajar kapan saja (mulai dari minimal 1 halaman per pekan) agar interaksi dengan Al-Qur'an semakin bermakna, insyaa Allah.
+✿ *Halaqah & Teman Seperjuangan*: Belajar bersama sahabat lain untuk saling menyemangati agar keistiqamahan tetap terjaga, biidznillah.
 
----
+🌿✨ *100% GRATIS • TERBUKA UNTUK SEMUA 30 JUZ* ✨🌿
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam kebaikan, insyaa Allah 🌷
+
+📖 *Daftar & mulai belajar kosakata Al-Qur'an di sini:*
+🔗 ${origin}/register?ref=${refCode}&program=mufradat
+
+─── ❀ ✦ ❀ ───
 *Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  tikrar: `*IKHTIAR MENGHAFAL AL-QUR'AN LEBIH MUTQIN & TERARAH*
-*HI TIKRAR* — By AQLI
+                  tikrar: `🌸✨ *RINDU MENGHAFAL METODE TIKRAR, TAPI BUTUH RITME YANG FLEKSIBEL?* ✨🌸
+❖ *HI TIKRAR* — By AQLI ❖
 
-Assalamu'alaikum Sahabat, ingin menghafal dan menjaga Al-Qur'an secara bertahap serta terukur? Yuk, berikhtiar bersama lewat metode repetisi di Hi Tikrar, insyaa Allah lebih ringan dan terjaga.
+Assalamu'alaikum Sahabat Al-Qur'an 🌷
 
-*FITUR PENDAMPING HAFALANMU:*
-• *Metode Tikrar 40x (Mode Mushaf 15 Baris & Kartu Blok)*: Ikhtiar sistematis mengulang per bagian ayat agar hafalan lebih kokoh, insyaa Allah.
-• *Pemantauan Harian & Muraja'ah*: Jadwal dan progres tercatat rapi setiap hari sehingga target hafalan lebih terarah, insyaa Allah.
-• *Halaqah & Teman Seperjuangan*: Saling menyemangati bersama sahabat lain agar tetap istiqamah, biidznillah.
+Ingin menghafal Al-Qur'an dengan *Metode Tikrar 40x* yang terstruktur, tapi sering terkendala jadwal program yang terlalu padat dan kaku di tengah kesibukan rumah, anak, atau pekerjaan? 🌿
 
-*YUK BELAJAR BARENG DI HI AQLI (100% GRATIS)*
-Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam kebaikan, insyaa Allah.
+Di *Hi Tikrar AQLI*, kita tetap berikhtiar menghafal secara disiplin dan terukur, namun *tanpa tekanan jadwal yang mengikat* — insyaa Allah lebih tenang dan nyaman dijalani sesuai kesanggupan masing-masing 🌼
 
-Daftar & mulai menghafal di sini:
-${origin}/register?ref=${refCode}&program=tikrar
+🌺 *KENAPA NYAMAN MENGHAFAL DI HI TIKRAR?*
+✿ *Bebas Atur Target & Jadwal Sendiri*: Pilih sendiri Juz target, kecepatan menghafal, hingga jumlah hari aktif per pekan sesuai ritme aktivitasmu.
+✿ *Metode Tikrar 40x yang Sistematis*: Tersedia pilihan *Mode Mushaf Madinah 15 Baris* & *Mode Kartu Blok*, lengkap dengan audio qari, tajwid warna, dan penggabungan blok agar hafalan lebih kokoh, insyaa Allah.
+✿ *Pendamping Muraja'ah & Evaluasi Mandiri*: Progres repetisi, jadwal muraja'ah, dan ujian halaman tercatat otomatis kapan pun kamu membuka aplikasi.
+✿ *Lingkungan Halaqah yang Suportif*: Tetap punya teman seperjuangan untuk saling menyemangati agar istiqamah terjaga, biidznillah.
 
----
+🌿✨ *100% GRATIS • TERBUKA UNTUK SEMUA 30 JUZ* ✨🌿
+Sedikit demi sedikit asal terus berjalan, insyaa Allah jauh lebih menenangkan daripada berhenti karena kelelahan 🌸
+
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam kebaikan, insyaa Allah 🌷
+
+📖 *Daftar & mulai atur target hafalanmu di sini:*
+🔗 ${origin}/register?ref=${refCode}&program=tikrar
+
+─── ❀ ✦ ❀ ───
 *Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  doa: `*DZIKIR & DOA HARIAN SESUAI AL-QUR'AN DAN SUNNAH SHAHIH*
-*HI DZIKIR & HI DOA* — By AQLI
+                  doa: `🌸✨ *DZIKIR & DOA HARIAN SESUAI AL-QUR'AN DAN SUNNAH SHAHIH* ✨🌸
+❖ *HI DZIKIR & HI DOA* — By AQLI ❖
 
-Assalamu'alaikum Sahabat, yuk biasakan dzikir pagi-petang, dzikir setelah shalat, serta menghafal doa-doa harian dari Al-Qur'an dan Hadits Shahih lengkap dengan arti per kata & metode Tikrar, insyaa Allah membawa keberkahan di setiap aktivitas kita.
+Assalamu'alaikum Sahabat Al-Qur'an 🌷
 
-*YUK AMALKAN & BELAJAR BARENG DI HI AQLI (100% GRATIS)*
-Gunakan kode undangan saya: *${refCode}* saat mendaftar:
-${origin}/register?ref=${refCode}&program=doa
+Yuk, hidupkan hari-hari kita dengan dzikir pagi-petang, dzikir setelah shalat, serta doa-doa pilihan dari Al-Qur'an dan Hadits Shahih — insyaa Allah menghadirkan ketenangan dan keberkahan di setiap aktivitas 🌿
 
----
+🌺 *APA SAJA YANG TERSEDIA DI HI DZIKIR & DOA?*
+✿ *Dzikir Pagi, Petang & Ba'da Shalat*: Lengkap dengan penghitung dzikir, teks Arab yang jelas, transliterasi, dan faedah shahihnya.
+✿ *Hafalan Doa dengan Arti Per Kata & Tikrar*: Memudahkan kita menghafal sekaligus menghayati setiap lafaz doa secara bertahap, insyaa Allah.
+✿ *Praktis Dibuka Kapan Saja*: Teman pengingat ibadah harian yang ringan diakses dari ponsel kapan pun dibutuhkan, biidznillah 🌙
+
+🌿✨ *100% GRATIS • YUK AMALKAN BERSAMA DI HI AQLI* ✨🌿
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam kebaikan, insyaa Allah 🌷
+
+📖 *Daftar & mulai amalkan di sini:*
+🔗 ${origin}/register?ref=${refCode}&program=doa
+
+─── ❀ ✦ ❀ ───
 *Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  ngaji: `*IKHTIAR MEMPERBAIKI BACAAN AL-QUR'AN SESUAI KAIDAH TAJWID*
-*HI NGAJI* — By AQLI
+                  ngaji: `🌸✨ *IKHTIAR MEMPERBAIKI BACAAN AL-QUR'AN SESUAI KAIDAH TAJWID* ✨🌸
+❖ *HI NGAJI* — By AQLI ❖
 
-Assalamu'alaikum Sahabat, ingin memperbaiki bacaan Al-Qur'an secara bertahap dari dasar? Yuk, belajar tahsin & tajwid bersama Mu'allimah AQLI, insyaa Allah bacaan menjadi lebih tartil dan sesuai kaidah.
+Assalamu'alaikum Sahabat Al-Qur'an 🌷
 
-*PENGALAMAN BELAJAR DI HI NGAJI:*
-• *Bimbingan Bertahap*: Belajar dari dasar hingga tartil sesuai kaidah tajwid, insyaa Allah.
-• *Talaqqi & Koreksi Bacaan*: Pendampingan perbaikan makharijul huruf dan sifat huruf dengan sabar, biidznillah.
+Ingin memperbaiki bacaan Al-Qur'an secara bertahap dari dasar agar lebih tartil dan sesuai hak hurufnya? Yuk, berikhtiar belajar tahsin & tajwid di *Hi Ngaji AQLI*, insyaa Allah suasana belajarnya hangat dan terarah 🌿
 
-*YUK BELAJAR BARENG DI HI AQLI*
-Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati, insyaa Allah.
+🌺 *PENGALAMAN BELAJAR DI HI NGAJI:*
+✿ *Bimbingan Bertahap*: Materi disusun rapi dari dasar hingga tartil sesuai kaidah tajwid, insyaa Allah.
+✿ *Talaqqi & Koreksi Bacaan*: Pendampingan perbaikan makharijul huruf serta sifat huruf secara sabar dan terukur, biidznillah.
+✿ *Lingkungan Belajar Kondusif*: Belajar bersama sahabat seperjuangan agar semangat memperbaiki bacaan terus terjaga, insyaa Allah 🌼
 
-Daftar di sini:
-${origin}/register?ref=${refCode}&program=ngaji
+🌿✨ *YUK BELAJAR BARENG DI HI AQLI* ✨🌿
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam kebaikan, insyaa Allah 🌷
 
----
+📖 *Daftar & lihat kelasnya di sini:*
+🔗 ${origin}/register?ref=${refCode}&program=ngaji
+
+─── ❀ ✦ ❀ ───
 *Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  irab: `*MEMPELAJARI TATA BAHASA AL-QUR'AN SECARA BERTAHAP*
-*HI I'RAB* — By AQLI
+                  irab: `🌸✨ *MENYELAMI KEINDAHAN TATA BAHASA AL-QUR'AN SECARA BERTAHAP* ✨🌸
+❖ *HI I'RAB* — By AQLI ❖
 
-Assalamu'alaikum Sahabat, ingin mengenal kedudukan kata dan keindahan tata bahasa Al-Qur'an? Yuk, pelajari I'rab Al-Qur'an ayat demi ayat secara bertahap dan praktis, insyaa Allah membantu menambah tadabbur kita.
+Assalamu'alaikum Sahabat Al-Qur'an 🌷
 
-Gunakan kode undangan saya: *${refCode}* saat mendaftar:
-${origin}/register?ref=${refCode}&program=irab
+Ingin mengenal kedudukan kata dan ketelitian bahasa Arab di dalam ayat-ayat Al-Qur'an? Yuk, berikhtiar mempelajari I'rab Al-Qur'an ayat demi ayat di *Hi I'rab AQLI*, insyaa Allah menambah kekhusyukan dan kedalaman tadabbur kita 🌿
 
----
+🌺 *KEUNGGULAN BELAJAR DI HI I'RAB:*
+✿ *Uraian Ayat Demi Ayat*: Penjelasan kedudukan kata yang ringkas, sistematis, dan ramah dipelajari secara bertahap, insyaa Allah.
+✿ *Latihan & Evaluasi Pemahaman*: Membantu menguji dan menguatkan pemahaman kaidah nahwu-sharaf langsung pada ayat Al-Qur'an, biidznillah 🌼
+
+🌿✨ *YUK BELAJAR BARENG DI HI AQLI* ✨🌿
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam menuntut ilmu, insyaa Allah 🌷
+
+📖 *Daftar & mulai belajar di sini:*
+🔗 ${origin}/register?ref=${refCode}&program=irab
+
+─── ❀ ✦ ❀ ───
 *Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
-                  matan: `*MEMPELAJARI FONDASI ILMU NAHWU & TAJWID DARI KITAB MATAN ULAMA*
-*HI MATAN* — By AQLI
+                  matan: `🌸✨ *MENGUATKAN FONDASI ILMU SYAR'I DARI KITAB MATAN ULAMA* ✨🌸
+❖ *HI MATAN* — By AQLI ❖
 
-Assalamu'alaikum Sahabat, yuk pelajari dan hafalkan matan ilmiah ulama secara bertahap lengkap dengan penjelasan dan evaluasi per bab, insyaa Allah bermanfaat untuk menguatkan dasar ilmu syar'i kita.
+Assalamu'alaikum Sahabat Al-Qur'an 🌷
 
-Gunakan kode undangan saya: *${refCode}* saat mendaftar:
-${origin}/register?ref=${refCode}&program=matan
+Ingin mempelajari dan menghafal matan-matan ilmiah karya para ulama (seperti Nahwu & Tajwid) secara terstruktur dan fleksibel? Yuk, berikhtiar menuntut ilmu secara bertahap di *Hi Matan AQLI*, insyaa Allah menjadi pondasi ilmu yang kokoh dan berkah 🌿
 
----
+🌺 *FITUR BELAJAR DI HI MATAN:*
+✿ *Teks Matan & Penjelasan Terstruktur*: Tersusun rapi per bait/bab untuk memudahkan pemahaman dan hafalan, insyaa Allah.
+✿ *Evaluasi Bertahap*: Latihan per bagian sesuai ritme belajar masing-masing agar ilmu yang dipelajari lebih melekat, biidznillah 📜
+
+🌿✨ *YUK BELAJAR BARENG DI HI AQLI* ✨🌿
+Gunakan kode undangan saya: *${refCode}* saat mendaftar agar kita bisa saling menyemangati dalam menuntut ilmu, insyaa Allah 🌷
+
+📖 *Daftar & mulai belajar di sini:*
+🔗 ${origin}/register?ref=${refCode}&program=matan
+
+─── ❀ ✦ ❀ ───
 *Berhijrah dengan Ilmu, Beramal dengan Itqan.*`,
                 };
 
